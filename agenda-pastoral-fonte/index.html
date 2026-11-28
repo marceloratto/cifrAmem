@@ -1115,17 +1115,19 @@ function ogEdit(k){const E=OG.esc,L=OG.cargos[k]||(OG.cargos[k]=[]),pool=mode===
  document.querySelectorAll('[data-ogup]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.ogup;[L[i-1],L[i]]=[L[i],L[i-1]];if(await ogSave())ogEdit(k)})}
 var OGP={local:{superior:[340,320],comissao:[330,340],secretario:[15,270],adm:[15,270],nfe:[715,270],pre:[15,310],pos:[345,310],casos:[675,310],vida:[345,310]},
  nacional:{cep:[330,340],cnpf:[320,360],inapaf:[15,270],apn:[715,270],secren:[355,290],fiscal:[715,270],dped:[15,290],aped:[355,290],aplan:[695,290],pre:[15,310],pos:[345,310],casos:[675,310],bispo:[15,310],vida:[345,310],com:[675,310]}};
-var OGOPC={local:['vida','com'],nacional:['pre','pos','casos','bispo','vida','com']};
+OGP.regional={topo:[340,320],...OGP.local};OGB.topo={t:'Comissão Episcopal Pastoral para a Vida e a Família da CNBB'};
+function ogTp(E){return E.k==='nacional'?'nacional':E.k==='regional'?'regional':'local'}
+var OGOPC={local:['vida','com'],regional:['vida','com'],nacional:['pre','pos','casos','bispo','vida','com']};
 function ogExtra(k,tp){return(OGOPC[tp]||[]).includes(k)&&!((OG&&OG.cargos&&OG.cargos[k])||[]).length}
 function ogIds(tp){return Object.keys(OGP[tp]).filter(k=>!ogExtra(k,tp))}
 function ogLay(tp,H,W,g){const P=OGP[tp],X=v=>v*W/1000,bx=i=>X(P[i][0]),bw=i=>X(P[i][1]),cx=i=>bx(i)+bw(i)/2,T={},L=[],bot=i=>T[i]+H[i],C=X(500);
- const bus=(ids,by)=>{const st=by+g*.8;ids.forEach(i=>T[i]=st);const bb=Math.max(...ids.map(bot))+g*.8;L.push([[cx(ids[0]),by],[cx(ids.at(-1)),by]],[[cx(ids[0]),bb],[cx(ids.at(-1)),bb]]);ids.forEach(i=>L.push([[cx(i),by],[cx(i),st]],[[cx(i),bot(i)],[cx(i),bb]]));return bb};
+ const bus=(ids,by)=>{const st=by+g*.8;ids.forEach(i=>T[i]=st);if(ids.length>1)L.push([[cx(ids[0]),by],[cx(ids.at(-1)),by]]);ids.forEach(i=>L.push([[cx(i),by],[cx(i),st]]));return Math.max(...ids.map(bot))};
  const fork=(from,ids,y0)=>{const yb=y0,st=yb+g*.8;ids.forEach(i=>T[i]=st);const xs=ids.map(cx);L.push([[Math.min(from,...xs),yb],[Math.max(from,...xs),yb]]);ids.forEach(i=>L.push([[cx(i),yb],[cx(i),st]]))};
- if(tp==='local'){T.superior=0;T.comissao=bot('superior')+g*1.3;L.push([[C,bot('superior')],[C,T.comissao]]);
-  const ly=T.comissao+Math.min(H.comissao/2,Math.max(g*1.1,H.nfe/2));T.nfe=ly-H.nfe/2;
-  T.secretario=ly+g*.9;L.push([[bx('comissao'),ly],[cx('secretario'),ly],[cx('secretario'),T.secretario]]);T.adm=bot('secretario')+g*.8;L.push([[cx('secretario'),bot('secretario')],[cx('secretario'),T.adm]]);
-  L.push([[bx('comissao')+bw('comissao'),ly],[bx('nfe'),ly]]);
-  const bt=Math.max(bot('comissao'),bot('adm'),bot('nfe'))+g*1.2;L.push([[C,bot('comissao')],[C,bt]]);const bb=bus(['pre','pos','casos'],bt);if(!(k=>H[k]!=null)('vida'))return{T,L,h:bb};T.vida=bb+g*1.2;L.push([[C,bb],[C,T.vida]]);return{T,L,h:bot('vida')}}
+ if(tp==='local'||tp==='regional'){let y=0;if(tp==='regional'){T.topo=0;y=bot('topo')+g*1.3;L.push([[C,bot('topo')],[C,y]])}T.superior=y;T.comissao=bot('superior')+g*1.3;L.push([[C,bot('superior')],[C,T.comissao]]);
+  const xl=bx('comissao'),xr=xl+bw('comissao'),ys=T.comissao+Math.max(H.secretario/2,Math.min(H.comissao*.3,g*1.6));T.secretario=ys-H.secretario/2;T.adm=bot('secretario')+g*.7;const ya=T.adm+H.adm/2,rs=bx('secretario')+bw('secretario'),ra=bx('adm')+bw('adm');
+  L.push([[xl,ys],[rs,ys]]);if(ya<=bot('comissao')-4)L.push([[xl,ya],[ra,ya]]);else{const sx=(xl+Math.max(rs,ra))/2;L.push([[sx,ys],[sx,ya],[ra,ya]])}
+  const yn=T.comissao+Math.max(H.nfe/2,Math.min(H.comissao/2,g*1.6));T.nfe=yn-H.nfe/2;L.push([[xr,yn],[bx('nfe'),yn]]);
+  const bt=Math.max(bot('comissao'),bot('adm'),bot('nfe'))+g*1.2;L.push([[C,bot('comissao')],[C,bt]]);const bb=bus(['pre','pos','casos'],bt);if(H.vida==null)return{T,L,h:bb};T.vida=bb+g*1.2;L.push([[C,bot('pos')],[C,T.vida]]);return{T,L,h:bot('vida')}}
  T.cep=0;T.cnpf=bot('cep')+g*1.3;L.push([[C,bot('cep')],[C,T.cnpf]]);
  const ly=T.cnpf+H.cnpf/2;T.inapaf=ly-H.inapaf/2;T.apn=ly-H.apn/2;L.push([[bx('inapaf')+bw('inapaf'),ly],[bx('cnpf'),ly]],[[bx('cnpf')+bw('cnpf'),ly],[bx('apn'),ly]]);
  T.secren=Math.max(bot('cnpf'),bot('inapaf'),bot('apn'))+g*1.3;L.push([[C,bot('cnpf')],[C,T.secren]]);
@@ -1133,14 +1135,14 @@ function ogLay(tp,H,W,g){const P=OGP[tp],X=v=>v*W/1000,bx=i=>X(P[i][0]),bw=i=>X(
  T.aped=Math.max(yf+g*1.1,bot('fiscal')+g*.8);L.push([[C,bot('secren')],[C,T.aped]]);const yd=T.aped+H.aped/2;T.dped=yd-H.dped/2;T.aplan=yd-H.aplan/2;
  L.push([[bx('dped')+bw('dped'),yd],[bx('aped'),yd]],[[bx('aped')+bw('aped'),yd],[bx('aplan'),yd]]);let h=Math.max(bot('dped'),bot('aped'),bot('aplan'));
  const r1=['pre','pos','casos'].filter(k=>H[k]!=null);if(r1.length){const by=h+g*1.2;L.push([[C,bot('aped')],[C,by]]);h=bus(r1,by)}
- const r2=['bispo','vida','com'].filter(k=>H[k]!=null);if(r2.length){const yb=h+g*.9;L.push([[C,r1.length?h:bot('aped')],[C,yb]]);fork(C,r2,yb);h=Math.max(...r2.map(bot))}
+ const r2=['bispo','vida','com'].filter(k=>H[k]!=null);if(r2.length){const yb=h+g*.9;L.push([[C,r1.length?bot('pos'):bot('aped')],[C,yb]]);fork(C,r2,yb);h=Math.max(...r2.map(bot))}
  return{T,L,h}}
-function ogChart(E,ed){const tp=E.k==='nacional'?'nacional':'local';return`<div class="ogw"><div class="ogx" id="ogx" data-tp="${tp}"><svg class="ogs" aria-hidden="true"></svg>${ogIds(tp).map(k=>{const p=OGP[tp][k];return ogBox(k,E,ed&&k!=='superior').replace('<div class="ogb',`<div style="left:${p[0]/10}%;width:${p[1]/10}%" data-ogk="${k}" class="ogb`)}).join('')}</div></div>`}
+function ogChart(E,ed){const tp=ogTp(E);return`<div class="ogw"><div class="ogx" id="ogx" data-tp="${tp}"><svg class="ogs" aria-hidden="true"></svg>${ogIds(tp).map(k=>{const p=OGP[tp][k];return ogBox(k,E,ed&&k!=='superior'&&k!=='topo').replace('<div class="ogb',`<div style="left:${p[0]/10}%;width:${p[1]/10}%" data-ogk="${k}" class="ogb`)}).join('')}</div></div>`}
 function ogLayout(){const x=$('#ogx');if(!x)return;const tp=x.dataset.tp,W=x.clientWidth,H={};x.querySelectorAll('[data-ogk]').forEach(b=>H[b.dataset.ogk]=b.offsetHeight);const R=ogLay(tp,H,W,24);
  x.querySelectorAll('[data-ogk]').forEach(b=>b.style.top=R.T[b.dataset.ogk]+'px');x.style.height=Math.ceil(R.h+2)+'px';const s=x.querySelector('svg');s.setAttribute('viewBox',`0 0 ${W} ${Math.ceil(R.h+2)}`);s.innerHTML=R.L.map(l=>`<polyline points="${l.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>`).join('');const w=x.parentElement;if(w.scrollWidth>w.clientWidth+4){if(!w.dataset.c){w.scrollLeft=(w.scrollWidth-w.clientWidth)/2;w.dataset.c=1}$('#og-hint')&&($('#og-hint').hidden=false)}else if($('#og-hint'))$('#og-hint').hidden=true}
 window.addEventListener('resize',()=>{clearTimeout(ogLayout.h);ogLayout.h=setTimeout(ogLayout,120)});
 async function ogPdf(){try{await loadJs(JSPDF)}catch{return toast('Sem conexão para gerar o PDF.')}
- const E=OG.esc,tp=E.k==='nacional'?'nacional':'local',{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',orientation:'landscape'}),W=297,Hp=210,M=10,G=[22,101,52],CW=W-2*M,t=(s,x,y,o)=>doc.text(pt(s),x,y,o);
+ const E=OG.esc,tp=ogTp(E),{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',orientation:'landscape'}),W=297,Hp=210,M=10,G=[22,101,52],CW=W-2*M,t=(s,x,y,o)=>doc.text(pt(s),x,y,o);
  const lay=(k,w)=>{doc.setFont('helvetica','bold');doc.setFontSize(7.8);const tl=doc.splitTextToSize(pt(ogTit(k,E).toUpperCase()),w-3);doc.setFont('helvetica','italic');doc.setFontSize(6.4);const sl=ogSub(k,E)?doc.splitTextToSize(pt(ogSub(k,E)),w-3):[];doc.setFont('helvetica','normal');doc.setFontSize(7.3);const pl=(OG.cargos[k]||[]).flatMap(p=>doc.splitTextToSize(pt(p.nome+(p.f?' - '+p.f:'')),w-3));return{tl,sl,pl,h:3.6+tl.length*3.2+sl.length*2.7+(pl.length?1.2+pl.length*3.1:0)+1.4}};
  const ids=ogIds(tp),Ls={},Hs={};ids.forEach(k=>{Ls[k]=lay(k,OGP[tp][k][1]*CW/1000);Hs[k]=Ls[k].h});
  doc.addImage(PFLOGO,'JPEG',M,7,17,17);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(...G);t('ORGANIZAÇÃO DA PASTORAL FAMILIAR · CNBB',W/2,11,{align:'center'});doc.setTextColor(20,20,20);doc.setFontSize(15);t(E.k==='nacional'?'Estrutura nacional':ogTit('comissao',E),W/2,18,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(10.5);t(E.k==='nacional'?'Brasil':E.v,W/2,24,{align:'center'});
