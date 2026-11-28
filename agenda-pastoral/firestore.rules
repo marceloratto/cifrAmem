@@ -231,6 +231,13 @@ service cloud.firestore {
         && request.resource.data.keys().size() <= 14;
       allow read, delete: if podeAgenda(resource.data.ag);
     }
+    // INAPAF · Pegue e Pague: cada um anota o próprio consumo; administradores veem todos e marcam pago
+    match /cantina/{uid} {
+      allow read: if admin() || (logado() && uid == email());
+      allow create, update: if admin() || (logado() && uid == email()
+        && request.resource.data.get('pago', false) == (resource == null ? false : resource.data.get('pago', false)));
+      allow delete: if admin();
+    }
     match /materiais/{id} {
       allow read: if dono() || (membro() && ve(resource.data.ag));
       allow create: if podeAgenda(request.resource.data.ag) && request.resource.data.autor == email();
