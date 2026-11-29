@@ -105,6 +105,8 @@ main{max-width:1240px;margin:auto;padding:1rem max(4vw,12px) 6rem}
 @media(min-width:700px){.sp{border:1px solid color-mix(in srgb,var(--ink) 18%,var(--bg));box-shadow:0 18px 50px rgba(0,0,0,.35)}}
 .sp.bvw{margin:auto .9rem;width:min(560px,calc(100% - 1.8rem));border-radius:22px;border:2px solid color-mix(in srgb,var(--acc) 60%,var(--line));padding-bottom:1.2rem;box-shadow:0 0 0 100vmax rgba(8,6,10,.32),0 18px 50px rgba(0,0,0,.5)}
 #sh:has(>.bvw){-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+:root[data-mode=dark] #sh{background:rgba(0,0,0,.68)}
+:root[data-mode=dark] .sp{--bg:#1e1e23;--card:#2a2a31;--line:#3e3e47}
 @keyframes up{from{transform:translateY(24px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.sp{animation:none}}
 .sp form{display:grid;gap:.75rem}
