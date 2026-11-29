@@ -117,7 +117,8 @@ service cloud.firestore {
     // aba Notícias: publicações (fotos/Instagram), curtidas e comentários — só para cadastrados
     match /posts/{id} {
       allow read: if dono() || membro();
-      allow create: if (admin() || editor() || membro()) && request.resource.data.autor == email();
+      // cada um publica em seu nome; o administrador também devolve uma publicação apagada (Itens apagados › Desfazer)
+      allow create: if admin() || ((editor() || membro()) && request.resource.data.autor == email());
       allow update: if admin() || (logado() && resource.data.autor == email())
                     || (membro() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes','ncom']));
       allow delete: if admin() || (logado() && resource.data.autor == email());
