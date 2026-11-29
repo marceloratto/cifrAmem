@@ -238,6 +238,20 @@ service cloud.firestore {
         && request.resource.data.get('pago', false) == (resource == null ? false : resource.data.get('pago', false)));
       allow delete: if admin();
     }
+    // Pegue e Pague por evento: configuração (lista de preços, Pix, dias) e contas de cada pessoa
+    match /pegue/{ev} {
+      allow read: if membro();
+      allow create: if admin() || (membro() && request.resource.data.autor == email());
+      allow update: if admin() || (membro() && resource.data.autor == email() && request.resource.data.autor == email());
+      allow delete: if admin();
+      match /contas/{uid} {
+        function gestor() { return admin() || get(/databases/$(database)/documents/pegue/$(ev)).data.autor == email(); }
+        allow read: if gestor() || (logado() && uid == email());
+        allow create, update: if gestor() || (logado() && uid == email()
+          && request.resource.data.get('pago', false) == (resource == null ? false : resource.data.get('pago', false)));
+        allow delete: if gestor();
+      }
+    }
     match /materiais/{id} {
       allow read: if dono() || (membro() && ve(resource.data.ag));
       allow create: if podeAgenda(request.resource.data.ag) && request.resource.data.autor == email();
