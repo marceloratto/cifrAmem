@@ -165,6 +165,18 @@ dialog.help::backdrop { background: rgb(20 18 15 / .45); }
 .labbtns { display: flex; gap: 10px; align-items: center; }
 .labbtns .btn { min-height: 34px; padding: 6px 12px; font-size: .8rem; }
 
+/* Aviso de instalação */
+.instbar { position: fixed; z-index: 55; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: 44px 1fr; gap: 10px 12px; align-items: center; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: var(--shadow); padding: 12px 14px; animation: instIn .4s cubic-bezier(.2,.8,.2,1) both; }
+.instbar[hidden] { display: none; }
+.instbar img { width: 44px; height: 44px; border-radius: 50%; }
+.instbar .itxt { display: grid; gap: 2px; font-size: .86rem; color: var(--muted); line-height: 1.35; }
+.instbar .itxt b { color: var(--fg); font-size: .98rem; }
+.instbar .itxt a { color: var(--accent); font-weight: 600; }
+.instbar .itxt em { font-style: normal; font-weight: 700; color: var(--fg); }
+.instbar .ibtns { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
+.instbar .btn { min-height: 42px; padding: 8px 18px; font-size: .92rem; }
+@keyframes instIn { from { opacity: 0; transform: translateY(20px); } }
+
 /* Tela de abertura */
 .splash { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: grid; place-items: center; text-align: center; padding: 24px; transition: opacity .45s ease, visibility .45s; }
 .splash.out { opacity: 0; visibility: hidden; }
@@ -404,7 +416,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       <div class="donebox">
         <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--accent)"/><path d="M19 33.5l9 9 17-19" fill="none" stroke="var(--accent-fg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <h2 data-t="doneTitle">Parabéns!</h2>
-        <p class="donemsg" data-t="doneMsg">Instrumento afinado!</p>
+        <p class="donemsg" id="doneMsgTxt">Instrumento afinado!</p>
         <p class="donesub" id="doneSub"></p>
         <div class="donebtns">
           <button class="btn" id="doneOk" data-t="doneOk">Tocar!</button>
@@ -513,6 +525,10 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       <label class="switch"><span data-t="classicLbl">Modo clássico (sem o estágio de precisão)</span><input type="checkbox" id="classic"></label>
       <span class="hint" data-t="classicHint">Use só se notar algum problema no seu aparelho.</span>
     </details>
+    <div class="set" id="instSet" hidden>
+      <span class="lbl" data-t="instLbl">Ícone na tela inicial</span>
+      <button class="btn calbtn" id="instSetBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg><span data-t="instSetBtn">Colocar o ícone na tela inicial</span></button>
+    </div>
     <div class="set">
       <span class="lbl" data-t="language">Idioma</span>
       <div class="langs">
@@ -618,6 +634,18 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
 </dialog>
 
 
+<div class="instbar" id="instBar" hidden role="dialog" aria-labelledby="instT">
+  <img src="icon-192.png" alt="" width="44" height="44">
+  <div class="itxt">
+    <b id="instT" data-t="instTitle">Instale o Accordatore</b>
+    <span id="instSub" data-t="instSub">Abre pelo ícone, em tela cheia, e funciona sem internet.</span>
+    <a id="instHow" href="apresentacao/#9" hidden data-t="instHow">Ver o passo a passo</a>
+  </div>
+  <div class="ibtns">
+    <button class="btn" id="instGo" data-t="instGo">Instalar</button>
+    <button class="ghost" id="instNo" data-t="instNo">Agora não</button>
+  </div>
+</div>
 <div class="lab" id="lab" hidden>
   <div class="labh"><b>Laboratório</b>
     <div class="seg" id="labMode"><button data-v="auto">Automático</button><button data-v="classic">Só aproximação</button><button data-v="fine">Precisão sempre</button></div>
@@ -724,6 +752,10 @@ var T = {
     classicLbl: 'Modo clássico (sem o estágio de precisão)', classicHint: 'Use só se notar algum problema no seu aparelho.',
     warnProc: 'Este aparelho está aplicando redução de ruído ou controle de volume no microfone, o que pode deixar a leitura instável. No iPhone, desligue o “Isolamento de Voz” na Central de Controle.',
     warnBt: 'Você está usando um fone/headset Bluetooth como microfone. Para afinar, use o microfone do próprio aparelho.',
+    instTitle: 'Instale o Accordatore', instSub: 'Abre pelo ícone, em tela cheia, e funciona sem internet.', instGo: 'Instalar', instNo: 'Agora não', instOk: 'Entendi',
+    instHow: 'Ver o passo a passo', instLbl: 'Ícone na tela inicial', instSetBtn: 'Colocar o ícone na tela inicial',
+    instIOS: 'No Safari, toque em <em>…</em> → <em>Compartilhar</em> → <em>Adicionar à Tela de Início</em> → <em>Adicionar</em>.',
+    instManual: 'No menu do navegador, escolha <em>Instalar app</em> ou <em>Adicionar à tela inicial</em>.',
     language: 'Idioma', la: 'Lá', qMic: 'Microfone', sensLv: ['Baixa', 'Média', 'Alta', 'Máxima'],
     qSensAria: 'Microfone: sensibilidade {v}. Toque para ajustar.',
     calBtn: 'Medir o ruído do lugar', calHint: 'Fique em silêncio e toque no botão: o afinador mede o barulho do ambiente e ajusta a sensibilidade sozinho.',
@@ -761,6 +793,10 @@ var T = {
     classicLbl: 'Modalità classica (senza la fase di precisione)', classicHint: 'Usala solo se noti problemi sul tuo dispositivo.',
     warnProc: 'Questo dispositivo applica riduzione del rumore o controllo del volume al microfono: la lettura può diventare instabile. Su iPhone, disattiva “Isolamento voce” nel Centro di Controllo.',
     warnBt: 'Stai usando cuffie/auricolari Bluetooth come microfono. Per accordare, usa il microfono del dispositivo.',
+    instTitle: 'Installa l’Accordatore', instSub: 'Si apre dall’icona, a schermo intero, e funziona senza internet.', instGo: 'Installa', instNo: 'Non ora', instOk: 'Ho capito',
+    instHow: 'Vedi i passaggi', instLbl: 'Icona nella schermata Home', instSetBtn: 'Metti l’icona nella schermata Home',
+    instIOS: 'In Safari, tocca <em>…</em> → <em>Condividi</em> → <em>Aggiungi alla schermata Home</em> → <em>Aggiungi</em>.',
+    instManual: 'Nel menu del browser, scegli <em>Installa app</em> o <em>Aggiungi a schermata Home</em>.',
     language: 'Lingua', la: 'La', qMic: 'Microfono', sensLv: ['Bassa', 'Media', 'Alta', 'Massima'],
     qSensAria: 'Microfono: sensibilità {v}. Tocca per regolare.',
     calBtn: 'Misura il rumore del luogo', calHint: 'Resta in silenzio e tocca il pulsante: l’accordatore misura il rumore dell’ambiente e regola la sensibilità da solo.',
@@ -784,7 +820,7 @@ function L() { return T[prefs.lang] || T.pt; }
 
 /* ---------- Estado e preferências ---------- */
 var STORE = 'cifrAmem.afinador.v1';
-var prefs = { classic: false, inputId: '', doneDelay: 4, smooth: 2, lang: (navigator.language || '').toLowerCase().indexOf('it') === 0 ? 'it' : 'pt', inst: 'violao', tunings: {}, a4: 440, names: 'letters', tol: 2, sens: 55, stretch: false, wake: true };
+var prefs = { instDismiss: 0, installed: false, classic: false, inputId: '', doneDelay: 4, smooth: 2, lang: (navigator.language || '').toLowerCase().indexOf('it') === 0 ? 'it' : 'pt', inst: 'violao', tunings: {}, a4: 440, names: 'letters', tol: 2, sens: 55, stretch: false, wake: true };
 try { var saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved) for (var key in saved) prefs[key] = saved[key]; } catch (e) {}
 if (!prefs.smoothChosen) prefs.smooth = 2;   // padrão: Suave (até a pessoa escolher outro)
 function save() { try { localStorage.setItem(STORE, JSON.stringify(prefs)); } catch (e) {} }
@@ -1696,10 +1732,24 @@ function checkAllTuned() {
   celebrateTimer = setTimeout(showCelebration, prefs.doneDelay * 1000);   // espera antes de comemorar
 }
 var celebrateTimer = 0;
+var DONE_NAME = {
+  violao: ['Violão afinado!', 'Chitarra accordata!'],
+  viola: ['Viola caipira afinada!', 'Viola caipira accordata!'],
+  cavaquinho: ['Cavaquinho afinado!', 'Cavaquinho accordato!'],
+  ukulele: ['Ukulele afinado!', 'Ukulele accordato!'],
+  bandolim: ['Bandolim afinado!', 'Mandolino accordato!'],
+  baixo: ['Baixo afinado!', 'Basso accordato!'],
+  violino: ['Violino afinado!', 'Violino accordato!'],
+  violadearco: ['Viola de arco afinada!', 'Viola accordata!'],
+  violoncelo: ['Violoncelo afinado!', 'Violoncello accordato!']
+};
 function showCelebration() {
   if (!celebrated || !inst.tunings) return;
   var ti = parseInt($('tuning').value, 10) || 0;
-  $('doneSub').textContent = inst.name[prefs.lang === 'it' ? 1 : 0] + ' · ' + inst.tunings[ti][prefs.lang === 'it' ? 1 : 0];
+  var li = prefs.lang === 'it' ? 1 : 0;
+  // frase com o nome do instrumento (concordância certa); "Instrumento afinado!" fica como frase geral
+  $('doneMsgTxt').textContent = (DONE_NAME[inst.id] || [L().doneMsg, L().doneMsg])[li];
+  $('doneSub').textContent = inst.tunings[ti][li];
   var cf = $('confetti'); cf.innerHTML = '';
   var cols = ['#3d6b4f', '#84b393', '#e0a066', '#e57d74', '#f2c94c', '#6fa8dc'];
   for (var k = 0; k < 42; k++) {
@@ -1745,6 +1795,7 @@ function applyLang(lang) {
   [].forEach.call(document.querySelectorAll('.flag'), function (b) { b.setAttribute('aria-pressed', b.dataset.lang === prefs.lang); });
   [].forEach.call(document.querySelectorAll('[data-lang-block]'), function (b) { b.hidden = b.dataset.langBlock !== prefs.lang; });
   fillInstSel();
+  if (typeof paintInstall === 'function' && $('instBar')) paintInstall();
   if (typeof updateMicWarn === 'function' && $('micWarn')) updateMicWarn();
   if (typeof updateQuick === 'function' && $('qSensLbl')) updateQuick();
   var keepLock = lockIdx;
@@ -1766,6 +1817,60 @@ setA4(prefs.a4);
 selectInstrument(prefs.inst);
 applyLang(prefs.lang);
 updateQuick();
+
+/* ---------- Oferecer a instalação (ícone na tela inicial) ----------
+   Android/PC (Chrome, Edge, Samsung): guarda o evento beforeinstallprompt e abre a
+   confirmação do próprio sistema ao tocar em Instalar. iPhone: não existe essa
+   permissão para sites, então mostra o caminho no Safari. Não aparece se já instalado. */
+var installEvt = null;
+function isStandalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+function gcEvent(path, title) { try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path: 'afinador/instalar/' + path, title: title, event: true }); } catch (e) {} }
+function installMode() { if (isStandalone()) return ''; if (installEvt) return 'prompt'; if (isIOS()) return 'ios'; return ''; }
+function paintInstall() {
+  var mode = installMode(), d = L();
+  $('instSet').hidden = !mode;
+  if (!mode) { $('instBar').hidden = true; return; }
+  $('instSub').innerHTML = mode === 'ios' ? d.instIOS : d.instSub;
+  $('instHow').hidden = mode !== 'ios';
+  $('instGo').textContent = mode === 'ios' ? d.instOk : d.instGo;
+}
+function showInstallBar(force) {
+  var mode = installMode();
+  if (!mode) return;
+  // no Android/PC o navegador só oferece se NÃO estiver instalado; no iPhone usamos a marca guardada
+  if (!force && ((mode === 'ios' && prefs.installed) || (prefs.instDismiss && Date.now() - prefs.instDismiss < 7 * 864e5))) return;
+  paintInstall(); $('instBar').hidden = false;
+}
+function hideInstallBar(dismissed) {
+  $('instBar').hidden = true;
+  if (dismissed) { prefs.instDismiss = Date.now(); save(); }
+}
+function doInstall() {
+  if (installEvt) {
+    var ev = installEvt; installEvt = null;
+    ev.prompt();
+    (ev.userChoice || Promise.resolve({})).then(function (c) {
+      if (c && c.outcome === 'accepted') { prefs.installed = true; save(); gcEvent('aceitou', 'Instalou o Accordatore'); hideInstallBar(false); }
+      else { gcEvent('recusou', 'Recusou instalar'); hideInstallBar(true); }
+      paintInstall();
+    });
+  } else hideInstallBar(true);           // iPhone: "Entendi"
+}
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault(); installEvt = e; paintInstall();
+  setTimeout(function () { showInstallBar(false); }, 9000);   // depois da abertura e de um tempinho de uso
+});
+window.addEventListener('appinstalled', function () { prefs.installed = true; save(); installEvt = null; hideInstallBar(false); paintInstall(); gcEvent('instalado', 'Accordatore instalado'); });
+$('instGo').addEventListener('click', doInstall);
+$('instNo').addEventListener('click', function () { hideInstallBar(true); gcEvent('agora-nao', 'Agora não'); });
+$('instSetBtn').addEventListener('click', function () {
+  if (installEvt) { closeSettings(); doInstall(); }
+  else { closeSettings(); showInstallBar(true); }
+});
+if (isStandalone()) { if (!prefs.installed) { prefs.installed = true; save(); } }
+else if (isIOS()) setTimeout(function () { showInstallBar(false); }, 9000);
+paintInstall();
 autoStart();
 
 // Tela de abertura: some sozinha (ou com um toque); só uma vez por sessão
