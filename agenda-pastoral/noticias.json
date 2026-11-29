@@ -8,6 +8,15 @@
 ],
 "itens": [
 {
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Papa visita paróquia romana de Acilia, onde os jovens são o motor da comunidade",
+"link": "https://www.vaticannews.va/pt/igreja/news/2026-11/papa-leao-xiv-visita-paroquial-san-carlo-sezze-roma-novembro-26.html",
+"data": "2026-11-29T07:51:00+00:00",
+"resumo": "A visita pastoral do Papa à Paróquia de San Carlo da Sezze, no primeiro domingo do Advento, é vista como uma bênção para os moradores da região que, há 30 anos, desejavam tanto um…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/novembre/27/screenshot-2026-11-27-alle-13-21-02aem.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
 "fonte": "Pastoral Familiar – Vida e Família",
 "nivel": "nacional",
 "titulo": "Advento em família: preparemos o coração para Jesus",
@@ -159,15 +168,6 @@
 "data": "2026-11-27T17:26:49+00:00",
 "resumo": "A Rede Eclesial Pan-Amazônica (REPAM-Brasil) participou, nesta quarta-feira, 25 de novembro, de audiência pública na Comissão de Educação e Cultura do Senado Federal, em Brasília…",
 "img": "http://www.cnbb.org.br/wp-content/uploads/2026/11/Repam-Brasil-audiencia--scaled.jpg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Leão XIV: com Nossa Senhora a partir do coração de Roma, acolher turistas e peregrinos",
-"link": "https://www.vaticannews.va/pt/papa/news/2026-11/papa-leao-xiv-missa-visita-pastoral-santo-andrea-fratte-27112026.html",
-"data": "2026-11-27T16:48:00+00:00",
-"resumo": "\"Eu também quis visitar este lugar tão querido à nossa diocese, a ponto de ser definido pelo Papa Bento XV como 'a Lourdes romana'\", disse Leão XIV visita à Basílica de…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/srv/2026/11/27/2026-11-27-visita-pastorale-alla-parrocchia-di-sant-andrea-delle/1795803177325.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
 },
 {
 "fonte": "Diocese de Petrópolis",
@@ -494,5 +494,5 @@
 "img": ""
 }
 ],
-"atualizado": "2026-11-28T20:22+00:00"
+"atualizado": "2026-11-29T10:41+00:00"
 }
