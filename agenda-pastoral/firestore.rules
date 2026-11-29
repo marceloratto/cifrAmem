@@ -255,6 +255,10 @@ service cloud.firestore {
     match /materiais/{id} {
       allow read: if dono() || (membro() && ve(resource.data.ag));
       allow create: if podeAgenda(request.resource.data.ag) && request.resource.data.autor == email();
+      // quem publicou (ou um administrador) pode corrigir título, setor, descrição, link e quem vê
+      allow update: if (admin() || resource.data.autor == email())
+        && request.resource.data.autor == resource.data.autor
+        && podeAgenda(request.resource.data.ag);
       allow delete: if admin() || resource.data.autor == email();
       // PDF guardado em partes
       match /partes/{n} {
