@@ -653,7 +653,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   <pre id="labOut"></pre>
   <div class="labbtns"><button class="btn" id="labRec">Gravar 10 s (CSV)</button><span id="labRecMsg"></span></div>
 </div>
-<script src="pitch.js?v=7"></script>
+<script src="pitch.js?v=8"></script>
 <script>
 (function () {
 'use strict';
@@ -1141,9 +1141,10 @@ function labTick(now) {
       co ? co.f.toFixed(4) : '', co ? co.c.toFixed(3) : '', fi ? fi.f1.toFixed(5) : '', fi ? fi.c.toFixed(3) : '',
       fi ? (fi.B * 1e4).toFixed(3) : '', fi ? fi.captured.toFixed(3) : '', fi ? fi.vavg.toFixed(3) : '',
       a[0] || '', a[1] || '', a[2] || '', a[3] || '', a[4] || '', haveReading ? dispCents.toFixed(3) : '',
-      (L0.rms || 0).toExponential(3), L0.gate ? 1 : 0].join(';'));
+      (L0.rms || 0).toExponential(3), L0.gate ? 1 : 0,
+      fi && fi.h1dev != null ? fi.h1dev.toFixed(2) : '', fi ? (fi.h1drop ? 1 : 0) : ''].join(';'));
     if (now - lab.rec.t0 > 10000) {
-      var csv = 't_s;estagio;aprox_hz;aprox_cents;precisao_hz;precisao_cents;B_e-4;captura;variancia;a1;a2;a3;a4;a5;mostrado_cents;rms;gate\n' + lab.rec.rows.join('\n');
+      var csv = 't_s;estagio;aprox_hz;aprox_cents;precisao_hz;precisao_cents;B_e-4;captura;variancia;a1;a2;a3;a4;a5;mostrado_cents;rms;gate;h1_desvio_cents;h1_descartada\n' + lab.rec.rows.join('\n');
       var meta = '# Accordatore ' + new Date().toISOString() + ' | ' + inst.id + ' | sr ' + (ctx ? ctx.sampleRate : '') + ' | worklet ' + useWorklet + ' | falhas ' + gapCount + ' | microfone ' + micIssue.label + ' ' + JSON.stringify(micIssue.settings) + '\n';
       try {
         var blob = new Blob([meta + csv.replace(/\./g, ',')], { type: 'text/csv' }), a2 = document.createElement('a');
@@ -1453,7 +1454,7 @@ function fineMeasure(now) {
   var m = fine.measure(ring, RMASK, ringEnd);
   if (!m) return false;
   var cF = 1200 * Math.log2(m.f1 / targetFreq(fineTarget));
-  lab.last.fine = { f1: m.f1, c: cF, B: m.B, captured: m.captured, vavg: m.vavg, amps: m.amps, resid: m.resid };
+  lab.last.fine = { f1: m.f1, c: cF, B: m.B, captured: m.captured, vavg: m.vavg, amps: m.amps, resid: m.resid, h1dev: m.h1dev, h1drop: m.h1drop };
   if (!(m.captured >= 0.12) || !isFinite(cF)) { if (++fineBadQ >= 6) fineExit(); return false; }
   fineBadQ = 0;
   if (Math.abs(cF) > 35) { fineExit(); return false; }
@@ -1513,10 +1514,10 @@ function analyse(now) {
   envSlow = onset ? r.rms : envSlow * 0.8 + r.rms * 0.2;
   if (onset) { onsetAt = now; if (fineOn) fineExit(); }
   var lockM = currentTargetMidi();
-  if (lockM !== null && (r.freq || r.score)) {
+  if (lockM !== null && gateOpen && (r.freq || r.score)) {   // só segue a corda com som acima do limiar
     var tl = detector.track ? detector.track(targetFreq(lockM), 160) : null;
     if (tl && (!r.freq || tl.s >= 0.2 * r.score)) r.freq = tl.freq;
-  } else if (heldF && now - onsetAt > 140 && now - lastGood < 400) {
+  } else if (heldF && gateOpen && now - onsetAt > 140 && now - lastGood < 400) {
     var th = detector.track ? detector.track(heldF, 45) : null;
     if (th && th.s >= 0.25 * (r.score || 0)) r.freq = th.freq;
   }
@@ -1530,7 +1531,7 @@ function analyse(now) {
     if (fineMismatch >= 3 || classic) fineExit();
   }
   if (fineOn) {
-    if (!gateOpen) { if (!lowSince) lowSince = now; if (now - lowSince > 350) { fineExit(); return; } } else lowSince = 0;
+    if (!gateOpen) { if (!lowSince) lowSince = now; if (now - lowSince > 350) fineExit(); return; } else lowSince = 0;   // som abaixo do limiar: segura o último valor (não mede ruído)
     if (fineMeasure(now)) return;
     if (fineOn) return;                         // ainda juntando a 1ª medida: mantém a tela
   }

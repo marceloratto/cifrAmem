@@ -241,7 +241,7 @@
     this.reset();
   };
   Fine.prototype.reset = function () {
-    this.prev = null; this.prevEnd = -1;
+    this.prev = null; this.prevEnd = -1; this.dropH1 = false; this.devAvg = 0; this.devCnt = 0;
     // média e variância recentes de cada harmônico (em cents) → peso pela confiabilidade
     this.mu = new Float64Array(6); this.va = new Float64Array(6).fill(4); this.cnt = new Int32Array(6);
   };
@@ -287,7 +287,7 @@
           var rel = 1 / (this.va[h] + 0.05);
           if (a > 0.03 * maxA) fh.push({ h: h + 1, f: f, w: a * a * rel });
         }
-        if (fh.length) out = fitSeries(fh);
+        if (fh.length) out = this.robustFit(fh);
         if (out) {   // variância recente média dos harmônicos usados (ponderada pela energia)
           var vs = 0, ws = 0;
           for (h = 0; h < fh.length; h++) { var hh = fh[h].h - 1, e2 = Z[hh].a * Z[hh].a; vs += e2 * this.va[hh]; ws += e2; }
@@ -304,6 +304,21 @@
       }
     }
     this.prev = Z; this.prevEnd = endIdx;
+    return out;
+  };
+  // Fundamental "puxada" pelo corpo (ressonância do ar/tampo): se h1 discorda dos harmônicos superiores
+  // em mais de 3 cents, o ajuste passa a usar só h≥2 (histerese: volta quando a diferença cai abaixo de 2)
+  Fine.prototype.robustFit = function (fh) {
+    var all = fitSeries(fh), up = [], h1 = null, i;
+    for (i = 0; i < fh.length; i++) { if (fh[i].h === 1) h1 = fh[i]; else up.push(fh[i]); }
+    if (!h1 || up.length < 2) { this.dropH1 = false; all.h1dev = 0; all.h1drop = false; return all; }
+    var hi = fitSeries(up), dev = 1200 * Math.log2(h1.f / hi.f1);
+    // decide pela média recente do desvio: puxão do corpo é constante; batimento oscila e se anula
+    this.devAvg = this.devCnt ? this.devAvg + 0.12 * (dev - this.devAvg) : dev; this.devCnt++;
+    var lim = this.dropH1 ? 2 : 3;
+    this.dropH1 = this.devCnt >= 4 && Math.abs(this.devAvg) > lim;
+    var out = this.dropH1 ? hi : all;
+    out.h1dev = this.devAvg; out.h1drop = this.dropH1;
     return out;
   };
   // Ajuste ponderado y_h = f_h/h = a + b·h²  (b = a·B/2), b ≥ 0
