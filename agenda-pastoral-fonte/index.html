@@ -1313,7 +1313,7 @@ var RTIPOS=[
  ['evento','Relatório de um evento','Um evento só: a nota de cada dia com o total de votos, como foi, os comentários e as fotos publicadas.',0]];
 // --- relatório de um evento só (v182)
 // v195: filtros por nível (relatório de um evento e mural)
-var NVFIL=[['todas','Todos'],['Nacional','Brasil'],['Regional','Regional'],['Diocesano','Diocese'],['Decanato','Decanato'],['Paroquial','Paróquia']],RELNV='todas';
+var NVFIL=[['todas','Todos'],['Regional','Regional'],['Diocesano','Diocese'],['Decanato','Decanato'],['Paroquial','Paróquia']],RELNV='todas';
 function nvItem(a){return a.pub||a.nv?evNivel(a):(nivelDe(a.ag)||'')}
 async function openRelEv(evId){if(mode==='fb'&&!ME)return toast('Entre com sua conta para ver os relatórios.');if(mode==='fb'&&!isCoordAny())return toast('Os relatórios são para os coordenadores.');
  const e=evId?EV.find(x=>x.id===evId):null,volta=`<button class="btn" type="button" id="re-vol">‹ ${e?'Outro evento':'Relatórios'}</button>`;
@@ -1925,7 +1925,7 @@ function mural(){const box=$('#mural');if(!box)return;
  if(!shared()){box.innerHTML=`<div class="mh"><h2>Mural de avisos</h2></div><p class="empty">${mode==='local'?'O mural funciona na agenda compartilhada: os avisos chegam a todos do grupo.':'Entre na agenda para ver os avisos.'}</p>`;return}
  const L=avVisible(),ags=AGS().filter(a=>!hidden.has(a.id)&&AV.some(v=>v.ag===a.id));
  box.innerHTML=`<div class="mh"><h2>Mural de avisos</h2>${canAvPost()?'<button class="btn pri" data-avnew>+ Aviso</button>':''}</div>${mode==='fb'&&ME?`<div class="ph">${canAvPost()?'<button class="btn sm" data-qnew>+ Enquete</button>':''}<button class="btn sm" data-pnew>+ Pedido de oração</button></div>`:''}
- ${mode==='fb'&&ME?`<div class="mfil" role="group" aria-label="Filtrar por nível">${NVFIL.filter(([k])=>k!=='Nacional').map(([k,n])=>`<button data-mf="${k}" aria-pressed="${MF===k}">${n}</button>`).join('')}</div>`:''}
+ ${mode==='fb'&&ME?`<div class="mfil" role="group" aria-label="Filtrar por nível">${NVFIL.map(([k,n])=>`<button data-mf="${k}" aria-pressed="${MF===k}">${n}</button>`).join('')}</div>`:''}
  ${santoCard()}${termosCard()}${cadCard()}${notifBanner()}${avalCard()}${anivCard()}${[...L.map(a=>({k:a.quando||'',f:a.fixo?1:0,h:avCard(a)})),...enqVis().filter(q=>MF==='todas'||nvItem(q)===MF).map(q=>({k:q.quando||'',f:0,h:enqCard(q)}))].sort((x,y)=>y.f-x.f||y.k.localeCompare(x.k)).map(x=>x.h).join('')||`<p class="empty">Nenhum aviso${MF==='todas'?'':' neste nível'}.${canAvPost()?' Toque em “+ Aviso” para escrever o primeiro.':''}</p>`}`}
 function avCard(a){const g=ag(a.ag),me=myId(),ci=CI.filter(c=>c.aviso===a.id),re=RE.filter(r=>r.aviso===a.id).sort((x,y)=>(x.quando||'').localeCompare(y.quando||'')),meu=ci.some(c=>c.uid===me),open=MOPEN.has(a.id),novo=(a.quando||'')>avSeen()&&a.autor!==me;
  return`<article class="av${a.fixo?' fx':''}" style="--c:${g?.color||'#888'}">
