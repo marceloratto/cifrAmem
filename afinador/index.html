@@ -653,7 +653,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   <pre id="labOut"></pre>
   <div class="labbtns"><button class="btn" id="labRec">Gravar 10 s (CSV)</button><span id="labRecMsg"></span></div>
 </div>
-<script src="pitch.js?v=8"></script>
+<script src="pitch.js?v=9"></script>
 <script>
 (function () {
 'use strict';
@@ -1459,7 +1459,11 @@ function fineMeasure(now) {
   fineBadQ = 0;
   if (Math.abs(cF) > 35) { fineExit(); return false; }
   var e = 0; for (var i = 0; i < m.amps.length; i++) e += m.amps[i] * m.amps[i];
-  var v = EA.push(now / 1000, cF, e / (0.05 + m.vavg), sm()[5]);
+  // ataque: a corda sai mais aguda e vai baixando; essas medidas pesam pouco e saem da média quando a nota assenta
+  var dt = now - onsetAt, w = e / (0.05 + m.vavg);
+  if (dt < 450) w *= 0.2;
+  else if (dt > 600) EA.trimBefore((onsetAt + 450) / 1000);
+  var v = EA.push(now / 1000, cF, w, sm()[5]);
   dispCents = v; dispFreq = m.f1 * Math.pow(2, (v - cF) / 1200);
   haveReading = true; precise = true; lastGood = now; heldF = m.f1;
   showTarget(fineTarget, fineIdx);
@@ -1536,6 +1540,7 @@ function analyse(now) {
     if (fineOn) return;                         // ainda juntando a 1ª medida: mantém a tela
   }
   if (!f) return;
+  if (now - onsetAt < 110) return;               // primeiros instantes do ataque (ruído da palhetada): não mostra
   // 3) mostra a aproximação (Kalman: rápido quando a tarraxa gira, calmo quando parado)
   var c = 1200 * Math.log2(f / targetFreq(tg.m));
   var rC = now - onsetAt < 300 ? 25 : 2;           // logo após o ataque a leitura é pouco confiável: pesa menos

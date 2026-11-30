@@ -386,6 +386,11 @@
     }
     return this.value();
   };
+  // descarta as medidas anteriores a t0 (ex.: o ataque, mais agudo, depois que a nota assentou)
+  EnergyAvg.prototype.trimBefore = function (t0) {
+    var k = 0; while (k < this.buf.length - 1 && this.buf[k].t < t0) k++;
+    if (k) this.buf = this.buf.slice(k);
+  };
   EnergyAvg.prototype.stats = function (a, b) {
     var se = 0, sc = 0, sv = 0, i;
     for (i = a; i < b; i++) { se += this.buf[i].e; sc += this.buf[i].e * this.buf[i].c; }
