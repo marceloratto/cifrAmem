@@ -18,12 +18,29 @@ service cloud.firestore {
       return (ag == 'pf-paroquia' || ag == 'paroquia' || ag == 'musica') ? 1
         : ((ag == 'pf-decanato') ? 2 : ((ag == 'pf-diocese') ? 3 : ((ag == 'pf-regional') ? 4 : ((ag == 'pf-brasil') ? 5 : 0))));
     }
-    // nível do cargo de quem está entrando, como está no cadastro (sem nível = paróquia)
-    function nivEu() {
-      return (eu().get('nivelFuncao', '') == 'Brasil' || eu().get('nivelFuncao', '') == 'Nacional') ? 5
-        : ((eu().get('nivelFuncao', '') == 'Regional') ? 4
-        : ((eu().get('nivelFuncao', '') == 'Diocese' || eu().get('nivelFuncao', '') == 'Diocesano') ? 3
-        : ((eu().get('nivelFuncao', '') == 'Decanato' || eu().get('nivelFuncao', '') == 'Decanal') ? 2 : 1)));
+    // nível que está no cadastro de uma pessoa (sem nível = paróquia)
+    function cadNiv(d) {
+      return (d.get('nivelFuncao', '') == 'Brasil' || d.get('nivelFuncao', '') == 'Nacional') ? 5
+        : ((d.get('nivelFuncao', '') == 'Regional') ? 4
+        : ((d.get('nivelFuncao', '') == 'Diocese' || d.get('nivelFuncao', '') == 'Diocesano') ? 3
+        : ((d.get('nivelFuncao', '') == 'Decanato' || d.get('nivelFuncao', '') == 'Decanal') ? 2 : 1)));
+    }
+    // nível do cargo de quem está entrando
+    function nivEu() { return cadNiv(eu()); }
+    // versão 190 ("Meu cadastro"): quem o programa trata como coordenador, e em que nível (0 = agente)
+    function cadCoord(d) {
+      return d.get('papel', '') == 'admin' || d.get('papel', '') == 'editor'
+        || (d.get('funcao', '') is string && d.get('funcao', '').lower().matches('.*(coorden|vice|assessor|secret|tesour).*'));
+    }
+    function cadNivel(d) { return cadCoord(d) ? cadNiv(d) : 0; }
+    // um campo da unidade (diocese, decanato, paróquia) continua igual, ou estava vazio e foi preenchido
+    function cadIgual(novo, velho, k) { return velho.get(k, '') == '' || novo.get(k, '') == velho.get(k, ''); }
+    // quem continua coordenador não troca sozinho a unidade do seu cargo
+    function cadUnidadeOk(novo, velho) {
+      return cadNivel(novo) == 0 || cadNivel(velho) >= 4
+        || (cadIgual(novo, velho, 'diocese')
+          && (cadNivel(velho) >= 3 || (cadIgual(novo, velho, 'decanato')
+            && (cadNivel(velho) >= 2 || cadIgual(novo, velho, 'paroquia')))));
     }
     // o campo do próprio evento vale primeiro; se estiver vazio, vale o que o programa guardou (uDec, uDio)
     function mesmaUnidade(d, campo, guardado, meu) {
@@ -50,6 +67,16 @@ service cloud.firestore {
       allow write: if admin();
       // cada pessoa pode registrar o próprio aceite dos termos de uso
       allow update: if logado() && e == email() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['termos']);
+      // versão 190 ("Meu cadastro"): cada pessoa atualiza os próprios dados, menos nome, e-mail e permissões.
+      // O nível só fica igual ou desce; ninguém passa a coordenar sozinho; e quem continua coordenador
+      // não troca sozinho a unidade do seu cargo (só preenche o que estava vazio).
+      allow update: if logado() && e == email()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['telefone', 'nasc', 'vocacao',
+          'casamento', 'ordenacao', 'conjuge', 'conjugeNome', 'funcao', 'nivelFuncao', 'agenteDesde', 'entrada',
+          'regional', 'diocese', 'decanato', 'paroquia'])
+        && cadNiv(request.resource.data) <= cadNiv(resource.data)
+        && (cadCoord(resource.data) || !cadCoord(request.resource.data))
+        && cadUnidadeOk(request.resource.data, resource.data);
     }
     // pedidos de acesso: a pessoa grava só o próprio pedido; o coordenador vê e apaga
     match /pedidos/{e} {
