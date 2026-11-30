@@ -64,7 +64,8 @@ service cloud.firestore {
       allow update: if logado() && e == email()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['telefone', 'nasc', 'vocacao',
           'casamento', 'ordenacao', 'conjuge', 'conjugeNome', 'funcao', 'nivelFuncao', 'agenteDesde', 'entrada',
-          'regional', 'diocese', 'decanato', 'paroquia'])
+          'regional', 'diocese', 'decanato', 'paroquia', 'foto'])
+        && (request.resource.data.get('foto', '') is string && request.resource.data.get('foto', '').size() < 60000)
         && cadNiv(request.resource.data) <= cadNiv(resource.data)
         && (cadCoord(resource.data) || !cadCoord(request.resource.data));
     }
