@@ -1088,7 +1088,7 @@ function canEditAg(){return !ro&&(mode!=='fb'||ME?.papel==='admin')}
 async function fbInit(){mode='fb';ro=true;render();
  try{await loadJs(FBS('app'));await loadJs(FBS('auth'));await loadJs(FBS('firestore'))}catch{fbReady=true;render();toast('Sem conexão com o servidor da agenda.');return}
  firebase.initializeApp(window.AGP_FIREBASE);fbAuth=firebase.auth();const fs=firebase.firestore();try{await fs.enablePersistence({synchronizeTabs:true})}catch{}
- db=fs;setTimeout(inscRoute,0);fbAuth.getRedirectResult().catch(e=>toast('Falha ao entrar ('+(e.code||'erro')+').'));
+ db=fs;setTimeout(inscRoute,0);fbAuth.getRedirectResult().catch(e=>toast(e.code==='auth/network-request-failed'?'Não foi possível falar com o Google. Confira a internet e, se continuar, abra a agenda pelo Chrome.':'Falha ao entrar ('+(e.code||'erro')+').'));
  fbAuth.onAuthStateChanged(u=>{FBU=u;fbReady=true;fbUn.forEach(f=>f());fbUn=[];fbSubOn=false;ME=null;anivSyncOk=false;bkChecked=false;EV=[];AGD=[];MEMB=[];RS=[];AV=[];CI=[];RE=[];ANIV=[];ATAS=[];ESC=[];FORMS=[];MAT=[];ENQ=[];VOT=[];exOn=false;MOPEN.clear();MF="todas";PED=[];MYREQ=null;myReqSub=false;ro=true;render();if(u)fbStart(u)})}
 function fbStart(u){fbUn.push(db.collection('config').doc('funcoes').onSnapshot(d=>{FUNCX=d.exists&&Array.isArray(d.data().lista)&&d.data().lista.length?d.data().lista:null},()=>{}));const em=(u.email||'').toLowerCase(),dono=em&&em===String(window.AGP_DONO||'').toLowerCase();
  fbUn.push(db.collection('membros').doc(em).onSnapshot(d=>{ME=d.exists?d.data():dono?{nome:u.displayName||'',papel:'admin',agendas:['todas']}:null;
@@ -1104,7 +1104,9 @@ function fbSub(){fbSubOn=true;const tm=setTimeout(()=>toast('Ainda carregando os
  exSub();
  if(ME.papel==='admin'||ME.papel==='editor')fbUn.push(db.collection('membros').onSnapshot(s=>{MEMB=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(a.paroquia||'~').localeCompare(b.paroquia||'~')||(a.nome||a.id).localeCompare(b.nome||b.id));anivSyncLater();entradaSyncLater();bkAuto();ferLoad();render()},()=>{}))}
 async function fbLogin(){const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
- try{await fbAuth.signInWithPopup(p)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(e.code))return fbAuth.signInWithRedirect(p);if(!['auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(e.code))toast('Falha ao entrar ('+e.code+').')}}
+ try{await fbAuth.signInWithPopup(p)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(e.code))return fbAuth.signInWithRedirect(p);// v193: em alguns celulares (Samsung, agenda instalada na tela inicial) a janelinha do Google falha com "network-request-failed": tenta uma vez pelo outro caminho, na mesma tela
+  if(e.code==='auth/network-request-failed'&&navigator.onLine!==false&&!sessionStorage.getItem('agp-lgr')){try{sessionStorage.setItem('agp-lgr','1')}catch{}toast('Tentando entrar de outro jeito…');return fbAuth.signInWithRedirect(p)}
+  if(!['auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(e.code))toast(e.code==='auth/network-request-failed'?'Não foi possível falar com o Google. Confira a internet, feche a agenda e abra de novo pelo Chrome.':'Falha ao entrar ('+e.code+').')}}
 function fbNote(){const em=esc(FBU?.email||'');if(!fbReady)return'Conectando à agenda compartilhada…';
  if(!fbAuth)return'Sem conexão com o servidor da agenda. Verifique a internet e recarregue.';
  if(!FBU)return`Agenda compartilhada da pastoral: entre com sua conta Google para ver e lançar eventos. <button class="btn sm pri" id="fbin">Entrar com Google</button>`;
