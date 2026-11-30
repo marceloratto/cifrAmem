@@ -13,6 +13,31 @@ service cloud.firestore {
       (!eu().keys().hasAll(['ver']) || 'todas' in eu().ver || ag in eu().ver)); }
     function podeAgenda(ag) { return admin() || (membro() && eu().papel == 'editor' &&
       ('todas' in eu().agendas || ag in eu().agendas)); }
+    // versão 189: nível da agenda do evento (1 = paróquia ... 5 = Brasil; 0 = agenda sem nível)
+    function nivAg(ag) {
+      return (ag == 'pf-paroquia' || ag == 'paroquia' || ag == 'musica') ? 1
+        : ((ag == 'pf-decanato') ? 2 : ((ag == 'pf-diocese') ? 3 : ((ag == 'pf-regional') ? 4 : ((ag == 'pf-brasil') ? 5 : 0))));
+    }
+    // nível do cargo de quem está entrando, como está no cadastro (sem nível = paróquia)
+    function nivEu() {
+      return (eu().get('nivelFuncao', '') == 'Brasil' || eu().get('nivelFuncao', '') == 'Nacional') ? 5
+        : ((eu().get('nivelFuncao', '') == 'Regional') ? 4
+        : ((eu().get('nivelFuncao', '') == 'Diocese' || eu().get('nivelFuncao', '') == 'Diocesano') ? 3
+        : ((eu().get('nivelFuncao', '') == 'Decanato' || eu().get('nivelFuncao', '') == 'Decanal') ? 2 : 1)));
+    }
+    // o campo do próprio evento vale primeiro; se estiver vazio, vale o que o programa guardou (uDec, uDio)
+    function mesmaUnidade(d, campo, guardado, meu) {
+      return meu != '' && (d.get(campo, '') == meu || (d.get(campo, '') == '' && d.get(guardado, '') == meu));
+    }
+    // coordenador (com permissão de editor) da unidade que organiza o evento, ou de uma unidade acima dela
+    function coordDoEvento(d) {
+      return membro() && eu().papel == 'editor' && podeAgenda(d.ag)
+        && nivAg(d.ag) > 0 && nivEu() >= nivAg(d.ag)
+        && (nivEu() >= 4
+          || (nivEu() == 1 && mesmaUnidade(d, 'paroquia', 'paroquia', eu().get('paroquia', '')))
+          || (nivEu() == 2 && mesmaUnidade(d, 'decanato', 'uDec', eu().get('decanato', '')))
+          || (nivEu() == 3 && mesmaUnidade(d, 'diocese', 'uDio', eu().get('diocese', ''))));
+    }
     function eventoValido() {
       let d = request.resource.data;
       return d.title is string && d.title.size() <= 120
@@ -300,17 +325,20 @@ service cloud.firestore {
     }
     match /events/{id} {
       allow read: if dono() || (membro() && ve(resource.data.ag));
-      // só quem criou o evento (ou um administrador) pode alterar ou excluir
+      // alteram e excluem: quem criou, um administrador e (versão 189) os coordenadores com permissão de
+      // editor da unidade que organiza o evento ou de uma unidade acima dela
       // (o administrador também recria um evento apagado, mantendo o criador original)
       allow create: if eventoValido() && podeAgenda(request.resource.data.ag)
         && (request.resource.data.get('autor','') == email() || admin());
       allow update: if eventoValido() && podeAgenda(request.resource.data.ag)
         && request.resource.data.get('autor','') == resource.data.get('autor','')
-        && (admin() || (podeAgenda(resource.data.ag) && resource.data.get('autor','') == email()));
+        && (admin() || (podeAgenda(resource.data.ag) && resource.data.get('autor','') == email())
+            || coordDoEvento(resource.data));
       // quem coordena outra paróquia/decanato pode incluir a sua referência num evento que já existe
       allow update: if membro() && podeAgenda(resource.data.ag)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['refs']);
-      allow delete: if admin() || (podeAgenda(resource.data.ag) && resource.data.get('autor','') == email());
+      allow delete: if admin() || (podeAgenda(resource.data.ag) && resource.data.get('autor','') == email())
+        || coordDoEvento(resource.data);
     }
   }
 }
