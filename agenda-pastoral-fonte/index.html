@@ -2151,7 +2151,9 @@ function openHelp(){let hn=0;
 
  ${G('Novidades')}
  ${S('O que há de novo na agenda',`<p>Se você já usava a agenda, estas são as mudanças mais recentes. Cada uma está explicada com calma no assunto indicado.</p>
- <ul><li><b>Notícias mais perto de você</b>: os lembretes de eventos e os avisos que passam em Notícias agora são só os da sua área (a sua paróquia, o seu decanato, a sua diocese e o Regional). As fotos dos eventos continuam aparecendo de todos, para animar.</li>
+ <ul><li><b>Escala já na hora de marcar o evento</b>: em <b>Quando</b> há três botões: <b>Com horário</b>, <b>Dia inteiro</b> e <b>Escala (turnos)</b>. Escolhendo a escala, você informa só os dias; ao salvar, a escala abre para criar os turnos. E quem toca em <b>Vou</b> num evento com escala já cai na escala para escolher o turno.</li>
+ <li><b>Foto com zoom, e foto ao lado do nome</b>: ao escolher a foto no cadastro, arraste para centralizar o rosto e use a régua <b>Aproximar</b>. A foto aparece no lugar das iniciais nas publicações de Notícias e nos recados, para todos os agentes.</li>
+ <li><b>Notícias mais perto de você</b>: os lembretes de eventos e os avisos que passam em Notícias agora são só os da sua área (a sua paróquia, o seu decanato, a sua diocese e o Regional). As fotos dos eventos continuam aparecendo de todos, para animar.</li>
  <li><b>Escala por turnos</b>: dentro do evento, a <b>Escala</b> agora tem turnos com dia, hora, tarefa e mínimo de pessoas. Cada um entra tocando em <b>Eu assumo</b> (o número é o mínimo, pode entrar mais gente), o coordenador pode pôr ou tirar nomes, e o botão <b>Copiar para o WhatsApp</b> monta a lista pronta para colar no grupo. As escalas antigas continuam como estavam.</li>
  <li><b>Sua foto e filtros novos</b>: ao lado do seu nome, na tela inicial, há uma caixinha que abre o <b>Meu cadastro</b>; lá você pode pôr uma foto sua. O mural de avisos e o relatório de um evento ganharam os botões <b>Regional, Diocese, Decanato e Paróquia</b>; no mural, o filtro vale também para os aniversariantes. O relatório de um evento sai em PDF e HTML, com as fotos.</li>
  <li><b>Meu cadastro</b>: em <b>Mais › Meu cadastro</b>, cada pessoa atualiza os próprios dados (telefone, datas, função, paróquia) quando quiser. O nome, o e-mail e as permissões continuam com o administrador, e para subir de função ou de nível também é com ele.</li>
@@ -2203,6 +2205,7 @@ function openHelp(){let hn=0;
  ${D('Para ser agente da Pastoral Familiar é preciso ter <b>18 anos ou mais</b>. Por isso a agenda pede a data de nascimento completa, com o ano.','Por que pede o ano')}
  <p><b>Nas outras vezes</b> é só abrir a agenda: ela entra sozinha. Se pedir, toque de novo em ${K('Entrar com Google')}.</p>
  <p><b>Precisa corrigir um dado do seu cadastro</b> (telefone, paróquia, uma data)? Toque em <b>Mais</b> e depois em <b>Meu cadastro</b>: você mesmo corrige e salva. O nome, o e-mail e as permissões continuam com o administrador. Na função e no nível, você pode manter ou descer; para subir, ou para passar a coordenar, peça ao administrador.</p>
+ <p><b>Sua foto</b>: no <b>Meu cadastro</b> (ou na caixinha ao lado do seu nome, no Início), toque em <b>Escolher foto</b>, arraste para centralizar o rosto, aproxime com a régua e toque em <b>Usar esta foto</b>. Ela aparece ao lado do seu nome para todos os agentes. Para tirar, toque em <b>Tirar a foto</b>.</p>
  <p><b>Sair da conta</b>: toque em ${K('Sair')}, na faixa colorida do alto.</p>`,'login senha google gmail acesso pedir cadastro conta entrar sair primeira vez data de entrada nascimento')}
  ${S('Deixar a agenda como um aplicativo (ícone na tela do celular)',`<p>Assim a agenda fica junto dos outros aplicativos e abre com um toque.</p>
  <p><b>O jeito mais fácil</b>: Mais › <b>Criar o ícone neste aparelho</b>. A agenda mostra os passos certos para o seu celular.</p>
@@ -2233,7 +2236,8 @@ function openHelp(){let hn=0;
  ${S('Abrir um evento e dizer se vai',`${P('Toque no evento. Ele aparece no calendário, na lista e no Início.',
  'No alto aparece o resumo: o que é, quando e onde. Se o evento tem endereço, aparecem os botões <b>Abrir no mapa</b> e <b>Como chegar</b>.',
  'Logo abaixo ficam três botões. Toque no que for o seu caso:',
- 'O botão escolhido fica marcado. Mudou de ideia? Toque em outro. Para tirar a resposta, toque de novo no mesmo botão.')}
+ 'O botão escolhido fica marcado. Mudou de ideia? Toque em outro. Para tirar a resposta, toque de novo no mesmo botão.',
+ 'Se o evento tem <b>escala de trabalho</b>, ao tocar em <b>Vou</b> a escala abre sozinha: escolha o seu turno e toque em <b>Eu assumo</b>.')}
  <div class="hbox" aria-hidden="true"><div class="hrow">${K('Vou','on')}${K('Talvez')}${K('Não vou')}</div><small>Aqui a pessoa tocou em “Vou”.</small></div>
  <p>Embaixo aparece quem já respondeu.</p>
  <p>Os eventos dos próximos dias que ainda esperam a sua resposta também aparecem no <b>Início</b>, em <b>Precisa de você</b>.</p>
@@ -2245,7 +2249,7 @@ function openHelp(){let hn=0;
  '<b>Tipo</b>: escolha na lista (Reunião, Encontro, Formação, Missa…).',
  '<b>Quem vê este evento</b>: responda as duas perguntas. A explicação está logo abaixo.',
  'Se o evento é da Pastoral Familiar, marque os <b>setores</b>, escolha a <b>atividade</b> e informe o <b>público esperado</b> (quantas pessoas você espera). Isso alimenta os relatórios.',
- '<b>Quando</b>: toque em <b>Com horário</b> ou <b>Dia inteiro</b>. Em <b>Começa em</b>, digite a data só com os números (exemplo: 05032027) e, depois, a hora de início.',
+ '<b>Quando</b>: toque em <b>Com horário</b>, <b>Dia inteiro</b> ou <b>Escala (turnos)</b>. A escala serve para eventos de trabalho em turnos (cantina, barraca, acolhida): você informa só os dias e, ao salvar, a escala abre para criar os turnos. Em <b>Começa em</b>, digite a data só com os números (exemplo: 05032027) e, depois, a hora de início.',
  'Para dizer a que horas acaba, ou se o evento dura mais de um dia, marque <b>Informar quando termina</b> e preencha.',
  '<b>Local</b>: o nome do lugar (exemplo: Salão paroquial São José). <b>Endereço completo</b>: rua, número, bairro e cidade.',
  `Confira tudo e toque em ${K('Salvar','pri')}.`)}
@@ -2277,9 +2281,14 @@ function openHelp(){let hn=0;
  <h5>“Como foi?” (a nota do evento)</h5>
  <p>Depois que o evento termina e a presença é lançada, quem participou (ou tinha dito “Vou”) vê no <b>Início</b> a pergunta <b>Como foi?</b>, com 5 estrelas. Toque numa estrela: 1 é a nota mais baixa e 5, a mais alta. Se não foi ao evento, toque em ${K('Não participei')}. A média entra no relatório da coordenação.</p>
  ${D('A pergunta só aparece <b>depois que o evento acaba</b>. Se o evento tem hora de término, é depois dessa hora; se não tem, é a partir do dia seguinte.','Quando aparece')}`,'resultado fotos ata presenca avaliacao estrelas como foi nota lancar')}
- ${S('Escala de serviço: quem faz o quê',`<p>Para os coordenadores dividirem as tarefas de um evento.</p>
- ${P('Abra o evento e toque em <b>Escala de serviço</b>.','Crie as tarefas (acolhida, lanche, som…) e escolha quem faz cada uma.','Quem foi escalado abre o evento e toca em <b>Confirmar</b>.')}
- <p>Nas tarefas que ainda estão sem ninguém, qualquer pessoa pode tocar em <b>Eu assumo</b>.</p>`,'escala tarefa acolhida lanche som confirmar assumo servico')}
+ ${S('Escala de trabalho: turnos com dia, hora e tarefa',`<p>Para eventos em que as pessoas se revezam: cantina, barraca, acolhida, limpeza.</p>
+ <h5>Para quem vai trabalhar</h5>
+ ${P('Abra o evento e toque em <b>Escala de trabalho</b> (ou toque em <b>Vou</b>: a escala abre sozinha).','Veja os turnos de cada dia, com a hora, a tarefa e quantas pessoas faltam.','Toque em <b>Eu assumo</b> no turno que você pode. Mudou de ideia? Toque em <b>Sair</b>.')}
+ <p>O número de cada turno é o <b>mínimo</b>: pode entrar mais gente.</p>
+ <h5>Para o coordenador</h5>
+ ${P('Ao marcar o evento, em <b>Quando</b>, escolha <b>Escala (turnos)</b> e salve. Em evento já salvo, abra-o e toque em <b>Escala de trabalho</b>.','Toque em <b>Novo turno</b> e informe o dia, a hora de início e de fim, a tarefa e o mínimo de pessoas. Repita para cada turno.','Se precisar, use <b>Pôr alguém</b> para escalar uma pessoa, ou o ✕ para tirar.','Toque em <b>Copiar para o WhatsApp</b>: a lista sai pronta para colar no grupo.')}
+ ${EX('Sábado, 18h às 20h · Caixa · mínimo 2. Sábado, 18h às 20h · Cozinha · mínimo 4. Domingo, 9h às 11h · Caixa · mínimo 2.')}
+ <p>As escalas antigas, feitas por tarefa, continuam abrindo como antes.</p>`,'escala turno turnos cantina trabalho tarefa acolhida lanche som assumo sair servico whatsapp horario')}
  ${S('Inscrições em encontros',`${P('Abra o evento e toque em <b>Abrir inscrições</b>.',`Informe o número de vagas e toque em ${K('Salvar','pri')}.`,'Toque em <b>Enviar no WhatsApp</b> para divulgar o link.')}
  <p>Qualquer pessoa se inscreve pelo link, sem precisar de conta. A lista de inscritos aparece no mesmo lugar, com lista de espera quando passa das vagas, e pode ser baixada como planilha.</p>`,'inscricao inscrever vagas link lista espera planilha')}
  ${S('Divulgar um evento: arte e mensagem prontas',`${P('Abra o evento e toque em <b>Divulgar</b>. Se o botão não estiver à vista, toque antes em <b>Mais ações</b>.',
