@@ -116,6 +116,13 @@ service cloud.firestore {
         && request.resource.data.texto is string && request.resource.data.texto.size() <= 500;
       allow delete: if admin() || resource.data.uid == email();
     }
+    // foto pequena de cada pessoa (versão 204): todos os agentes leem; cada um grava ou apaga só a sua
+    match /avatares/{e} {
+      allow read: if dono() || membro();
+      allow create, update: if logado() && e == email()
+        && request.resource.data.f is string && request.resource.data.f.size() < 20000;
+      allow delete: if admin() || (logado() && e == email());
+    }
     match /aniversarios/{e} {
       allow read: if dono() || membro();
       allow write: if admin();
