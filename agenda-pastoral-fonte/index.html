@@ -2146,12 +2146,14 @@ function openHelp(){let hn=0;
   LEG=(...a)=>`<ul class="hleg">${a.map(([n,t])=>`<li>${N(n)}<span>${t}</span></li>`).join('')}</ul>`;
  sheet(`<div class="shh"><h3>Como usar a agenda</h3><button class="x" data-close aria-label="Fechar">✕</button></div>
  <p class="hl">Aqui está, <b>passo a passo</b>, como fazer cada coisa. Toque num assunto para abrir a explicação; toque de novo para fechar. Se é a sua primeira vez, comece pelo assunto <b>Conheça a tela</b>.</p>
+ <p><a class="btn" href="manual.html" target="_blank" rel="noopener">📖 Manual com exemplos</a> <small class="fine">O que a agenda faz e como ela ajuda, com exemplos do dia a dia. Abre em outra página e pode ser enviado a quem ainda não conhece.</small></p>
  <input type="search" id="hbusca" class="mbus" placeholder="Buscar na ajuda. Ex.: recado, Pix" aria-label="Procurar na ajuda" autocomplete="off" enterkeyhint="search">
  <p class="fine" id="hnada" hidden>Não achei esse assunto. Tente uma palavra mais curta (por exemplo, só “recado”). Se não resolver, fale com o coordenador da sua pastoral.</p>
 
  ${G('Novidades')}
  ${S('O que há de novo na agenda',`<p>Se você já usava a agenda, estas são as mudanças mais recentes. Cada uma está explicada com calma no assunto indicado.</p>
- <ul><li><b>Escala já na hora de marcar o evento</b>: em <b>Quando</b> há três botões: <b>Com horário</b>, <b>Dia inteiro</b> e <b>Escala (turnos)</b>. Escolhendo a escala, você informa só os dias; ao salvar, a escala abre para criar os turnos. E quem toca em <b>Vou</b> num evento com escala já cai na escala para escolher o turno.</li>
+ <ul><li><b>Manual com exemplos</b>: no alto desta ajuda há o botão <b>Manual com exemplos</b>. Ele mostra o que a agenda faz, quem vê o quê e seis situações do dia a dia. É uma página pública: pode mandar o link para quem ainda não conhece a agenda.</li>
+ <li><b>Escala já na hora de marcar o evento</b>: em <b>Quando</b> há três botões: <b>Com horário</b>, <b>Dia inteiro</b> e <b>Escala (turnos)</b>. Escolhendo a escala, você informa só os dias; ao salvar, a escala abre para criar os turnos. E quem toca em <b>Vou</b> num evento com escala já cai na escala para escolher o turno.</li>
  <li><b>Foto com zoom, e foto ao lado do nome</b>: ao escolher a foto no cadastro, arraste para centralizar o rosto e use a régua <b>Aproximar</b>. A foto aparece no lugar das iniciais nas publicações de Notícias e nos recados, para todos os agentes.</li>
  <li><b>Notícias mais perto de você</b>: os lembretes de eventos e os avisos que passam em Notícias agora são só os da sua área (a sua paróquia, o seu decanato, a sua diocese e o Regional). As fotos dos eventos continuam aparecendo de todos, para animar.</li>
  <li><b>Escala por turnos</b>: dentro do evento, a <b>Escala</b> agora tem turnos com dia, hora, tarefa e mínimo de pessoas. Cada um entra tocando em <b>Eu assumo</b> (o número é o mínimo, pode entrar mais gente), o coordenador pode pôr ou tirar nomes, e o botão <b>Copiar para o WhatsApp</b> monta a lista pronta para colar no grupo. As escalas antigas continuam como estavam.</li>

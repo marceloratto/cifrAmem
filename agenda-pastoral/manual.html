@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual da Agenda Pastoral Familiar</title>
+<meta name="description" content="Manual com exemplos: o que a Agenda Pastoral Familiar faz e como ela ajuda paróquias, decanatos e dioceses.">
+<meta property="og:title" content="Manual da Agenda Pastoral Familiar">
+<meta property="og:description" content="O que a agenda faz, quem vê o quê e exemplos do dia a dia.">
+<meta property="og:image" content="https://www.ciframem.com.br/agenda-pastoral/og.jpg?v=2">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#8a1c3b">
+<style>
+:root{--bg:#fff;--ink:#1b1a17;--mut:#6c6860;--muted:#6c6860;--line:#e9e5dd;--card:#f8f6f1;--acc:#8a1c3b;--az:#2f6fdb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.2rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;text-wrap:balance}
+a{color:var(--acc)}
+.top{position:sticky;top:0;z-index:5;background:var(--acc);color:#fff;display:flex;align-items:center;gap:.7rem;padding:.55rem 1rem}
+.top img{width:38px;height:38px;border-radius:50%;flex:none}
+.top b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top a,.top button{color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:999px;padding:.4rem .85rem;font:inherit;font-size:.88rem;text-decoration:none;cursor:pointer;white-space:nowrap}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.1rem 4rem;display:grid;grid-template-columns:minmax(0,1fr);gap:0 2.5rem}
+nav.idx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.3rem 1rem;margin:1.2rem 0}
+nav.idx summary{font-weight:700;cursor:pointer;padding:.5rem 0}
+nav.idx ol{margin:.2rem 0 .7rem;padding-left:1.3rem}
+nav.idx li{margin:.3rem 0}
+nav.idx ol ol{list-style:disc;margin:.2rem 0;font-size:.94rem}
+nav.idx a{text-decoration:none}
+nav.idx a:hover{text-decoration:underline}
+.hero{padding:2.2rem 0 .6rem}
+.hero h1{font-size:clamp(1.9rem,6vw,2.9rem);margin:0 0 .6rem}
+.hero p{font-size:1.1rem;color:var(--mut);max-width:40rem;margin:.4rem 0}
+section{padding-top:1.6rem;border-top:1px solid var(--line);margin-top:2rem}
+section h2{font-size:1.6rem;margin:.2rem 0 .7rem}
+section h2 i{font-style:normal;color:var(--acc);margin-right:.45rem}
+h3{font-size:1.2rem;margin:1.7rem 0 .4rem}
+p,li{max-width:44rem}
+ol.st{padding-left:0;list-style:none;counter-reset:s}
+ol.st li{counter-increment:s;position:relative;padding:.1rem 0 .1rem 2.5rem;margin:.6rem 0}
+ol.st li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:.9rem;display:grid;place-items:center}
+.ex{border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin:1.3rem 0;background:#fff;box-shadow:0 1px 0 var(--line)}
+.ex>small{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:.12rem .7rem;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.ex h3{margin:.55rem 0 .2rem}
+.ex .onde{color:var(--mut);font-size:.93rem;margin:0 0 .5rem}
+.gan{background:#f1f6ee;border-left:4px solid #2e7a3c;border-radius:0 10px 10px 0;padding:.6rem .9rem;margin:.9rem 0 .2rem;font-size:.97rem}
+.gan b{color:#22602e}
+.dica{background:#fbf5e4;border-left:4px solid #b88a1a;border-radius:0 10px 10px 0;padding:.6rem .9rem;margin:.9rem 0;font-size:.97rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;margin:1rem 0}
+.grid>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem}
+.grid b{display:block;margin-bottom:.15rem}
+.grid span{color:var(--mut);font-size:.95rem}
+/* telas de exemplo */
+.tela{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.9rem;margin:1rem 0;max-width:26rem;font-size:.93rem}
+.tela>em{display:block;font-style:normal;color:var(--mut);font-size:.8rem;margin-bottom:.5rem}
+.k{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:10px;padding:.35rem .7rem;font-weight:600;margin:.15rem .2rem .15rem 0}
+.k.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.k.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ev{background:#fff;border:1px solid var(--line);border-left:4px solid var(--az);border-radius:12px;padding:.6rem .8rem}
+.ev b{display:block;font-size:1.02rem}
+.ev span{display:block;color:var(--mut)}
+.res{background:#fff;border:1px dashed #b9b2a4;border-radius:10px;padding:.5rem .7rem;margin-top:.5rem}
+.tur{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.55rem .75rem;margin:.4rem 0;display:flex;gap:.6rem;align-items:center}
+.tur div{flex:1;min-width:0}.tur b{display:block}.tur span{color:var(--mut);font-size:.86rem}
+.tur.ok{border-color:#9cc7a4;background:#f4faf3}
+.dia{font-weight:700;margin:.7rem 0 .2rem}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.kpi div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.45rem;text-align:center}
+.kpi b{display:block;font-size:1.25rem;color:var(--acc)}.kpi span{font-size:.78rem;color:var(--mut)}
+/* árvore */
+.arv p{margin:.5rem 0}
+.arvl{display:flex;flex-wrap:wrap;gap:.35rem 1rem;font-size:.88rem;color:var(--mut)}
+.arvl span{display:inline-flex;align-items:center;gap:.3rem}.arvl svg{width:1.1rem;height:1.1rem;flex:none}
+.arvr{display:flex;align-items:center;gap:.8rem;padding:.7rem 0;border-top:1px solid var(--line);max-width:44rem}
+.arvr>div{flex:1 1 9rem;min-width:0}.arvr b{display:block}.arvr small{display:block;color:var(--mut);line-height:1.35;margin-top:.15rem}
+.arvr svg{flex:0 0 52%;max-width:17rem;height:auto}
+.fine{color:var(--mut);font-size:.9rem}
+table{border-collapse:collapse;width:100%;max-width:44rem;font-size:.95rem;margin:.8rem 0}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+details.faq{border-bottom:1px solid var(--line);max-width:44rem}
+details.faq summary{cursor:pointer;font-weight:600;padding:.75rem 0}
+details.faq p{margin:.1rem 0 .9rem}
+.cta{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;border-radius:999px;padding:.7rem 1.3rem;font-weight:700;margin:.6rem .4rem .2rem 0}
+.cta.sec{background:#fff;color:var(--acc);border:1.5px solid var(--acc)}
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
+@media(max-width:600px){.top b span{display:none}.top{padding:.5rem .7rem;gap:.5rem}.top a,.top button{padding:.4rem .7rem}}
+@media(min-width:960px){
+ .wrap{grid-template-columns:16.5rem minmax(0,1fr)}
+ .hero{grid-column:1/-1}
+ nav.idx{position:sticky;top:4.3rem;align-self:start;max-height:calc(100vh - 5.2rem);overflow:auto;margin-top:2rem;font-size:.93rem}
+ nav.idx summary{pointer-events:none;list-style:none}nav.idx summary::-webkit-details-marker{display:none}
+ main{min-width:0}
+}
+@media print{
+ .top,nav.idx,.cta{display:none!important}
+ body{font-size:11.5pt}.wrap{display:block;padding:0}
+ section{break-before:auto}.ex,.tela,.arvr,.grid>div,table{break-inside:avoid}
+ h2,h3{break-after:avoid}details.faq:not([open])>*:not(summary){display:block}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <img src="icon-192.png" alt="">
+ <b>Manual<span> · Agenda Pastoral Familiar</span></b>
+ <button type="button" onclick="window.print()">Imprimir / PDF</button>
+ <a href="./">Abrir a agenda</a>
+</header>
+
+<div class="wrap">
+<div class="hero">
+ <h1>Um só lugar para as datas, os avisos e o serviço da Pastoral Familiar</h1>
+ <p>Este manual mostra, com exemplos, o que a Agenda Pastoral Familiar faz e como ela ajuda a paróquia, o decanato, a diocese e o Regional Leste 1.</p>
+ <p class="fine">Use o índice para ir direto à parte que interessa. Dentro da agenda, o botão <b>?</b> traz o passo a passo de cada função.</p>
+</div>
+
+<nav class="idx" aria-label="Índice">
+<details open><summary>Índice</summary>
+<ol>
+ <li><a href="#serve">Para que serve</a></li>
+ <li><a href="#faz">O que ela faz</a></li>
+ <li><a href="#comecar">Primeiros passos</a></li>
+ <li><a href="#quemve">Quem vê o quê</a></li>
+ <li><a href="#exemplos">Exemplos do dia a dia</a>
+  <ol>
+   <li><a href="#ex1">Reunião da paróquia</a></li>
+   <li><a href="#ex2">Cantina com escala por turnos</a></li>
+   <li><a href="#ex3">Encontro diocesano com inscrição</a></li>
+   <li><a href="#ex4">Aviso só para coordenadores</a></li>
+   <li><a href="#ex5">Depois do evento: relatório</a></li>
+   <li><a href="#ex6">Planejar o ano</a></li>
+  </ol></li>
+ <li><a href="#agente">Para o agente</a></li>
+ <li><a href="#coord">Para o coordenador</a></li>
+ <li><a href="#implantar">Levar para outra diocese ou paróquia</a></li>
+ <li><a href="#dados">Dados e privacidade</a></li>
+ <li><a href="#faq">Perguntas frequentes</a></li>
+</ol>
+</details>
+</nav>
+
+<main>
+
+<section id="serve">
+<h2><i>1</i>Para que serve</h2>
+<p>Na pastoral, as datas e os avisos costumam se perder entre muitos grupos de WhatsApp. Quem entrou depois não acha a mensagem, duas equipes marcam encontro no mesmo dia, e a coordenação não sabe quem vem.</p>
+<p>A agenda nasceu para resolver isso. Ela junta, num só calendário, os eventos da paróquia, do decanato, da diocese e do Regional, ao lado do calendário litúrgico. Cada pessoa vê o que é para ela, responde se vai, recebe lembrete e encontra ali também os avisos, as escalas, os materiais e as fotos.</p>
+<div class="grid">
+ <div><b>Menos mensagem perdida</b><span>O aviso fica no mural, com a lista de quem já viu.</span></div>
+ <div><b>Menos choque de datas</b><span>Todos enxergam o calendário de cima, do Regional à paróquia.</span></div>
+ <div><b>Mais gente participando</b><span>Lembrete na véspera e 2 horas antes para quem disse “Vou”.</span></div>
+ <div><b>Pastorais que se animam</b><span>As fotos dos eventos de uma paróquia aparecem para as outras.</span></div>
+</div>
+<p>Ela funciona no celular e no computador, pelo navegador, e pode ficar com ícone na tela como um aplicativo. Não precisa baixar nada de loja.</p>
+</section>
+
+<section id="faz">
+<h2><i>2</i>O que ela faz</h2>
+<table>
+<tr><th>Área</th><th>O que você encontra</th></tr>
+<tr><td><b>Agenda</b></td><td>Calendário por mês e em lista; tempos e cores litúrgicas; feriados; busca; presença (Vou, Talvez, Não vou); mapa e “como chegar”.</td></tr>
+<tr><td><b>Eventos</b></td><td>Quem vê cada evento; escala de trabalho por turnos; inscrições por link; arte e mensagem de divulgação; envio para a agenda do celular.</td></tr>
+<tr><td><b>Avisos</b></td><td>Mural com “Marcar ciente” e respostas; recados para pessoas escolhidas; enquetes; pedidos de oração; lembretes no celular.</td></tr>
+<tr><td><b>Notícias</b></td><td>Fotos dos eventos, curtidas e comentários; notícias da Igreja (Diocese de Petrópolis, Regional Leste 1, Pastoral Familiar Nacional, CNBB, Vatican News).</td></tr>
+<tr><td><b>Convivência</b></td><td>Aniversários e bodas; Caderno das paróquias; organograma; “Perto de Nós”; materiais e subsídios; leituras da missa, terço e Bíblia.</td></tr>
+<tr><td><b>Coordenação</b></td><td>Presença e resultado dos eventos; avaliação com estrelas; relatórios em PDF e HTML; planejamento anual; cadastro de agentes; Pegue e Pague.</td></tr>
+</table>
+</section>
+
+<section id="comecar">
+<h2><i>3</i>Primeiros passos</h2>
+<ol class="st">
+ <li>Abra <a href="./">ciframem.com.br/agenda-pastoral</a> no celular ou no computador.</li>
+ <li>Toque em <b>Entrar com Google</b> e escolha a sua conta.</li>
+ <li>Na primeira vez, preencha o pedido de cadastro: nome, paróquia e função. A coordenação aprova.</li>
+ <li>Aprovado, a agenda abre no <b>Início</b>, com o que precisa de você, os avisos e os aniversariantes.</li>
+ <li>Para ficar como aplicativo, use <b>Adicionar à tela inicial</b> no menu do navegador.</li>
+</ol>
+<div class="tela"><em>Barra de baixo, no celular</em>
+ <span class="k on">Início</span><span class="k">Agenda</span><span class="k">Notícias</span><span class="k">Mais</span><span class="k pri">+ Evento</span>
+</div>
+<p><b>Meu cadastro.</b> Em <b>Mais › Meu cadastro</b>, ou na caixinha ao lado do seu nome, cada pessoa corrige os próprios dados e pode pôr uma foto. Ao escolher a foto, arraste para centralizar o rosto e use a régua para aproximar.</p>
+<div class="dica"><b>Dica.</b> O botão <b>?</b> abre a ajuda da agenda, com busca. Digite uma palavra, como “recado” ou “escala”.</div>
+</section>
+
+<section id="quemve">
+<h2><i>4</i>Quem vê o quê</h2>
+<p>Esta é a regra que organiza tudo. A Pastoral Familiar é uma árvore: o <b>Regional</b> em cima, depois as <b>dioceses</b>, os <b>decanatos</b> e as <b>paróquias</b>.</p>
+<div class="arv"><p><b>Cada um vê a sua linha até o topo. Quem coordena vê também tudo o que está abaixo dele.</b></p>
+ <p class="arvl"><span><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#2f6fdb"/></svg>vê tudo o que é publicado ali</span><span><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#2f6fdb" fill-opacity=".16" stroke="#2f6fdb" stroke-width="2"/></svg>vê só o que é “para todos”</span><span><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#a8a39b" stroke-width="1.5"/></svg>não vê</span><span><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="5" fill="none" stroke="#a8a39b" stroke-width="1.5"/><circle cx="10" cy="10" r="8.5" fill="none" stroke="#1b1a17" stroke-width="1.5"/></svg>onde a pessoa está</span></p>
+ <div class="arvr"><div><b>Agente da paróquia</b><small>Vê a sua linha até o topo, só o que é “para todos”.</small></div><svg viewBox="0 -4 258 108" role="img" aria-hidden="true"><line x1="140.6" y1="15.5" x2="89.4" y2="34.8" stroke="#2f6fdb" stroke-width="2.25"/><line x1="159.4" y1="15.5" x2="210.6" y2="34.8" stroke="#a8a39b" stroke-width="1"/><line x1="73.3" y1="42.7" x2="45.8" y2="59.8" stroke="#2f6fdb" stroke-width="2.25"/><line x1="88.7" y1="42.7" x2="116.2" y2="59.8" stroke="#a8a39b" stroke-width="1"/><line x1="219.0" y1="47.0" x2="219.0" y2="56.0" stroke="#a8a39b" stroke-width="1"/><line x1="33.8" y1="70.1" x2="22.5" y2="83.3" stroke="#2f6fdb" stroke-width="2.25"/><line x1="39.0" y1="72.0" x2="39.0" y2="85.0" stroke="#a8a39b" stroke-width="1"/><line x1="44.2" y1="70.1" x2="58.4" y2="86.7" stroke="#a8a39b" stroke-width="1"/><line x1="117.8" y1="70.1" x2="103.6" y2="86.7" stroke="#a8a39b" stroke-width="1"/><line x1="123.0" y1="72.0" x2="123.0" y2="85.0" stroke="#a8a39b" stroke-width="1"/><line x1="128.2" y1="70.1" x2="142.4" y2="86.7" stroke="#a8a39b" stroke-width="1"/><line x1="213.8" y1="70.1" x2="199.6" y2="86.7" stroke="#a8a39b" stroke-width="1"/><line x1="219.0" y1="72.0" x2="219.0" y2="85.0" stroke="#a8a39b" stroke-width="1"/><line x1="224.2" y1="70.1" x2="238.4" y2="86.7" stroke="#a8a39b" stroke-width="1"/><circle cx="150" cy="12" r="9" fill="#2f6fdb" fill-opacity="0.16" stroke="#2f6fdb" stroke-width="2"/><circle cx="81" cy="38" r="8" fill="#2f6fdb" fill-opacity="0.16" stroke="#2f6fdb" stroke-width="2"/><circle cx="219" cy="38" r="8" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="39" cy="64" r="7" fill="#2f6fdb" fill-opacity="0.16" stroke="#2f6fdb" stroke-width="2"/><circle cx="123" cy="64" r="7" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="219" cy="64" r="7" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="15" cy="92" r="10.5" fill="none" stroke="#1b1a17" stroke-width="1.5"/><circle cx="15" cy="92" r="6" fill="#2f6fdb" fill-opacity="0.16" stroke="#2f6fdb" stroke-width="2"/><circle cx="39" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="63" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="99" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="123" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="147" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="195" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="219" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="243" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/></svg></div><div class="arvr"><div><b>Coordenador paroquial</b><small>A mesma linha, e também o que é só de coordenadores.</small></div><svg viewBox="0 -4 258 108" role="img" aria-hidden="true"><line x1="140.6" y1="15.5" x2="89.4" y2="34.8" stroke="#2f6fdb" stroke-width="2.25"/><line x1="159.4" y1="15.5" x2="210.6" y2="34.8" stroke="#a8a39b" stroke-width="1"/><line x1="73.3" y1="42.7" x2="45.8" y2="59.8" stroke="#2f6fdb" stroke-width="2.25"/><line x1="88.7" y1="42.7" x2="116.2" y2="59.8" stroke="#a8a39b" stroke-width="1"/><line x1="219.0" y1="47.0" x2="219.0" y2="56.0" stroke="#a8a39b" stroke-width="1"/><line x1="33.8" y1="70.1" x2="22.5" y2="83.3" stroke="#2f6fdb" stroke-width="2.25"/><line x1="39.0" y1="72.0" x2="39.0" y2="85.0" stroke="#a8a39b" stroke-width="1"/><line x1="44.2" y1="70.1" x2="58.4" y2="86.7" stroke="#a8a39b" stroke-width="1"/><line x1="117.8" y1="70.1" x2="103.6" y2="86.7" stroke="#a8a39b" stroke-width="1"/><line x1="123.0" y1="72.0" x2="123.0" y2="85.0" stroke="#a8a39b" stroke-width="1"/><line x1="128.2" y1="70.1" x2="142.4" y2="86.7" stroke="#a8a39b" stroke-width="1"/><line x1="213.8" y1="70.1" x2="199.6" y2="86.7" stroke="#a8a39b" stroke-width="1"/><line x1="219.0" y1="72.0" x2="219.0" y2="85.0" stroke="#a8a39b" stroke-width="1"/><line x1="224.2" y1="70.1" x2="238.4" y2="86.7" stroke="#a8a39b" stroke-width="1"/><circle cx="150" cy="12" r="9" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="81" cy="38" r="8" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="219" cy="38" r="8" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="39" cy="64" r="7" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="123" cy="64" r="7" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="219" cy="64" r="7" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="15" cy="92" r="10.5" fill="none" stroke="#1b1a17" stroke-width="1.5"/><circle cx="15" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="39" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="63" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="99" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="123" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="147" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="195" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="219" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="243" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/></svg></div><div class="arvr"><div><b>Coordenador de decanato</b><small>Vê a linha de cima e as paróquias do seu decanato.</small></div><svg viewBox="0 -4 258 108" role="img" aria-hidden="true"><line x1="140.6" y1="15.5" x2="89.4" y2="34.8" stroke="#2f6fdb" stroke-width="2.25"/><line x1="159.4" y1="15.5" x2="210.6" y2="34.8" stroke="#a8a39b" stroke-width="1"/><line x1="73.3" y1="42.7" x2="49.6" y2="57.4" stroke="#2f6fdb" stroke-width="2.25"/><line x1="88.7" y1="42.7" x2="116.2" y2="59.8" stroke="#a8a39b" stroke-width="1"/><line x1="219.0" y1="47.0" x2="219.0" y2="56.0" stroke="#a8a39b" stroke-width="1"/><line x1="30.9" y1="73.5" x2="19.6" y2="86.7" stroke="#2f6fdb" stroke-width="2.25"/><line x1="39.0" y1="76.5" x2="39.0" y2="85.0" stroke="#2f6fdb" stroke-width="2.25"/><line x1="47.1" y1="73.5" x2="58.4" y2="86.7" stroke="#2f6fdb" stroke-width="2.25"/><line x1="117.8" y1="70.1" x2="103.6" y2="86.7" stroke="#a8a39b" stroke-width="1"/><line x1="123.0" y1="72.0" x2="123.0" y2="85.0" stroke="#a8a39b" stroke-width="1"/><line x1="128.2" y1="70.1" x2="142.4" y2="86.7" stroke="#a8a39b" stroke-width="1"/><line x1="213.8" y1="70.1" x2="199.6" y2="86.7" stroke="#a8a39b" stroke-width="1"/><line x1="219.0" y1="72.0" x2="219.0" y2="85.0" stroke="#a8a39b" stroke-width="1"/><line x1="224.2" y1="70.1" x2="238.4" y2="86.7" stroke="#a8a39b" stroke-width="1"/><circle cx="150" cy="12" r="9" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="81" cy="38" r="8" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="219" cy="38" r="8" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="39" cy="64" r="11.5" fill="none" stroke="#1b1a17" stroke-width="1.5"/><circle cx="39" cy="64" r="7" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="123" cy="64" r="7" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="219" cy="64" r="7" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="15" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="39" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="63" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="99" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="123" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="147" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="195" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="219" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="243" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/></svg></div><div class="arvr"><div><b>Coordenador diocesano</b><small>Vê o Regional e tudo o que está abaixo da sua diocese.</small></div><svg viewBox="0 -4 258 108" role="img" aria-hidden="true"><line x1="140.6" y1="15.5" x2="93.6" y2="33.2" stroke="#2f6fdb" stroke-width="2.25"/><line x1="159.4" y1="15.5" x2="210.6" y2="34.8" stroke="#a8a39b" stroke-width="1"/><line x1="69.5" y1="45.1" x2="45.8" y2="59.8" stroke="#2f6fdb" stroke-width="2.25"/><line x1="92.5" y1="45.1" x2="116.2" y2="59.8" stroke="#2f6fdb" stroke-width="2.25"/><line x1="219.0" y1="47.0" x2="219.0" y2="56.0" stroke="#a8a39b" stroke-width="1"/><line x1="33.8" y1="70.1" x2="19.6" y2="86.7" stroke="#2f6fdb" stroke-width="2.25"/><line x1="39.0" y1="72.0" x2="39.0" y2="85.0" stroke="#2f6fdb" stroke-width="2.25"/><line x1="44.2" y1="70.1" x2="58.4" y2="86.7" stroke="#2f6fdb" stroke-width="2.25"/><line x1="117.8" y1="70.1" x2="103.6" y2="86.7" stroke="#2f6fdb" stroke-width="2.25"/><line x1="123.0" y1="72.0" x2="123.0" y2="85.0" stroke="#2f6fdb" stroke-width="2.25"/><line x1="128.2" y1="70.1" x2="142.4" y2="86.7" stroke="#2f6fdb" stroke-width="2.25"/><line x1="213.8" y1="70.1" x2="199.6" y2="86.7" stroke="#a8a39b" stroke-width="1"/><line x1="219.0" y1="72.0" x2="219.0" y2="85.0" stroke="#a8a39b" stroke-width="1"/><line x1="224.2" y1="70.1" x2="238.4" y2="86.7" stroke="#a8a39b" stroke-width="1"/><circle cx="150" cy="12" r="9" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="81" cy="38" r="12.5" fill="none" stroke="#1b1a17" stroke-width="1.5"/><circle cx="81" cy="38" r="8" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="219" cy="38" r="8" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="39" cy="64" r="7" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="123" cy="64" r="7" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="219" cy="64" r="7" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="15" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="39" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="63" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="99" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="123" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="147" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="195" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="219" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/><circle cx="243" cy="92" r="6" fill="none" fill-opacity="1" stroke="#a8a39b" stroke-width="1.25"/></svg></div><div class="arvr"><div><b>Coordenador regional</b><small>Vê a árvore inteira. O administrador também.</small></div><svg viewBox="0 -4 258 108" role="img" aria-hidden="true"><line x1="136.4" y1="17.1" x2="89.4" y2="34.8" stroke="#2f6fdb" stroke-width="2.25"/><line x1="163.6" y1="17.1" x2="210.6" y2="34.8" stroke="#2f6fdb" stroke-width="2.25"/><line x1="73.3" y1="42.7" x2="45.8" y2="59.8" stroke="#2f6fdb" stroke-width="2.25"/><line x1="88.7" y1="42.7" x2="116.2" y2="59.8" stroke="#2f6fdb" stroke-width="2.25"/><line x1="219.0" y1="47.0" x2="219.0" y2="56.0" stroke="#2f6fdb" stroke-width="2.25"/><line x1="33.8" y1="70.1" x2="19.6" y2="86.7" stroke="#2f6fdb" stroke-width="2.25"/><line x1="39.0" y1="72.0" x2="39.0" y2="85.0" stroke="#2f6fdb" stroke-width="2.25"/><line x1="44.2" y1="70.1" x2="58.4" y2="86.7" stroke="#2f6fdb" stroke-width="2.25"/><line x1="117.8" y1="70.1" x2="103.6" y2="86.7" stroke="#2f6fdb" stroke-width="2.25"/><line x1="123.0" y1="72.0" x2="123.0" y2="85.0" stroke="#2f6fdb" stroke-width="2.25"/><line x1="128.2" y1="70.1" x2="142.4" y2="86.7" stroke="#2f6fdb" stroke-width="2.25"/><line x1="213.8" y1="70.1" x2="199.6" y2="86.7" stroke="#2f6fdb" stroke-width="2.25"/><line x1="219.0" y1="72.0" x2="219.0" y2="85.0" stroke="#2f6fdb" stroke-width="2.25"/><line x1="224.2" y1="70.1" x2="238.4" y2="86.7" stroke="#2f6fdb" stroke-width="2.25"/><circle cx="150" cy="12" r="13.5" fill="none" stroke="#1b1a17" stroke-width="1.5"/><circle cx="150" cy="12" r="9" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="81" cy="38" r="8" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="219" cy="38" r="8" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="39" cy="64" r="7" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="123" cy="64" r="7" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="219" cy="64" r="7" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="15" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="39" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="63" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="99" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="123" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="147" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="195" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="219" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/><circle cx="243" cy="92" r="6" fill="#2f6fdb" fill-opacity="1" stroke="#2f6fdb" stroke-width="2"/></svg></div>
+ <p class="fine">De cima para baixo, as linhas do desenho são: Regional, dioceses, decanatos e paróquias. Em <b>Mais › Acompanhar outras áreas</b>, você pode escolher ver também uma área vizinha.</p></div>
+<h3>Ao criar um evento, aviso ou enquete</h3>
+<p>Quem publica responde duas perguntas, e a agenda mostra na hora quem vai ver.</p>
+<div class="tela"><em>Quem vê este evento</em>
+ <div class="fine">O evento é de</div>
+ <span class="k">Paróquia</span><span class="k on">Decanato</span><span class="k">Diocese</span><span class="k">Regional</span>
+ <div class="fine" style="margin-top:.4rem">Para quem</div>
+ <span class="k on">Todos os agentes</span><span class="k">Só coordenadores</span><span class="k">Só eu</span>
+ <div class="res"><b>Vão ver: todos os agentes do Decanato Nossa Senhora do Amor Divino.</b><br><span class="fine">Também veem: os coordenadores da Diocese de Petrópolis e do Regional, e os administradores.</span></div>
+</div>
+<table>
+<tr><th>Se o evento é…</th><th>Quem vê</th></tr>
+<tr><td>da <b>Paróquia</b> N. S. do Amor Divino – Corrêas, para todos</td><td>Os agentes dessa paróquia e os coordenadores acima dela.</td></tr>
+<tr><td>do <b>Decanato</b>, só coordenadores</td><td>Os coordenadores das paróquias do decanato e os de cima.</td></tr>
+<tr><td>da <b>Diocese</b> de Petrópolis, para todos</td><td>Todos os agentes da diocese, em qualquer paróquia.</td></tr>
+<tr><td>do <b>Regional</b> Leste 1, para todos</td><td>Todos os agentes cadastrados.</td></tr>
+<tr><td><b>Só eu</b></td><td>Apenas quem criou. É um compromisso particular.</td></tr>
+</table>
+<p>Quem pode <b>alterar</b> um evento: quem criou, os coordenadores da área que organiza, os coordenadores de cima e os administradores.</p>
+</section>
+
+<section id="exemplos">
+<h2><i>5</i>Exemplos do dia a dia</h2>
+<p>Seis situações comuns, com o caminho na agenda e o que se ganha.</p>
+
+<div class="ex" id="ex1">
+<small>Exemplo 1</small>
+<h3>Reunião mensal da paróquia</h3>
+<p class="onde">Paróquia Nossa Senhora do Amor Divino – Corrêas · coordenador paroquial</p>
+<ol class="st">
+ <li>Toque em <b>+ Evento</b>. Título: “Reunião da Pastoral Familiar”. Tipo: Reunião.</li>
+ <li>Em <b>Quem vê</b>: Paróquia · Todos os agentes.</li>
+ <li>Em <b>Quando</b>: Com horário, a data e a hora. Em <b>Local</b>, o salão; o endereço da matriz já vem do Caderno das paróquias.</li>
+ <li>Se é toda segunda terça-feira do mês, use a repetição e marque o ano inteiro de uma vez.</li>
+ <li>Salve. Os agentes veem o evento no Início, em “Precisa de você”.</li>
+</ol>
+<div class="tela"><em>Como o agente vê</em>
+ <div class="ev"><b>Reunião da Pastoral Familiar</b><span>Terça, 19h30 · Salão paroquial</span><span>Paróquia · N. S. do Amor Divino – Corrêas</span></div>
+ <div style="margin-top:.5rem"><span class="k on">Vou</span><span class="k">Talvez</span><span class="k">Não vou</span></div>
+</div>
+<div class="gan"><b>O que se ganha:</b> a coordenação sabe quantos vêm antes de arrumar o salão, e ninguém precisa procurar a data no grupo.</div>
+</div>
+
+<div class="ex" id="ex2">
+<small>Exemplo 2</small>
+<h3>Cantina da festa, com escala por turnos</h3>
+<p class="onde">Serviço da pastoral na cantina, sábado e domingo</p>
+<ol class="st">
+ <li>Crie o evento. Em <b>Quando</b>, escolha <b>Escala (turnos)</b> e informe só os dias.</li>
+ <li>Ao salvar, a escala abre. Toque em <b>Novo turno</b>: dia, hora, tarefa e o mínimo de pessoas.</li>
+ <li>Cada agente abre o evento, toca em <b>Vou</b> e a escala aparece. No turno que pode, toca em <b>Eu assumo</b>.</li>
+ <li>O coordenador acompanha as vagas, pode pôr ou tirar alguém, e usa <b>Copiar para o WhatsApp</b> para mandar a lista pronta.</li>
+</ol>
+<div class="tela"><em>Escala de trabalho</em>
+ <div class="dia">Sábado</div>
+ <div class="tur ok"><div><b>18h às 20h · Caixa</b><span>mínimo 2 · 2 pessoas · completo</span></div><span class="k">Sair</span></div>
+ <div class="tur"><div><b>18h às 20h · Cozinha</b><span>mínimo 4 · faltam 3</span></div><span class="k pri">Eu assumo</span></div>
+ <div class="dia">Domingo</div>
+ <div class="tur"><div><b>9h às 11h · Caixa</b><span>mínimo 2 · faltam 2</span></div><span class="k pri">Eu assumo</span></div>
+</div>
+<p class="fine">O número de cada turno é o mínimo: pode entrar mais gente.</p>
+<div class="gan"><b>O que se ganha:</b> acaba a planilha passando de mão em mão. Cada um escolhe o seu horário, e os turnos vazios ficam à vista de todos.</div>
+</div>
+
+<div class="ex" id="ex3">
+<small>Exemplo 3</small>
+<h3>Encontro diocesano com inscrição e divulgação</h3>
+<p class="onde">Diocese de Petrópolis · formação do INAPAF, em dois dias</p>
+<ol class="st">
+ <li>Crie o evento como <b>Diocese · Todos os agentes</b>, com a data de início e a de término.</li>
+ <li>Dentro do evento, abra <b>Inscrições</b>, monte o formulário e copie o link. Quem se inscreve não precisa ter cadastro na agenda.</li>
+ <li>Em <b>Divulgar</b>, gere a arte e a mensagem prontas para o WhatsApp e o Instagram.</li>
+ <li>Se houver cantina por conta, ligue o <b>Pegue e Pague</b>: cada um anota o que consumiu e paga no fim.</li>
+</ol>
+<div class="gan"><b>O que se ganha:</b> todas as paróquias da diocese recebem o convite no mesmo dia, com a mesma arte, e a lista de inscritos fica num lugar só.</div>
+</div>
+
+<div class="ex" id="ex4">
+<small>Exemplo 4</small>
+<h3>Aviso só para os coordenadores do decanato</h3>
+<p class="onde">Decanato Nossa Senhora do Amor Divino</p>
+<ol class="st">
+ <li>No <b>Mural de avisos</b>, toque em novo aviso e escreva o título e o texto.</li>
+ <li>Em <b>Quem vê</b>: Decanato · Só coordenadores.</li>
+ <li>Cada coordenador lê e toca em <b>Marcar ciente</b>. Você vê quem já leu.</li>
+ <li>Para um assunto com poucas pessoas, use o <b>Recado</b> (o aviãozinho) e escolha os nomes.</li>
+ <li>Precisa decidir uma data? Abra uma <b>Enquete</b> com as opções.</li>
+</ol>
+<div class="gan"><b>O que se ganha:</b> o recado chega só a quem precisa, e você sabe quem leu sem perguntar um por um.</div>
+</div>
+
+<div class="ex" id="ex5">
+<small>Exemplo 5</small>
+<h3>Depois do evento: presença, fotos, avaliação e relatório</h3>
+<p class="onde">Qualquer evento já realizado</p>
+<ol class="st">
+ <li>Abra o evento e registre a <b>presença</b> e o <b>resultado</b> (quantos vieram, o que foi bem).</li>
+ <li>Coloque as <b>fotos</b>. Elas aparecem em Notícias para as outras paróquias verem.</li>
+ <li>Quem participou recebe o pedido de <b>avaliação</b>, com estrelas.</li>
+ <li>Toque em <b>Relatório</b> e exporte em <b>PDF</b> ou <b>HTML</b>, com as fotos.</li>
+</ol>
+<div class="tela"><em>Relatório do evento</em>
+ <div class="kpi"><div><b>42</b><span>presentes</span></div><div><b>4,7</b><span>nota média</span></div><div><b>12</b><span>fotos</span></div></div>
+ <div style="margin-top:.5rem"><span class="k">HTML</span><span class="k pri">PDF</span></div>
+</div>
+<div class="gan"><b>O que se ganha:</b> o relatório para o pároco ou para a diocese sai pronto, e a memória do evento não fica no celular de uma pessoa só.</div>
+</div>
+
+<div class="ex" id="ex6">
+<small>Exemplo 6</small>
+<h3>Planejar o ano</h3>
+<p class="onde">Coordenação paroquial, decanal ou diocesana</p>
+<ol class="st">
+ <li>Em <b>Coordenação › Planejamento anual</b>, registre a estrutura, as prioridades e as atividades do ano.</li>
+ <li>Recebeu o calendário da diocese em documento? Use <b>Importar datas de um documento</b>.</li>
+ <li>Olhe a agenda por mês, com os tempos litúrgicos e os eventos de cima, antes de fechar as datas da paróquia.</li>
+ <li>No fim do período, tire os <b>Relatórios de acompanhamento</b>.</li>
+</ol>
+<div class="gan"><b>O que se ganha:</b> a paróquia planeja já sabendo o que o decanato, a diocese e o Regional marcaram.</div>
+</div>
+</section>
+
+<section id="agente">
+<h2><i>6</i>Para o agente</h2>
+<div class="grid">
+ <div><b>Início</b><span>O que precisa da sua resposta, os avisos, os aniversariantes e o santo do dia.</span></div>
+ <div><b>Agenda</b><span>Os eventos da sua paróquia, do decanato, da diocese e do Regional, com as cores litúrgicas.</span></div>
+ <div><b>Notícias</b><span>Fotos dos eventos de todas as paróquias; lembretes e avisos só da sua área.</span></div>
+ <div><b>Lembretes</b><span>Aviso no celular na véspera e 2 horas antes, para quem disse “Vou”.</span></div>
+ <div><b>Oração</b><span>Leituras da missa, terço, Bíblia e pedidos de oração.</span></div>
+ <div><b>Convivência</b><span>Aniversários e bodas, Caderno das paróquias, organograma e “Perto de Nós”.</span></div>
+ <div><b>Materiais</b><span>Subsídios e documentos da pastoral, por setor.</span></div>
+ <div><b>Agenda do celular</b><span>Envie os eventos para a agenda do seu aparelho ou imprima o calendário.</span></div>
+</div>
+</section>
+
+<section id="coord">
+<h2><i>7</i>Para o coordenador</h2>
+<p>O coordenador vê tudo o que o agente vê, e mais o que está abaixo dele na árvore.</p>
+<div class="grid">
+ <div><b>Marcar e corrigir eventos</b><span>Da sua área e das áreas abaixo. O evento mostra quem fez a última alteração.</span></div>
+ <div><b>Escalas e inscrições</b><span>Turnos de trabalho e formulário de inscrição por link.</span></div>
+ <div><b>Avisos, recados e enquetes</b><span>Com a mesma tela de “Quem vê”.</span></div>
+ <div><b>Cadastro de agentes</b><span>Aprovar pedidos, procurar e conferir os dados da sua área.</span></div>
+ <div><b>Relatórios</b><span>De um evento ou de um período, com filtros por Regional, Diocese, Decanato e Paróquia.</span></div>
+ <div><b>Planejamento anual</b><span>Estrutura, prioridades e atividades do ano.</span></div>
+</div>
+<p class="fine">O administrador cuida ainda das permissões, das agendas e cores, do backup e dos itens apagados.</p>
+</section>
+
+<section id="implantar">
+<h2><i>8</i>Levar para outra diocese ou paróquia</h2>
+<p>A agenda foi feita no Regional Leste 1 e já traz a estrutura de dioceses, decanatos e paróquias do Regional. Para começar numa nova área, o caminho é curto:</p>
+<ol class="st">
+ <li>O coordenador da área entra com a conta Google e pede o cadastro.</li>
+ <li>O administrador aprova e dá a ele a permissão de coordenador.</li>
+ <li>O coordenador convida os agentes, que pedem o cadastro do mesmo jeito.</li>
+ <li>Ele lança as datas do ano, ou importa de um documento.</li>
+ <li>A partir daí, os avisos e as escalas passam a sair pela agenda.</li>
+</ol>
+<div class="dica"><b>Sugestão.</b> Comece por um evento só, com escala ou inscrição. Quando as pessoas veem funcionar, o resto entra naturalmente.</div>
+</section>
+
+<section id="dados">
+<h2><i>9</i>Dados e privacidade</h2>
+<ul>
+ <li>O cadastro guarda nome, e-mail, telefone, datas (aniversário, casamento), paróquia e função.</li>
+ <li>Os coordenadores veem esses dados. Os demais agentes veem apenas o nome e a paróquia, e a foto se a pessoa colocar uma.</li>
+ <li>Os dados servem só à organização pastoral. Nada é vendido nem repassado.</li>
+ <li>Cada pessoa corrige os próprios dados em <b>Meu cadastro</b> e pode pedir a exclusão ao coordenador.</li>
+ <li>Um evento marcado como <b>Só eu</b> não é visto por mais ninguém.</li>
+</ul>
+</section>
+
+<section id="faq">
+<h2><i>10</i>Perguntas frequentes</h2>
+<details class="faq"><summary>Preciso instalar alguma coisa?</summary><p>Não. A agenda abre no navegador. Se quiser, adicione à tela inicial e ela fica com ícone, como um aplicativo.</p></details>
+<details class="faq"><summary>Funciona sem internet?</summary><p>Depois da primeira visita, ela abre e mostra o que já estava carregado. Para receber novidades e gravar respostas, precisa de internet.</p></details>
+<details class="faq"><summary>Não tenho conta Google. E agora?</summary><p>A entrada é pela conta Google. Criar uma é gratuito, e pode ser usada só para a agenda.</p></details>
+<details class="faq"><summary>Não vejo um evento que o colega vê. Por quê?</summary><p>Cada evento tem a sua regra de “quem vê”. Confira se a sua paróquia e a sua função estão certas em Meu cadastro. Veja a parte <a href="#quemve">Quem vê o quê</a>.</p></details>
+<details class="faq"><summary>Marquei “Vou” e mudei de ideia.</summary><p>Abra o evento e toque em outro botão, ou toque de novo em “Vou” para tirar a resposta.</p></details>
+<details class="faq"><summary>Quem pode criar eventos?</summary><p>Os coordenadores, cada um na sua área.</p></details>
+<details class="faq"><summary>Os avisos substituem o grupo de WhatsApp?</summary><p>Não precisam substituir. A agenda guarda o que é oficial e tem data; o grupo continua para a conversa. Vários botões já montam a mensagem pronta para colar no grupo.</p></details>
+<details class="faq"><summary>Onde tiro uma dúvida de como fazer algo?</summary><p>No botão <b>?</b>, dentro da agenda. Há uma busca e o passo a passo de cada função.</p></details>
+
+<p style="margin-top:1.6rem"><a class="cta" href="./">Abrir a agenda</a><a class="cta sec" href="#serve">Voltar ao começo</a></p>
+</section>
+
+<footer>
+ <p>Agenda Pastoral Familiar · Regional Leste 1 · feita com carinho para o serviço das pastorais.</p>
+ <p>Manual atualizado em dezembro de 2026 (versão 206 da agenda).</p>
+</footer>
+</main>
+</div>
+<script>
+// no celular o índice começa fechado e fecha ao escolher um assunto
+(function(){var d=document.querySelector('nav.idx details'),m=window.matchMedia('(min-width:960px)');
+ function a(){d.open=m.matches||d.dataset.u==='1'}a();m.addEventListener&&m.addEventListener('change',a);
+ d.addEventListener('click',function(e){if(e.target.tagName==='A'&&!m.matches)d.open=false});
+ window.addEventListener('beforeprint',function(){document.querySelectorAll('details.faq').forEach(function(x){x.open=true})})})();
+</script>
+</body>
+</html>
