@@ -185,6 +185,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--tomato);outline:none;
 .spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--tomato);animation:sp 1s linear infinite;flex:none}
 @keyframes sp{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
+.pfl{margin:12px 0 6px;font-weight:800;font-size:calc(14px*var(--fs));color:var(--mute)}.frames{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.frames button{flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;border:3px solid transparent;padding:0;cursor:pointer;background:var(--soft)}.frames button.on{border-color:var(--tomato)}.frames img{width:100%;height:100%;object-fit:cover;display:block}
 .trbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:color-mix(in srgb,#2f7aa8 12%,var(--paper));border:1px solid color-mix(in srgb,#2f7aa8 35%,transparent);border-radius:14px;padding:10px 14px;margin:0 0 16px;font-weight:700;font-size:calc(14px*var(--fs))}.trbar span{flex:1 1 200px;display:flex;gap:8px;align-items:center}.trbar .btn{min-height:38px;font-size:calc(14px*var(--fs));padding:0 12px}
 .tmp{display:inline-flex;gap:6px;vertical-align:middle;margin:2px 2px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--basil) 12%,transparent);border:1px solid color-mix(in srgb,var(--basil) 30%,transparent)}
 .tmk{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:54px;padding:4px 8px;border-radius:11px;background:var(--paper);box-shadow:0 1px 2px rgb(0 0 0/.08);line-height:1.15}
@@ -332,7 +333,7 @@ tPdf:`PDF`,dPdf:`Livros, apostilas e receitas salvas em PDF`,tVideo:`Vídeo`,dVi
 which:`Qual receita?`,optMany:`opcional, se houver várias`,whichPh:`ex.: tiramisù`,readBtn:`Ler com o Claude`,
 pdfT:`Importar de PDF`,pdfP:`Funciona com PDFs de texto e escaneados. Se o PDF tiver várias receitas, você escolhe quais salvar.`,pdfFile:`Arquivo PDF`,
 videoT:`Importar de vídeo`,videoP:`O navegador não consegue abrir o Instagram diretamente, então use a legenda do post e, se quiser, o próprio vídeo ou prints.`,howT:`Como pegar a legenda no Instagram`,how1:`Abra o Reel e toque em "mais" na legenda para expandir.`,how2:`Pressione e segure o texto e escolha Copiar (ou use "···" › Copiar link para guardar a fonte).`,how3:`Cole abaixo. Para receitas narradas, envie também o vídeo salvo ou prints da tela: o Claude lê o texto que aparece nas imagens.`,
-videoLink:`Link do vídeo`,keptSource:`fica guardado como fonte`,caption:`Legenda ou descrição`,captionPh:`Cole aqui a legenda do post`,vidFiles:`Vídeo salvo ou prints`,vidHint:`opcional; do vídeo tiro quadros automaticamente e uso um deles como foto`,
+videoLink:`Link do vídeo`,keptSource:`fica guardado como fonte`,caption:`Legenda ou descrição`,captionPh:`Cole aqui a legenda do post`,vidFiles:`Vídeo salvo ou prints`,vidHint:`opcional; o Claude escolhe o quadro do vídeo em que o prato pronto aparece melhor e usa como foto. Você pode trocar na revisão.`,pickFrame:`Escolher outra imagem do vídeo`,
 photoT:`Importar de foto ou print`,photoP:`Tire uma foto da receita (livro, caderno escrito à mão, embalagem, print) e o Claude separa nome, porções, tempos, ingredientes, equipamentos e passos nos campos certos. Se a receita ocupar mais de uma página, tire uma foto de cada.`,images:`Imagens`,
 textT:`Importar de texto ou site`,textP:`Copie a receita da página (Ctrl+A, Ctrl+C no site) ou de uma mensagem e cole aqui. Não precisa limpar: o Claude separa o que é receita.`,pageLink:`Link da página`,optSource:`opcional, fica como fonte`,text:`Texto`,pasteHere:`Cole aqui`,
 sparkT:`Criar receita com IA`,sparkP:`Descreva o que você quer ou o que tem em casa. O Claude escreve uma receita completa para você revisar.`,request:`Pedido`,sparkPh:`Tenho frango, limão-siciliano, alecrim e batatas. Quero algo ao forno para 4 pessoas, estilo italiano.`,
@@ -396,7 +397,7 @@ tPdf:`PDF`,dPdf:`Libri, dispense e ricette salvate in PDF`,tVideo:`Video`,dVideo
 which:`Quale ricetta?`,optMany:`facoltativo, se ce ne sono diverse`,whichPh:`es.: tiramisù`,readBtn:`Leggi con Claude`,
 pdfT:`Importa da PDF`,pdfP:`Funziona con PDF di testo e scansionati. Se il PDF contiene più ricette, scegli quali salvare.`,pdfFile:`File PDF`,
 videoT:`Importa da video`,videoP:`Il browser non può aprire Instagram direttamente: usa la didascalia del post e, se vuoi, il video stesso o degli screenshot.`,howT:`Come copiare la didascalia su Instagram`,how1:`Apri il Reel e tocca "altro" nella didascalia per espanderla.`,how2:`Tieni premuto sul testo e scegli Copia (oppure "···" › Copia link per salvare la fonte).`,how3:`Incolla qui sotto. Per le ricette raccontate a voce, invia anche il video salvato o degli screenshot: Claude legge il testo che compare nelle immagini.`,
-videoLink:`Link del video`,keptSource:`resta salvato come fonte`,caption:`Didascalia o descrizione`,captionPh:`Incolla qui la didascalia del post`,vidFiles:`Video salvato o screenshot`,vidHint:`facoltativo; dal video estraggo dei fotogrammi e ne uso uno come foto`,
+videoLink:`Link del video`,keptSource:`resta salvato come fonte`,caption:`Didascalia o descrizione`,captionPh:`Incolla qui la didascalia del post`,vidFiles:`Video salvato o screenshot`,vidHint:`facoltativo; Claude sceglie il fotogramma del video in cui il piatto finito si vede meglio e lo usa come foto. Puoi cambiarlo durante il controllo.`,pickFrame:`Scegli un'altra immagine dal video`,
 photoT:`Importa da foto o screenshot`,photoP:`Scatta una foto della ricetta (libro, quaderno scritto a mano, confezione, screenshot) e Claude mette nome, porzioni, tempi, ingredienti, attrezzatura e passaggi nei campi giusti. Se la ricetta occupa più pagine, scatta una foto per ognuna.`,images:`Immagini`,
 textT:`Importa da testo o sito`,textP:`Copia la ricetta dalla pagina (Ctrl+A, Ctrl+C sul sito) o da un messaggio e incollala qui. Non serve ripulirla: Claude separa ciò che è ricetta.`,pageLink:`Link della pagina`,optSource:`facoltativo, resta come fonte`,text:`Testo`,pasteHere:`Incolla qui`,
 sparkT:`Crea una ricetta con l'IA`,sparkP:`Descrivi cosa vuoi o cosa hai in casa. Claude scrive una ricetta completa da controllare.`,request:`Richiesta`,sparkPh:`Ho pollo, limone, rosmarino e patate. Vorrei qualcosa al forno per 4 persone, in stile italiano.`,
@@ -808,7 +809,7 @@ async function storePhoto(blob){const c=await toCanvas(blob,1200);if(!S.db)retur
 function renderEdit(id,keep){const ex=id?S.recipes.find(x=>x.id===id):null;
  if(id&&!ex){app.innerHTML=`<section class="band"><div class="wrap"><div class="empty">${S.ready?`<h3>${t('notFound')}</h3><a class="btn" href="#">${t('back')}</a>`:'<div class="spin" style="margin:0 auto"></div>'}</div></div></section>`;return}
  let b=ex||S.draft||{};if(keep)b={...b,...keep,tm:keep.tmOn?(keep.tmModel||'any'):'',tags:String(keep.tags||'').split(','),ingredients:keep.ingredients,equipment:keep.equipment,steps:keep.steps};
- const from=keep?S.edFrom:(!ex&&S.draft?S.draft._from:'');const pend=!keep&&!ex&&S.draft?S.draft._photoBlob:null;S.draft=null;S.edFrom=from;S.edId=id||null;
+ const from=keep?S.edFrom:(!ex&&S.draft?S.draft._from:'');const pend=!keep&&!ex&&S.draft?S.draft._photoBlob:null;const frs=!keep&&!ex&&S.draft?S.draft._frames:null;if(frs)S.edFrames=frs;else if(!keep)S.edFrames=null;S.draft=null;S.edFrom=from;S.edId=id||null;
  let busy=false;S.edPhoto=safeImg(b.photo);
  const lines=v=>esc(Array.isArray(v)?v.join('\n'):(v||''));
  const opt=(v,list)=>list.map(x=>`<option value="${esc(x[0])}" ${x[0]===v?'selected':''}>${esc(x[1])}</option>`).join('');
@@ -820,7 +821,7 @@ function renderEdit(id,keep){const ex=id?S.recipes.find(x=>x.id===id):null;
  <form id="f" class="form" autocomplete="off">
   <div class="ed-grid">
    <div class="ed-photo"><div class="drop" id="drop" tabindex="0" role="button" aria-label="${at('choosePhoto')}"></div>
-    <div class="row"><label class="btn" style="display:inline-flex">${ic('camera')}${t('choosePhoto')}<input type="file" accept="image/*" id="ph" hidden></label><button type="button" class="btn quiet" id="phx">${t('removePhoto')}</button></div></div>
+    <div class="row"><label class="btn" style="display:inline-flex">${ic('camera')}${t('choosePhoto')}<input type="file" accept="image/*" id="ph" hidden></label><button type="button" class="btn quiet" id="phx">${t('removePhoto')}</button></div>${S.edFrames&&S.edFrames.length?`<p class="pfl">${t('pickFrame')}</p><div class="frames" id="frames">${S.edFrames.map((b,i)=>`<button type="button" data-fr="${i}" aria-label="${at('pickFrame')} ${i+1}"><img src="${URL.createObjectURL(b)}" alt=""></button>`).join('')}</div>`:''}</div>
    <div class="ed-main">
     <label>${t('name')}<input name="title" required maxlength="140" value="${esc(b.title||'')}" placeholder="${at('namePh')}"></label>
     <label>${t('desc')}<input name="subtitle" maxlength="300" value="${esc(b.subtitle||'')}" placeholder="${at('descPh')}"></label>
@@ -848,6 +849,8 @@ function renderEdit(id,keep){const ex=id?S.recipes.find(x=>x.id===id):null;
  const show=()=>{drop.innerHTML=S.edPhoto?`<img src="${esc(S.edPhoto)}" alt="${at('photoAlt')}">`:busy?'<div class="spin"></div>':`<div>${ic('camera')}<br>${t('dropHint')}</div>`};show();
  const take=async file=>{if(!file||!/^image\//.test(file.type||'image/'))return;busy=true;S.edPhoto='';show();try{S.edPhoto=await storePhoto(file)}catch(e){toast(t('badImg'))}busy=false;show()};
  if(pend)take(pend);
+ app.querySelectorAll('[data-fr]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-fr]').forEach(x=>x.classList.toggle('on',x===b));take(S.edFrames[+b.dataset.fr])});
+ if(pend&&S.edFrames){const k=S.edFrames.indexOf(pend);const el=app.querySelector(`[data-fr="${k}"]`);if(el)el.classList.add('on')}
  $('#ph').onchange=e=>take(e.target.files[0]);
  drop.onclick=()=>$('#ph').click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#ph').click()}};
  drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
@@ -948,14 +951,14 @@ async function videoFrames(file,n){const url=URL.createObjectURL(file),v=documen
 async function startImport(){if(!aiReady()){aiSettings();return}
  const gob=$('#go'),stop=$('#stop');const val=s=>($(s)?.value||'').trim();
  const maxImg=await aiMaxImages();
- let material='',images=[],task='Extraia as receitas do material.',from='',url=val('#url'),cover=null;
+ let material='',images=[],task='Extraia as receitas do material.',from='',url=val('#url'),cover=null,frames=null,sent=[];
  const which=val('#which');if(which)task+=` Traga apenas a receita que corresponde a: "${which}".`;
  try{gob.disabled=true;stop.hidden=false;
   if(impTab==='pdf'){const f=$('#file').files[0];if(!f)throw{msg:t('eNeedPdf')};from=t('fPdf')+' · '+f.name;const r=await readPdf(f,Math.min(maxImg,6));material=r.text;if(r.imgs.length){if(!maxImg)throw{msg:t('eScanned')};images=r.imgs;task+=' O PDF é escaneado: leia as imagens das páginas.'}}
   else if(impTab==='video'){material=val('#txt');from=url?t('fVideo')+' · '+url:t('fVideo');const fs=[...($('#file').files||[])];
-   for(const f of fs){if(/^video\//.test(f.type)){status(spinMsg(t('frames')));try{const fr=await videoFrames(f,Math.min(6,Math.max(maxImg-images.length,0)));images.push(...fr);cover=fr[Math.floor(fr.length/2)]||null}catch(e){toast(t('eVideo'))}}else if(/^image\//.test(f.type))images.push(f)}
+   for(const f of fs){if(/^video\//.test(f.type)){status(spinMsg(t('frames')));try{const fr=await videoFrames(f,10);frames=fr;const room=Math.max(0,Math.min(8,maxImg-images.length));const pick=room>=fr.length?fr.map((x,i)=>i):Array.from({length:room},(_,k)=>Math.round(k*(fr.length-1)/Math.max(1,room-1)));sent=pick;images.push(...pick.map(i=>fr[i]));cover=fr[Math.round((fr.length-1)*.85)]||null}catch(e){toast(t('eVideo'))}}else if(/^image\//.test(f.type))images.push(f)}
    if(!material&&!images.length)throw{msg:t('eNeedCap')};
-   task='Extraia a receita deste vídeo de culinária a partir da legenda e dos quadros/prints (leia o texto que aparece na tela). Se faltar quantidade, estime e avise em "notes".'+(which?` Receita: "${which}".`:'')}
+   task='Extraia a receita deste vídeo de culinária a partir da legenda e dos quadros/prints (leia o texto que aparece na tela). Se faltar quantidade, estime e avise em "notes".'+(which?` Receita: "${which}".`:'')+(sent.length?` As ${sent.length} primeiras imagens são quadros do vídeo, em ordem (imagem 1 a ${sent.length}). Acrescente ao JSON, no nível de cima, "coverFrame": o número da imagem que melhor mostra o PRATO PRONTO, bonito e bem enquadrado, de preferência sem texto grande na frente e sem pessoas em primeiro plano; use 0 se nenhuma mostrar o prato pronto.`:'')}
   else if(impTab==='photo'){images=(S.impImgs||[]).slice();if(!images.length)throw{msg:t('eNeedImg')};from=t('fPhoto');task+=' As imagens são fotos de uma receita (livro, caderno manuscrito, embalagem ou print), possivelmente várias páginas da mesma receita: leia todo o texto e junte numa ficha só. Ignore fotos que não sejam texto.'}
   else if(impTab==='text'){material=val('#txt');if(!material)throw{msg:t('eNeedText')};from=url?t('fSite')+' · '+url:t('fText')}
   else if(impTab==='tm'){material=val('#txt');images=[...($('#file').files||[])].filter(f=>/^image\//.test(f.type));if(!material&&!images.length)throw{msg:t('eNeedCap')};from=url?t('fTm')+' · '+url:t('fTm');task='Extraia esta receita de Thermomix/Bimby (texto copiado do Cookidoo, do livro ou prints do app/da máquina). Ignore menus, avaliações e textos do site. Preencha "tm" e mantenha todos os ajustes da máquina em cada passo.'}
@@ -965,12 +968,13 @@ async function startImport(){if(!aiReady()){aiSettings();return}
   ctl=new AbortController();
   const j=await aiJson(buildPrompt(task,material),images,ctl.signal);
   const list=(Array.isArray(j)?j:(j&&j.recipes)||[]).map(r=>{const n=normalize({...r,lang:S.lang});if(url&&/^https?:\/\//.test(url)){n.sourceUrl=url;n.sourceLabel=n.sourceLabel||(url.includes('cookidoo')?'Cookidoo':url.includes('instagram')?'Instagram':url.includes('tiktok')?'TikTok':url.includes('youtu')?'YouTube':'Site')}return n});
-  status('');showFound(list,from,cover)}
+  if(frames&&sent.length){const cf=parseInt(j&&!Array.isArray(j)?j.coverFrame:0,10);if(cf>=1&&cf<=sent.length)cover=frames[sent[cf-1]]}
+  status('');showFound(list,from,cover,frames)}
  catch(e){status('');const c=e?.code;if(c!=='cancelled')toast(e?.msg||(c==='not_granted'?t('eDenied'):c==='rate_limited'?t('eRate'):c==='invalid_json'?t('eJson'):c==='image_rejected'?t('eImg'):c==='prompt_too_large'?t('eBig'):t('eGeneric')))}
  finally{gob.disabled=false;stop.hidden=true;ctl=null}}
-function showFound(list,from,cover){const box=$('#result');
+function showFound(list,from,cover,frames){const box=$('#result');
  if(!list.length){box.innerHTML=`<div class="empty"><h3>${t('noneFound')}</h3><p>${t('noneP')}</p></div>`;return}
- if(list.length===1){S.draft={...list[0],_from:from,_photoBlob:cover};go('nova');return}
+ if(list.length===1){S.draft={...list[0],_from:from,_photoBlob:cover,_frames:frames||null};go('nova');return}
  box.innerHTML=`<div class="panel"><h2>${t('nFound',{n:list.length})}</h2><p>${t('foundP')}</p><div class="found">${list.map((r,i)=>`<label><input type="checkbox" data-i="${i}" checked><span>${esc(r.title)}<br><small>${esc(catDesc(catOf(r.category)))} · ${r.ingredients.length} ${t('nIng')} · ${r.steps.length} ${t('nSteps')}</small></span><button type="button" class="btn quiet" data-rev="${i}" style="margin-left:auto">${t('review')}</button></label>`).join('')}</div><div class="hero-act" style="justify-content:flex-start"><button class="btn red" id="saveall">${t('saveSel')}</button></div></div>`;
  box.querySelectorAll('[data-rev]').forEach(b=>b.onclick=e=>{e.preventDefault();S.draft={...list[+b.dataset.rev],_from:from};go('nova')});
  $('#saveall').onclick=()=>saveMany([...box.querySelectorAll('[data-i]:checked')].map(c=>list[+c.dataset.i]))}
