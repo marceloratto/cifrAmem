@@ -1368,17 +1368,45 @@ async function refreshFlight(p, manual){
     return false;
   }
 }
+async function testAviationstack(){
+  // consulta leve (1 voo qualquer) só para validar a chave e descobrir o endereço certo
+  const key = encodeURIComponent(S.settings.key);
+  for (const host of ['https://api.apilayer.net/aviationstack/v1/', 'https://api.aviationstack.com/v1/']){
+    try {
+      usage().calls++; save();
+      const r = await fetch(host + 'flights?access_key=' + key + '&limit=1');
+      const j = await r.json().catch(() => ({}));
+      if (j.data){ S.settings.avHost = host; save(); toast('Chave OK (' + host.split('/')[2] + ')', 4000); return true; }
+      if (j.error && /usage_limit/i.test(j.error.code || '')){ toast('Chave OK, mas acabaram as consultas do mês', 5000); return true; }
+    } catch(e){ console.warn(e); }
+  }
+  toast(SANDBOX ? 'No teste do Claude a consulta é bloqueada — use o app publicado' : 'Chave recusada nos dois endereços — confira se copiou a chave inteira', 5000);
+  return false;
+}
 async function refreshAviationstack(p, manual, k, u){
   const t = todayISO(), y = (() => { const d = new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); })();
   if (p.date !== t && p.date !== y){ if (manual) toast('A Aviationstack grátis só traz voos de hoje'); return false; }
-  const url = `https://api.aviationstack.com/v1/flights?access_key=${encodeURIComponent(S.settings.key)}&flight_iata=${encodeURIComponent(p.carrier + p.flight)}`;
+  const q = `flights?access_key=${encodeURIComponent(S.settings.key)}&flight_iata=${encodeURIComponent(p.carrier + p.flight)}`;
+  // chaves da APILayer nova (app.apilayer.com) usam api.apilayer.net; chaves antigas, api.aviationstack.com
+  const HOSTS = ['https://api.apilayer.net/aviationstack/v1/', 'https://api.aviationstack.com/v1/'];
+  const order = S.settings.avHost ? [S.settings.avHost].concat(HOSTS.filter(h => h !== S.settings.avHost)) : HOSTS;
   try {
-    u.calls++; save();
-    const r = await fetch(url);
-    const j = await r.json().catch(() => ({}));
+    let j = {}, lastErr = null;
+    for (const host of order){
+      try {
+        u.calls++; save();
+        const r = await fetch(host + q);
+        j = await r.json().catch(() => ({}));
+        const badKey = j.error && /access_key|invalid|unauthorized|missing/i.test((j.error.code || '') + ' ' + (j.error.message || ''));
+        if (badKey || r.status === 401 || r.status === 403 || r.status === 404) { lastErr = j.error || {code:'http_' + r.status}; continue; }
+        if (S.settings.avHost !== host){ S.settings.avHost = host; save(); }
+        lastErr = null; break;
+      } catch(e){ lastErr = e; }
+    }
+    if (lastErr && !j.data){ if (!j.error) j = { error: { code: lastErr.code || 'invalid_access_key', message: lastErr.message || '' } }; }
     if (j.error){
       const c = j.error.code || '';
-      if (manual) toast(/usage_limit|limit/i.test(c) ? 'Acabaram as consultas do plano' : /access_key|invalid/i.test(c) ? 'Chave recusada — confira em Ajustes' : 'Aviationstack: ' + (j.error.message || c));
+      if (manual) toast(/usage_limit|limit/i.test(c) ? 'Acabaram as consultas do plano' : /access_key|invalid|http_40/i.test(c) ? 'Chave recusada nos dois endereços — confira se copiou a chave inteira' : 'Aviationstack: ' + (j.error.message || c), 5000);
       return false;
     }
     const list = (j.data || []).filter(x => x.departure && x.departure.iata === p.from);
@@ -1461,8 +1489,12 @@ $('#setTest').onclick = async () => {
   S.settings.provider = $('#setProv').value; S.settings.key = $('#setKey').value.trim(); save();
   const p = S.passes.slice().sort((a,b)=>Math.abs(depTime(a)-Date.now())-Math.abs(depTime(b)-Date.now()))[0]
     || {carrier:'LA', flight:'3000', date: todayISO(), from:'GRU'};
-  busy(true,'TESTANDO…'); const ok = await refreshFlight(p, true); busy(false); fillSettings(); render();
-  if (ok) toast('Conexão OK com a AeroDataBox');
+  busy(true,'TESTANDO…');
+  let ok;
+  if (S.settings.provider === 'aviationstack') ok = await testAviationstack();
+  else ok = await refreshFlight(p, true);
+  busy(false); fillSettings(); render();
+  if (ok && S.settings.provider !== 'aviationstack') toast('Conexão OK com a AeroDataBox');
 };
 $('#bkExport').onclick = async () => {
   const blob = new Blob([JSON.stringify({app:'partenza', v:1, exported:new Date().toISOString(), passes:S.passes, flights:S.flights}, null, 1)], {type:'application/json'});
