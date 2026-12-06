@@ -29,7 +29,7 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--panel2);bor
 input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:-1px}
 
 /* cabeçalho estilo painel de partidas */
-header{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 85%,rgba(13,15,19,0));padding:calc(var(--st) + 14px) 16px 8px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(var(--st) + 14px) 16px 10px;box-shadow:0 10px 12px -8px rgba(0,0,0,.6)}
 .brand{display:flex;align-items:center;justify-content:space-between}
 .flap{display:flex;gap:3px}
 .flap span{font-family:var(--mono);font-weight:700;font-size:19px;color:var(--amber);background:#1b1f27;width:23px;height:31px;display:grid;place-items:center;border-radius:4px;position:relative;box-shadow:inset 0 -1px 0 #000}
@@ -53,10 +53,13 @@ main{padding:4px 16px}
 .city{font-size:12px;color:var(--mute);margin-top:-2px}
 .route .mid{flex:1;height:1px;background:var(--line);position:relative}
 .route .mid::after{content:"✈";position:absolute;left:50%;top:-11px;transform:translateX(-50%);color:var(--mute);background:var(--panel);padding:0 4px;font-size:14px}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.facts{display:grid;grid-template-columns:1fr .85fr .85fr 1.35fr;gap:6px;margin-top:10px}
 .fact small{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .fact b{font-family:var(--mono);font-size:17px}
 .fact b.amber{color:var(--amber)}
+.fact b.seats3{font-size:13px}
+.fact b.seats2{font-size:15.5px}
+.facts .fact:last-child{white-space:nowrap}
 .bl{margin-top:9px;font-size:13px;color:#c9ced6}
 .bl svg{color:var(--amber)}
 .pax{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -664,6 +667,10 @@ const STATUS = {
 };
 
 /* ---------- estado ---------- */
+function migrate(d){ // limpa "Grupo 2" lido por engano de "LATAM Airlines Group" (versões antigas)
+  (d.passes || []).forEach(p => { if (!p.barcode && ['LA','JJ','4M','XL','LP','4C'].includes(p.carrier) && !p.boardStart && p.groupLabel === 'Grupo') { p.group = ''; p.groupLabel = ''; } });
+  return d;
+}
 let S = load();
 function load(){
   let d = null;
@@ -672,6 +679,7 @@ function load(){
   d.passes = d.passes || []; d.flights = d.flights || {};
   d.settings = Object.assign({provider:'aviationstack', key:'', interval:30, cap:90}, d.settings || {});
   d.usage = d.usage || {month:'', calls:0};
+  migrate(d);
   return d;
 }
 let saveWarned = false;
@@ -696,7 +704,7 @@ async function idbLoad(){
     const v = await new Promise((ok, no) => { const q = d.transaction('kv', 'readonly').objectStore('kv').get('state'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
     if (v && Array.isArray(v.passes) && ((v.savedAt || 0) > (S.savedAt || 0) || (!S.passes.length && v.passes.length))){
       const key = S.settings.key || (v.settings && v.settings.key) || '';
-      Object.assign(S, v); S.settings = Object.assign({}, S.settings, v.settings || {}, {key});
+      migrate(v); Object.assign(S, v); S.settings = Object.assign({}, S.settings, v.settings || {}, {key});
       try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
       const by = groups(); if (!by[tab].length) tab = by.hoje.length ? 'hoje' : by.prox.length ? 'prox' : by.pass.length ? 'pass' : tab;
       render();
@@ -738,7 +746,7 @@ async function initCloud(){
       const cloudIds = new Set((c.passes || []).map(p => p.id));
       // cartões criados aqui depois da última gravação na nuvem também entram
       const extra = S.passes.filter(p => !cloudIds.has(p.id) && (p.createdAt || 0) > (c.updatedAt || 0));
-      S.passes = JSON.parse(JSON.stringify(c.passes || [])).concat(extra);
+      S.passes = migrate({passes: JSON.parse(JSON.stringify(c.passes || []))}).passes.concat(extra);
       S.flights = Object.assign({}, JSON.parse(JSON.stringify(c.flights || {})));
       if (c.usage) S.usage = JSON.parse(JSON.stringify(c.usage));
       if (c.settings){ const key = S.settings.key; S.settings = Object.assign({}, S.settings, JSON.parse(JSON.stringify(c.settings)), {key}); }
@@ -833,7 +841,7 @@ function cardHTML(g){
       <div class="fact"><small>Partida</small><b${rev && rev!==sched?' class="amber"':''}>${esc(time)}</b></div>
       <div class="fact"><small>Terminal</small><b>${esc(term)}</b></div>
       <div class="fact"><small>Portão</small><b class="amber ${f&&f.gateChanged?'changed':''}">${esc(gate)}</b></div>
-      <div class="fact"><small>Assento</small><b>${esc(g.passes.length>1 ? g.passes.length+' pax' : (p.seat||'—'))}</b></div>
+      <div class="fact"><small>${g.passes.length > 1 ? 'Assentos' : 'Assento'}</small><b class="${g.passes.length > 2 ? 'seats3' : g.passes.length === 2 ? 'seats2' : ''}">${esc(g.passes.map(x => x.seat || '—').join(' · '))}</b></div>
     </div>
     ${boardLine(p) ? `<div class="bl">${boardLine(p)}</div>` : ''}
     ${g.passes.length>1 ? `<div class="pax">${seats}</div>` : ''}
