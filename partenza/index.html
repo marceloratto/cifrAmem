@@ -203,6 +203,8 @@ label.f span{display:block;font-size:12.5px;color:var(--mute);margin:0 0 4px 2px
 .busy.on{display:grid}
 .busy div{background:var(--panel);padding:18px 22px;border-radius:14px;font-family:var(--mono);color:var(--amber);letter-spacing:.08em}
 .hidden{display:none!important}
+.safari-note{margin-top:10px;background:#2a2410;border:1px solid #5c4a12;color:#ffd98a;border-radius:12px;padding:10px 34px 10px 12px;font-size:13px;line-height:1.4;position:relative}
+.safari-note button{position:absolute;right:6px;top:6px;width:26px;height:26px;color:#ffd98a}
 </style>
 </head>
 <body>
@@ -644,7 +646,35 @@ function load(){
   d.usage = d.usage || {month:'', calls:0};
   return d;
 }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} cloudSave(); }
+let saveWarned = false;
+function save(){
+  S.savedAt = Date.now();
+  let ok = true;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ ok = false; }
+  idbSave();
+  if (!ok && !saveWarned && !SANDBOX){ saveWarned = true; toast('Atenção: o navegador recusou gravar no armazenamento rápido; usando o banco interno', 5000); }
+  cloudSave();
+}
+/* cópia no IndexedDB (mais espaço e mais durável que o localStorage) */
+function pdb(){ return new Promise((ok, no) => { const r = indexedDB.open('partenza', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); }
+let idbTimer = null;
+function idbSave(){
+  clearTimeout(idbTimer);
+  idbTimer = setTimeout(async () => { try { const d = await pdb(); const tx = d.transaction('kv', 'readwrite'); tx.objectStore('kv').put(JSON.parse(JSON.stringify(S)), 'state'); } catch(e){ console.warn('idb', e); } }, 300);
+}
+async function idbLoad(){
+  try {
+    const d = await pdb();
+    const v = await new Promise((ok, no) => { const q = d.transaction('kv', 'readonly').objectStore('kv').get('state'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+    if (v && Array.isArray(v.passes) && ((v.savedAt || 0) > (S.savedAt || 0) || (!S.passes.length && v.passes.length))){
+      const key = S.settings.key || (v.settings && v.settings.key) || '';
+      Object.assign(S, v); S.settings = Object.assign({}, S.settings, v.settings || {}, {key});
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+      const by = groups(); if (!by[tab].length) tab = by.hoje.length ? 'hoje' : by.prox.length ? 'prox' : by.pass.length ? 'pass' : tab;
+      render();
+    } else if (S.passes.length && (!v || (v.savedAt || 0) < (S.savedAt || 0))) idbSave();
+  } catch(e){ console.warn('idbLoad', e); }
+}
 
 /* ---------- gravação no banco do artefato (quando aberto dentro do Claude) ---------- */
 let cloudRef = null, cloudTimer = null, cloudBusy = false, cloudDirty = false;
@@ -1587,6 +1617,16 @@ addEventListener('drop', e => { e.preventDefault(); importFiles([...e.dataTransf
 render();
 autoRefresh(false);
 initCloud();
+idbLoad();
+// aviso: no iPhone, Safari e o app da Tela de Início guardam dados separados
+(() => {
+  const standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  if (SANDBOX || standalone || !/iPhone|iPad|iPod/.test(navigator.userAgent)) return;
+  const b = document.createElement('div'); b.className = 'safari-note';
+  b.innerHTML = 'Aberto no Safari: os cartões salvos aqui ficam separados do Partenza instalado na Tela de Início. Para usar no dia a dia, toque em Compartilhar → Adicionar à Tela de Início e importe os cartões por lá. <button aria-label="Fechar">✕</button>';
+  b.querySelector('button').onclick = () => b.remove();
+  document.querySelector('header').appendChild(b);
+})();
 
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname)){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
