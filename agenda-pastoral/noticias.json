@@ -8,6 +8,33 @@
 ],
 "itens": [
 {
+"fonte": "Pastoral Familiar – Vida e Família",
+"nivel": "nacional",
+"titulo": "Advento em família: com Nossa Senhora, preparemos o caminho para Jesus",
+"link": "https://vidaefamilia.org.br/advento-em-familia-com-nossa-senhora-preparemos-o-caminho-para-jesus/",
+"data": "2026-12-06T10:19:23+00:00",
+"resumo": "No segundo domingo do Advento, a Liturgia da Palavra nos apresenta uma mensagem de esperança. O profeta Isaías anuncia palavras de consolação ao povo de Deus: “Consolai o meu…",
+"img": ""
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Jennifer Hudson no Concerto com os Pobres: \"Todos precisamos de esperança\"",
+"link": "https://www.vaticannews.va/pt/vaticano/news/2026-12/jennifer-hudson-concerto-com-os-pobres-vaticano-papa-leao.html",
+"data": "2026-12-06T08:39:00+00:00",
+"resumo": "O Vaticano sedia o sétimo Concerto com os Pobres na Sala Paulo VI no sábado, 5 de dezembro. Este ano, a premiada artista e atriz Jennifer Hudson se apresenta, uma oportunidade que…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/reuters/2026/12/04/12/1796384221712.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Santo Elói, a paróquia que acolhe Leão XIV neste domingo, 6 de dezembro",
+"link": "https://www.vaticannews.va/pt/papa/news/2026-12/visita-papa-leao-xiv-parroquia-santo-eligio.html",
+"data": "2026-12-06T07:11:00+00:00",
+"resumo": "Neste domingo, 6 de dezembro, o Papa faz sua terceira visita pastoral à periferia leste de Roma. A comunidade, através de uma pastoral dedicada e seis grupos de jovens que…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/dicembre/01/img-5400.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
 "fonte": "Vatican News",
 "nivel": "igreja",
 "titulo": "O Papa: a beleza não faz classificações, se oferece a todos na mesma medida",
@@ -132,24 +159,6 @@
 "data": "2026-12-04T15:51:33+00:00",
 "resumo": "Dom Vital Corbellini Bispo de Marabá (PA) Nós comemoramos no mês de dezembro o tempo de preparação para o Santo Natal, o nascimento de Jesus. Nós também temos presentes as figuras…",
 "img": ""
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "O empresário argentino Enrique Shaw, será beatificado em abril de 2027",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/empresario-argentino-enrique-shaw-beatificado-abril.html",
-"data": "2026-12-04T15:50:00+00:00",
-"resumo": "O empresário argentino Enrique Shaw, fundador da Associação de Dirigentes Cristãos de Empresa na América Latina será beatificado em 17/04/2027 na catedral de Buenos Aires. Leia…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2025/gennaio/14/01.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Armas nucleares: assinada declaração inter-religiosa para “escolher a vida”",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/hiroshima-cem-anos-depois-ultima-bomba.html",
-"data": "2026-12-04T15:38:00+00:00",
-"resumo": "Setenta organizações eclesiais e religiosas, da Comunidade de Santo Egídio ao Conselho Mundial de Igrejas, assinam o documento “Choose Life” (Escolha a Vida) durante a Conferência…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/reuters/2026/08/05/11/1785923398096.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
 },
 {
 "fonte": "CNBB",
@@ -395,15 +404,6 @@
 "img": "https://www.cnbb.org.br/wp-content/uploads/2026/11/IMG_8269-212x300.png"
 },
 {
-"fonte": "Pastoral Familiar – Vida e Família",
-"nivel": "nacional",
-"titulo": "Cachoeiro de Itapemirim (ES) sedia a 3ª Assembleia Regional da Pastoral Familiar",
-"link": "https://vidaefamilia.org.br/cachoeiro-de-itapemirim-es-sedia-a-3a-assembleia-regional-da-pastoral-familiar/",
-"data": "2026-11-24T18:44:39+00:00",
-"resumo": "Cachoeiro de Itapemirim (ES) sediou, nos dias 21 e 22 de novembro, a 3ª Assembleia Regional da Pastoral Familiar do Regional Leste 3 (Espírito Santo) da Conferência Nacional dos…",
-"img": "https://vidaefamilia.org.br/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-10.44.47-2-150x150.jpeg"
-},
-{
 "fonte": "Regional Leste 1 – CNBB",
 "nivel": "regional",
 "titulo": "Regional Leste 1 realiza primeiro Encontro Regional de Gestão Eclesial em Niterói",
@@ -494,5 +494,5 @@
 "img": ""
 }
 ],
-"atualizado": "2026-12-05T19:25+00:00"
+"atualizado": "2026-12-06T10:37+00:00"
 }
