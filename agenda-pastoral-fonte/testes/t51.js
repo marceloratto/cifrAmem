@@ -1,0 +1,22 @@
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');const fs=require('fs');const F='/home/claude/ciframem/agenda-pastoral-fonte/_t51.html';
+(async()=>{let h=fs.readFileSync('/home/claude/ciframem/agenda-pastoral-fonte/index.html','utf8');
+h=h.replace("// ===== Cantinho do carinho",`window.T={W:[],s:()=>{mode='fb';const b={ver:['todas'],termos:{v:99}};MEMB=[{...b,id:'c@x.com',nome:'Coord',papel:'editor',agendas:['todas']},{...b,id:'gabi@x.com',nome:'Gabi',papel:'leitor',agendas:[]},{...b,id:'raul@x.com',nome:'Raul',papel:'leitor',agendas:[]}];
+db={collection:c=>({doc:id=>({set:async d=>{T.W.push({c,id,d});if(c==='escalas'){ESC=ESC.filter(x=>x.id!==id).concat([{id,...JSON.parse(JSON.stringify(d))}])}},update:async()=>{},get:async()=>({exists:false,data:()=>undefined}),onSnapshot:()=>()=>{}}),where:()=>({get:async()=>({docs:[]}),onSnapshot:()=>()=>{},where:()=>({get:async()=>({docs:[]}),onSnapshot:()=>()=>{}})}),get:async()=>({docs:[]}),onSnapshot:()=>()=>{},add:async()=>({id:'n'}),orderBy:()=>({limit:()=>({onSnapshot:()=>()=>{}})})})};
+EVS=[{id:'e1',title:'INAPAF 3ª fase',date:'2026-11-28',fim:'2026-11-29',ag:'pf-diocese',tipo:'Encontro',rep:'none',autor:'c@x.com'},{id:'e2',title:'Antigo',date:'2026-11-28',ag:'pf-diocese',tipo:'Encontro',rep:'none',autor:'c@x.com'}];EV=EVS.slice();ESC=[{id:'e2-20261128',ag:'pf-diocese',ev:'e2',date:'2026-11-28',itens:[{t:'Som',uid:'',nome:'',ok:false}]}]},
+como:id=>{ME=MEMB.find(m=>m.id===id);FBU={email:id,displayName:ME.nome};ro=ME.papel==='leitor'},abre:k=>openEsc(k),txt:()=>escTTexto(EV[0],escTDoc(EV[0]).turnos),doc:()=>escTDoc(EV[0])};\n// ===== Cantinho do carinho`);fs.writeFileSync(F,h);
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const c=await b.newContext({viewport:{width:390,height:1300},deviceScaleFactor:1.2});await c.route(/^https?:\/\//,r=>r.abort());const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));const ok=(n,v)=>console.log((v?'ok  ':'FALHA ')+n);const E=(f,a)=>p.evaluate(f,a);
+try{await p.goto('file://'+F);await p.waitForTimeout(500);await E(()=>{T.s();T.como('c@x.com');T.abre('e1-20261128')});await p.waitForTimeout(300);
+ok('evento sem escala antiga abre os turnos',await E(()=>!!document.querySelector('#etnw')));
+const novo=async(d,hh,t,m)=>{await E(()=>{document.querySelector('#etnw').open=true});await p.selectOption('#et-d',d);await p.fill('#et-h',hh);await p.fill('#et-t',t);await p.fill('#et-m',String(m));await p.click('#escf .btn.pri');await p.waitForTimeout(150)};
+await novo('2026-11-29','09:00','Cantina',4);await novo('2026-11-28','19:30','Cantina',2);await novo('2026-11-29','07:00','',0);
+let d=await E(()=>T.doc());ok('3 turnos, em ordem de dia e hora',d.turnos.map(t=>t.d.slice(8)+' '+t.h).join(',')==='28 19:30,29 07:00,29 09:00');
+await p.selectOption('.etn:nth-of-type(1) select[data-ta=pes]','gabi@x.com');await p.waitForTimeout(150);
+await E(()=>{close();T.como('raul@x.com');T.abre('e1-20261128')});await p.waitForTimeout(200);ok('agente não vê criar turno',await E(()=>!document.querySelector('#etnw')&&!document.querySelector('[data-ta=del]')));
+for(let i=0;i<3;i++){await E(i=>document.querySelectorAll('.etn')[i].querySelector('[data-ta=pegar]').click(),i);await p.waitForTimeout(150)}
+d=await E(()=>T.doc());ok('Raul entrou nos 3 turnos; o primeiro passou do mínimo? não: 2 de 2',d.turnos.every(t=>t.p.some(x=>x.uid==='raul@x.com'))&&d.turnos[0].p.length===2);
+await E(()=>{close();T.como('gabi@x.com');T.abre('e1-20261129')});await p.waitForTimeout(200);ok('turno cheio ainda aceita gente (número é mínimo)',await E(()=>document.querySelectorAll('.etn')[0].querySelector('[data-ta=sair]')!==null&&!!document.querySelectorAll('.etn')[1].querySelector('[data-ta=pegar]')));
+await E(()=>document.querySelectorAll('.etn')[0].querySelector('[data-ta=sair]').click());await p.waitForTimeout(150);d=await E(()=>T.doc());ok('Gabi saiu do primeiro turno',d.turnos[0].p.length===1);
+await p.screenshot({path:'/tmp/t/s55.png'});
+console.log(await E(()=>T.txt()));
+await E(()=>{close();T.como('c@x.com');T.abre('e2-20261128')});await p.waitForTimeout(200);ok('escala antiga continua na tela antiga',await E(()=>!document.querySelector('.etn')&&!!document.querySelector('.ei')));
+console.log('erros:',errs)}catch(e){console.log('ERRO',e.message.slice(0,300))}finally{await b.close();fs.unlinkSync(F)}})();

@@ -1,0 +1,13 @@
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');const fs=require('fs');const F='/home/claude/ciframem/agenda-pastoral-fonte/_t53.html';
+(async()=>{let h=fs.readFileSync('/home/claude/ciframem/agenda-pastoral-fonte/index.html','utf8');
+h=h.replace("// ===== Cantinho do carinho",`window.T={W:[],AV:{},mk:()=>{const c=document.createElement('canvas');c.width=c.height=192;const g=c.getContext('2d');g.fillStyle='#c00';g.fillRect(0,0,192,192);return c.toDataURL('image/jpeg',.8)},s:async()=>{mode='fb';
+db={collection:c=>({doc:id=>({set:async d=>{T.W.push({c,id,d});if(c==='avatares')T.AV[id]=d},delete:async()=>{T.W.push({c,id,del:1});delete T.AV[id]},update:async d=>{},get:async()=>({exists:c==='avatares'&&!!T.AV[id],data:()=>T.AV[id]}),onSnapshot:()=>()=>{}}),where:()=>({get:async()=>({docs:[]}),onSnapshot:()=>()=>{}}),get:async()=>({docs:[]}),onSnapshot:()=>()=>{},orderBy:()=>({limit:()=>({onSnapshot:()=>()=>{}})})})};
+T.AV['b@x.com']={f:T.mk(),h:'x'};FBU={email:'a@x.com'};ME={nome:'Ana',papel:'leitor',foto:T.mk()};await avSync();
+document.body.insertAdjacentHTML('beforeend','<div id="tt">'+avSpan('b@x.com','Bia Souza')+avSpan('c@x.com','Caio Lima')+avSpan('a@x.com','Ana')+'</div>')},sy:()=>avSync(),sem:async()=>{ME={nome:'Ana',papel:'leitor'};await avSync()}};\n// ===== Cantinho do carinho`);fs.writeFileSync(F,h);
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const c=await b.newContext();await c.route(/^https?:\/\//,r=>r.abort());const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));const ok=(n,v)=>console.log((v?'ok  ':'FALHA ')+n);
+try{await p.goto('file://'+F);await p.waitForTimeout(500);await p.evaluate(()=>T.s());await p.waitForTimeout(400);
+const r=await p.evaluate(()=>{const s=[...document.querySelectorAll('#tt .fav')];return{b:!!s[0].querySelector('img'),c:s[1].textContent,a:!!s[2].querySelector('img'),w:T.W.filter(x=>x.c==='avatares'),sz:s[0].querySelector('img')?.getBoundingClientRect().width}});
+ok('quem tem foto aparece com a foto',r.b&&r.sz>30&&r.sz<45);ok('quem não tem continua com as iniciais',r.c==='CL');ok('a própria foto aparece',r.a);
+ok('grava a miniatura própria (96px, pequena)',r.w.length===1&&r.w[0].id==='a@x.com'&&r.w[0].d.f.length<20000&&!!r.w[0].d.h);
+await p.evaluate(()=>T.sy());ok('não regrava sem mudança',await p.evaluate(()=>T.W.filter(x=>x.c==='avatares').length===1));
+await p.evaluate(()=>T.sem());ok('tirou a foto: apaga a miniatura',await p.evaluate(()=>T.W.some(x=>x.c==='avatares'&&x.del)));console.log('erros',errs)}catch(e){console.log('ERRO',e.message.slice(0,300))}finally{await b.close();fs.unlinkSync(F)}})();

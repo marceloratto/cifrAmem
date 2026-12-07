@@ -1,0 +1,170 @@
+# Agenda Pastoral Familiar — arquivo de continuidade
+
+Escrito em 07/12/2026, na versão **212** da agenda, para continuar o trabalho em outra conta do Claude sem perder contexto. Quem ler isto (pessoa ou Claude) deve conseguir retomar de onde parou.
+
+**Como usar:** numa conversa nova, anexe este arquivo (ou peça para ler `agenda-pastoral-fonte/CONTINUAR.md` no repositório) e diga: "Leia o arquivo de continuidade da Agenda Pastoral e siga as regras de trabalho dele."
+
+---
+
+## 1. O que é o projeto
+
+- **Agenda Pastoral Familiar**, do Regional Leste 1: calendário litúrgico + eventos, avisos, escalas, cadastro e relatórios da Pastoral Familiar.
+- Dono e administrador: **Marcelo Ratto**, coordenador do Decanato Nossa Senhora do Amor Divino; paróquia Nossa Senhora do Amor Divino – Corrêas (Diocese de Petrópolis).
+- Site no ar: https://www.ciframem.com.br/agenda-pastoral/ · Manual público: https://www.ciframem.com.br/agenda-pastoral/manual.html
+- É gratuita. Só entra quem é da Pastoral Familiar (login Google + cadastro aprovado).
+- Nesta agenda só existe a Pastoral Familiar; "pastoral" e "paróquia" são a mesma coisa (a paróquia é a base da árvore).
+
+## 2. Onde está o código
+
+- Repositório GitHub: `marceloratto/ciframem` (GitHub Pages, ramo `main`). **A conta nova do Claude precisa de acesso de escrita a esse repositório** (convite de colaborador no GitHub, como foi feito antes).
+- O mesmo repositório tem outros projetos e recebe commits automáticos ("Notícias atualizadas") e de outras conversas. **Sempre** `git pull --rebase` antes de mexer e antes de publicar.
+- `agenda-pastoral-fonte/index.html` — **a fonte** (um arquivo só, ~1 MB). É aqui que se edita.
+- `agenda-pastoral/` — o site publicado (gerado; não editar o `index.html` daqui à mão).
+  - `firestore.rules` — regras do Firebase (o Marcelo cola no console; ver item 6).
+  - `manual.html` — manual público (editado direto aqui; está na lista de arquivos do `sw.js`).
+  - `sw.js`, `firebase-config.js`, `noticias.json`, ícones.
+- Os outros `.js` soltos em `agenda-pastoral-fonte/` (`app.js`, `ui.js`, …) são antigos; o que vale é o `index.html`.
+- Backend: **Firebase** (Auth com Google + Firestore). Não há servidor próprio nem Cloud Functions: lembretes e alertas são gerados no aparelho, quando a pessoa abre a agenda.
+
+## 3. Regras de trabalho combinadas com o Marcelo (valem sempre)
+
+1. Respostas **curtas, em português, pensadas para ler no celular**.
+2. **Mostrar rascunho antes** de mudança maior; ele costuma responder em itens numerados curtos.
+3. **Antes de publicar, rodar a conferência geral** (item 5) e os testes do assunto.
+4. Em toda versão, dizer **se precisa publicar regras novas no Firebase** ou não.
+5. Dizer com clareza o que foi testado e o que não foi. Nada é conferido no site no ar nem no celular dele: dizer isso.
+6. Quem usa a agenda são pessoas com pouca prática de celular: textos simples, ajuda detalhada, botões à vista (ele já teve dificuldade para achar botões escondidos em "Mais ações").
+7. Ícone de data tem de mostrar a data real do evento.
+8. Manual e exemplos: podem usar nomes reais de lugares e paróquias, **nunca nomes ou imagens de pessoas**.
+9. Ele é sensível a limite de uso: evitar trabalho desnecessário; se ele pedir pausa até certa hora, respeitar.
+10. **Chave da YouVersion Platform:** ele mandou uma App Key uma vez, usada só numa verificação de leitura no navegador dele. **Não guardar no site, no repositório nem em memória, e não repetir em respostas.** Se precisar, ele cola de novo.
+11. A cada mudança visível, atualizar a **ajuda** (botão "?") e, se couber, as **Novidades** e o **manual**.
+
+## 4. Como o arquivo é organizado e como editar
+
+- O script fica dentro de `<script>{ … }</script>` (um bloco). Por isso `let/const/async function` têm escopo de bloco; `var` e `function` comuns são globais.
+- Editar com scripts Python de troca exata, conferindo a contagem:
+  ```python
+  def rep(old,new,n=1):
+      global s; assert s.count(old)==n,(old[:60],s.count(old)); s=s.replace(old,new)
+  ```
+- Buscar com Python (não `grep` com `$(` ou `?`), imprimindo pouco contexto.
+- Conferir sintaxe depois de cada edição:
+  ```bash
+  node -e "const s=require('fs').readFileSync('agenda-pastoral-fonte/index.html','utf8');new Function(s.slice(s.indexOf('<script>{')+8,s.lastIndexOf('</script>')));console.log('ok')"
+  ```
+- A ajuda fica em `openHelp()` (funções auxiliares `S(título, html, palavras)`, `P(passos…)`, `EX(exemplo)`, `G(grupo)`); as Novidades são a primeira lista dela.
+- **Cuidado com nomes de classe CSS**: já houve colisão (`.avt` existia) que criou "bolas" na tela. Procurar antes de criar classe nova.
+- Não usar `<form>` dentro do formulário do evento (`#fe`): o navegador descarta formulário aninhado.
+
+## 5. Como publicar e como testar
+
+**Publicar** (carimba a versão, monta o site, sobe o cache do `sw.js`, faz commit e push):
+```bash
+cd <repo> && git stash -q -u && git pull --rebase -q origin HEAD && git stash pop -q && \
+AGP_TRAILER=$'<linhas de atribuição do commit>' agenda-pastoral-fonte/release.sh "vNNN: o que mudou"
+```
+O script imprime a versão publicada (`var APPV='NNN · data hora'`). Na fonte, `APPV` é `'__V__'`.
+
+**Testes** (pasta `agenda-pastoral-fonte/testes/`; na conversa original ficavam em `/tmp/t`):
+- Usam Playwright + Chrome, com a rede bloqueada e o Firestore simulado (`db` falso).
+- Cada teste copia o `index.html` para `agenda-pastoral-fonte/_tNN.html`, injeta `window.T={…}` antes do marcador `// ===== Cantinho do carinho`, roda e apaga o arquivo.
+- **Os caminhos estão fixos** (`/home/claude/ciframem/…`, `/opt/npm-tools/node_modules/playwright`, `/usr/bin/google-chrome`): ajustar ao ambiente novo.
+- Conferência geral (clica em tudo e conta erros): `node crawl.js <caminho do index.html> | grep -i -E "cliques|erro"` → último resultado: `cliques 1124 erros 0`. Leva alguns minutos. Não pega erro visual.
+
+| Teste | Assunto | Situação |
+|---|---|---|
+| t46 | Avisos / "Quem vê" | 24 ok |
+| t47 | Agendas sem "PF" | 13 ok |
+| t48 | Quem altera evento | 16 ok |
+| t49 | Meu cadastro | **desatualizado** (anterior à v192; não roda) |
+| t50 | Relatório PDF/HTML (precisa do jsPDF local) | ok na época |
+| t51 | Escala por turnos | 7 ok |
+| t52 | "Quando: Escala" e foto com zoom | ok |
+| t53 | Foto ao lado do nome (avatares) | ok |
+| t54 | "Vou" abre a escala | ok |
+| t55 | Importar horários das missas | ok |
+| t56 | Cancelar evento e avisos parecidos | 18 ok |
+| t57 | Evento online | 11 ok |
+| t58 | Link pelo quadro "Reunião online" | 6 ok |
+
+## 6. Firebase: regras
+
+- O Claude não publica regras. O Marcelo copia `agenda-pastoral/firestore.rules` para **Firebase › Firestore › Regras**, trocando `SEU_EMAIL@gmail.com` (linha 7) pelo e-mail de administrador dele.
+- As regras não podem ser testadas fora do Firebase; escrever só com construções já usadas no arquivo (ternário com parênteses, `.get(k, padrão)`, `matches`, `lower`).
+- **Pendente de confirmação:** não sei se ele já colou a versão atual. Ela é necessária para: coordenadores alterarem eventos (v189), Meu cadastro (v190/192), foto no cadastro, e **fotos ao lado do nome — coleção `avatares` (v204)**. As versões 205 a 212 não mudaram regras.
+- Se o console recusar as regras, pedir a mensagem de erro.
+
+## 7. Conceitos centrais do código
+
+**Árvore e visibilidade ("quem vê o quê")** — Regional › Diocese › Decanato › Paróquia.
+- Funções: `visNovo`, `visOkFor(ME,e,cargo)`, `evVisOk`, `evLoc/memLoc`, `coordNv`, `isCoordM`, `evNivel`, `nivelDe`, `visLabel`, `pubTxt`, `nivFrase`, `acompVe`, `evMeu(e)`, `avMeu(a)`.
+- Componente "Quem vê" (eventos, avisos, enquetes, orações): `qvHTML`, `qvStart({cur,livre})` → `{ag,nv,pub,niv,paroquia,decanato,diocese,refs}`.
+- Agendas: `pf-paroquia` (Paróquia), `pf-decanato`, `pf-diocese`, `pf-regional`, `pf-brasil`; antigas `paroquia` e `musica` marcadas `velha:1`. `AGNIV` dá o nível de cada uma.
+- Quem altera um evento: quem criou, administrador, e coordenador da área que organiza ou de cima — `evCoord(e,M)`; no cliente, `evPodeAlt(e)`.
+- Notícias: lembretes e avisos só da própria área; fotos de eventos aparecem para todos.
+- Filtros por nível: `NVFIL` (Todos, Regional, Diocese, Decanato, Paróquia). Onde há "Todos", não há "Brasil".
+
+**Cadastro** — `openMeuCad()`, `cadMudaErro(V,N)` (não pode subir de nível nem virar coordenador sozinho; mudar de unidade é livre), foto com recorte `fotoAjuste`, miniatura pública em `avatares/{email}` (`avSync`, `avSpan`).
+
+**Escala por turnos** — documento `escalas/{idDoEvento}-turnos` com `turnos:[{id,d,h,hf,t,min,p:[{uid,nome}]}]`; `escTDoc`, `openEscT(k)`; "Quando: Escala (turnos)" grava `esc:true`; "Vou" em evento com turnos abre a escala; `misHoras(texto,diaDaSemana)` lê o texto livre "Horário das missas" do Caderno das paróquias (`parDados(p).mis`).
+
+**Cancelamento (v208/209)** — `e.canc={motivo,por,porNome,sol,em}` (evento todo) ou `e.cancD[data]` (uma data de evento repetido); `evCanc`, `cancTag`, `cancTit`, `cancBox`; `put()` preserva esses campos ao editar; lembretes param; `evRelac(e)`/`evRelacAviso` procuram avisos e recados parecidos ao cancelar ou excluir.
+
+**Evento online (v210/211)** — `e.onde` (`''` presencial, `'on'` online, `'mix'` os dois), `e.link`, `e.linkObs`; `linkOk`, `onlBox`, `onlForm`, `icoE`, `ondeTxt`. O link **não** entra em páginas públicas (`locFull` devolve só "Online").
+
+**Outros** — relatório de um evento em PDF/HTML (`openRelEv`, `mkPdf`); INAPAF Pegue e Pague só para administrador; selo de versão no PC é botão de atualizar (`#vtagb`); login Google com alternativa por redirecionamento.
+
+## 8. Histórico das versões desta etapa
+
+| Versão | O que entrou |
+|---|---|
+| 186 | Pegue e Pague do INAPAF só para administrador |
+| 187 | Avisos, enquetes e orações com a mesma tela "Quem vê" |
+| 188 | Agendas sem "PF" |
+| 189 | Coordenadores da área e de cima alteram eventos (regras) · texto do cantinho |
+| 190 | Meu cadastro (regras) |
+| 191 | Endereço da matriz vindo do Caderno das paróquias |
+| 192 | Mudança de unidade livre no Meu cadastro · desenho da árvore na ajuda |
+| 193 | Alternativa de login Google (Samsung A26, `auth/network-request-failed`) |
+| 194–195 | Relatório de um evento em PDF/HTML com fotos e filtros · caixinha com foto |
+| 196–198 | Sem "Brasil" onde há "Todos" · correção das "bolas" (classe `.avt`) |
+| 199–203 | Escala por turnos · "Quando: Escala (turnos)" · foto com zoom |
+| 204 | Foto no lugar das iniciais (regras: `avatares`) · "Vou" abre a escala |
+| 205 | Ajuda atualizada |
+| 206 | Manual público + botão na ajuda |
+| 207 | Importar horários das missas na escala · manual diz que é gratuito |
+| 208 | Cancelar evento com motivo, quem cancelou e quem pediu |
+| 209 | Motivo na lista · conferência de avisos/recados parecidos |
+| 210 | Evento online (três opções, link e senha) |
+| 211 | Ícone de vídeo · incluir link tocando no quadro |
+| 212 | Selo de versão com ícone de atualizar, no PC |
+
+Decisões que ele tomou e não devem ser refeitas: WhatsApp do aniversariante no aviso foi **cancelado** (exigiria mudar os termos de uso); avaliação do INAPAF é por dia (por isso pede voto duas vezes); turnos são criados depois de salvar o evento.
+
+## 9. O que ficou em aberto
+
+**Pedido e ainda não feito**
+- **Convidados por nome**: ele pediu o rascunho ("pode preparar o rascunho de convidados por nome"). Mostrar rascunho antes de fazer.
+
+**Ofereci e ele não respondeu**
+- Botão para **editar** um turno da escala (hoje só apaga e cria outro).
+- Lembrete do turno da pessoa no Início.
+- Avaliação única por evento, em vez de por dia.
+- Evento cancelado sair (ou ir marcado) na exportação para a agenda do celular e na impressão.
+- Restringir quem pode cancelar só a criador e administrador (hoje coordenadores da área também podem) e tirar o botão de dentro de "Mais ações".
+
+**Adiado por ele**
+- Vários cargos por pessoa, com datas de início e fim.
+- Bíblia completa na agenda: aguardando autorização (pediu ao A12/Aparecida por e-mail; modelo de e-mail para a CNBB feito; YouVersion Platform com app registrado). "Vamos esperar."
+- Aplicar as regras de visibilidade também no Firebase (hoje parte delas só vale no aplicativo).
+
+**Nunca conferido**
+- Gravar um evento online de ponta a ponta pelo botão Salvar.
+- Excluir evento com avisos parecidos (usa a mesma tela do cancelamento, sem teste próprio).
+- Qualquer versão no site no ar ou no celular; as regras no Firebase real.
+- O teste t49 precisa ser refeito.
+
+**Fora deste arquivo**
+- O documento de estudo "Agenda Pastoral · Estudo: quem vê o quê" ficou na conta antiga do Claude e está atualizado só até a v190. O essencial dele está no item 7 e na ajuda do aplicativo (assunto "Quem vê o quê: o desenho da árvore"). Para levar, abra-o na conta antiga e baixe em PDF ou Markdown.
+- As regras de eventos originais estão em `agenda-pastoral-fonte/regras-eventos-original.md`.
