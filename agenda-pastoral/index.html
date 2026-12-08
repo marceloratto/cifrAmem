@@ -699,23 +699,33 @@ function endDe(e){return endOk(e)?(e.endereco||''):''}
 function evPub(e){return e&&e.endRes?{...e,endereco:''}:e}
 // v210: evento online. e.onde: '' presencial · 'on' online · 'mix' presencial e online; e.link e e.linkObs. O link só aparece para quem vê o evento (não entra em página pública).
 function ondeTxt(e){return e.onde==='on'?' · Online':e.onde==='mix'?' · Também online':''}
-// v213: colar o convite do Zoom (serve também para Meet e Teams) e preencher o evento
-function zoomConv(tx){tx=String(tx||'').trim();return /\n/.test(tx)&&/https?:\/\//i.test(tx)&&/(senha|c[óo]digo de acesso|passcode|password|ID da reuni|meeting ID|t[óo]pico|topic|hor[áa]rio|time:)/i.test(tx)}
-function zoomDt(x){const s=String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),MS={jan:1,fev:2,feb:2,mar:3,abr:4,apr:4,mai:5,may:5,jun:6,jul:7,ago:8,aug:8,set:9,sep:9,out:10,oct:10,nov:11,dez:12,dec:12};let d,m,y,mt;
+// v213/214: colar o convite do Zoom, do Google Meet ou do Teams e preencher o evento
+function zoomConv(tx){tx=String(tx||'').trim();return /\n/.test(tx)&&/https?:\/\//i.test(tx)&&/(zoom\.us|meet\.google|teams\.microsoft|teams\.live|senha|c[óo]digo de acesso|passcode|password|ID da reuni|meeting ID|t[óo]pico|topic|hor[áa]rio|time:)/i.test(tx)}
+function zoomDt(x,semAno){const s=String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(),MS={jan:1,fev:2,feb:2,mar:3,abr:4,apr:4,mai:5,may:5,jun:6,jul:7,ago:8,aug:8,set:9,sep:9,out:10,oct:10,nov:11,dez:12,dec:12};let d,m,y,mt;
  const P=[[/(\d{1,2})\s*(?:de\s+)?([a-z]{3})[a-z]*\.?\s*(?:de\s+)?,?\s*(\d{4})/g,t=>[+t[1],MS[t[2]],+t[3]]],[/([a-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})/g,t=>[+t[2],MS[t[1]],+t[3]]],[/(\d{1,2})\/(\d{1,2})\/(\d{4})/g,t=>[+t[1],+t[2],+t[3]]],[/(\d{4})-(\d{2})-(\d{2})/g,t=>[+t[3],+t[2],+t[1]]]];
+ // Google Meet escreve a data sem o ano ("Quinta-feira, 10 de dezembro · 19:30–20:30"): usa a próxima vez que essa data acontece
+ if(semAno)P.push([/(\d{1,2})\s+de\s+([a-z]{3})[a-z]*/g,t=>[+t[1],MS[t[2]],0]],[/\b([a-z]{3})[a-z]*\.?\s+(\d{1,2})\b(?!\s*[:h]\d)/g,t=>[+t[2],MS[t[1]],0]]);
  for(const[re,f]of P){for(const t of s.matchAll(re)){const[a,b,c]=f(t);if(b&&a>=1&&a<=31&&b<=12){[d,m,y]=[a,b,c];mt=t;break}}if(mt)break}
- if(!mt)return null;const r={date:y+'-'+p2(m)+'-'+p2(d)},h=s.slice(mt.index+mt[0].length).match(/(\d{1,2})\s*[:h]\s*(\d{2})\s*(a\.?\s?m\.?|p\.?\s?m\.?|da manha|da tarde|da noite)?/);
- if(h){let H=+h[1];const ap=(h[3]||'').replace(/[\s.]/g,'');if(/^p|tarde|noite/.test(ap)&&H<12)H+=12;if(/^a|manha/.test(ap)&&H===12)H=0;if(H<24&&+h[2]<60)r.start=p2(H)+':'+h[2]}return r}
-function zoomLe(tx){tx=String(tx||'').replace(/\r/g,'');const r={},sa=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),
-  us=(tx.match(/https?:\/\/[^\s<>"']+/gi)||[]).map(u=>u.replace(/[).,;]+$/,'')).filter(u=>!/\/invitations|zoomcrc|\.ics(\?|$)/i.test(u)),
-  lin=k=>{const m=tx.match(new RegExp('^[ \\t•*-]*(?:'+k+')\\s*:\\s*(.+)$','mi'));return m?m[1].trim():''};
- r.link=us.find(u=>/zoom\.us\/(j|w|my|s)\//i.test(u))||us.find(u=>/meet\.google|teams\.(microsoft|live)|zoom\.us|webex|jit\.si|youtu/i.test(u))||us[0]||'';
- r.title=lin('T[óo]pico|Tema|Assunto|Topic').slice(0,120);
+ if(!mt)return null;if(!y){const h=new Date(),hj=h.getFullYear()*10000+(h.getMonth()+1)*100+h.getDate();y=h.getFullYear();if(y*10000+m*100+d<hj-1)y++}
+ const r={date:y+'-'+p2(m)+'-'+p2(d)},HR=/(\d{1,2})(?:\s*[:h]\s*(\d{2}))?\s*(a\.?\s?m\.?|p\.?\s?m\.?|da manha|da tarde|da noite)?/g,rest=s.slice(mt.index+mt[0].length),hs=[];
+ for(const h of rest.matchAll(HR)){if(h[2]==null&&!h[3])continue;hs.push(h);if(hs.length==2)break}
+ const hh=(h,ap2)=>{let H=+h[1];const ap=(h[3]||ap2||'').replace(/[\s.]/g,'');if(/^p|tarde|noite/.test(ap)&&H<12)H+=12;if(/^a|manha/.test(ap)&&H===12)H=0;const M=h[2]||'00';return H<24&&+M<60?p2(H)+':'+M:''};
+ if(hs[0]){const ap2=!hs[0][3]&&hs[1]&&hs[1][3]&&/[–-]|\bto\b|\bate\b|\ba\b/.test(rest.slice(hs[0].index,hs[1].index))?hs[1][3]:'';r.start=hh(hs[0],ap2);
+  if(hs[1]&&/^\s*(?:[–-]|to|ate|as|a)\s*$/.test(rest.slice(hs[0].index+hs[0][0].length,hs[1].index)))r.end=hh(hs[1])}
+ if(!r.start)delete r.start;if(!r.end)delete r.end;return r}
+function zoomLe(tx){tx=String(tx||'').replace(/\r/g,'');const r={},sa=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(),
+  us=(tx.match(/https?:\/\/[^\s<>"']+/gi)||[]).map(u=>u.replace(/[).,;>]+$/,'')).filter(u=>!/\/invitations|zoomcrc|\.ics(\?|$)|tel\.meet|support\.google|aka\.ms|go\.microsoft|\/meetingOptions|dialin\.teams/i.test(u)),
+  lin=k=>{const m=tx.match(new RegExp('^[ \\t•*-]*(?:'+k+')\\s*:\\s*(.+)$','mi'));return m?m[1].trim():''},
+  L=tx.split('\n').map(x=>x.trim()).filter(Boolean);
+ r.link=us.find(u=>/zoom\.us\/(j|w|my|s)\//i.test(u))||us.find(u=>/meet\.google\.com\/[a-z]/i.test(u))||us.find(u=>/teams\.(microsoft|live)\.com\/(l\/meetup-join|meet)/i.test(u))||us.find(u=>/meet\.google|teams\.(microsoft|live)|zoom\.us|webex|jit\.si|youtu/i.test(u))||us[0]||'';
+ r.title=lin('T[óo]pico|Tema|Assunto|Topic|T[íi]tulo|Title').slice(0,120);
  const id=lin('ID da reuni[ãa]o|ID de reuni[ãa]o|Meeting ID').replace(/[^\d ]/g,'').trim(),pw=lin('Senha da reuni[ãa]o|Senha|C[óo]digo de acesso|Passcode|Password').split(/\s/)[0];
  r.obs=[id&&'ID '+id,pw&&'Senha '+pw].filter(Boolean).join(' · ').slice(0,120);
- const hl=lin('Hor[áa]rio|Hora|Data|Quando|Time|Date');
- if(hl){const d=zoomDt(hl);if(d){r.date=d.date;if(d.start)r.start=d.start}
-  const rl=sa(tx.slice(tx.indexOf(hl)+hl.length).split('\n').slice(1,3).join(' '));
+ let hl=lin('Hor[áa]rio|Hora|Data|Quando|Time|Date'),dt=hl?zoomDt(hl):null;
+ // Google Meet: título na 1ª linha e a data na 2ª, sem "Horário:"
+ if(!dt){for(let i=0;i<Math.min(L.length,4);i++){if(/https?:|:\s*$/i.test(L[i])||/^[^·]*:\s/.test(L[i]))continue;const d=zoomDt(L[i],1);if(d&&d.start){dt=d;hl=L[i];if(!r.title&&i>0&&!/https?:|:/.test(L[i-1]))r.title=L[i-1].slice(0,120);break}}}
+ if(dt){r.date=dt.date;if(dt.start)r.start=dt.start;if(dt.end)r.end=dt.end}
+ if(hl){const rl=sa(tx.slice(tx.indexOf(hl)+hl.length).split('\n').slice(1,3).join(' ')+' '+sa(hl).replace(/.*?\d{4}/,''));
   if(/(a cada|every)\s+\d/.test(rl))r.repX='a cada algumas semanas';
   else if(/toda semana|todas as semanas|semanal|every week|weekly/.test(rl))r.rep='w';
   else if(/todo mes|todos os meses|mensal|every month|monthly/.test(rl))r.rep=/ultim|last/.test(rl)?'l':/(dia|day|the)\s*\d/.test(rl)?'m':'n';
@@ -727,13 +737,14 @@ function zoomPoe(tx){const r=zoomLe(tx);if(!r.link&&!r.date)return false;
  if(r.title&&$('#f-title')&&!$('#f-title').value.trim()){$('#f-title').value=r.title;f.push('título')}
  if(r.date){set('f-date',isoBr(r.date));const n=document.querySelector('[data-nat="f-date"]');if(n)n.value=r.date;f.push('data')}
  if(r.start){if($('#f-all').checked||($('#f-esc')&&$('#f-esc').checked)){const b=document.querySelector('[data-qall="0"]');if(b)b.click()}set('f-start',r.start);f.push('hora')}
+ if(r.end&&r.end>r.start){if(!$('#f-temfim').checked)$('#f-temfim').click();set('f-end',r.end);f.push('hora de término')}
  if(!$('#f-onde').value){$('#f-onde').value='on';$('#f-linkw').hidden=false;$('#f-locw').hidden=true;document.querySelectorAll('[data-onde]').forEach(x=>{const on=x.dataset.onde==='on';x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
  if(r.link){$('#f-link').value=r.link;f.push('link')}
  if(r.obs){$('#f-lobs').value=r.obs;if(/^ID/.test(r.obs))f.push('ID');if(/Senha/.test(r.obs))f.push('senha')}
  if(r.rep){set('f-rep',r.rep);f.push('repetição')}
  if(r.until){set('f-until',isoBr(r.until));const n=document.querySelector('[data-nat="f-until"]');if(n)n.value=r.until}
  const ult=f.length>1?f.slice(0,-1).join(', ')+' e '+f[f.length-1]:f[0]||'',m=$('#f-zmsg'),q=document.querySelector('.qvf');
- if(m){m.hidden=false;m.innerHTML=`<b>Pronto!</b> Preenchi ${esc(ult)}. Marquei <b>Online</b> (pode trocar em <b>Onde</b>).${r.repX?` A reunião do Zoom repete ${esc(r.repX)}; confira em <b>Repetir</b>.`:''} <b>Falta escolher Quem vê este evento</b> (Paróquia, Decanato, Diocese…). Confira tudo antes de salvar.`}
+ if(m){m.hidden=false;m.innerHTML=`<b>Pronto!</b> Preenchi ${esc(ult)}. Marquei <b>Online</b> (pode trocar em <b>Onde</b>).${r.date?'':' A data e a hora não vieram no convite: preencha em <b>Quando</b>.'}${r.repX?` A reunião original repete ${esc(r.repX)}; confira em <b>Repetir</b>.`:''} <b>Falta escolher Quem vê este evento</b> (Paróquia, Decanato, Diocese…). Confira tudo antes de salvar.`}
  if(q){q.classList.add('zfal');setTimeout(()=>q.scrollIntoView({behavior:'smooth',block:'start'}),80);setTimeout(()=>q.classList.remove('zfal'),6000)}
  toast('Convite colado. Agora escolha quem vê o evento.');return true}
 function linkOk(v){v=String(v||'').trim();if(!v)return'';if(!/^https?:\/\//i.test(v))v='https://'+v;try{const u=new URL(v);return /^https?:$/.test(u.protocol)&&u.hostname.includes('.')?u.href:''}catch{return''}}
@@ -760,7 +771,7 @@ function openEv(id,t,cp){const lk0=0,e=cp||EV.find(x=>x.id===id)||{date:iso(t||s
  sheet(`<form id="fe"><div class="shh"><h3>${e.id?'Evento':cp?'Duplicar evento':'Novo evento'}</h3><button type="button" class="x" data-close aria-label="Fechar">✕</button></div>
  ${e.id&&!cp?evResumo(e,t):''}${e.id&&!cp&&e.pp&&mode==='fb'&&(isAdm()||(e.autor&&e.autor===myId()))?`<p style="margin:.3rem 0"><button type="button" class="btn sm" data-ppcfg="${e.id}">🛒 Pegue e Pague: configurar e gerenciar</button></p>`:''}${e.id&&!cp&&e.ag!=='particular'&&isCoordAny()?`<p style="margin:.3rem 0"><button type="button" class="btn sm" data-envia="ev" data-eid="${e.id}" data-et="${t||''}">✈ Enviar como recado</button></p>`:''}${rsBlock(e,t)}<div id="lcbw">${e.id?locBox(e):''}</div>${evExtras(e,t,'main')}${e.id&&mode==='fb'&&e.ag!=='particular'?`<p class="fine">${e.vis||e.pub?`Visível para: <b>${esc(visLabel(e))}</b>. `:''}${evFora(e)?'Você vê este evento porque escolheu acompanhar essa área. ':''}${e.autorNome?'Criado por <b>'+esc(e.autorNome)+'</b>'+(e.criadoEm?' em '+quandoBr(e.criadoEm):'')+'.':''}${e.altNome?' Última alteração: <b>'+esc(e.altNome)+'</b>'+(e.altEm?', em '+quandoBr(e.altEm):'')+'.':''}${canAg(e.ag)&&!dono?' Só quem criou, os coordenadores da área que organiza (ou de cima) e os administradores podem alterá-lo.':''}</p>`:''}
  <details class="edf${e.id&&!cp?'':' nw'}" id="edf" ${e.id&&!cp?'':'open'}><summary>${lk?'Ver todos os detalhes':'Editar dados do evento'}</summary><div class="edfb">
- ${lk?'':`<div class="zcv"><button type="button" class="btn sm" id="f-zoom">📋 Colar convite do Zoom</button><small>Marcou a reunião no Zoom? Lá, toque em <b>Copiar convite</b> (ou <b>Copiar para a área de transferência</b>). Depois toque neste botão: título, data, hora, link e senha são preenchidos sozinhos.</small><div id="f-zcw" hidden><label>Cole aqui o convite<textarea id="f-zct" rows="3" placeholder="Toque e segure aqui e escolha Colar"></textarea></label></div><p class="zmsg" id="f-zmsg" aria-live="polite" hidden></p></div>`}
+ ${lk?'':`<div class="zcv"><button type="button" class="btn sm" id="f-zoom">📋 Colar convite (Zoom, Meet ou Teams)</button><small>Marcou a reunião no Zoom, no Google Meet ou no Teams? Copie o convite lá (no Zoom: <b>Copiar convite</b>; no Google Agenda: <b>Copiar informações da reunião</b>; no Teams: <b>Copiar convite</b> ou <b>Copiar link</b>). Depois toque neste botão: o que tiver no convite (título, data, hora, link, ID e senha) é preenchido sozinho.</small><div id="f-zcw" hidden><label>Cole aqui o convite<textarea id="f-zct" rows="3" placeholder="Toque e segure aqui e escolha Colar"></textarea></label></div><p class="zmsg" id="f-zmsg" aria-live="polite" hidden></p></div>`}
  <label>Título<input id="f-title" required maxlength="120" value="${esc(e.title)}" placeholder="Ex.: Encontro de noivos"></label>
  <label>Tipo<select id="f-tipo">${opts(TIPOS,e.tipo)}</select></label>
  <div hidden><select id="f-ag">${AGS().filter(a=>canAg(a.id)||a.id===e.ag).map(a=>`<option value="${a.id}" ${a.id===e.ag?'selected':''}>${esc(a.name)}</option>`).join('')}</select><input id="f-vis" value="${esc(e.vis||'')}"></div>
@@ -796,7 +807,7 @@ function openEv(id,t,cp){const lk0=0,e=cp||EV.find(x=>x.id===id)||{date:iso(t||s
  if($('#f-zoom')){const zw=$('#f-zcw'),zt=$('#f-zct'),zm=$('#f-zmsg'),abre=m=>{zw.hidden=false;zt.value='';zm.hidden=!m;zm.innerHTML=m||'';setTimeout(()=>zt.focus(),50)};
   $('#f-zoom').onclick=async()=>{let tx='';try{if(navigator.clipboard&&navigator.clipboard.readText)tx=await navigator.clipboard.readText()}catch{}
    if(tx&&zoomPoe(tx)){zw.hidden=true;return}
-   abre(tx?'O que está copiado não parece um convite de reunião. No Zoom, toque em <b>Copiar convite</b> e tente de novo, ou cole o convite na caixa abaixo.':'')};
+   abre(tx?'O que está copiado não parece um convite de reunião. Copie o convite de novo no Zoom, no Meet ou no Teams e tente outra vez, ou cole o convite na caixa abaixo.':'')};
   zt.addEventListener('input',()=>{if(zt.value.trim().length>15&&zoomPoe(zt.value)){zt.value='';zw.hidden=true}})}
  if($('#f-link'))$('#f-link').addEventListener('paste',ev=>{const tx=(ev.clipboardData&&ev.clipboardData.getData('text'))||'';if(zoomConv(tx)){ev.preventDefault();zoomPoe(tx)}});
  const setAll=(v,es)=>{$('#f-all').checked=v;$('#f-esc').checked=!!es;$('#f-esch').hidden=!es;$('#hs').hidden=v;$('#he').hidden=v;$('#hcw').hidden=v;document.querySelectorAll('[data-qall]').forEach(b=>{const q=b.dataset.qall,on=q==='2'?!!es:q==='1'?v&&!es:!v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})};document.querySelectorAll('[data-qall]').forEach(b=>b.onclick=()=>{if(!lk)setAll(b.dataset.qall!=='0',b.dataset.qall==='2')});
@@ -2167,7 +2178,7 @@ document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.tagName==
 document.addEventListener('input',function(e){var t=e.target;if(t&&t.tagName==='INPUT'&&t.dataset.dl)show(t)});
 document.addEventListener('focusout',function(e){if(e.target&&e.target.dataset&&e.target.dataset.dl)setTimeout(hide,120)});
 document.addEventListener('scroll',function(){if(CUR)show(CUR)},true)})();
-var APPV='213 · 08/12/2026 09:42';(function(){const d=document.createElement('button');d.type='button';d.className='vtag';d.id='vtagb';d.title='Versão '+APPV+' · clique para buscar atualização';d.setAttribute('aria-label','Versão '+String(APPV).split(' ')[0]+'. Buscar atualização');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"/><path d="M20 20v-4.5h-4.5"/></svg><span>v'+String(APPV).split(' ')[0]+'</span>';document.body.appendChild(d)})();
+var APPV='214 · 08/12/2026 10:21';(function(){const d=document.createElement('button');d.type='button';d.className='vtag';d.id='vtagb';d.title='Versão '+APPV+' · clique para buscar atualização';d.setAttribute('aria-label','Versão '+String(APPV).split(' ')[0]+'. Buscar atualização');d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"/><path d="M20 20v-4.5h-4.5"/></svg><span>v'+String(APPV).split(' ')[0]+'</span>';document.body.appendChild(d)})();
 function vLine(){return`<div class="ver"><span>Versão ${esc(APPV)}</span><button class="btn sm" id="vupd">Buscar atualização</button></div>`}
 document.addEventListener('click',async ev=>{if(!ev.target.closest('#vupd,#vtagb'))return;const vb=document.getElementById('vtagb');if(vb)vb.classList.add('gira');toast('Buscando a versão mais nova…');try{const r=await navigator.serviceWorker?.getRegistration?.();if(r){await r.update();const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith('agenda-pastoral-')).map(k=>caches.delete(k)))}}catch{}setTimeout(()=>location.reload(),600)});
 var THN={auto:'Automático',light:'Claro',dark:'Escuro'},THI={auto:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>',light:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',dark:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'};
@@ -2255,7 +2266,7 @@ function openHelp(){let hn=0;
 
  ${G('Novidades')}
  ${S('O que há de novo na agenda',`<p>Se você já usava a agenda, estas são as mudanças mais recentes. Cada uma está explicada com calma no assunto indicado.</p>
- <ul><li><b>Colar convite do Zoom</b>: marcou a reunião no Zoom? Lá, toque em <b>Copiar convite</b>. Na agenda, toque em <b>+ Evento</b> e em <b>Colar convite do Zoom</b>, no alto. Título, data, hora, link, ID e senha são preenchidos sozinhos, e o evento fica <b>Online</b> (pode trocar). Depois é só escolher <b>Quem vê</b> e salvar. Veja em <b>Marcar um evento novo</b>.</li>
+ <ul><li><b>Colar convite (Zoom, Meet ou Teams)</b>: marcou a reunião no Zoom, no Google Meet ou no Teams? Copie o convite lá. Na agenda, toque em <b>+ Evento</b> e em <b>Colar convite</b>, no alto. Título, data, hora, link, ID e senha são preenchidos sozinhos, e o evento fica <b>Online</b> (pode trocar). Depois é só escolher <b>Quem vê</b> e salvar. Veja em <b>Marcar um evento novo</b>.</li>
  <li><b>Evento online</b>: ao marcar um evento, em <b>Onde</b>, escolha <b>Presencial</b>, <b>Online</b> ou <b>Presencial e online</b> e cole o link da reunião. Quem abre o evento encontra o botão <b>Entrar na reunião</b>; o link também vai na mensagem de divulgação e na agenda do celular.</li>
  <li><b>Cancelar um evento</b>: em vez de excluir, agora dá para <b>cancelar</b>, informando o motivo. O evento continua na agenda, marcado como cancelado; os lembretes param e quem ia participar é avisado. Veja em <b>Alterar, repetir em outra data ou excluir um evento</b>.</li>
  <li><b>Manual com exemplos</b>: no alto desta ajuda há o botão <b>Manual com exemplos</b>. Ele mostra o que a agenda faz, quem vê o quê e seis situações do dia a dia. É uma página pública: pode mandar o link para quem ainda não conhece a agenda.</li>
@@ -2354,7 +2365,7 @@ function openHelp(){let hn=0;
  ${S('Quem vê o quê: o desenho da árvore',arvHTML(),'quem vê ver árvore desenho coordenador agente paróquia decanato diocese regional')}
  ${S('Marcar um evento novo',`<p>Só para quem tem permissão de lançar eventos (os coordenadores).</p>
  ${P(`Toque em ${K('+ Evento','pri')}. No celular ele fica no canto de baixo da tela.`,
- '<b>Reunião marcada no Zoom?</b> Antes de tudo, no Zoom, toque em <b>Copiar convite</b> (ou <b>Copiar para a área de transferência</b>). Volte à agenda e toque em <b>📋 Colar convite do Zoom</b>, no alto do formulário. A agenda preenche o título, a data, a hora, o link, o ID e a senha, e marca <b>Online</b>. Se o celular pedir, toque em <b>Colar</b> ou em <b>Permitir</b>. Se aparecer uma caixa, toque e segure dentro dela e escolha <b>Colar</b>. Depois confira e siga os passos abaixo; falta principalmente <b>Quem vê este evento</b>.',
+ '<b>Reunião marcada no Zoom, no Google Meet ou no Teams?</b> Antes de tudo, copie o convite lá. No Zoom: <b>Copiar convite</b> (ou <b>Copiar para a área de transferência</b>). No Google Agenda, abra o evento e toque em <b>Copiar informações da reunião</b>. No Teams: <b>Copiar convite</b> ou <b>Copiar link</b>. Volte à agenda e toque em <b>📋 Colar convite (Zoom, Meet ou Teams)</b>, no alto do formulário. A agenda preenche o que estiver no convite (título, data, hora, link, ID e senha) e marca <b>Online</b>. Convite do Teams costuma trazer só o link, o ID e a senha: aí a data e a hora você digita. Se o celular pedir, toque em <b>Colar</b> ou em <b>Permitir</b>. Se aparecer uma caixa, toque e segure dentro dela e escolha <b>Colar</b>. Depois confira e siga os passos abaixo; falta principalmente <b>Quem vê este evento</b>.',
   '<b>Título</b>: escreva o nome do evento. Exemplo: Encontro de noivos.',
  '<b>Tipo</b>: escolha na lista (Reunião, Encontro, Formação, Missa…).',
  '<b>Quem vê este evento</b>: responda as duas perguntas. A explicação está logo abaixo.',
