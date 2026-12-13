@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lulux</title>
+<meta name="description" content="Lulux, caderno de ateliê de cerâmica.">
+<meta name="theme-color" content="#f2f5f8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Layout: app de celular em uma coluna; cabeçalho fixo, abas embaixo, fichas abrem em folha de tela cheia. */
+:root{
+  --bg:#f2f5f8; --surface:#ffffff; --ink:#16212e; --muted:#5b6978; --line:#d5dde5;
+  --accent:#1f4fa3; --accent-ink:#ffffff; --soft:#e2eaf7; --ok:#3f7a63; --warn:#a54c14; --danger:#b3261e;
+  --display:"Bricolage Grotesque","Inter",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f151c; --surface:#18212b; --ink:#e8edf2; --muted:#9aa7b4; --line:#2c3846;
+  --accent:#8fb2f0; --accent-ink:#0f151c; --soft:#1d2c44; --ok:#8fc0aa; --warn:#e39a63; --danger:#f08a80; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f151c; --surface:#18212b; --ink:#e8edf2; --muted:#9aa7b4; --line:#2c3846;
+  --accent:#8fb2f0; --accent-ink:#0f151c; --soft:#1d2c44; --ok:#8fc0aa; --warn:#e39a63; --danger:#f08a80; color-scheme:dark }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--body)}
+body.lock{overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:20px;font-weight:700} h2{font-size:22px;font-weight:700} h3{font-size:16px;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:30px;height:30px;border-radius:24%;flex:none}
+#splash{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px}
+#splash img{width:min(72vw,340px);height:auto;aspect-ratio:1;border-radius:13%}
+#splash.out{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){#splash{transition:opacity .35s}}
+#note{margin-top:12px}
+.msg{background:var(--soft);border-radius:var(--r);padding:10px 12px;font-size:14px}
+main{padding-block:16px 110px;display:flex;flex-direction:column;gap:14px}
+.vh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn.dan{color:var(--danger)}
+.btn:disabled{opacity:.55}
+.list{display:flex;flex-direction:column;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;text-align:left;width:100%;display:flex;gap:12px;align-items:center;min-width:0}
+.card>div,.card>span{min-width:0}
+.col{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.mut{color:var(--muted);font-size:13px}
+.num{font-family:var(--display);font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.th{width:64px;height:64px;flex:none;border-radius:10px;overflow:hidden;background:var(--soft);display:block}
+.th img,.tile img,.big img{width:100%;height:100%;object-fit:cover;display:block}
+img.broken{visibility:hidden}
+.track{display:flex;gap:4px;margin-top:4px}
+.track i{height:5px;flex:1;border-radius:3px;background:var(--line)}
+.track i.on{background:var(--accent)} .track.done i.on{background:var(--ok)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--soft);color:var(--accent)}
+.tag.warn{background:transparent;border:1px solid var(--warn);color:var(--warn)}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;padding:0;text-align:left;display:flex;flex-direction:column;min-width:0}
+.tile .ph{aspect-ratio:1;background:var(--soft);display:flex;align-items:center;justify-content:center;width:100%}
+.phx{font-family:var(--display);font-weight:700;color:var(--accent);padding:8px;text-align:center}
+.tile .tb{padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile strong,.card strong{overflow-wrap:anywhere}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{flex:1;border:0;background:transparent;padding:8px 4px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--soft);color:var(--accent)}
+.empty{border:1px dashed var(--line);border-radius:var(--r);padding:22px 16px;text-align:center;color:var(--muted);display:flex;flex-direction:column;gap:12px;align-items:center}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
+.tabs div{display:flex;max-width:720px;margin:0 auto}
+.tabs button{flex:1;border:0;background:transparent;padding:14px 2px 12px;font-size:12px;font-weight:600;color:var(--muted);border-top:3px solid transparent;min-width:0}
+.tabs button.on{color:var(--accent);border-top-color:var(--accent)}
+#sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+#sbody{display:flex;flex-direction:column;gap:14px}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld>span{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+input[type=text],input[type=number],input[type=date],input[type=url],select,textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+textarea{min-height:84px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rowx{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;align-items:center}
+.rowx .full{grid-column:1/-1}
+.chk{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px}
+.chk input{width:20px;height:20px;flex:none;margin-top:1px}
+.sec{display:flex;flex-direction:column;gap:8px}
+.slot{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.big figure{margin:0;display:flex;flex-direction:column;gap:4px}
+.big .ph{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--soft);display:block}
+.big figcaption{font-size:12px;color:var(--muted)}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+dt{color:var(--muted);font-size:13px} dd{margin:0;overflow-wrap:anywhere}
+ol.plain{margin:0;padding-left:20px}
+.tn{font-variant-numeric:tabular-nums}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 76px);z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;max-width:90%}
+@media (prefers-reduced-motion:no-preference){ .btn,.chip,.tabs button{transition:background .15s,color .15s} }
+#splash-x{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:44px}
+</style>
+</head>
+<body>
+
+<div id="splash"><img src="lulux.webp" alt="Lulux"><div id="splash-x"><span class="mut">Abrindo…</span></div></div>
+<header class="top"><div class="wrap topin"><span class="brand"><img class="logo" src="vaso.png" alt=""><h1>Lulux</h1></span><button id="who" class="chip" data-act="quem">…</button></div></header>
+<div id="note" class="wrap" hidden></div>
+<main id="main" class="wrap"></main>
+<nav class="tabs" aria-label="Seções"><div>
+  <button data-act="tab" data-id="pecas">Peças</button>
+  <button data-act="tab" data-id="mat">Materiais</button>
+  <button data-act="tab" data-id="testes">Testes</button>
+  <button data-act="tab" data-id="fornadas">Fornadas</button>
+  <button data-act="tab" data-id="insp">Inspiração</button>
+</div></nav>
+<div id="sheet" hidden><div class="wrap"><div class="shead"><h2 id="stitle"></h2><button class="btn sm" data-act="fechar">Fechar</button></div><div id="sbody"></div></div></div>
+<div id="toast" hidden role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(function(){
+"use strict";
+var ETAPAS=['Modelada','Secando','Biscoito','Esmaltada','Pronta'];
+var TEC=['Torno','Modelagem à mão','Placas','Acordelado','Molde','Outra'];
+var APL=['Pincel','Mergulho','Derramado','Spray'];
+var ITIPO=['Caneca','Tigela','Prato','Vaso','Travessa','Bule','Escultura','Outro'];
+var ICOR=['Branco','Azul','Verde','Terra','Preto','Colorido','Outro'];
+var ITEMPO=['Rápida','Média','Longa'];
+var ICOMP=['Simples','Média','Complicada'];
+var IDIOMAS=['Inglês','Italiano','Português','Outro'];
+var COLS=['pecas','argilas','materiais','esmaltes','testes','fornadas','inspiracoes','links','pessoas'];
+var S={},loaded={};COLS.forEach(function(c){S[c]=[]});
+var db=null,assets=null,me=null,tab='pecas',sub={mat:'compras',insp:'album'};
+var filt={pecas:'todas',ta:'',te:'',it:'',ic:'',ito:'',itm:'',ix:''};
+var dbState='wait',F=null,A={},V={};
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function num(v){var x=parseFloat(String(v==null?'':v).replace(',','.'));return isFinite(x)?x:0}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function today(){var d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function fdate(s){if(!s)return '';var p=String(s).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:String(s)}
+function fg(g){g=num(g);var a=Math.abs(g);if(a>=1000)return (g/1000).toLocaleString('pt-BR',{maximumFractionDigits:2})+' kg';return g.toLocaleString('pt-BR',{maximumFractionDigits:1})+' g'}
+function by(col,id){for(var i=0;i<S[col].length;i++)if(S[col][i].id===id)return S[col][i];return null}
+function nm(col,id){var x=by(col,id);return x?x.nome:'—'}
+function okId(id){return typeof id==='string'&&/^[A-Za-z0-9_-]{8,64}$/.test(id)}
+var PX='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',fotoCache={},fs=null,auth=null,userEmail=null,isDono=false;
+function img(id){return okId(id)?'<img data-foto="'+esc(id)+'" alt="" src="'+PX+'">':''}
+function hidrata(){if(!fs)return;$$('img[data-foto]').forEach(function(im){var id=im.dataset.foto;im.removeAttribute('data-foto');
+  if(!fotoCache[id])fotoCache[id]=fs.collection('fotos').doc(id).get().then(function(d){return d.exists?d.data().d:null});
+  fotoCache[id].then(function(u){if(u)im.src=u;else im.classList.add('broken')},function(){delete fotoCache[id];im.classList.add('broken')})})}
+var fotoShim={upload:function(blob){return new Promise(function(res,rej){var r=new FileReader();
+  r.onload=function(){if(String(r.result).length>950000){rej({code:'too_large'});return}var ref=fs.collection('fotos').doc();
+    ref.set({d:r.result,por:me||'',em:new Date().toISOString()}).then(function(){fotoCache[ref.id]=Promise.resolve(r.result);res({id:ref.id})},rej)};
+  r.onerror=function(){rej(new Error('ler'))};r.readAsDataURL(blob)})}};
+function opts(list,cur,ph){var h=ph!=null?'<option value="">'+esc(ph)+'</option>':'';list.forEach(function(o){var v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;h+='<option value="'+esc(v)+'"'+(String(v)===String(cur==null?'':cur)?' selected':'')+'>'+esc(l)+'</option>'});return h}
+function fld(label,ctl){return '<label class="fld"><span>'+esc(label)+'</span>'+ctl+'</label>'}
+function inp(id,type,val,extra){return '<input id="'+id+'" type="'+type+'" value="'+esc(val==null?'':val)+'" '+(extra||'')+'>'}
+function dec(id,val,ph){return inp(id,'number',val,'inputmode="decimal" step="any" min="0"'+(ph?' placeholder="'+esc(ph)+'"':''))}
+function toast(t){var e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},3200)}
+function vis(){return S.pecas.filter(function(p){return !(p.surpresa&&p.autor!==me)})}
+function nomes(extra){var l=S.pessoas.map(function(p){return p.nome}).filter(Boolean);[me,extra].forEach(function(x){if(x&&l.indexOf(x)<0)l.push(x)});return l.sort(function(a,b){return a.localeCompare(b)})}
+var quemOpen=false;
+function nextNum(){var m=0;S.pecas.forEach(function(p){if(num(p.num)>m)m=num(p.num)});return m+1}
+
+/* ---------- estoque ---------- */
+function argilaComprado(a){var t=0;(a.pacotes||[]).forEach(function(p){t+=num(p.kg)*1000});return t}
+function argilaUsado(id){var t=0;S.pecas.forEach(function(p){if(p.argilaId===id)t+=num(p.peso)});return t}
+function matUsado(id){var t=0;S.esmaltes.forEach(function(e){(e.lotes||[]).forEach(function(l){(l.itens||[]).forEach(function(i){if(i.m===id)t+=num(i.g)})})});return t}
+function matEstoque(m){return num(m.compradoG)-matUsado(m.id)}
+function compras(){var r=[];
+  S.argilas.forEach(function(a){var c=argilaComprado(a),e=c-argilaUsado(a.id);if((num(a.minimoG)>0&&e<=num(a.minimoG))||(c>0&&e<=0))r.push({k:'Argila',n:a.nome,e:fg(e)})});
+  S.materiais.forEach(function(m){var e=matEstoque(m);if((num(m.minimoG)>0&&e<=num(m.minimoG))||(num(m.compradoG)>0&&e<=0))r.push({k:'Matéria-prima',n:m.nome,e:fg(e)})});
+  S.esmaltes.forEach(function(e){if(e.tipo==='pronto'&&num(e.minimo)>0&&num(e.quant)<=num(e.minimo))r.push({k:'Esmalte',n:e.nome,e:fg(e.quant)})});
+  return r}
+
+/* ---------- dados ---------- */
+function put(col,id,data){
+  if(!db){toast('Sem ligação com os dados agora.');return Promise.resolve(null)}
+  var ref=id?db.collection(col).doc(id):db.collection(col).doc();var d=clone(data);delete d.id;
+  return ref.set(d).then(function(){return ref.id},function(e){toast(e&&e.code==='quota_exceeded'?'O espaço de dados está cheio.':'Não foi possível salvar. Tente de novo.');return null})}
+function upd(col,id,patch){if(!db)return Promise.resolve(false);return db.collection(col).doc(id).update(patch).then(function(){return true},function(){toast('Não foi possível salvar. Tente de novo.');return false})}
+function subscribe(){
+  var timer=setTimeout(function(){if(!Object.keys(loaded).length){dbState='slow';note()}},10000);
+  COLS.forEach(function(c){
+    db.collection(c).onSnapshot({includeMetadataChanges:true},function(snap){
+      S[c]=snap.docs.map(function(d){var o=clone(d.data()||{});o.id=d.id;return o});
+      if(!snap.metadata.fromCache){loaded[c]=true;clearTimeout(timer);if(dbState!=='ok'){dbState='ok';note()}}
+      if(c==='pessoas'&&quemOpen&&!/^u-/.test((document.activeElement||{}).id||''))A.quem();
+      render();
+    },function(){clearTimeout(timer);dbState='err';note()});
+  });
+}
+function note(){var n=$('#note'),t='';
+  if(dbState==='none')t='';
+  else if(dbState==='slow')t='Os dados ainda não chegaram. Continuo tentando.';
+  else if(dbState==='err')t='Perdi a ligação com os dados. Feche e abra o caderno de novo.';
+  n.hidden=!t;n.innerHTML=t?'<div class="msg">'+esc(t)+'</div>':''}
+
+/* ---------- fotos ---------- */
+function shrink(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){var s=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej(new Error('blob'))},'image/jpeg',0.78)};
+  im.onerror=function(){URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
+function getPath(o,p){return p.split('.').reduce(function(a,k){return a?a[k]:undefined},o)}
+function setPath(o,p,v){var ks=p.split('.'),l=ks.pop();ks.forEach(function(k){if(!o[k])o[k]={};o=o[k]});if(v)o[l]=v;else delete o[l]}
+function slot(label,path){var id=getPath(F.d,path),h='<div class="slot"><span class="th">'+img(id)+'</span><div class="col"><strong>'+esc(label)+'</strong>';
+  if(assets)h+='<div class="acts"><label class="btn sm">'+(id?'Trocar foto':'Adicionar foto')+'<input type="file" accept="image/*" data-up="'+path+'" id="up-'+path.replace('.','-')+'" hidden></label>'+(id?'<button class="btn sm" data-act="rmFoto" data-id="'+path+'">Remover</button>':'')+'</div>';
+  else h+='<span class="mut">Fotos ficam disponíveis para quem tem permissão de edição neste caderno.</span>';
+  return h+'</div></div>'}
+document.addEventListener('change',function(e){var t=e.target;
+  if(t.matches&&t.matches('input[data-up]')){var f=t.files&&t.files[0],path=t.dataset.up;if(!f||!F||!assets)return;F.collect();toast('Enviando a foto…');
+    shrink(f).then(function(b){return assets.upload(b,{type:'image/jpeg'})}).then(function(r){setPath(F.d,path,r.id);F.draw();toast('Foto adicionada.')},function(er){var c=er&&er.code;toast(c==='too_large'?'A foto é grande demais.':c==='quota_or_state'?'O espaço de fotos está cheio.':'Não foi possível enviar a foto.')});return}
+  if(t.dataset&&t.dataset.f&&$('#main').contains(t)){filt[t.dataset.f]=t.value;render(true)}
+});
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')t.classList.add('broken')},true);
+
+/* ---------- navegação e folha ---------- */
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b||b.disabled)return;var f=A[b.dataset.act];if(!f)return;var r=f(b.dataset.id||'',b);if(r&&r.then){b.disabled=true;r.then(function(){b.disabled=false},function(){b.disabled=false})}});
+function openSheet(title,html){$('#stitle').textContent=title;if(html!=null)$('#sbody').innerHTML=html;$('#sheet').hidden=false;$('#sheet').scrollTop=0;document.body.classList.add('lock')}
+function closeSheet(){quemOpen=false;$('#sheet').hidden=true;document.body.classList.remove('lock');F=null}
+A.fechar=function(){closeSheet()};
+A.entrar=function(){var s=$('#splash');if(s){s.classList.add('out');setTimeout(function(){s.hidden=true},400)}};
+A.tab=function(id){tab=id;lsSet('cc-tab',id);window.scrollTo(0,0);render(true)};
+A.sub=function(id,b){sub[b.dataset.g]=id;render(true)};
+A.filtro=function(id){filt.pecas=id;render(true)};
+A.quem=function(){var l=S.pessoas.slice().sort(function(x,y){return String(x.nome).localeCompare(String(y.nome))});
+  openSheet('Usuários','<div class="list">'+l.map(function(p){return '<div class="card"><span class="col"><strong>'+esc(p.nome)+'</strong><span class="mut">'+esc(p.id)+'</span></span>'+(isDono&&p.id!==userEmail?'<button class="btn sm dan" data-act="del" data-col="pessoas" data-id="'+esc(p.id)+'">Excluir</button>':'')+'</div>'}).join('')+'</div>'
+  +(isDono?'<div class="sec"><h3>Novo usuário</h3>'+fld('Nome',inp('u-nome','text','','maxlength="40"'))+fld('E-mail da conta Google',inp('u-mail','text','','inputmode="email" autocapitalize="none" autocomplete="off"'))+'<div class="acts"><button class="btn pri" data-act="novoUser">Adicionar usuário</button></div></div>':'<p class="mut">Só o dono do caderno adiciona usuários.</p>')
+  +'<div class="acts"><button class="btn" data-act="sair">Sair da conta</button></div>');quemOpen=true};
+A.novoUser=function(){var n=$('#u-nome').value.trim(),m=$('#u-mail').value.trim().toLowerCase();if(!n||!/^[^@\s\/]+@[^@\s\/]+\.[^@\s\/]+$/.test(m)){toast('Preencha o nome e o e-mail Google da pessoa.');return}
+  return put('pessoas',m,{nome:n}).then(function(id){if(id){toast('Usuário adicionado.');A.quem()}})};
+A.login=function(){var p=new firebase.auth.GoogleAuthProvider();return auth.signInWithPopup(p).catch(function(e){var c=e&&e.code;if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')return auth.signInWithRedirect(p);if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')toast('Não foi possível entrar. Tente de novo.')})};
+A.sair=function(){return auth.signOut().then(function(){location.reload()})};
+A.semente=function(){return fetch('seed.json').then(function(r){return r.json()}).then(function(sd){var ch=Promise.resolve();['links','inspiracoes'].forEach(function(c){Object.keys(sd[c]||{}).forEach(function(id){ch=ch.then(function(){return put(c,id,sd[c][id])})})});return ch}).then(function(){toast('Sugestões carregadas.')},function(){toast('Não foi possível carregar as sugestões.')})};
+A.addRow=function(list){F.collect();F.d[list]=F.d[list]||[];F.d[list].push(F.rowT[list]());F.draw()};
+A.rmRow=function(i,b){F.collect();F.d[b.dataset.list].splice(+i,1);F.draw()};
+A.rmFoto=function(path){F.collect();setPath(F.d,path,null);F.draw()};
+A.del=function(id,b){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Confirmar exclusão';return}
+  if(!db)return;return db.collection(b.dataset.col).doc(id).delete().then(function(){closeSheet();toast('Excluído.')},function(){toast('Não foi possível excluir.')})};
+function delBtn(col,id){return id?'<button class="btn dan" data-act="del" data-col="'+col+'" data-id="'+esc(id)+'">Excluir</button>':''}
+function saveBar(act,col,id){return '<div class="acts"><button class="btn pri" data-act="'+act+'">Salvar</button>'+delBtn(col,id)+'</div>'}
+function empty(col,txt,act,lbl){if(!S[col].length&&!loaded[col]&&dbState==='wait')return '<div class="empty">Carregando…</div>';return '<div class="empty"><span>'+esc(txt)+'</span>'+(act?'<button class="btn pri" data-act="'+act+'">'+esc(lbl)+'</button>':'')+'</div>'}
+function seg(g,items){return '<div class="seg">'+items.map(function(i){return '<button data-act="sub" data-g="'+g+'" data-id="'+i[0]+'"'+(sub[g]===i[0]?' class="on"':'')+'>'+esc(i[1])+'</button>'}).join('')+'</div>'}
+function track(et){var i=ETAPAS.indexOf(et),h='<span class="track'+(i===4?' done':'')+'">';for(var k=0;k<5;k++)h+='<i'+(k<=i?' class="on"':'')+'></i>';return h+'</span>'}
+
+function render(force){var m=$('#main'),ae=document.activeElement;if(!force&&ae&&ae.tagName==='SELECT'&&m.contains(ae))return;
+  m.innerHTML=V[tab]();$$('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.id===tab)})}
+
+/* ---------- PEÇAS ---------- */
+V.pecas=function(){var all=vis().slice().sort(function(a,b){return num(b.num)-num(a.num)}),l=all;
+  if(filt.pecas==='queima')l=all.filter(function(p){return p.etapa==='Secando'||p.etapa==='Esmaltada'});
+  if(filt.pecas==='andamento')l=all.filter(function(p){return p.etapa!=='Pronta'});
+  if(filt.pecas==='prontas')l=all.filter(function(p){return p.etapa==='Pronta'});
+  var h='<div class="vh"><h2>Peças</h2><button class="btn pri" data-act="novaPeca">Nova peça</button></div>';
+  if(!all.length)return h+empty('pecas','Nenhuma peça registrada ainda. Cada peça ganha uma ficha com argila, esmaltes e fotos de cada fase.','novaPeca','Registrar a primeira peça');
+  h+='<div class="chips">'+[['todas','Todas'],['andamento','Em andamento'],['queima','Esperando queima'],['prontas','Prontas']].map(function(c){return '<button class="chip'+(filt.pecas===c[0]?' on':'')+'" data-act="filtro" data-id="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div>';
+  if(!l.length)return h+'<div class="empty">Nenhuma peça neste filtro.</div>';
+  return h+'<div class="list">'+l.map(function(p){var f=p.fotos||{};
+    return '<button class="card" data-act="verPeca" data-id="'+esc(p.id)+'"><span class="th">'+img(f.final||f.biscoito||f.crua||p.refFoto)+'</span><span class="col"><span><span class="num">#'+esc(p.num)+'</span> <strong>'+esc(p.nome||'Peça')+'</strong>'+(p.surpresa?' <span class="tag warn">Surpresa</span>':'')+'</span><span class="mut">'+esc(p.autor||'')+' · '+esc(nm('argilas',p.argilaId))+' · '+esc(p.etapa||'')+'</span>'+track(p.etapa)+'</span></button>'}).join('')+'</div>'};
+
+function pecaForm(d,title){F={d:d,rowT:{esmaltes:function(){return {esmalteId:'',camadas:'',aplicacao:'Pincel'}}}};
+  F.collect=function(){var x=F.d;x.num=num($('#p-num').value);x.nome=$('#p-nome').value.trim();x.data=$('#p-data').value;x.autor=$('#p-autor').value;x.tecnica=$('#p-tec').value;x.argilaId=$('#p-arg').value;x.peso=$('#p-peso').value===''?'':num($('#p-peso').value);x.etapa=$('#p-etapa').value;x.surpresa=$('#p-sur').checked;x.notas=$('#p-notas').value;
+    x.esmaltes=$$('#sbody .er').map(function(r,i){return {esmalteId:$('#pe-id-'+i).value,camadas:$('#pe-cam-'+i).value,aplicacao:$('#pe-apl-'+i).value}})};
+  F.draw=function(){var x=F.d,a=by('argilas',x.argilaId);
+    var h='<div class="row2">'+fld('Número',inp('p-num','number',x.num,'inputmode="numeric" min="1"'))+fld('Data',inp('p-data','date',x.data))+'</div>'
+    +fld('O que é',inp('p-nome','text',x.nome,'placeholder="Caneca, tigela, vaso…"'))
+    +'<div class="row2">'+fld('Quem fez','<select id="p-autor">'+opts(nomes(x.autor),x.autor)+'</select>')+fld('Técnica','<select id="p-tec">'+opts(TEC,x.tecnica)+'</select>')+'</div>'
+    +'<div class="row2">'+fld('Argila','<select id="p-arg">'+opts(S.argilas.map(function(g){return [g.id,g.nome+(g.temp?' · '+g.temp+' °C':'')]}),x.argilaId,'Escolher')+'</select>')+fld('Peso usado (g)',dec('p-peso',x.peso,'opcional'))+'</div>'
+    +(S.argilas.length?'':'<p class="mut">Cadastre as argilas na aba Materiais para escolher aqui.</p>')
+    +fld('Etapa','<select id="p-etapa">'+opts(ETAPAS,x.etapa)+'</select>')
+    +'<label class="chk"><input type="checkbox" id="p-sur"'+(x.surpresa?' checked':'')+'><span><strong>Peça surpresa</strong><br><span class="mut">Fica escondida da outra pessoa até você revelar.</span></span></label>'
+    +'<div class="sec"><h3>Esmaltes, na ordem de aplicação</h3>'
+    +(x.esmaltes||[]).map(function(e,i){return '<div class="rowx er"><select class="full" id="pe-id-'+i+'">'+opts(S.esmaltes.map(function(g){return [g.id,g.nome]}),e.esmalteId,(i+1)+'º esmalte')+'</select>'+dec('pe-cam-'+i,e.camadas,'Camadas')+'<select id="pe-apl-'+i+'">'+opts(APL,e.aplicacao)+'</select><button class="btn sm full" data-act="rmRow" data-list="esmaltes" data-id="'+i+'">Remover</button></div>'}).join('')
+    +'<button class="btn sm" data-act="addRow" data-id="esmaltes">Adicionar esmalte</button></div>'
+    +'<div class="sec"><h3>Fotos</h3>'+(x.refFoto?'<div class="slot"><span class="th">'+img(x.refFoto)+'</span><div class="col"><strong>Referência</strong><span class="mut">Veio do álbum de inspiração.</span></div></div>':'')+slot('Peça crua','fotos.crua')+slot('Biscoito','fotos.biscoito')+slot('Peça final','fotos.final')+'</div>'
+    +fld('Anotações','<textarea id="p-notas" placeholder="Rachou na secagem, esmalte escorreu…">'+esc(x.notas)+'</textarea>')
+    +saveBar('salvaPeca','pecas',x.id);
+    $('#sbody').innerHTML=h;void a};
+  openSheet(title);F.draw()}
+A.novaPeca=function(){pecaForm({num:nextNum(),nome:'',autor:me,data:today(),tecnica:'Torno',argilaId:'',peso:'',etapa:'Modelada',surpresa:false,esmaltes:[],fotos:{},notas:''},'Nova peça')};
+A.editaPeca=function(id){var p=by('pecas',id);if(p){var d=clone(p);d.fotos=d.fotos||{};d.esmaltes=d.esmaltes||[];pecaForm(d,'Editar peça')}};
+A.repetePeca=function(id){var p=by('pecas',id);if(!p)return;pecaForm({num:nextNum(),nome:p.nome||'',autor:me,data:today(),tecnica:p.tecnica||'Torno',argilaId:p.argilaId||'',peso:'',etapa:'Modelada',surpresa:false,esmaltes:clone(p.esmaltes||[]),fotos:{},notas:''},'Repetir peça #'+p.num)};
+A.salvaPeca=function(){F.collect();var d=F.d;if(!d.nome){toast('Diga o que é a peça.');return}d.esmaltes=d.esmaltes.filter(function(e){return e.esmalteId});if(!d.criadoEm)d.criadoEm=new Date().toISOString();
+  return put('pecas',d.id,d).then(function(id){if(id){closeSheet();toast('Peça salva.')}})};
+A.verPeca=function(id){var p=by('pecas',id);if(!p)return;var f=p.fotos||{},a=by('argilas',p.argilaId);
+  var fotos=[['Referência',p.refFoto],['Peça crua',f.crua],['Biscoito',f.biscoito],['Peça final',f.final]].filter(function(x){return okId(x[1])});
+  var forn=S.fornadas.filter(function(x){return (x.pecaIds||[]).indexOf(p.id)>=0});
+  var h=(fotos.length?'<div class="big">'+fotos.map(function(x){return '<figure><span class="ph">'+img(x[1])+'</span><figcaption>'+esc(x[0])+'</figcaption></figure>'}).join('')+'</div>':'<p class="mut">Sem fotos ainda. Toque em Editar para adicionar.</p>')
+  +'<div class="sec"><h3>Etapa</h3><div class="steps">'+ETAPAS.map(function(e){return '<button class="chip'+(p.etapa===e?' on':'')+'" data-act="etapa" data-id="'+esc(p.id)+'" data-e="'+e+'">'+e+'</button>'}).join('')+'</div></div>'
+  +'<dl><dt>Quem fez</dt><dd>'+esc(p.autor)+'</dd><dt>Data</dt><dd>'+esc(fdate(p.data))+'</dd><dt>Técnica</dt><dd>'+esc(p.tecnica)+'</dd><dt>Argila</dt><dd>'+esc(a?a.nome:'—')+(a&&a.temp?' · queima a '+esc(a.temp)+' °C':'')+(a&&a.cone?' (cone '+esc(a.cone)+')':'')+'</dd><dt>Peso</dt><dd class="tn">'+(p.peso!==''&&p.peso!=null?esc(fg(p.peso)):'—')+'</dd>'
+  +(forn.length?'<dt>Fornadas</dt><dd>'+forn.map(function(x){return esc(x.tipo+' em '+fdate(x.data)+(x.temp?' · '+x.temp+' °C':''))}).join('<br>')+'</dd>':'')+'</dl>'
+  +'<div class="sec"><h3>Esmaltes</h3>'+((p.esmaltes||[]).length?'<ol class="plain">'+p.esmaltes.map(function(e){return '<li>'+esc(nm('esmaltes',e.esmalteId))+(e.camadas?' · '+esc(e.camadas)+' camada(s)':'')+(e.aplicacao?' · '+esc(e.aplicacao.toLowerCase()):'')+'</li>'}).join('')+'</ol>':'<span class="mut">Nenhum registrado.</span>')+'</div>'
+  +(p.notas?'<div class="sec"><h3>Anotações</h3><div>'+esc(p.notas).replace(/\n/g,'<br>')+'</div></div>':'')
+  +'<div class="acts"><button class="btn pri" data-act="editaPeca" data-id="'+esc(p.id)+'">Editar</button><button class="btn" data-act="repetePeca" data-id="'+esc(p.id)+'">Repetir esta peça</button>'+(p.surpresa&&p.autor===me?'<button class="btn" data-act="revela" data-id="'+esc(p.id)+'">Revelar a surpresa</button>':'')+'</div>';
+  openSheet('#'+p.num+' '+(p.nome||'Peça'),h)};
+A.etapa=function(id,b){return upd('pecas',id,{etapa:b.dataset.e}).then(function(ok){if(ok){var p=by('pecas',id);if(p)p.etapa=b.dataset.e;A.verPeca(id)}})};
+A.revela=function(id){return upd('pecas',id,{surpresa:false}).then(function(ok){if(ok){closeSheet();toast('Surpresa revelada.')}})};
+
+/* ---------- MATERIAIS ---------- */
+V.mat=function(){var h='<div class="vh"><h2>Materiais</h2></div>'+seg('mat',[['compras','Compras'],['argilas','Argilas'],['esmaltes','Esmaltes'],['materias','Matérias-primas']]);
+  if(sub.mat==='compras'){var c=compras();return h+(c.length?'<div class="list">'+c.map(function(x){return '<div class="card"><span class="col"><strong>'+esc(x.n)+'</strong><span class="mut">'+esc(x.k)+'</span></span><span class="tag warn tn">restam '+esc(x.e)+'</span></div>'}).join('')+'</div>':'<div class="empty">Nada para comprar agora. A lista aparece sozinha quando argila, matéria-prima ou esmalte ficar abaixo do aviso que você definir.</div>')}
+  if(sub.mat==='argilas'){h+='<button class="btn pri" data-act="novaArgila">Nova argila</button>';if(!S.argilas.length)return h+empty('argilas','Cadastre as argilas que vocês têm, com a temperatura de queima. As peças herdam essa temperatura.');
+    return h+'<div class="list">'+S.argilas.map(function(a){var e=argilaComprado(a)-argilaUsado(a.id),ab=(a.pacotes||[]).filter(function(p){return p.aberto}).length;
+      return '<button class="card" data-act="editaArgila" data-id="'+esc(a.id)+'"><span class="col"><strong>'+esc(a.nome)+'</strong><span class="mut">'+(a.temp?esc(a.temp)+' °C':'sem temperatura')+(a.cone?' · cone '+esc(a.cone):'')+' · '+(a.pacotes||[]).length+' pacote(s), '+ab+' aberto(s)</span></span><span class="tag tn">'+esc(fg(e))+'</span></button>'}).join('')+'</div>'}
+  if(sub.mat==='esmaltes'){h+='<button class="btn pri" data-act="novoEsmalte">Novo esmalte</button>';if(!S.esmaltes.length)return h+empty('esmaltes','Cadastre os esmaltes comprados prontos e os de receita própria.');
+    return h+'<div class="list">'+S.esmaltes.map(function(e){var r=e.tipo==='receita';
+      return '<button class="card" data-act="verEsmalte" data-id="'+esc(e.id)+'"><span class="col"><strong>'+esc(e.nome)+'</strong><span class="mut">'+(r?'Receita própria · '+(e.versoes||[]).length+' versão(ões) · '+(e.lotes||[]).length+' mistura(s)':'Comprado pronto')+(e.cor?' · '+esc(e.cor):'')+'</span></span>'+(!r&&e.quant!==''&&e.quant!=null?'<span class="tag tn">'+esc(fg(e.quant))+'</span>':'')+'</button>'}).join('')+'</div>'}
+  h+='<button class="btn pri" data-act="novoMat">Nova matéria-prima</button>';if(!S.materiais.length)return h+empty('materiais','Cadastre os pigmentos e matérias-primas. O estoque desconta sozinho a cada mistura registrada.');
+  return h+'<div class="list">'+S.materiais.map(function(m){return '<button class="card" data-act="editaMat" data-id="'+esc(m.id)+'"><span class="col"><strong>'+esc(m.nome)+'</strong><span class="mut">usado em misturas: '+esc(fg(matUsado(m.id)))+'</span></span><span class="tag tn">'+esc(fg(matEstoque(m)))+'</span></button>'}).join('')+'</div>'};
+
+function argilaForm(d){F={d:d,rowT:{pacotes:function(){return {kg:'',comprado:today(),aberto:''}}}};
+  F.collect=function(){var x=F.d;x.nome=$('#a-nome').value.trim();x.temp=$('#a-temp').value;x.cone=$('#a-cone').value.trim();x.minimoG=num($('#a-min').value)*1000;x.notas=$('#a-notas').value;
+    x.pacotes=$$('#sbody .pr').map(function(r,i){return {kg:$('#ap-kg-'+i).value,comprado:$('#ap-c-'+i).value,aberto:$('#ap-a-'+i).value}})};
+  F.draw=function(){var x=F.d;$('#sbody').innerHTML=fld('Nome',inp('a-nome','text',x.nome))
+    +'<div class="row2">'+fld('Queima (°C)',dec('a-temp',x.temp))+fld('Cone',inp('a-cone','text',x.cone,'placeholder="opcional"'))+'</div>'
+    +fld('Avisar quando restar menos de (kg)',dec('a-min',x.minimoG?x.minimoG/1000:''))
+    +'<div class="sec"><h3>Pacotes</h3>'+(x.pacotes||[]).map(function(p,i){return '<div class="rowx pr">'+fld('Peso (kg)',dec('ap-kg-'+i,p.kg))+fld('Comprado em',inp('ap-c-'+i,'date',p.comprado))+fld('Aberto em',inp('ap-a-'+i,'date',p.aberto))+'<div class="acts"><button class="btn sm" data-act="abrePac" data-id="'+i+'">Abrir hoje</button><button class="btn sm" data-act="rmRow" data-list="pacotes" data-id="'+i+'">Remover</button></div></div>'}).join('')
+    +'<button class="btn sm" data-act="addRow" data-id="pacotes">Adicionar pacote</button></div>'
+    +(x.id?'<p class="mut tn">Comprado: '+esc(fg(argilaComprado(x)))+' · usado nas peças: '+esc(fg(argilaUsado(x.id)))+'</p>':'')
+    +fld('Anotações','<textarea id="a-notas">'+esc(x.notas)+'</textarea>')+saveBar('salvaArgila','argilas',x.id)};
+  openSheet(d.id?'Editar argila':'Nova argila');F.draw()}
+A.novaArgila=function(){argilaForm({nome:'',temp:'',cone:'',minimoG:0,pacotes:[],notas:''})};
+A.editaArgila=function(id){var a=by('argilas',id);if(a){var d=clone(a);d.pacotes=d.pacotes||[];argilaForm(d)}};
+A.abrePac=function(i){F.collect();F.d.pacotes[+i].aberto=today();F.draw()};
+A.salvaArgila=function(){F.collect();var d=F.d;if(!d.nome){toast('Dê um nome para a argila.');return}d.pacotes=d.pacotes.filter(function(p){return num(p.kg)>0});return put('argilas',d.id,d).then(function(id){if(id){closeSheet();toast('Argila salva.')}})};
+
+function matForm(d){F={d:d};F.collect=function(){};F.draw=function(){};
+  openSheet(d.id?'Editar matéria-prima':'Nova matéria-prima',fld('Nome',inp('m-nome','text',d.nome,'placeholder="Óxido de cobalto, feldspato…"'))
+   +'<div class="row2">'+fld('Estoque atual (g)',dec('m-est',d.id?Math.round(matEstoque(d)*10)/10:''))+fld('Avisar abaixo de (g)',dec('m-min',d.minimoG||''))+'</div>'
+   +'<p class="mut">Comprou mais? Some ao estoque atual. As misturas registradas descontam sozinhas.</p>'
+   +fld('Anotações','<textarea id="m-notas">'+esc(d.notas)+'</textarea>')+saveBar('salvaMat','materiais',d.id))}
+A.novoMat=function(){matForm({nome:'',compradoG:0,minimoG:0,notas:''})};
+A.editaMat=function(id){var m=by('materiais',id);if(m)matForm(clone(m))};
+A.salvaMat=function(){var d=F.d;d.nome=$('#m-nome').value.trim();if(!d.nome){toast('Dê um nome para a matéria-prima.');return}
+  d.compradoG=num($('#m-est').value)+(d.id?matUsado(d.id):0);d.minimoG=num($('#m-min').value);d.notas=$('#m-notas').value;return put('materiais',d.id,d).then(function(id){if(id){closeSheet();toast('Matéria-prima salva.')}})};
+
+function esmForm(d){F={d:d};F.collect=function(){};F.draw=function(){};var novo=!d.id;
+  openSheet(novo?'Novo esmalte':'Editar esmalte',fld('Nome',inp('e-nome','text',d.nome))
+   +(novo?fld('Tipo','<select id="e-tipo">'+opts([['pronto','Comprado pronto'],['receita','Receita própria']],d.tipo)+'</select>'):'')
+   +'<div class="row2">'+fld('Cor',inp('e-cor','text',d.cor))+fld('Queima (°C)',dec('e-temp',d.temp))+'</div>'
+   +(novo||d.tipo==='pronto'?'<div class="row2">'+fld('Quantidade (g ou ml)',dec('e-q',d.quant))+fld('Avisar abaixo de',dec('e-min',d.minimo))+'</div><p class="mut">Quantidade e aviso valem para o esmalte comprado pronto.</p>':'')
+   +fld('Anotações','<textarea id="e-notas">'+esc(d.notas)+'</textarea>')+saveBar('salvaEsm','esmaltes',d.id))}
+A.novoEsmalte=function(){esmForm({nome:'',tipo:'pronto',cor:'',temp:'',quant:'',minimo:'',notas:'',versoes:[],lotes:[]})};
+A.editaEsm=function(id){var e=by('esmaltes',id);if(e)esmForm(clone(e))};
+A.salvaEsm=function(){var d=F.d,novo=!d.id;d.nome=$('#e-nome').value.trim();if(!d.nome){toast('Dê um nome para o esmalte.');return}
+  if(novo)d.tipo=$('#e-tipo').value;d.cor=$('#e-cor').value.trim();d.temp=$('#e-temp').value;d.notas=$('#e-notas').value;
+  if($('#e-q')){d.quant=$('#e-q').value===''?'':num($('#e-q').value);d.minimo=$('#e-min').value===''?'':num($('#e-min').value)}
+  return put('esmaltes',d.id,d).then(function(id){if(!id)return;toast('Esmalte salvo.');if(novo&&d.tipo==='receita'){d.id=id;S.esmaltes.some(function(x){return x.id===id})||S.esmaltes.push(d);A.novaVersao(id)}else closeSheet()})};
+A.verEsmalte=function(id){var e=by('esmaltes',id);if(!e)return;if(e.tipo!=='receita'){esmForm(clone(e));return}
+  var vs=(e.versoes||[]).slice().reverse(),ls=(e.lotes||[]).slice().reverse();
+  var h='<p class="mut">Receita própria'+(e.cor?' · '+esc(e.cor):'')+(e.temp?' · '+esc(e.temp)+' °C':'')+'</p>'+(e.notas?'<div>'+esc(e.notas).replace(/\n/g,'<br>')+'</div>':'')
+  +'<div class="acts"><button class="btn pri" data-act="novoLote" data-id="'+esc(id)+'">Registrar mistura</button><button class="btn" data-act="novaVersao" data-id="'+esc(id)+'">Nova versão da receita</button><button class="btn" data-act="editaEsm" data-id="'+esc(id)+'">Editar dados</button></div>'
+  +'<div class="sec"><h3>Versões da receita</h3>'+(vs.length?vs.map(function(v){var tot=0;(v.itens||[]).forEach(function(i){tot+=num(i.g)});
+     return '<div class="card"><span class="col"><strong>Versão '+esc(v.v)+'</strong><span class="mut">'+esc(fdate(v.data))+'</span>'+(v.itens||[]).map(function(i){return '<span class="tn">'+esc(nm('materiais',i.m))+': '+esc(fg(i.g))+(tot?' ('+(num(i.g)/tot*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%)':'')+'</span>'}).join('')+(v.notas?'<span class="mut">'+esc(v.notas)+'</span>':'')+'</span></div>'}).join(''):'<span class="mut">Nenhuma versão ainda.</span>')+'</div>'
+  +'<div class="sec"><h3>Misturas feitas</h3>'+(ls.length?ls.map(function(l){var tot=0;(l.itens||[]).forEach(function(i){tot+=num(i.g)});
+     return '<div class="card"><span class="col"><strong>'+esc(fdate(l.data))+' · versão '+esc(l.v)+'</strong><span class="mut tn">'+esc(fg(tot))+' no total</span></span><button class="btn sm dan" data-act="rmLote" data-id="'+esc(id)+'" data-l="'+esc(l.id)+'">Excluir</button></div>'}).join(''):'<span class="mut">Nenhuma mistura registrada.</span>')+'</div>';
+  openSheet(e.nome,h)};
+A.novaVersao=function(id){var e=by('esmaltes',id);if(!e)return;var vs=e.versoes||[],last=vs[vs.length-1];
+  F={eid:id,d:{itens:last?clone(last.itens||[]):[],notas:''},rowT:{itens:function(){return {m:'',g:''}}}};
+  F.collect=function(){F.d.notas=$('#v-notas').value;F.d.itens=$$('#sbody .ir').map(function(r,i){return {m:$('#vi-m-'+i).value,g:$('#vi-g-'+i).value}})};
+  F.draw=function(){$('#sbody').innerHTML=(last?'<p class="mut">Começa igual à versão '+esc(last.v)+'. Ajuste o que quiser; a anterior fica guardada.</p>':'')
+    +(S.materiais.length?'':'<div class="msg">Cadastre as matérias-primas na aba Materiais antes de montar a receita.</div>')
+    +'<div class="sec">'+F.d.itens.map(function(i,k){return '<div class="rowx ir"><select id="vi-m-'+k+'">'+opts(S.materiais.map(function(m){return [m.id,m.nome]}),i.m,'Matéria-prima')+'</select>'+dec('vi-g-'+k,i.g,'gramas')+'<button class="btn sm full" data-act="rmRow" data-list="itens" data-id="'+k+'">Remover</button></div>'}).join('')+'<button class="btn sm" data-act="addRow" data-id="itens">Adicionar ingrediente</button></div>'
+    +fld('O que mudou nesta versão','<textarea id="v-notas">'+esc(F.d.notas)+'</textarea>')+'<div class="acts"><button class="btn pri" data-act="salvaVersao">Salvar como versão '+(vs.length+1)+'</button></div>'};
+  openSheet('Receita de '+e.nome);F.draw()};
+A.salvaVersao=function(){F.collect();var e=by('esmaltes',F.eid);if(!e)return;var itens=F.d.itens.filter(function(i){return i.m&&num(i.g)>0}).map(function(i){return {m:i.m,g:num(i.g)}});if(!itens.length){toast('Adicione ao menos um ingrediente.');return}
+  var d=clone(e);d.versoes=d.versoes||[];d.versoes.push({v:d.versoes.length+1,data:today(),itens:itens,notas:F.d.notas});var id=F.eid;
+  return put('esmaltes',id,d).then(function(ok){if(ok){e.versoes=d.versoes;toast('Versão salva.');A.verEsmalte(id)}})};
+A.novoLote=function(id){var e=by('esmaltes',id);if(!e)return;var vs=e.versoes||[];if(!vs.length){toast('Crie a primeira versão da receita antes.');return}
+  F={eid:id,d:{}};F.collect=function(){};F.draw=function(){};
+  openSheet('Registrar mistura',fld('Versão da receita','<select id="l-v">'+opts(vs.map(function(v){return [v.v,'Versão '+v.v+' · '+fdate(v.data)]}),vs[vs.length-1].v)+'</select>')
+   +'<div class="row2">'+fld('Multiplicar a receita por',dec('l-f',1))+fld('Data',inp('l-data','date',today()))+'</div><p class="mut">As matérias-primas saem do estoque na quantidade da receita vezes o multiplicador.</p><div class="acts"><button class="btn pri" data-act="salvaLote">Salvar mistura</button></div>')};
+A.salvaLote=function(){var e=by('esmaltes',F.eid);if(!e)return;var vn=num($('#l-v').value),f=num($('#l-f').value)||1,v=(e.versoes||[]).filter(function(x){return num(x.v)===vn})[0];if(!v)return;
+  var d=clone(e);d.lotes=d.lotes||[];d.lotes.push({id:'l'+Date.now().toString(36),data:$('#l-data').value||today(),v:v.v,fator:f,itens:(v.itens||[]).map(function(i){return {m:i.m,g:Math.round(num(i.g)*f*100)/100}})});var id=F.eid;
+  return put('esmaltes',id,d).then(function(ok){if(ok){e.lotes=d.lotes;toast('Mistura registrada.');A.verEsmalte(id)}})};
+A.rmLote=function(id,b){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Confirmar';return}var e=by('esmaltes',id);if(!e)return;var d=clone(e);d.lotes=(d.lotes||[]).filter(function(l){return l.id!==b.dataset.l});
+  return put('esmaltes',id,d).then(function(ok){if(ok){e.lotes=d.lotes;A.verEsmalte(id)}})};
+
+/* ---------- TESTES ---------- */
+V.testes=function(){var h='<div class="vh"><h2>Mostruário de testes</h2><button class="btn pri" data-act="novoTeste">Novo teste</button></div>';
+  if(!S.testes.length)return h+empty('testes','Guarde aqui a foto do resultado de cada esmalte em cada argila, para consultar antes de esmaltar uma peça.');
+  h+='<div class="filters"><select data-f="ta" id="f-ta" aria-label="Filtrar por argila">'+opts(S.argilas.map(function(a){return [a.id,a.nome]}),filt.ta,'Todas as argilas')+'</select><select data-f="te" id="f-te" aria-label="Filtrar por esmalte">'+opts(S.esmaltes.map(function(e){return [e.id,e.nome]}),filt.te,'Todos os esmaltes')+'</select></div>';
+  var l=S.testes.filter(function(t){return (!filt.ta||t.argilaId===filt.ta)&&(!filt.te||t.esmalteId===filt.te)});
+  if(!l.length)return h+'<div class="empty">Nenhum teste com essa combinação ainda.</div>';
+  return h+'<div class="grid">'+l.map(function(t){return '<button class="tile" data-act="editaTeste" data-id="'+esc(t.id)+'"><span class="ph">'+img(t.foto)+'</span><span class="tb"><strong>'+esc(nm('esmaltes',t.esmalteId))+'</strong><span class="mut">'+esc(nm('argilas',t.argilaId))+(t.temp?' · '+esc(t.temp)+' °C':'')+'</span></span></button>'}).join('')+'</div>'};
+function testeForm(d){F={d:d};
+  F.collect=function(){var x=F.d;x.argilaId=$('#t-arg').value;x.esmalteId=$('#t-esm').value;x.camadas=$('#t-cam').value;x.temp=$('#t-temp').value;x.data=$('#t-data').value;x.notas=$('#t-notas').value};
+  F.draw=function(){var x=F.d;$('#sbody').innerHTML=fld('Argila','<select id="t-arg">'+opts(S.argilas.map(function(a){return [a.id,a.nome]}),x.argilaId,'Escolher')+'</select>')+fld('Esmalte','<select id="t-esm">'+opts(S.esmaltes.map(function(e){return [e.id,e.nome]}),x.esmalteId,'Escolher')+'</select>')
+    +'<div class="row2">'+fld('Camadas',dec('t-cam',x.camadas))+fld('Queima (°C)',dec('t-temp',x.temp))+'</div>'+fld('Data',inp('t-data','date',x.data))+slot('Foto do resultado','foto')+fld('Anotações','<textarea id="t-notas">'+esc(x.notas)+'</textarea>')+saveBar('salvaTeste','testes',x.id)};
+  openSheet(d.id?'Editar teste':'Novo teste');F.draw()}
+A.novoTeste=function(){testeForm({argilaId:filt.ta||'',esmalteId:filt.te||'',camadas:'',temp:'',data:today(),notas:''})};
+A.editaTeste=function(id){var t=by('testes',id);if(t)testeForm(clone(t))};
+A.salvaTeste=function(){F.collect();var d=F.d;if(!d.argilaId||!d.esmalteId){toast('Escolha a argila e o esmalte.');return}return put('testes',d.id,d).then(function(id){if(id){closeSheet();toast('Teste salvo.')}})};
+
+/* ---------- FORNADAS ---------- */
+V.fornadas=function(){var h='<div class="vh"><h2>Fornadas</h2><button class="btn pri" data-act="novaFornada">Nova fornada</button></div>';
+  if(!S.fornadas.length)return h+empty('fornadas','Registre cada queima: quais peças foram juntas, a data, a temperatura e o local.');
+  var l=S.fornadas.slice().sort(function(a,b){return String(b.data).localeCompare(String(a.data))});
+  return h+'<div class="list">'+l.map(function(f){var ps=(f.pecaIds||[]).map(function(i){return by('pecas',i)}).filter(function(p){return p&&!(p.surpresa&&p.autor!==me)});
+    return '<button class="card" data-act="editaFornada" data-id="'+esc(f.id)+'"><span class="col"><strong>'+esc(f.tipo||'Queima')+' · '+esc(fdate(f.data))+'</strong><span class="mut">'+(f.temp?esc(f.temp)+' °C · ':'')+esc(f.local||'')+'</span><span class="mut">'+(ps.length?ps.map(function(p){return '#'+esc(p.num)+' '+esc(p.nome||'')}).join(', '):'sem peças')+'</span></span></button>'}).join('')+'</div>'};
+function fornForm(d){F={d:d};
+  F.collect=function(){var x=F.d;x.data=$('#f-data').value;x.tipo=$('#f-tipo').value;x.temp=$('#f-temp').value;x.local=$('#f-local').value.trim();x.notas=$('#f-notas').value;x.pecaIds=$$('#sbody input[data-p]').filter(function(c){return c.checked}).map(function(c){return c.dataset.p});F.av=$('#f-av').checked};
+  F.draw=function(){var x=F.d,ps=vis().filter(function(p){return p.etapa!=='Pronta'||(x.pecaIds||[]).indexOf(p.id)>=0}).sort(function(a,b){return num(b.num)-num(a.num)});
+    $('#sbody').innerHTML='<div class="row2">'+fld('Data',inp('f-data','date',x.data))+fld('Tipo','<select id="f-tipo">'+opts(['Biscoito','Esmalte'],x.tipo)+'</select>')+'</div><div class="row2">'+fld('Temperatura (°C)',dec('f-temp',x.temp))+fld('Local',inp('f-local','text',x.local))+'</div>'
+    +'<div class="sec"><h3>Peças nesta fornada</h3>'+(ps.length?ps.map(function(p,i){return '<label class="chk"><input type="checkbox" id="f-p-'+i+'" data-p="'+esc(p.id)+'"'+((x.pecaIds||[]).indexOf(p.id)>=0?' checked':'')+'><span><strong>#'+esc(p.num)+' '+esc(p.nome||'')+'</strong><br><span class="mut">'+esc(p.autor||'')+' · '+esc(p.etapa||'')+'</span></span></label>'}).join(''):'<span class="mut">Nenhuma peça em andamento.</span>')+'</div>'
+    +'<label class="chk"><input type="checkbox" id="f-av"'+(F.av?' checked':'')+'><span><strong>Atualizar a etapa das peças</strong><br><span class="mut">Biscoito leva para Biscoito; esmalte leva para Pronta.</span></span></label>'
+    +fld('Anotações','<textarea id="f-notas">'+esc(x.notas)+'</textarea>')+saveBar('salvaFornada','fornadas',x.id)};
+  F.av=!d.id;openSheet(d.id?'Editar fornada':'Nova fornada');F.draw()}
+A.novaFornada=function(){fornForm({data:today(),tipo:'Biscoito',temp:'',local:'Ateliê',pecaIds:[],notas:''})};
+A.editaFornada=function(id){var f=by('fornadas',id);if(f){var d=clone(f);d.pecaIds=d.pecaIds||[];fornForm(d)}};
+A.salvaFornada=function(){F.collect();var d=F.d,av=F.av,alvo=d.tipo==='Esmalte'?4:2;
+  return put('fornadas',d.id,d).then(function(id){if(!id)return;var ch=Promise.resolve();
+    if(av)d.pecaIds.forEach(function(pid){var p=by('pecas',pid);if(p&&ETAPAS.indexOf(p.etapa)<alvo)ch=ch.then(function(){return upd('pecas',pid,{etapa:ETAPAS[alvo]})})});
+    return ch.then(function(){closeSheet();toast('Fornada salva.')})})};
+
+/* ---------- INSPIRAÇÃO ---------- */
+function inspFiltradas(){return S.inspiracoes.filter(function(i){return (!filt.it||i.tipo===filt.it)&&(!filt.ic||i.cor===filt.ic)&&(!filt.ito||i.torno===filt.ito)&&(!filt.itm||i.tempo===filt.itm)&&(!filt.ix||i.complexidade===filt.ix)})}
+V.insp=function(){var h='<div class="vh"><h2>Inspiração</h2></div>'+seg('insp',[['album','Álbum'],['sites','Sites']]);
+  if(isDono&&loaded.links&&loaded.inspiracoes&&!S.links.length&&!S.inspiracoes.length)h+='<div class="msg">Quer começar com os sites e as ideias já pesquisados? <button class="btn sm" data-act="semente">Carregar sugestões iniciais</button></div>';
+  if(sub.insp==='sites'){h+='<button class="btn pri" data-act="novoLink">Novo site</button>';if(!S.links.length)return h+empty('links','Guarde aqui os sites de cerâmica que vocês gostam de visitar.');
+    return h+'<div class="list">'+S.links.map(function(l){var ok=/^https:\/\//i.test(l.url||'');
+      return '<div class="card"><span class="col"><strong>'+esc(l.nome)+'</strong><span class="mut">'+esc(l.idioma||'')+'</span><span class="acts">'+(ok?'<a class="btn sm" href="'+esc(l.url)+'" target="_blank" rel="noopener">Abrir</a><a class="btn sm" href="https://translate.google.com/translate?sl=auto&amp;tl=pt&amp;u='+encodeURIComponent(l.url)+'" target="_blank" rel="noopener">Traduzir</a>':'')+'<button class="btn sm" data-act="editaLink" data-id="'+esc(l.id)+'">Editar</button></span></span></div>'}).join('')+'</div>'}
+  h+='<div class="acts"><button class="btn pri" data-act="novaInsp">Nova inspiração</button>'+(S.inspiracoes.length?'<button class="btn" data-act="sugere">Sugerir uma peça</button>':'')+'</div>';
+  if(!S.inspiracoes.length)return h+empty('inspiracoes','Guarde fotos ou prints de peças que vocês viram, com o link de origem. Depois é só filtrar ou pedir uma sugestão.');
+  h+='<div class="filters"><select data-f="it" id="f-it" aria-label="Tipo">'+opts(ITIPO,filt.it,'Qualquer tipo')+'</select><select data-f="ic" id="f-ic" aria-label="Cor">'+opts(ICOR,filt.ic,'Qualquer cor')+'</select><select data-f="ito" id="f-ito" aria-label="Torno">'+opts(['Torno','Sem torno'],filt.ito,'Com ou sem torno')+'</select><select data-f="itm" id="f-itm" aria-label="Tempo">'+opts(ITEMPO,filt.itm,'Qualquer tempo')+'</select><select data-f="ix" id="f-ix" aria-label="Complexidade">'+opts(ICOMP,filt.ix,'Qualquer complexidade')+'</select></div>';
+  var l=inspFiltradas();if(!l.length)return h+'<div class="empty">Nenhuma inspiração com esses filtros.</div>';
+  return h+'<div class="grid">'+l.map(function(i){return '<button class="tile" data-act="verInsp" data-id="'+esc(i.id)+'"><span class="ph">'+(okId(i.foto)?img(i.foto):'<span class="phx">'+esc(i.tipo||'Sem foto')+'</span>')+'</span><span class="tb"><strong>'+esc(i.titulo||i.tipo||'Inspiração')+'</strong><span class="mut">'+esc([i.cor,i.complexidade].filter(Boolean).join(' · '))+'</span></span></button>'}).join('')+'</div>'};
+A.sugere=function(){var l=inspFiltradas();if(!l.length){toast('Nenhuma inspiração com esses filtros.');return}A.verInsp(l[Math.floor(Math.random()*l.length)].id)};
+A.verInsp=function(id){var i=by('inspiracoes',id);if(!i)return;var ok=/^https:\/\//i.test(i.link||'');
+  openSheet(i.titulo||i.tipo||'Inspiração',(okId(i.foto)?'<div class="big"><figure><span class="ph">'+img(i.foto)+'</span></figure></div>':'')
+   +'<div class="chips">'+[i.tipo,i.cor,i.torno,i.tempo,i.complexidade].filter(Boolean).map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>'+(i.notas?'<div>'+esc(i.notas).replace(/\n/g,'<br>')+'</div>':'')
+   +'<div class="acts"><button class="btn pri" data-act="fazInsp" data-id="'+esc(id)+'">Fazer esta peça</button>'+(ok?'<a class="btn" href="'+esc(i.link)+'" target="_blank" rel="noopener">Abrir o link</a>':'')+'<button class="btn" data-act="editaInsp" data-id="'+esc(id)+'">Editar</button></div>')};
+A.fazInsp=function(id){var i=by('inspiracoes',id);if(!i)return;pecaForm({num:nextNum(),nome:i.titulo||i.tipo||'',autor:me,data:today(),tecnica:i.torno==='Torno'?'Torno':'Modelagem à mão',argilaId:'',peso:'',etapa:'Modelada',surpresa:false,esmaltes:[],fotos:{},notas:'',refFoto:i.foto||'',inspId:id},'Nova peça')};
+function inspForm(d){F={d:d};
+  F.collect=function(){var x=F.d;x.titulo=$('#i-tit').value.trim();x.link=$('#i-link').value.trim();x.tipo=$('#i-tipo').value;x.cor=$('#i-cor').value;x.torno=$('#i-torno').value;x.tempo=$('#i-tempo').value;x.complexidade=$('#i-comp').value;x.notas=$('#i-notas').value};
+  F.draw=function(){var x=F.d;$('#sbody').innerHTML=slot('Foto ou print','foto')+fld('Título',inp('i-tit','text',x.titulo,'placeholder="opcional"'))+fld('Link de origem',inp('i-link','url',x.link,'placeholder="https://…"'))
+    +'<div class="row2">'+fld('Tipo','<select id="i-tipo">'+opts(ITIPO,x.tipo,'Escolher')+'</select>')+fld('Cor','<select id="i-cor">'+opts(ICOR,x.cor,'Escolher')+'</select>')+'</div>'
+    +'<div class="row2">'+fld('Torno','<select id="i-torno">'+opts(['Torno','Sem torno'],x.torno,'Escolher')+'</select>')+fld('Tempo','<select id="i-tempo">'+opts(ITEMPO,x.tempo,'Escolher')+'</select>')+'</div>'
+    +fld('Complexidade','<select id="i-comp">'+opts(ICOMP,x.complexidade,'Escolher')+'</select>')+fld('Anotações','<textarea id="i-notas">'+esc(x.notas)+'</textarea>')+saveBar('salvaInsp','inspiracoes',x.id)};
+  openSheet(d.id?'Editar inspiração':'Nova inspiração');F.draw()}
+A.novaInsp=function(){inspForm({titulo:'',link:'',tipo:'',cor:'',torno:'',tempo:'',complexidade:'',notas:''})};
+A.editaInsp=function(id){var i=by('inspiracoes',id);if(i)inspForm(clone(i))};
+A.salvaInsp=function(){F.collect();var d=F.d;if(!d.foto&&!d.link&&!d.titulo){toast('Adicione uma foto, um link ou um título.');return}if(d.link&&!/^https:\/\//i.test(d.link)){toast('O link precisa começar com https://');return}
+  return put('inspiracoes',d.id,d).then(function(id){if(id){closeSheet();toast('Inspiração salva.')}})};
+function linkForm(d){F={d:d};F.collect=function(){};F.draw=function(){};
+  openSheet(d.id?'Editar site':'Novo site',fld('Nome',inp('k-nome','text',d.nome))+fld('Endereço',inp('k-url','url',d.url,'placeholder="https://…"'))+fld('Idioma','<select id="k-idi">'+opts(IDIOMAS,d.idioma)+'</select>')+saveBar('salvaLink','links',d.id))}
+A.novoLink=function(){linkForm({nome:'',url:'',idioma:'Inglês'})};
+A.editaLink=function(id){var l=by('links',id);if(l)linkForm(clone(l))};
+A.salvaLink=function(){var d=F.d;d.nome=$('#k-nome').value.trim();d.url=$('#k-url').value.trim();d.idioma=$('#k-idi').value;if(!d.nome||!/^https:\/\//i.test(d.url)){toast('Preencha o nome e um endereço que comece com https://');return}
+  return put('links',d.id,d).then(function(id){if(id){closeSheet();toast('Site salvo.')}})};
+
+/* ---------- início ---------- */
+var t0=lsGet('cc-tab');if(t0&&V[t0])tab=t0;
+render(true);
+function sx(h){$('#splash-x').innerHTML=h}
+function negado(){sx('<p class="msg">O e-mail '+esc(userEmail)+' ainda não foi liberado neste caderno. Peça ao dono para adicionar você nos usuários.</p><button class="btn" data-act="sair">Sair</button>')}
+var subscribed=false;
+function entra(){$('#who').textContent=me;if(!subscribed){subscribed=true;subscribe()}render(true);setTimeout(A.entrar,900)}
+var cfg=window.LULUX_FIREBASE;
+if(!cfg||!cfg.apiKey||!window.firebase){sx('<p class="msg">Falta configurar o Firebase do Lulux. Preencha o arquivo firebase-config.js.</p>');return}
+firebase.initializeApp(cfg);auth=firebase.auth();fs=firebase.firestore();
+fs.enablePersistence({synchronizeTabs:true}).catch(function(){});
+db=fs;assets=fotoShim;
+new MutationObserver(hidrata).observe(document.body,{childList:true,subtree:true});
+auth.onAuthStateChanged(function(u){
+  if(!u){userEmail=null;me=null;sx('<button class="btn pri" data-act="login">Entrar com Google</button>');return}
+  userEmail=String(u.email||'').toLowerCase();isDono=userEmail===String(window.LULUX_DONO||'').toLowerCase();
+  sx('<span class="mut">Entrando…</span>');
+  fs.collection('pessoas').doc(userEmail).get().then(function(d){
+    if(d.exists){me=d.data().nome;entra();return}
+    if(isDono){var n=String(u.displayName||'Marcelo').split(' ')[0];return fs.collection('pessoas').doc(userEmail).set({nome:n}).then(function(){me=n;entra()})}
+    negado();
+  }).catch(negado);
+});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+
+</body>
+</html>

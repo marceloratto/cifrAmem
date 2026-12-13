@@ -1,0 +1,176 @@
+{
+ "links": {
+  "artribune": {
+   "idioma": "Italiano",
+   "nome": "Artribune (notícias de arte)",
+   "url": "https://www.artribune.com"
+  },
+  "buongiorno-ceramica": {
+   "idioma": "Italiano",
+   "nome": "Buongiorno Ceramica (cidades da cerâmica)",
+   "url": "https://www.buongiornoceramica.it"
+  },
+  "ceramic-arts-network": {
+   "idioma": "Inglês",
+   "nome": "Ceramic Arts Network (revista Ceramics Monthly)",
+   "url": "https://ceramicartsnetwork.org"
+  },
+  "ceramics-now": {
+   "idioma": "Inglês",
+   "nome": "Ceramics Now",
+   "url": "https://www.ceramicsnow.org"
+  },
+  "finestre-sull-arte": {
+   "idioma": "Italiano",
+   "nome": "Finestre sull'Arte (notícias de arte)",
+   "url": "https://www.finestresullarte.info"
+  },
+  "mic-faenza": {
+   "idioma": "Italiano",
+   "nome": "MIC Faenza (museu da cerâmica)",
+   "url": "https://micfaenza.org"
+  }
+ },
+ "inspiracoes": {
+  "art-aylieff-kew": {
+   "complexidade": "Complicada",
+   "cor": "",
+   "link": "https://www.artribune.com/arti-visive/arte-contemporanea/2024/10/mostra-giardino-botanico-londra/",
+   "notas": "Matéria da Artribune, em italiano, sobre a mostra da artista.",
+   "tempo": "Longa",
+   "tipo": "Vaso",
+   "titulo": "Vasos de Felicity Aylieff em Kew Gardens",
+   "torno": ""
+  },
+  "art-cassandra-ho": {
+   "complexidade": "Complicada",
+   "cor": "",
+   "link": "https://www.artribune.com/arti-visive/arte-contemporanea/2022/12/mostra-sin-ying-cassandra-ho-milano/",
+   "notas": "Matéria da Artribune, em italiano, sobre a mostra em Milão.",
+   "tempo": "",
+   "tipo": "",
+   "titulo": "Porcelanas de Sin-ying Cassandra Ho",
+   "torno": ""
+  },
+  "can-alcas-caneca": {
+   "complexidade": "Simples",
+   "cor": "",
+   "link": "https://ceramicartsnetwork.org/pottery-making-illustrated/pottery-making-illustrated-article/in-the-studio--handbuilding-mug-handles",
+   "notas": "Revista Pottery Making Illustrated, em inglês.",
+   "tempo": "Rápida",
+   "tipo": "Caneca",
+   "titulo": "Alças de caneca feitas à mão",
+   "torno": "Sem torno"
+  },
+  "can-bandeja-tampa": {
+   "complexidade": "",
+   "cor": "",
+   "link": "https://ceramicartsnetwork.org/pottery-making-illustrated/pottery-making-illustrated-article/covered-tray",
+   "notas": "Revista Pottery Making Illustrated, em inglês. Falta classificar torno, tempo e complexidade.",
+   "tempo": "",
+   "tipo": "Travessa",
+   "titulo": "Bandeja com tampa",
+   "torno": ""
+  },
+  "can-bule-alterado": {
+   "complexidade": "Complicada",
+   "cor": "",
+   "link": "https://ceramicartsnetwork.org/daily/article/How-to-Make-a-Lively-Thrown-and-Altered-Teapot-on-the-Pottery-Wheel",
+   "notas": "Passo a passo em inglês, no Ceramic Arts Network.",
+   "tempo": "Longa",
+   "tipo": "Bule",
+   "titulo": "Bule torneado e alterado",
+   "torno": "Torno"
+  },
+  "can-jarra-a-mao": {
+   "complexidade": "Média",
+   "cor": "",
+   "link": "https://ceramicartsnetwork.org/daily/article/how-to-make-a-lovely-handbuilt-pitcher",
+   "notas": "Passo a passo em inglês, no Ceramic Arts Network.",
+   "tempo": "Média",
+   "tipo": "Outro",
+   "titulo": "Jarra feita à mão",
+   "torno": "Sem torno"
+  },
+  "can-jarra-torno": {
+   "complexidade": "Média",
+   "cor": "",
+   "link": "https://ceramicartsnetwork.org/daily/article/How-to-Throw-a-Lightweight-Graceful-Pitcher-on-the-Pottery-Wheel",
+   "notas": "Passo a passo em inglês, no Ceramic Arts Network.",
+   "tempo": "Média",
+   "tipo": "Outro",
+   "titulo": "Jarra leve no torno",
+   "torno": "Torno"
+  },
+  "can-jarras-escritas": {
+   "complexidade": "",
+   "cor": "",
+   "link": "https://ceramicartsnetwork.org/pottery-making-illustrated/pottery-making-illustrated-article/preserving-memories-handwritten-pitchers",
+   "notas": "Ideia de decoração com texto. Em inglês. Falta classificar torno, tempo e complexidade.",
+   "tempo": "",
+   "tipo": "Outro",
+   "titulo": "Jarras com escrita à mão",
+   "torno": ""
+  },
+  "can-pecas-iguais": {
+   "complexidade": "Média",
+   "cor": "",
+   "link": "https://ceramicartsnetwork.org/daily/article/Making-Multiples-Using-Templates-to-Throw-Uniform-Shapes-on-the-Pottery-Wheel",
+   "notas": "Para fazer um jogo de peças do mesmo tamanho. Em inglês.",
+   "tempo": "Média",
+   "tipo": "Outro",
+   "titulo": "Peças iguais no torno, com gabarito",
+   "torno": "Torno"
+  },
+  "can-pratos-placa-torno": {
+   "complexidade": "Média",
+   "cor": "",
+   "link": "https://ceramicartsnetwork.org/pottery-making-illustrated/pottery-making-illustrated-article/in-the-potter's-kitchen-slab-wheel-made-plates",
+   "notas": "Revista Pottery Making Illustrated, em inglês.",
+   "tempo": "Média",
+   "tipo": "Prato",
+   "titulo": "Pratos de placa com torno",
+   "torno": "Torno"
+  },
+  "can-tigela-oblonga": {
+   "complexidade": "Média",
+   "cor": "",
+   "link": "https://ceramicartsnetwork.org/daily/article/How-to-Throw-an-Oblong-Bowl-on-the-Potters-Wheel",
+   "notas": "Passo a passo em inglês, no Ceramic Arts Network.",
+   "tempo": "Média",
+   "tipo": "Tigela",
+   "titulo": "Tigela oblonga no torno",
+   "torno": "Torno"
+  },
+  "can-vaso-personalidade": {
+   "complexidade": "Média",
+   "cor": "",
+   "link": "https://ceramicartsnetwork.org/daily/article/Wheel-Throwing-and-Handbuilding-to-Add-Quirky-Personality-to-a-Vase",
+   "notas": "Mistura torno e modelagem. Em inglês, no Ceramic Arts Network.",
+   "tempo": "Média",
+   "tipo": "Vaso",
+   "titulo": "Vaso de torno com detalhes à mão",
+   "torno": "Torno"
+  },
+  "can-vaso-secoes": {
+   "complexidade": "Complicada",
+   "cor": "",
+   "link": "https://ceramicartsnetwork.org/daily/article/Wheel-Throwing-Video-How-to-Throw-a-Large-Vase-on-the-Pottery-Wheel",
+   "notas": "Vídeo e texto em inglês, no Ceramic Arts Network.",
+   "tempo": "Longa",
+   "tipo": "Vaso",
+   "titulo": "Vaso grande torneado em seções",
+   "torno": "Torno"
+  },
+  "cn-kyle-lee": {
+   "complexidade": "",
+   "cor": "",
+   "link": "https://www.ceramicsnow.org/artworks/kyle-scott-lee-patternmaster/",
+   "notas": "Página do Ceramics Now, em inglês. Falta classificar depois de ver as peças.",
+   "tempo": "",
+   "tipo": "",
+   "titulo": "Kyle Scott Lee: Patternmaster",
+   "torno": ""
+  }
+ }
+}
