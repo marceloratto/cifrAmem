@@ -71,6 +71,33 @@
    "versoes": [],
    "lotes": [],
    "notas": "Arte Brasil. 1 kg líquido. R$ 133,20. Etiqueta de 06/11/2026.\nModo de usar: misturar bem antes (se necessário, acrescentar água). Biscoito a 900 °C. Aplicar uma demão e aguardar a secagem. Aplicar mais 2 a 3 demãos, cruzando as camadas. Queimar na temperatura indicada, após secagem completa."
+  },
+  "verniz-generico-pincel": {
+   "nome": "Verniz genérico para pincel",
+   "tipo": "receita",
+   "cor": "",
+   "temp": "",
+   "quant": "",
+   "minimo": "",
+   "notas": "Receita genérica anotada à mão.\n1) CMC preparado: 1 litro de água quente (não fervendo) com 1 colher de sopa (10 a 12 g) de CMC; agitar, se possível no liquidificador.\n2) Verniz: 3 partes do pó, 2 partes de água e 1 parte de CMC preparado. Aplicar com pincel.",
+   "versoes": [
+    {
+     "v": 1,
+     "data": "2026-12-13",
+     "itens": [
+      {
+       "m": "ab-transparente-alcalino",
+       "g": 300
+      },
+      {
+       "m": "ab-cmc",
+       "g": 1.1
+      }
+     ],
+     "notas": "Para 3 partes = 300 g de pó: 200 g de água e 100 g de CMC preparado (cerca de 1,1 g de CMC em pó). O pó desta versão é o transparente alcalino; para outro pó, crie uma nova versão."
+    }
+   ],
+   "lotes": []
   }
  },
  "argilas": {
