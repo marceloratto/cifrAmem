@@ -373,7 +373,7 @@ V.pecas=function(){var all=vis().slice().sort(function(a,b){return num(b.num)-nu
   if(filt.pecas==='queima')l=all.filter(function(p){return p.etapa==='Secando'||p.etapa==='Esmaltada'});
   if(filt.pecas==='andamento')l=all.filter(function(p){return p.etapa!=='Pronta'});
   if(filt.pecas==='prontas')l=all.filter(function(p){return p.etapa==='Pronta'});
-  var h='<div class="vh"><h2>Peças</h2><button class="btn pri" data-act="novaPeca">Nova peça</button></div>';
+  var h='<div class="vh"><h2>Peças</h2><span class="acts"><button class="btn" data-act="novaAntiga">Peça antiga</button><button class="btn pri" data-act="novaPeca">Nova peça</button></span></div>';
   if(!all.length)return h+empty('pecas','Nenhuma peça registrada ainda. Cada peça ganha uma ficha com argila, esmaltes e fotos de cada fase.','novaPeca','Registrar a primeira peça');
   h+='<div class="chips">'+[['todas','Todas'],['andamento','Em andamento'],['queima','Esperando queima'],['prontas','Prontas']].map(function(c){return '<button class="chip'+(filt.pecas===c[0]?' on':'')+'" data-act="filtro" data-id="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div>';
   if(!l.length)return h+'<div class="empty">Nenhuma peça neste filtro.</div>';
@@ -386,7 +386,7 @@ function pecaForm(d,title){F={d:d,rowT:{esmaltes:function(){return {esmalteId:''
   F.draw=function(){var x=F.d,a=by('argilas',x.argilaId);
     var h='<div class="row2">'+fld('Número',inp('p-num','number',x.num,'inputmode="numeric" min="1"'))+fld('Data',inp('p-data','date',x.data))+'</div>'
     +fld('O que é',inp('p-nome','text',x.nome,'placeholder="Caneca, tigela, vaso…"'))
-    +'<div class="row2">'+fld('Quem fez','<select id="p-autor">'+opts(nomes(x.autor),x.autor)+'</select>')+fld('Técnica','<select id="p-tec">'+opts(TEC,x.tecnica)+'</select>')+'</div>'
+    +'<div class="row2">'+fld('Quem fez','<select id="p-autor">'+opts(nomes(x.autor),x.autor)+'</select>')+fld('Técnica','<select id="p-tec">'+opts(TEC,x.tecnica,'Não sei')+'</select>')+'</div>'
     +'<div class="row2">'+fld('Argila','<select id="p-arg">'+opts(S.argilas.map(function(g){return [g.id,g.nome+(g.temp?' · '+g.temp+' °C':'')]}),x.argilaId,'Escolher')+'</select>')+fld('Peso usado (g)',dec('p-peso',x.peso,'opcional'))+'</div>'
     +(S.argilas.length?'':'<p class="mut">Cadastre as argilas na aba Materiais para escolher aqui.</p>')
     +fld('Etapa','<select id="p-etapa">'+opts(ETAPAS,x.etapa)+'</select>')
@@ -399,6 +399,16 @@ function pecaForm(d,title){F={d:d,rowT:{esmaltes:function(){return {esmalteId:''
     +saveBar('salvaPeca','pecas',x.id);
     $('#sbody').innerHTML=h;void a};
   openSheet(title);F.draw()}
+A.novaAntiga=function(){F={d:{num:nextNum(),nome:'',autor:me,data:'',tecnica:'',argilaId:'',peso:'',etapa:'Pronta',surpresa:false,esmaltes:[],fotos:{},notas:'',antiga:true}};
+  F.collect=function(){var x=F.d;x.nome=$('#g-nome').value.trim();x.autor=$('#g-autor').value;x.notas=$('#g-notas').value};
+  F.draw=function(){var x=F.d;$('#sbody').innerHTML='<p class="mut">Para peças já prontas. Só o nome é obrigatório; o resto você completa depois em Editar.</p>'
+    +slot('Foto da peça','fotos.final')+fld('O que é',inp('g-nome','text',x.nome,'placeholder="Placa, caneca, vaso…"'))
+    +fld('Quem fez','<select id="g-autor">'+opts(nomes(x.autor),x.autor)+'</select>')
+    +fld('O que você lembra','<textarea id="g-notas" placeholder="Argila clara, esmalte azul escuro…">'+esc(x.notas)+'</textarea>')
+    +'<div class="acts"><button class="btn pri" data-act="salvaAntiga">Salvar</button><button class="btn" data-act="salvaAntiga" data-mais="1">Salvar e cadastrar outra</button></div>'};
+  openSheet('Peça antiga #'+F.d.num);F.draw()};
+A.salvaAntiga=function(id,b){F.collect();var d=F.d;if(!d.nome){toast('Diga o que é a peça.');return}d.criadoEm=new Date().toISOString();var mais=b.dataset.mais;
+  return put('pecas',null,d).then(function(ok){if(!ok)return;toast('Peça #'+d.num+' salva.');if(mais)A.novaAntiga();else closeSheet()})};
 A.novaPeca=function(){pecaForm({num:nextNum(),nome:'',autor:me,data:today(),tecnica:'Torno',argilaId:'',peso:'',etapa:'Modelada',surpresa:false,esmaltes:[],fotos:{},notas:''},'Nova peça')};
 A.editaPeca=function(id){var p=by('pecas',id);if(p){var d=clone(p);d.fotos=d.fotos||{};d.esmaltes=d.esmaltes||[];pecaForm(d,'Editar peça')}};
 A.repetePeca=function(id){var p=by('pecas',id);if(!p)return;pecaForm({num:nextNum(),nome:p.nome||'',autor:me,data:today(),tecnica:p.tecnica||'Torno',argilaId:p.argilaId||'',peso:'',etapa:'Modelada',surpresa:false,esmaltes:clone(p.esmaltes||[]),fotos:{},notas:''},'Repetir peça #'+p.num)};
