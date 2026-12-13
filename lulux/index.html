@@ -230,6 +230,7 @@ main{padding-bottom:130px}
 .btn.ic-cam::before,.btn.ic-gal::before{content:"";width:16px;height:16px;flex:none;background:currentColor;display:inline-block;vertical-align:-3px;margin-right:6px;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
 .btn.ic-cam{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E")}
 .btn.ic-gal{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='2.5'/%3E%3Ccircle cx='9' cy='10' r='1.6'/%3E%3Cpath d='M4 17l5-4 4 3 3-2.5 4 3.5'/%3E%3C/svg%3E")}
+.big figure:has(img.ext.broken){display:none}
 #splash-x{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:44px}
 </style>
 </head>
@@ -361,7 +362,7 @@ document.addEventListener('change',function(e){var t=e.target;
   if(F&&F.draw&&t.id&&(t.id==='p-arg'||/^pe-id-/.test(t.id))){F.collect();F.draw();return}
   if(t.dataset&&t.dataset.f&&$('#main').contains(t)){filt[t.dataset.f]=t.value;render(true)}
 });
-document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')t.classList.add('broken')},true);
+document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;if(t.classList.contains('ext')&&!t.dataset.r){t.dataset.r='1';t.referrerPolicy='strict-origin-when-cross-origin';t.src=t.src;return}t.classList.add('broken')},true);
 
 /* ---------- navegação e folha ---------- */
 document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b||b.disabled)return;var f=A[b.dataset.act];if(!f)return;var r=f(b.dataset.id||'',b);if(r&&r.then){b.disabled=true;r.then(function(){b.disabled=false},function(){b.disabled=false})}});
@@ -616,7 +617,7 @@ V.insp=function(){seedImgs();var h='<div class="vh"><h2>Inspiração</h2></div>'
 A.sugere=function(){var l=inspFiltradas();if(!l.length){toast('Nenhuma inspiração com esses filtros.');return}A.verInsp(l[Math.floor(Math.random()*l.length)].id)};
 A.verInsp=function(id){var i=by('inspiracoes',id);if(!i)return;var ok=/^https:\/\//i.test(i.link||'');
   openSheet(i.titulo||i.tipo||'Inspiração',(okId(i.foto)?'<div class="big"><figure><span class="ph">'+img(i.foto)+'</span></figure></div>':(extImg(i.img)?'<div class="big"><figure><span class="ph">'+extImg(i.img)+'</span><figcaption>Imagem do site de origem</figcaption></figure></div>':''))
-   +'<div class="chips">'+[i.tipo,i.cor,i.torno,i.tempo,i.complexidade].filter(Boolean).map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>'+(i.notas?'<div>'+esc(i.notas).replace(/\n/g,'<br>')+'</div>':'')
+   +(!okId(i.foto)?'<p class="mut">Sem foto guardada no Lulux. Abra o link, tire um print e adicione em Editar.</p>':'')+'<div class="chips">'+[i.tipo,i.cor,i.torno,i.tempo,i.complexidade].filter(Boolean).map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>'+(i.notas?'<div>'+esc(i.notas).replace(/\n/g,'<br>')+'</div>':'')
    +'<div class="acts"><button class="btn pri" data-act="fazInsp" data-id="'+esc(id)+'">Fazer esta peça</button>'+(ok?'<a class="btn" href="'+esc(i.link)+'" target="_blank" rel="noopener">Abrir o link</a>':'')+'<button class="btn" data-act="editaInsp" data-id="'+esc(id)+'">Editar</button></div>')};
 A.fazInsp=function(id){var i=by('inspiracoes',id);if(!i)return;pecaForm({num:nextNum(),nome:i.titulo||i.tipo||'',autor:me,data:today(),tecnica:i.torno==='Torno'?'Torno':'Modelagem à mão',argilaId:'',peso:'',etapa:'Modelada',surpresa:false,esmaltes:[],fotos:{},notas:'',refFoto:i.foto||'',inspId:id},'Nova peça')};
 function inspForm(d){F={d:d};
