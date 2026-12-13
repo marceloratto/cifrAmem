@@ -1,5 +1,5 @@
 /* Lulux: abre a tela mesmo sem internet depois da primeira visita */
-var CACHE = 'lulux-v5';
+var CACHE = 'lulux-v6';
 var FILES = ['./', 'index.html', 'firebase-config.js', 'manifest.webmanifest', 'lulux.webp', 'lulux-escrita.png', 'vaso.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-48.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

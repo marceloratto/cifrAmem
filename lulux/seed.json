@@ -40,7 +40,8 @@
    "tempo": "Longa",
    "tipo": "Vaso",
    "titulo": "Vasos de Felicity Aylieff em Kew Gardens",
-   "torno": ""
+   "torno": "",
+   "img": "https://www.artribune.com/wp-content/uploads/2024/10/felicity-aylieff-nei-royal-botanical-gardens-kew-2024-c-alun-callender.jpg"
   },
   "art-cassandra-ho": {
    "complexidade": "Complicada",
@@ -50,7 +51,8 @@
    "tempo": "",
    "tipo": "",
    "titulo": "Porcelanas de Sin-ying Cassandra Ho",
-   "torno": ""
+   "torno": "",
+   "img": "https://www.artribune.com/wp-content/uploads/2022/12/Constructed-realities.-Life-Beyond-Borders-Installation-view-at-Nilufar-Gallery-Milano-2022-Photo-Filippo-Pincolini-3.jpg"
   },
   "can-alcas-caneca": {
    "complexidade": "Simples",
@@ -60,7 +62,8 @@
    "tempo": "Rápida",
    "tipo": "Caneca",
    "titulo": "Alças de caneca feitas à mão",
-   "torno": "Sem torno"
+   "torno": "Sem torno",
+   "img": "https://ceramicartsnetwork.org/images/default-source/pmi-web-updates/march-april-2026/thumbnail-its-angelica-0326pmi.jpg?sfvrsn=ac59599e_1"
   },
   "can-bandeja-tampa": {
    "complexidade": "",
@@ -70,7 +73,8 @@
    "tempo": "",
    "tipo": "Travessa",
    "titulo": "Bandeja com tampa",
-   "torno": ""
+   "torno": "",
+   "img": "https://ceramicartsnetwork.org/images/default-source/pmi-web-updates/july-august-2024/watkins-tray-00finished01-0724pmi.jpg?sfvrsn=357fea7f_3"
   },
   "can-bule-alterado": {
    "complexidade": "Complicada",
@@ -80,7 +84,8 @@
    "tempo": "Longa",
    "tipo": "Bule",
    "titulo": "Bule torneado e alterado",
-   "torno": "Torno"
+   "torno": "Torno",
+   "img": "https://ceramicartsnetwork.org/images/default-source/uploadedimages/wp-content/uploads/2010/05/alteredteapot_620.jpg?sfvrsn=57b70a04_1"
   },
   "can-jarra-a-mao": {
    "complexidade": "Média",
@@ -90,7 +95,8 @@
    "tempo": "Média",
    "tipo": "Outro",
    "titulo": "Jarra feita à mão",
-   "torno": "Sem torno"
+   "torno": "Sem torno",
+   "img": "https://ceramicartsnetwork.org/images/default-source/daily-featured-images/kinkeade-pitcher-620.jpeg?sfvrsn=85df97c6_3"
   },
   "can-jarra-torno": {
    "complexidade": "Média",
@@ -110,7 +116,8 @@
    "tempo": "",
    "tipo": "Outro",
    "titulo": "Jarras com escrita à mão",
-   "torno": ""
+   "torno": "",
+   "img": "https://ceramicartsnetwork.org/images/default-source/backgrounds/500-baquero-pitcher-and-cups.jpg?sfvrsn=b4d4b6c4_1"
   },
   "can-pecas-iguais": {
    "complexidade": "Média",
@@ -120,7 +127,8 @@
    "tempo": "Média",
    "tipo": "Outro",
    "titulo": "Peças iguais no torno, com gabarito",
-   "torno": "Torno"
+   "torno": "Torno",
+   "img": "https://ceramicartsnetwork.org/images/default-source/uploadedimages/wp-content/uploads/2017/08/throwingtemplate_620.jpg?sfvrsn=7bdb12f6_1"
   },
   "can-pratos-placa-torno": {
    "complexidade": "Média",
@@ -140,7 +148,8 @@
    "tempo": "Média",
    "tipo": "Tigela",
    "titulo": "Tigela oblonga no torno",
-   "torno": "Torno"
+   "torno": "Torno",
+   "img": "https://ceramicartsnetwork.org/images/default-source/uploadedimages/wp-content/uploads/s3/2014/07/24134929/asymmeticbowl_620.jpg?sfvrsn=d34eaeda_1"
   },
   "can-vaso-personalidade": {
    "complexidade": "Média",
@@ -150,7 +159,8 @@
    "tempo": "Média",
    "tipo": "Vaso",
    "titulo": "Vaso de torno com detalhes à mão",
-   "torno": "Torno"
+   "torno": "Torno",
+   "img": "https://ceramicartsnetwork.org/images/default-source/uploadedimages/wp-content/uploads/2012/08/ramey620.jpg?sfvrsn=a38a6da2_0"
   },
   "can-vaso-secoes": {
    "complexidade": "Complicada",
@@ -160,7 +170,8 @@
    "tempo": "Longa",
    "tipo": "Vaso",
    "titulo": "Vaso grande torneado em seções",
-   "torno": "Torno"
+   "torno": "Torno",
+   "img": "https://ceramicartsnetwork.org/images/default-source/daily-featured-images/how-to-throw-large-pots-620.jpg?sfvrsn=63cc4dc7_0"
   },
   "cn-kyle-lee": {
    "complexidade": "",
@@ -170,7 +181,8 @@
    "tempo": "",
    "tipo": "",
    "titulo": "Kyle Scott Lee: Patternmaster",
-   "torno": ""
+   "torno": "",
+   "img": "https://www.ceramicsnow.org/wp-content/uploads/2024/10/IMG_3782.jpg"
   }
  }
 }

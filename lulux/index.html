@@ -84,6 +84,8 @@ img.broken{visibility:hidden}
 .tag.warn{background:transparent;border:1px solid var(--warn);color:var(--warn)}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;padding:0;text-align:left;display:flex;flex-direction:column;min-width:0}
 .tile .ph{aspect-ratio:1;background:var(--soft);display:flex;align-items:center;justify-content:center;width:100%}
+.tile .ph,.big .ph{position:relative}
+img.ext{position:absolute;inset:0}
 .phx{font-family:var(--display);font-weight:700;color:var(--accent);padding:8px;text-align:center}
 .tile .tb{padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .tile strong,.card strong{overflow-wrap:anywhere}
@@ -257,6 +259,7 @@ function nm(col,id){var x=by(col,id);return x?x.nome:'—'}
 function okId(id){return typeof id==='string'&&/^[A-Za-z0-9_-]{8,64}$/.test(id)}
 var PX='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',fotoCache={},fs=null,auth=null,userEmail=null,isDono=false;
 function img(id){return okId(id)?'<img data-foto="'+esc(id)+'" alt="" src="'+PX+'">':''}
+function extImg(u){return /^https:\/\//i.test(u||'')?'<img class="ext" src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':''}
 function hidrata(){if(!fs)return;$$('img[data-foto]').forEach(function(im){var id=im.dataset.foto;im.removeAttribute('data-foto');
   if(!fotoCache[id])fotoCache[id]=fs.collection('fotos').doc(id).get().then(function(d){return d.exists?d.data().d:null});
   fotoCache[id].then(function(u){if(u)im.src=u;else im.classList.add('broken')},function(){delete fotoCache[id];im.classList.add('broken')})})}
@@ -342,6 +345,8 @@ A.novoUser=function(){var n=$('#u-nome').value.trim(),m=$('#u-mail').value.trim(
   return put('pessoas',m,{nome:n}).then(function(id){if(id){toast('Usuário adicionado.');A.quem()}})};
 A.login=function(){var p=new firebase.auth.GoogleAuthProvider();return auth.signInWithPopup(p).catch(function(e){var c=e&&e.code;if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')return auth.signInWithRedirect(p);if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')toast('Não foi possível entrar. Tente de novo.')})};
 A.sair=function(){return auth.signOut().then(function(){location.reload()})};
+var SEED=null,seedFeito=false;
+function seedImgs(){if(seedFeito||!SEED||!isDono||!loaded.inspiracoes)return;seedFeito=true;Object.keys(SEED.inspiracoes||{}).forEach(function(id){var a=by('inspiracoes',id),k=SEED.inspiracoes[id];if(a&&!a.img&&!a.foto&&k.img)upd('inspiracoes',id,{img:k.img})})}
 var PACK=null;
 var fichaFeita=false;
 function packFichas(){if(fichaFeita||!PACK||!isDono||!loaded.argilas)return;fichaFeita=true;Object.keys(PACK.argilas||{}).forEach(function(id){var a=by('argilas',id),k=PACK.argilas[id];if(a&&!a.ficha&&!a.espec&&k.ficha)upd('argilas',id,{ficha:k.ficha,espec:k.espec||''})})}
@@ -534,7 +539,7 @@ A.salvaFornada=function(){F.collect();var d=F.d,av=F.av,alvo=d.tipo==='Esmalte'?
 
 /* ---------- INSPIRAÇÃO ---------- */
 function inspFiltradas(){return S.inspiracoes.filter(function(i){return (!filt.it||i.tipo===filt.it)&&(!filt.ic||i.cor===filt.ic)&&(!filt.ito||i.torno===filt.ito)&&(!filt.itm||i.tempo===filt.itm)&&(!filt.ix||i.complexidade===filt.ix)})}
-V.insp=function(){var h='<div class="vh"><h2>Inspiração</h2></div>'+seg('insp',[['album','Álbum'],['sites','Sites']]);
+V.insp=function(){seedImgs();var h='<div class="vh"><h2>Inspiração</h2></div>'+seg('insp',[['album','Álbum'],['sites','Sites']]);
   if(isDono&&loaded.links&&loaded.inspiracoes&&!S.links.length&&!S.inspiracoes.length)h+='<div class="msg">Quer começar com os sites e as ideias já pesquisados? <button class="btn sm" data-act="semente">Carregar sugestões iniciais</button></div>';
   if(sub.insp==='sites'){h+='<button class="btn pri" data-act="novoLink">Novo site</button>';if(!S.links.length)return h+empty('links','Guarde aqui os sites de cerâmica que vocês gostam de visitar.');
     return h+'<div class="list">'+S.links.map(function(l){var ok=/^https:\/\//i.test(l.url||'');
@@ -543,23 +548,23 @@ V.insp=function(){var h='<div class="vh"><h2>Inspiração</h2></div>'+seg('insp'
   if(!S.inspiracoes.length)return h+empty('inspiracoes','Guarde fotos ou prints de peças que vocês viram, com o link de origem. Depois é só filtrar ou pedir uma sugestão.');
   h+='<div class="filters"><select data-f="it" id="f-it" aria-label="Tipo">'+opts(ITIPO,filt.it,'Qualquer tipo')+'</select><select data-f="ic" id="f-ic" aria-label="Cor">'+opts(ICOR,filt.ic,'Qualquer cor')+'</select><select data-f="ito" id="f-ito" aria-label="Torno">'+opts(['Torno','Sem torno'],filt.ito,'Com ou sem torno')+'</select><select data-f="itm" id="f-itm" aria-label="Tempo">'+opts(ITEMPO,filt.itm,'Qualquer tempo')+'</select><select data-f="ix" id="f-ix" aria-label="Complexidade">'+opts(ICOMP,filt.ix,'Qualquer complexidade')+'</select></div>';
   var l=inspFiltradas();if(!l.length)return h+'<div class="empty">Nenhuma inspiração com esses filtros.</div>';
-  return h+'<div class="grid">'+l.map(function(i){return '<button class="tile" data-act="verInsp" data-id="'+esc(i.id)+'"><span class="ph">'+(okId(i.foto)?img(i.foto):'<span class="phx">'+esc(i.tipo||'Sem foto')+'</span>')+'</span><span class="tb"><strong>'+esc(i.titulo||i.tipo||'Inspiração')+'</strong><span class="mut">'+esc([i.cor,i.complexidade].filter(Boolean).join(' · '))+'</span></span></button>'}).join('')+'</div>'};
+  return h+'<div class="grid">'+l.map(function(i){return '<button class="tile" data-act="verInsp" data-id="'+esc(i.id)+'"><span class="ph">'+(okId(i.foto)?img(i.foto):'<span class="phx">'+esc(i.tipo||'Sem foto')+'</span>'+extImg(i.img))+'</span><span class="tb"><strong>'+esc(i.titulo||i.tipo||'Inspiração')+'</strong><span class="mut">'+esc([i.cor,i.complexidade].filter(Boolean).join(' · '))+'</span></span></button>'}).join('')+'</div>'};
 A.sugere=function(){var l=inspFiltradas();if(!l.length){toast('Nenhuma inspiração com esses filtros.');return}A.verInsp(l[Math.floor(Math.random()*l.length)].id)};
 A.verInsp=function(id){var i=by('inspiracoes',id);if(!i)return;var ok=/^https:\/\//i.test(i.link||'');
-  openSheet(i.titulo||i.tipo||'Inspiração',(okId(i.foto)?'<div class="big"><figure><span class="ph">'+img(i.foto)+'</span></figure></div>':'')
+  openSheet(i.titulo||i.tipo||'Inspiração',(okId(i.foto)?'<div class="big"><figure><span class="ph">'+img(i.foto)+'</span></figure></div>':(extImg(i.img)?'<div class="big"><figure><span class="ph">'+extImg(i.img)+'</span><figcaption>Imagem do site de origem</figcaption></figure></div>':''))
    +'<div class="chips">'+[i.tipo,i.cor,i.torno,i.tempo,i.complexidade].filter(Boolean).map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>'+(i.notas?'<div>'+esc(i.notas).replace(/\n/g,'<br>')+'</div>':'')
    +'<div class="acts"><button class="btn pri" data-act="fazInsp" data-id="'+esc(id)+'">Fazer esta peça</button>'+(ok?'<a class="btn" href="'+esc(i.link)+'" target="_blank" rel="noopener">Abrir o link</a>':'')+'<button class="btn" data-act="editaInsp" data-id="'+esc(id)+'">Editar</button></div>')};
 A.fazInsp=function(id){var i=by('inspiracoes',id);if(!i)return;pecaForm({num:nextNum(),nome:i.titulo||i.tipo||'',autor:me,data:today(),tecnica:i.torno==='Torno'?'Torno':'Modelagem à mão',argilaId:'',peso:'',etapa:'Modelada',surpresa:false,esmaltes:[],fotos:{},notas:'',refFoto:i.foto||'',inspId:id},'Nova peça')};
 function inspForm(d){F={d:d};
-  F.collect=function(){var x=F.d;x.titulo=$('#i-tit').value.trim();x.link=$('#i-link').value.trim();x.tipo=$('#i-tipo').value;x.cor=$('#i-cor').value;x.torno=$('#i-torno').value;x.tempo=$('#i-tempo').value;x.complexidade=$('#i-comp').value;x.notas=$('#i-notas').value};
-  F.draw=function(){var x=F.d;$('#sbody').innerHTML=slot('Foto ou print','foto')+fld('Título',inp('i-tit','text',x.titulo,'placeholder="opcional"'))+fld('Link de origem',inp('i-link','url',x.link,'placeholder="https://…"'))
+  F.collect=function(){var x=F.d;x.titulo=$('#i-tit').value.trim();x.link=$('#i-link').value.trim();x.img=$('#i-img').value.trim();x.tipo=$('#i-tipo').value;x.cor=$('#i-cor').value;x.torno=$('#i-torno').value;x.tempo=$('#i-tempo').value;x.complexidade=$('#i-comp').value;x.notas=$('#i-notas').value};
+  F.draw=function(){var x=F.d;$('#sbody').innerHTML=slot('Foto ou print','foto')+fld('Título',inp('i-tit','text',x.titulo,'placeholder="opcional"'))+fld('Link de origem',inp('i-link','url',x.link,'placeholder="https://…"'))+fld('Endereço da imagem (opcional)',inp('i-img','url',x.img,'placeholder="https://…"'))
     +'<div class="row2">'+fld('Tipo','<select id="i-tipo">'+opts(ITIPO,x.tipo,'Escolher')+'</select>')+fld('Cor','<select id="i-cor">'+opts(ICOR,x.cor,'Escolher')+'</select>')+'</div>'
     +'<div class="row2">'+fld('Torno','<select id="i-torno">'+opts(['Torno','Sem torno'],x.torno,'Escolher')+'</select>')+fld('Tempo','<select id="i-tempo">'+opts(ITEMPO,x.tempo,'Escolher')+'</select>')+'</div>'
     +fld('Complexidade','<select id="i-comp">'+opts(ICOMP,x.complexidade,'Escolher')+'</select>')+fld('Anotações','<textarea id="i-notas">'+esc(x.notas)+'</textarea>')+saveBar('salvaInsp','inspiracoes',x.id)};
   openSheet(d.id?'Editar inspiração':'Nova inspiração');F.draw()}
-A.novaInsp=function(){inspForm({titulo:'',link:'',tipo:'',cor:'',torno:'',tempo:'',complexidade:'',notas:''})};
+A.novaInsp=function(){inspForm({titulo:'',link:'',img:'',tipo:'',cor:'',torno:'',tempo:'',complexidade:'',notas:''})};
 A.editaInsp=function(id){var i=by('inspiracoes',id);if(i)inspForm(clone(i))};
-A.salvaInsp=function(){F.collect();var d=F.d;if(!d.foto&&!d.link&&!d.titulo){toast('Adicione uma foto, um link ou um título.');return}if(d.link&&!/^https:\/\//i.test(d.link)){toast('O link precisa começar com https://');return}
+A.salvaInsp=function(){F.collect();var d=F.d;if(!d.foto&&!d.link&&!d.titulo){toast('Adicione uma foto, um link ou um título.');return}if(d.img&&!/^https:\/\//i.test(d.img)){toast('O endereço da imagem precisa começar com https://');return}if(d.link&&!/^https:\/\//i.test(d.link)){toast('O link precisa começar com https://');return}
   return put('inspiracoes',d.id,d).then(function(id){if(id){closeSheet();toast('Inspiração salva.')}})};
 function linkForm(d){F={d:d};F.collect=function(){};F.draw=function(){};
   openSheet(d.id?'Editar site':'Novo site',fld('Nome',inp('k-nome','text',d.nome))+fld('Endereço',inp('k-url','url',d.url,'placeholder="https://…"'))+fld('Idioma','<select id="k-idi">'+opts(IDIOMAS,d.idioma)+'</select>')+saveBar('salvaLink','links',d.id))}
@@ -574,7 +579,7 @@ render(true);
 function sx(h){$('#splash-x').innerHTML=h}
 function negado(){sx('<p class="msg">O e-mail '+esc(userEmail)+' ainda não foi liberado neste caderno. Peça ao dono para adicionar você nos usuários.</p><button class="btn" data-act="sair">Sair</button>')}
 var subscribed=false;
-function entra(){$('#who').textContent=me;if(isDono&&!PACK)fetch('estoque-inicial.json').then(function(r){return r.json()}).then(function(j){PACK=j;render()}).catch(function(){});if(!subscribed){subscribed=true;subscribe()}render(true);setTimeout(A.entrar,900)}
+function entra(){$('#who').textContent=me;if(isDono&&!SEED)fetch('seed.json').then(function(r){return r.json()}).then(function(j){SEED=j;render()}).catch(function(){});if(isDono&&!PACK)fetch('estoque-inicial.json').then(function(r){return r.json()}).then(function(j){PACK=j;render()}).catch(function(){});if(!subscribed){subscribed=true;subscribe()}render(true);setTimeout(A.entrar,900)}
 var cfg=window.LULUX_FIREBASE;
 if(!cfg||!cfg.apiKey||!window.firebase){sx('<p class="msg">Falta configurar o Firebase do Lulux. Preencha o arquivo firebase-config.js.</p>');return}
 firebase.initializeApp(cfg);auth=firebase.auth();fs=firebase.firestore();
