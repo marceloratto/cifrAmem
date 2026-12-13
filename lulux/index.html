@@ -227,6 +227,9 @@ main{padding-bottom:130px}
 .step input{text-align:center;flex:1;min-width:0;font-weight:700;font-size:17px}
 .step .btn{flex:none;min-width:44px;transform:none;font-size:18px;padding:6px 0}
 .rowx .fld{min-width:0}
+.btn.ic-cam::before,.btn.ic-gal::before{content:"";width:16px;height:16px;flex:none;background:currentColor;display:inline-block;vertical-align:-3px;margin-right:6px;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.btn.ic-cam{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E")}
+.btn.ic-gal{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='2.5'/%3E%3Ccircle cx='9' cy='10' r='1.6'/%3E%3Cpath d='M4 17l5-4 4 3 3-2.5 4 3.5'/%3E%3C/svg%3E")}
 #splash-x{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:44px}
 </style>
 </head>
@@ -348,7 +351,7 @@ function shrink(file){return new Promise(function(res,rej){var u=URL.createObjec
 function getPath(o,p){return p.split('.').reduce(function(a,k){return a?a[k]:undefined},o)}
 function setPath(o,p,v){var ks=p.split('.'),l=ks.pop();ks.forEach(function(k){if(!o[k])o[k]={};o=o[k]});if(v)o[l]=v;else delete o[l]}
 function slot(label,path){var id=getPath(F.d,path),h='<div class="slot"><span class="th">'+img(id)+'</span><div class="col"><strong>'+esc(label)+'</strong>';
-  if(assets)h+='<div class="acts"><label class="btn sm">'+(id?'Trocar foto':'Adicionar foto')+'<input type="file" accept="image/*" data-up="'+path+'" id="up-'+path.replace('.','-')+'" hidden></label>'+(id?'<button class="btn sm" data-act="rmFoto" data-id="'+path+'">Remover</button>':'')+'</div>';
+  if(assets)h+='<div class="acts"><label class="btn sm ic-cam">Câmera<input type="file" accept="image/*" capture="environment" data-up="'+path+'" id="up-'+path.replace('.','-')+'-cam" hidden></label><label class="btn sm ic-gal">Galeria<input type="file" accept="image/*" data-up="'+path+'" id="up-'+path.replace('.','-')+'-gal" hidden></label>'+(id?'<button class="btn sm" data-act="rmFoto" data-id="'+path+'">Remover</button>':'')+'</div>';
   else h+='<span class="mut">Fotos ficam disponíveis para quem tem permissão de edição neste caderno.</span>';
   return h+'</div></div>'}
 document.addEventListener('change',function(e){var t=e.target;
@@ -370,7 +373,7 @@ A.tab=function(id){tab=id;lsSet('cc-tab',id);window.scrollTo(0,0);render(true)};
 A.sub=function(id,b){sub[b.dataset.g]=id;render(true)};
 A.filtro=function(id){filt.pecas=id;render(true)};
 A.quem=function(){var l=S.pessoas.slice().sort(function(x,y){return String(x.nome).localeCompare(String(y.nome))});
-  openSheet('Usuários','<div class="list">'+l.map(function(p){return '<div class="card">'+avatar(p.id,p.nome,'lg')+'<span class="col"><strong>'+esc(p.nome)+'</strong><span class="mut">'+esc(p.id)+'</span>'+((isDono||p.id===userEmail)?'<span class="acts"><label class="btn sm">'+(avUrl(p.id)?'Trocar foto':'Colocar foto')+'<input type="file" accept="image/*" data-av="'+esc(p.id)+'" hidden></label></span>':'')+'</span>'+(isDono&&p.id!==userEmail?'<button class="btn sm dan" data-act="del" data-col="pessoas" data-id="'+esc(p.id)+'">Excluir</button>':'')+'</div>'}).join('')+'</div>'
+  openSheet('Usuários','<div class="list">'+l.map(function(p){return '<div class="card">'+avatar(p.id,p.nome,'lg')+'<span class="col"><strong>'+esc(p.nome)+'</strong><span class="mut">'+esc(p.id)+'</span>'+((isDono||p.id===userEmail)?'<span class="acts"><label class="btn sm ic-cam">Câmera<input type="file" accept="image/*" capture="user" data-av="'+esc(p.id)+'" hidden></label><label class="btn sm ic-gal">Galeria<input type="file" accept="image/*" data-av="'+esc(p.id)+'" hidden></label></span>':'')+'</span>'+(isDono&&p.id!==userEmail?'<button class="btn sm dan" data-act="del" data-col="pessoas" data-id="'+esc(p.id)+'">Excluir</button>':'')+'</div>'}).join('')+'</div>'
   +(isDono?'<div class="sec"><h3>Novo usuário</h3>'+fld('Nome',inp('u-nome','text','','maxlength="40"'))+fld('E-mail da conta Google',inp('u-mail','text','','inputmode="email" autocapitalize="none" autocomplete="off"'))+'<div class="acts"><button class="btn pri" data-act="novoUser">Adicionar usuário</button></div></div>':'<p class="mut">Só o dono do caderno adiciona usuários.</p>')
   +'<div class="acts"><button class="btn" data-act="sair">Sair da conta</button></div>');quemOpen=true};
 A.novoUser=function(){var n=$('#u-nome').value.trim(),m=$('#u-mail').value.trim().toLowerCase();if(!n||!/^[^@\s\/]+@[^@\s\/]+\.[^@\s\/]+$/.test(m)){toast('Preencha o nome e o e-mail Google da pessoa.');return}
