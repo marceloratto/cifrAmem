@@ -256,7 +256,9 @@ A.novoUser=function(){var n=$('#u-nome').value.trim(),m=$('#u-mail').value.trim(
 A.login=function(){var p=new firebase.auth.GoogleAuthProvider();return auth.signInWithPopup(p).catch(function(e){var c=e&&e.code;if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')return auth.signInWithRedirect(p);if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')toast('Não foi possível entrar. Tente de novo.')})};
 A.sair=function(){return auth.signOut().then(function(){location.reload()})};
 var PACK=null;
-function packFalta(){if(!PACK||!isDono||lsGet('cc-pack1'))return 0;var n=0;['argilas','esmaltes','materiais'].forEach(function(c){if(!loaded[c]){n=-999;return}Object.keys(PACK[c]||{}).forEach(function(id){if(!by(c,id))n++})});return n>0?n:0}
+var fichaFeita=false;
+function packFichas(){if(fichaFeita||!PACK||!isDono||!loaded.argilas)return;fichaFeita=true;Object.keys(PACK.argilas||{}).forEach(function(id){var a=by('argilas',id),k=PACK.argilas[id];if(a&&!a.ficha&&!a.espec&&k.ficha)upd('argilas',id,{ficha:k.ficha,espec:k.espec||''})})}
+function packFalta(){packFichas();if(!PACK||!isDono||lsGet('cc-pack1'))return 0;var n=0;['argilas','esmaltes','materiais'].forEach(function(c){if(!loaded[c]){n=-999;return}Object.keys(PACK[c]||{}).forEach(function(id){if(!by(c,id))n++})});return n>0?n:0}
 A.packImporta=function(){var ch=Promise.resolve();['argilas','esmaltes','materiais'].forEach(function(c){Object.keys(PACK[c]||{}).forEach(function(id){if(!by(c,id))ch=ch.then(function(){return put(c,id,PACK[c][id])})})});return ch.then(function(){lsSet('cc-pack1','1');toast('Itens cadastrados.');render(true)})};
 A.packDispensa=function(){lsSet('cc-pack1','1');render(true)};
 A.semente=function(){return fetch('seed.json').then(function(r){return r.json()}).then(function(sd){var ch=Promise.resolve();['links','inspiracoes'].forEach(function(c){Object.keys(sd[c]||{}).forEach(function(id){ch=ch.then(function(){return put(c,id,sd[c][id])})})});return ch}).then(function(){toast('Sugestões carregadas.')},function(){toast('Não foi possível carregar as sugestões.')})};
@@ -337,7 +339,7 @@ V.mat=function(){var pf=packFalta(),h='<div class="vh"><h2>Materiais</h2></div>'
   return h+'<div class="list">'+S.materiais.map(function(m){return '<button class="card" data-act="editaMat" data-id="'+esc(m.id)+'"><span class="col"><strong>'+esc(m.nome)+'</strong><span class="mut">usado em misturas: '+esc(fg(matUsado(m.id)))+'</span></span><span class="tag tn">'+esc(fg(matEstoque(m)))+'</span></button>'}).join('')+'</div>'};
 
 function argilaForm(d){F={d:d,rowT:{pacotes:function(){return {kg:'',comprado:today(),aberto:''}}}};
-  F.collect=function(){var x=F.d;x.nome=$('#a-nome').value.trim();x.temp=$('#a-temp').value;x.cone=$('#a-cone').value.trim();x.minimoG=num($('#a-min').value)*1000;x.notas=$('#a-notas').value;
+  F.collect=function(){var x=F.d;x.nome=$('#a-nome').value.trim();x.temp=$('#a-temp').value;x.cone=$('#a-cone').value.trim();x.minimoG=num($('#a-min').value)*1000;x.notas=$('#a-notas').value;x.ficha=$('#a-ficha').value.trim();
     x.pacotes=$$('#sbody .pr').map(function(r,i){return {kg:$('#ap-kg-'+i).value,comprado:$('#ap-c-'+i).value,aberto:$('#ap-a-'+i).value}})};
   F.draw=function(){var x=F.d;$('#sbody').innerHTML=fld('Nome',inp('a-nome','text',x.nome))
     +'<div class="row2">'+fld('Queima (°C)',dec('a-temp',x.temp))+fld('Cone',inp('a-cone','text',x.cone,'placeholder="opcional"'))+'</div>'
@@ -345,12 +347,14 @@ function argilaForm(d){F={d:d,rowT:{pacotes:function(){return {kg:'',comprado:to
     +'<div class="sec"><h3>Pacotes</h3>'+(x.pacotes||[]).map(function(p,i){return '<div class="rowx pr">'+fld('Peso (kg)',dec('ap-kg-'+i,p.kg))+fld('Comprado em',inp('ap-c-'+i,'date',p.comprado))+fld('Aberto em',inp('ap-a-'+i,'date',p.aberto))+'<div class="acts"><button class="btn sm" data-act="abrePac" data-id="'+i+'">Abrir hoje</button><button class="btn sm" data-act="rmRow" data-list="pacotes" data-id="'+i+'">Remover</button></div></div>'}).join('')
     +'<button class="btn sm" data-act="addRow" data-id="pacotes">Adicionar pacote</button></div>'
     +(x.id?'<p class="mut tn">Comprado: '+esc(fg(argilaComprado(x)))+' · usado nas peças: '+esc(fg(argilaUsado(x.id)))+'</p>':'')
+    +fld('Link da ficha técnica',inp('a-ficha','url',x.ficha,'placeholder="https://…"'))
+    +((/^https:\/\//i.test(x.ficha||'')||/^https:\/\//i.test(x.espec||''))?'<div class="acts">'+(/^https:\/\//i.test(x.ficha||'')?'<a class="btn sm" href="'+esc(x.ficha)+'" target="_blank" rel="noopener">Abrir ficha técnica</a>':'')+(/^https:\/\//i.test(x.espec||'')?'<a class="btn sm" href="'+esc(x.espec)+'" target="_blank" rel="noopener">Especificações do fabricante (PDF)</a>':'')+'</div>':'')
     +fld('Anotações','<textarea id="a-notas">'+esc(x.notas)+'</textarea>')+saveBar('salvaArgila','argilas',x.id)};
   openSheet(d.id?'Editar argila':'Nova argila');F.draw()}
 A.novaArgila=function(){argilaForm({nome:'',temp:'',cone:'',minimoG:0,pacotes:[],notas:''})};
 A.editaArgila=function(id){var a=by('argilas',id);if(a){var d=clone(a);d.pacotes=d.pacotes||[];argilaForm(d)}};
 A.abrePac=function(i){F.collect();F.d.pacotes[+i].aberto=today();F.draw()};
-A.salvaArgila=function(){F.collect();var d=F.d;if(!d.nome){toast('Dê um nome para a argila.');return}d.pacotes=d.pacotes.filter(function(p){return num(p.kg)>0});return put('argilas',d.id,d).then(function(id){if(id){closeSheet();toast('Argila salva.')}})};
+A.salvaArgila=function(){F.collect();var d=F.d;if(!d.nome){toast('Dê um nome para a argila.');return}if(d.ficha&&!/^https:\/\//i.test(d.ficha)){toast('O link da ficha precisa começar com https://');return}d.pacotes=d.pacotes.filter(function(p){return num(p.kg)>0});return put('argilas',d.id,d).then(function(id){if(id){closeSheet();toast('Argila salva.')}})};
 
 function matForm(d){F={d:d};F.collect=function(){};F.draw=function(){};
   openSheet(d.id?'Editar matéria-prima':'Nova matéria-prima',fld('Nome',inp('m-nome','text',d.nome,'placeholder="Óxido de cobalto, feldspato…"'))
