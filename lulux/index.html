@@ -45,6 +45,7 @@ button{cursor:pointer}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .logo{width:30px;height:30px;border-radius:24%;flex:none}
+.wm{height:30px;aspect-ratio:732/200;background:var(--ink);-webkit-mask:url(lulux-escrita.png) center/contain no-repeat;mask:url(lulux-escrita.png) center/contain no-repeat}
 #splash{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px}
 #splash img{width:min(72vw,340px);height:auto;aspect-ratio:1;border-radius:13%}
 #splash.out{opacity:0;pointer-events:none}
@@ -120,7 +121,7 @@ ol.plain{margin:0;padding-left:20px}
 <body>
 
 <div id="splash"><img src="lulux.webp" alt="Lulux"><div id="splash-x"><span class="mut">Abrindo…</span></div></div>
-<header class="top"><div class="wrap topin"><span class="brand"><img class="logo" src="vaso.png" alt=""><h1>Lulux</h1></span><button id="who" class="chip" data-act="quem">…</button></div></header>
+<header class="top"><div class="wrap topin"><span class="brand"><img class="logo" src="vaso.png" alt=""><h1 class="wm" aria-label="Lulux"></h1></span><button id="who" class="chip" data-act="quem">…</button></div></header>
 <div id="note" class="wrap" hidden></div>
 <main id="main" class="wrap"></main>
 <nav class="tabs" aria-label="Seções"><div>
