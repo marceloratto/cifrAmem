@@ -255,6 +255,10 @@ A.novoUser=function(){var n=$('#u-nome').value.trim(),m=$('#u-mail').value.trim(
   return put('pessoas',m,{nome:n}).then(function(id){if(id){toast('Usuário adicionado.');A.quem()}})};
 A.login=function(){var p=new firebase.auth.GoogleAuthProvider();return auth.signInWithPopup(p).catch(function(e){var c=e&&e.code;if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')return auth.signInWithRedirect(p);if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')toast('Não foi possível entrar. Tente de novo.')})};
 A.sair=function(){return auth.signOut().then(function(){location.reload()})};
+var PACK=null;
+function packFalta(){if(!PACK||!isDono||lsGet('cc-pack1'))return 0;var n=0;['argilas','esmaltes','materiais'].forEach(function(c){if(!loaded[c]){n=-999;return}Object.keys(PACK[c]||{}).forEach(function(id){if(!by(c,id))n++})});return n>0?n:0}
+A.packImporta=function(){var ch=Promise.resolve();['argilas','esmaltes','materiais'].forEach(function(c){Object.keys(PACK[c]||{}).forEach(function(id){if(!by(c,id))ch=ch.then(function(){return put(c,id,PACK[c][id])})})});return ch.then(function(){lsSet('cc-pack1','1');toast('Itens cadastrados.');render(true)})};
+A.packDispensa=function(){lsSet('cc-pack1','1');render(true)};
 A.semente=function(){return fetch('seed.json').then(function(r){return r.json()}).then(function(sd){var ch=Promise.resolve();['links','inspiracoes'].forEach(function(c){Object.keys(sd[c]||{}).forEach(function(id){ch=ch.then(function(){return put(c,id,sd[c][id])})})});return ch}).then(function(){toast('Sugestões carregadas.')},function(){toast('Não foi possível carregar as sugestões.')})};
 A.addRow=function(list){F.collect();F.d[list]=F.d[list]||[];F.d[list].push(F.rowT[list]());F.draw()};
 A.rmRow=function(i,b){F.collect();F.d[b.dataset.list].splice(+i,1);F.draw()};
@@ -321,7 +325,7 @@ A.etapa=function(id,b){return upd('pecas',id,{etapa:b.dataset.e}).then(function(
 A.revela=function(id){return upd('pecas',id,{surpresa:false}).then(function(ok){if(ok){closeSheet();toast('Surpresa revelada.')}})};
 
 /* ---------- MATERIAIS ---------- */
-V.mat=function(){var h='<div class="vh"><h2>Materiais</h2></div>'+seg('mat',[['compras','Compras'],['argilas','Argilas'],['esmaltes','Esmaltes'],['materias','Matérias-primas']]);
+V.mat=function(){var pf=packFalta(),h='<div class="vh"><h2>Materiais</h2></div>'+(pf?'<div class="msg">Li '+pf+' itens nas fotos das etiquetas: argilas, esmaltes e matérias-primas. <span class="acts" style="margin-top:8px"><button class="btn sm pri" data-act="packImporta">Cadastrar todos</button><button class="btn sm" data-act="packDispensa">Agora não</button></span></div>':'')+seg('mat',[['compras','Compras'],['argilas','Argilas'],['esmaltes','Esmaltes'],['materias','Matérias-primas']]);
   if(sub.mat==='compras'){var c=compras();return h+(c.length?'<div class="list">'+c.map(function(x){return '<div class="card"><span class="col"><strong>'+esc(x.n)+'</strong><span class="mut">'+esc(x.k)+'</span></span><span class="tag warn tn">restam '+esc(x.e)+'</span></div>'}).join('')+'</div>':'<div class="empty">Nada para comprar agora. A lista aparece sozinha quando argila, matéria-prima ou esmalte ficar abaixo do aviso que você definir.</div>')}
   if(sub.mat==='argilas'){h+='<button class="btn pri" data-act="novaArgila">Nova argila</button>';if(!S.argilas.length)return h+empty('argilas','Cadastre as argilas que vocês têm, com a temperatura de queima. As peças herdam essa temperatura.');
     return h+'<div class="list">'+S.argilas.map(function(a){var e=argilaComprado(a)-argilaUsado(a.id),ab=(a.pacotes||[]).filter(function(p){return p.aberto}).length;
@@ -479,7 +483,7 @@ render(true);
 function sx(h){$('#splash-x').innerHTML=h}
 function negado(){sx('<p class="msg">O e-mail '+esc(userEmail)+' ainda não foi liberado neste caderno. Peça ao dono para adicionar você nos usuários.</p><button class="btn" data-act="sair">Sair</button>')}
 var subscribed=false;
-function entra(){$('#who').textContent=me;if(!subscribed){subscribed=true;subscribe()}render(true);setTimeout(A.entrar,900)}
+function entra(){$('#who').textContent=me;if(isDono&&!PACK)fetch('estoque-inicial.json').then(function(r){return r.json()}).then(function(j){PACK=j;render()}).catch(function(){});if(!subscribed){subscribed=true;subscribe()}render(true);setTimeout(A.entrar,900)}
 var cfg=window.LULUX_FIREBASE;
 if(!cfg||!cfg.apiKey||!window.firebase){sx('<p class="msg">Falta configurar o Firebase do Lulux. Preencha o arquivo firebase-config.js.</p>');return}
 firebase.initializeApp(cfg);auth=firebase.auth();fs=firebase.firestore();

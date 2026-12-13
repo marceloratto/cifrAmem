@@ -1,0 +1,134 @@
+{
+ "materiais": {
+  "ab-azul-celeste-101": {
+   "nome": "Corante mineral Azul Celeste n.101",
+   "compradoG": 100,
+   "minimoG": 0,
+   "notas": "Arte Brasil. R$ 35,00. Etiqueta de 03/11/2026."
+  },
+  "ab-amarelo-alta-70": {
+   "nome": "Corante mineral Amarelo de Alta n.70",
+   "compradoG": 100,
+   "minimoG": 0,
+   "notas": "Arte Brasil. R$ 77,00. Etiqueta de 26/10/2026. Conferir o número na etiqueta: a foto cortou o final."
+  },
+  "ab-oxido-cromo": {
+   "nome": "Óxido de cromo",
+   "compradoG": 100,
+   "minimoG": 0,
+   "notas": "Arte Brasil. R$ 24,00. Etiqueta de 18/11/2026."
+  },
+  "ab-roxo-alta-8188": {
+   "nome": "Corante mineral Roxo Alta n.8188",
+   "compradoG": 100,
+   "minimoG": 0,
+   "notas": "Arte Brasil. R$ 68,00. Etiqueta de 24/10/2026."
+  },
+  "ab-oxido-ferro-vermelho": {
+   "nome": "Óxido de ferro vermelho",
+   "compradoG": 100,
+   "minimoG": 0,
+   "notas": "Arte Brasil. R$ 7,00. Etiqueta de 11/11/2026."
+  },
+  "ab-coral-786": {
+   "nome": "Corante mineral Coral n.786",
+   "compradoG": 100,
+   "minimoG": 0,
+   "notas": "Arte Brasil. R$ 27,00. Etiqueta de 18/06/2026."
+  },
+  "ab-cmc": {
+   "nome": "CMC (carboxi metil celulose)",
+   "compradoG": 100,
+   "minimoG": 0,
+   "notas": "Arte Brasil. R$ 18,00. Etiqueta de 17/11/2026. Cola para aplicar esmalte com pincel. Preparo anotado: 1 litro de água quente (não fervendo) com 1 colher de sopa (10 a 12 g) de CMC; agitar, se possível no liquidificador. Mistura para pincel: 3 partes do pó, 2 partes de água e 1 parte de CMC."
+  },
+  "ab-transparente-alcalino": {
+   "nome": "Transparente alcalino em pó EABB096 (1000 °C)",
+   "compradoG": 1000,
+   "minimoG": 0,
+   "notas": "Arte Brasil. R$ 63,85. Etiqueta de 17/11/2026. Esmalte base em pó, queima a 1000 °C. Para pincel: 3 partes do pó, 2 partes de água e 1 parte de CMC preparado."
+  }
+ },
+ "esmaltes": {
+  "ab-pedra-sabao-azul-ceu": {
+   "nome": "Pedra Sabão Azul Céu Alta EABA2301",
+   "tipo": "pronto",
+   "cor": "Azul céu",
+   "temp": "1240",
+   "quant": 1000,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil. 1 kg líquido. R$ 112,20. Etiqueta de 06/11/2026. Conferir o nome na etiqueta: a foto cortou o final."
+  },
+  "ab-pedra-sabao-gema": {
+   "nome": "Pedra Sabão Gema Alta EABA9301",
+   "tipo": "pronto",
+   "cor": "Gema",
+   "temp": "1240",
+   "quant": 1000,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil. 1 kg líquido. R$ 133,20. Etiqueta de 06/11/2026.\nModo de usar: misturar bem antes (se necessário, acrescentar água). Biscoito a 900 °C. Aplicar uma demão e aguardar a secagem. Aplicar mais 2 a 3 demãos, cruzando as camadas. Queimar na temperatura indicada, após secagem completa."
+  }
+ },
+ "argilas": {
+  "tn-branca-premium": {
+   "nome": "Branca Premium (Terra Nova)",
+   "temp": "1222",
+   "cone": "6 e 7",
+   "minimoG": 0,
+   "pacotes": [
+    {
+     "kg": "10",
+     "comprado": "",
+     "aberto": ""
+    }
+   ],
+   "notas": "Mineração Terra Nova. Queima entre 1222 e 1245 °C, cones 6 e 7. Chamote 20%. Lote ABP 011, produzido em 21/09/2026."
+  },
+  "tn-azul-netuno": {
+   "nome": "Azul Netuno (Terra Nova)",
+   "temp": "1222",
+   "cone": "6 e 7",
+   "minimoG": 0,
+   "pacotes": [
+    {
+     "kg": "10",
+     "comprado": "",
+     "aberto": ""
+    }
+   ],
+   "notas": "Mineração Terra Nova. Queima entre 1222 e 1245 °C, cones 6 e 7. Chamote 6%. Lote AN 012, produzido em 15/07/2026."
+  },
+  "tn-damasco": {
+   "nome": "Damasco (Terra Nova)",
+   "temp": "1222",
+   "cone": "6 e 7",
+   "minimoG": 0,
+   "pacotes": [
+    {
+     "kg": "10",
+     "comprado": "",
+     "aberto": ""
+    }
+   ],
+   "notas": "Mineração Terra Nova. Queima entre 1222 e 1245 °C, cones 6 e 7. Chamote 13%. Lote ADA 008, produzido em 29/07/2026."
+  },
+  "tn-sepia": {
+   "nome": "Sépia (Terra Nova)",
+   "temp": "1222",
+   "cone": "6 e 7",
+   "minimoG": 0,
+   "pacotes": [
+    {
+     "kg": "10",
+     "comprado": "",
+     "aberto": ""
+    }
+   ],
+   "notas": "Mineração Terra Nova. Queima entre 1222 e 1245 °C, cones 6 e 7. Chamote 8%. Lote AS 049, produzido em 26/08/2026."
+  }
+ }
+}
