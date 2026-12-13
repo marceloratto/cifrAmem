@@ -32,8 +32,15 @@ window.ATELIES = {
     titulo: 'Juliana Elael',               // nome curto: atalho do celular e aba do navegador
     marca: { nome: 'Juliana Elael', sub: 'Ateliê' },
     pasta: 'ateliers/juliana/',             // ícones, logo e manifest
-    // Firebase: projeto próprio da Juliana (a criar). Regras em ateliers/juliana/firestore.rules.
-    firebase: null,
+    // Firebase: projeto próprio da Juliana (atelier-juliana-elael). Regras em ateliers/juliana/firestore.rules.
+    firebase: {
+      apiKey: 'AIzaSyDAmXGmmZ8pGtyxDlxs1JTXykNbQFOuC2E',
+      authDomain: 'atelier-juliana-elael.firebaseapp.com',
+      projectId: 'atelier-juliana-elael',
+      storageBucket: 'atelier-juliana-elael.firebasestorage.app',
+      messagingSenderId: '950220217287',
+      appId: '1:950220217287:web:c9706aacff2bb0f89057e2'
+    },
     // Professora e administradores: aceitam alunos, montam turmas e horários. Os mesmos de ateliers/juliana/firestore.rules.
     donos: ['julianaelael.atelie@gmail.com', 'marceloratto71@gmail.com'],
     // A professora: só ela vê as peças que o aluno abrir "só para a professora". Os mesmos de firestore.rules (professora).

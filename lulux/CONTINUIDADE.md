@@ -44,7 +44,7 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 - Repositório: `marceloratto/cifrAmem`, pasta `lulux/`. Publicação pelo GitHub Pages, direto do ramo `main` (leva uns 5 minutos).
 - Firebase: projeto **Atelier-Lulux** (`atelier-lulux`), só do Lulux. Usa Authentication (Google) e Firestore. Não usa Storage.
 - Dono: `marceloratto71@gmail.com` (em `ateliers.js` e em `firestore.rules`).
-- Firebase da Juliana: **a criar**. Depois, colar a configuração em `ateliers.js` (`juliana.firebase`) e as regras de `ateliers/juliana/firestore.rules`.
+- Firebase da Juliana: projeto `atelier-juliana-elael`, configuração já em `ateliers.js`. Regras em `ateliers/juliana/firestore.rules`, coladas à mão no console. O domínio `www.ciframem.com.br` precisa estar nos domínios autorizados do Authentication.
 
 | Arquivo | Para que serve |
 | --- | --- |
@@ -57,7 +57,7 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 | `firestore.rules` | Regras do Firestore do Lulux (coladas à mão no console) |
 | `seed.json` | 6 sites e 14 inspirações iniciais |
 | `estoque-inicial.json` | 4 argilas, 8 matérias-primas, 2 esmaltes e a receita de verniz, lidos das etiquetas |
-| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v15` |
+| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v16` |
 | `manifest.webmanifest` | Nome e ícones do atalho no celular |
 | `lulux.webp` | Imagem da tela de entrada |
 | `lulux-escrita.png` | Escrita "Lulux" do topo (usada como máscara, acompanha o tema) |
@@ -129,7 +129,7 @@ Escola (ateliê da Juliana): já existem identidade por ateliê, aulas e turmas,
 ## Como publicar uma mudança
 
 1. Editar os arquivos em `lulux/`.
-2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` (`lulux-v16`, e assim por diante).
+2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` (`lulux-v17`, e assim por diante).
 3. Commit e push no ramo `main`.
 4. Esperar uns 5 minutos e recarregar o site.
 5. Se mudar `firestore.rules` (ou as regras de um ateliê), o Marcelo precisa colar e publicar as regras no console do Firebase daquele ateliê.
