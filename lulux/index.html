@@ -6,9 +6,13 @@
 <title>Lulux</title>
 <meta name="description" content="Lulux, caderno de ateliê de cerâmica.">
 <meta name="theme-color" content="#fffaf3">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<meta name="apple-mobile-web-app-title" content="Lulux">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -154,6 +158,9 @@ body{background:var(--bg) radial-gradient(circle at 20% 30%,rgba(120,70,30,.05) 
 .btn[data-act^="nov"],.btn[data-act="addRow"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
 .btn[data-act="sugere"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z'/%3E%3C/svg%3E")}
 .btn[data-act^="edita"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l4-1L19 8l-3-3L5 16z'/%3E%3C/svg%3E")}
+.btn[data-act="novaPeca"],.btn[data-act="fazInsp"],.btn[data-act="repetePeca"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4.5c.3 2 2.5 2.6 2.5 3.8 0 1.6-5 2.6-5 6.9 0 3 1.8 5.8 3.8 5.8h9.4c2 0 3.8-2.8 3.8-5.8 0-4.3-5-5.3-5-6.9 0-1.2 2.2-1.8 2.5-3.8'/%3E%3Cellipse cx='12' cy='4.5' rx='6' ry='1.5'/%3E%3Cpath d='M4.3 17.4c4.6 1.7 10.8 1.7 15.4 0'/%3E%3C/svg%3E")}
+.btn[data-act="fazInsp"]::before,.btn[data-act="repetePeca"]::before{content:"";width:18px;height:18px;flex:none;background:currentColor;display:inline-block;vertical-align:-3px;margin-right:6px;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.btn[data-act="novaPeca"]::before{width:18px;height:18px}
 #who{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E")}
 .card,.tile,.slot,.rowx,.chk{border:0;border-radius:20px 26px 18px 24px/24px 18px 26px 20px;box-shadow:inset 0 0 0 1px var(--line),0 2px 0 var(--line),0 6px 12px rgba(70,35,10,.08)}
 .list .card:nth-child(2n),.grid .tile:nth-child(2n){border-radius:26px 18px 24px 20px/18px 26px 20px 24px}
@@ -205,7 +212,7 @@ main{padding-bottom:130px}
 <div id="note" class="wrap" hidden></div>
 <main id="main" class="wrap"></main>
 <nav class="tabs" aria-label="Seções"><div>
-  <button data-act="tab" data-id="pecas"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M8.5 3h7M9.5 3c0 3-4.5 5-4.5 10a7 7 0 0 0 14 0c0-5-4.5-7-4.5-10'/><path d='M6 11c4 1.5 8 1.5 12 0'/></svg></span><span>Peças</span></button>
+  <button data-act="tab" data-id="pecas"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M6 4.5c.3 2 2.5 2.6 2.5 3.8 0 1.6-5 2.6-5 6.9 0 3 1.8 5.8 3.8 5.8h9.4c2 0 3.8-2.8 3.8-5.8 0-4.3-5-5.3-5-6.9 0-1.2 2.2-1.8 2.5-3.8'/><ellipse cx='12' cy='4.5' rx='6' ry='1.5'/><path d='M4.3 17.4c4.6 1.7 10.8 1.7 15.4 0'/></svg></span><span>Peças</span></button>
   <button data-act="tab" data-id="mat"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 9h14l-1.5 11h-11z'/><path d='M8.5 9V7a3.5 3.5 0 0 1 7 0v2'/></svg></span><span>Materiais</span></button>
   <button data-act="tab" data-id="testes"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x='3.5' y='3.5' width='7' height='7' rx='2'/><rect x='13.5' y='3.5' width='7' height='7' rx='2'/><rect x='3.5' y='13.5' width='7' height='7' rx='2'/><circle cx='17' cy='17' r='3.5'/></svg></span><span>Testes</span></button>
   <button data-act="tab" data-id="fornadas"><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M12 3c1 4 5.5 5.5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2 1-3.5 2.2-4.5 0 2 .8 3 1.8 3 .2-3-1-5 1.5-9z'/></svg></span><span>Fornadas</span></button>
