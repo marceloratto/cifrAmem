@@ -1,0 +1,82 @@
+rules_version = '2';
+// Regras do Ateliê Juliana Elael (projeto Firebase próprio da Juliana).
+// Quem administra (professora e ajudantes) entra sempre, aceita alunos e monta turmas.
+// Os alunos entram quando o e-mail deles está em "pessoas".
+// Quem ainda não é aluno só pode mandar o próprio pedido de cadastro.
+// Se mudar quem administra, troque a lista aqui e em ateliers.js (donos).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logado() { return request.auth != null && request.auth.token.email_verified == true; }
+    function email() { return request.auth.token.email.lower(); }
+    function dono() { return logado() && email() in ['julianaelael.atelie@gmail.com', 'marceloratto71@gmail.com']; }
+    function membro() { return dono() || (logado() && exists(/databases/$(database)/documents/pessoas/$(email()))); }
+    function professora() { return logado() && email() in ['julianaelael.atelie@gmail.com']; }
+    function nivel(v) { return v in ['privada', 'prof', 'todos']; }
+    function texto(campo, max) { return !(campo in request.resource.data) || (request.resource.data[campo] is string && request.resource.data[campo].size() <= max); }
+
+    // alunos e professora: só quem administra altera
+    match /pessoas/{e} {
+      allow read: if membro();
+      allow write: if dono();
+    }
+    // pedidos de cadastro: cada pessoa mexe só no próprio; quem administra lê, aceita e recusa
+    match /pedidos/{e} {
+      allow read: if dono() || (logado() && e == email());
+      allow create, update: if logado() && e == email()
+        && request.resource.data.keys().hasOnly(['nome', 'tel', 'plano', 'dia', 'periodo', 'pref', 'recado', 'em'])
+        && texto('nome', 60) && texto('tel', 20) && texto('plano', 4) && texto('dia', 2) && texto('periodo', 20)
+        && texto('pref', 120) && texto('recado', 400) && texto('em', 40);
+      allow delete: if dono() || (logado() && e == email());
+    }
+    // ficha do aluno (WhatsApp, plano): só quem administra vê e altera
+    match /fichas/{e} {
+      allow read, write: if dono();
+    }
+    // turmas e aulas marcadas: alunos veem, só quem administra altera
+    match /turmas/{id} {
+      allow read: if membro();
+      allow write: if dono();
+    }
+    match /avulsas/{id} {
+      allow read: if membro();
+      allow write: if dono();
+    }
+    // argilas, esmaltes e matérias-primas: alunos veem, só quem administra altera (estoque e compras)
+    match /argilas/{id} {
+      allow read: if membro();
+      allow write: if dono();
+    }
+    match /esmaltes/{id} {
+      allow read: if membro();
+      allow write: if dono();
+    }
+    match /materiais/{id} {
+      allow read: if membro();
+      allow write: if dono();
+    }
+    // peças: cada aluno escolhe quem vê. privada = só o aluno (nem a professora);
+    // prof = o aluno e a professora; todos = o ateliê inteiro. A professora pode mudar só a etapa.
+    match /pecas/{id} {
+      allow read: if logado() && (resource.data.por == email()
+        || (resource.data.vis == 'prof' && professora())
+        || (resource.data.vis == 'todos' && membro()));
+      allow create: if membro() && request.resource.data.por == email() && nivel(request.resource.data.vis);
+      allow update: if (membro() && resource.data.por == email() && request.resource.data.por == email() && nivel(request.resource.data.vis))
+        || (professora() && resource.data.vis in ['prof', 'todos'] && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['etapa']));
+      allow delete: if membro() && resource.data.por == email();
+    }
+    // fotos: seguem o nível da peça; fotos de materiais e inspirações são de todos
+    match /fotos/{id} {
+      allow read: if logado() && (resource.data.e == email()
+        || (resource.data.vis == 'prof' && professora())
+        || ((resource.data.vis == 'todos' || !('vis' in resource.data)) && membro()));
+      allow create: if membro() && request.resource.data.e == email() && nivel(request.resource.data.vis);
+      allow update: if membro() && resource.data.e == email() && request.resource.data.e == email() && nivel(request.resource.data.vis);
+      allow delete: if membro() && resource.data.e == email();
+    }
+    // testes, fornadas, inspirações, sites e avatares
+    match /{colecao}/{id} {
+      allow read, write: if !(colecao in ['pessoas', 'pedidos', 'fichas', 'turmas', 'avulsas', 'argilas', 'esmaltes', 'materiais', 'pecas', 'fotos']) && membro();
+    }
+  }
+}

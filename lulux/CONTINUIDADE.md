@@ -2,6 +2,23 @@
 
 Atualizado em 13/12/2026. Serve para continuar o projeto em outra conversa sem perder nada.
 
+## Ateliês: um programa, vários ateliês
+
+O mesmo programa atende mais de um ateliê. O endereço escolhe qual:
+
+| Ateliê | Endereço | Escola? |
+| --- | --- | --- |
+| Lulux (Marcelo, Luciana, Felipe) | https://www.ciframem.com.br/lulux/ | Não |
+| Ateliê Juliana Elael (professora e alunos) | https://www.ciframem.com.br/juliana/ (leva para `lulux/?atelie=juliana`) | Sim |
+
+- Tudo de cada ateliê fica em `ateliers.js`: nome, cores, letras, ícones, Firebase, quem administra e `escola`.
+- **Escola: não** (Lulux): o caderno como sempre foi.
+- **Escola: sim** (Juliana): aba Aulas (grade de turmas, plano semanal ou quinzenal de cada aluno, aulas marcadas, cancelar uma aula, mensalidades), pedidos de cadastro (quem entra com o Google e ainda não é aluno escolhe plano, dia e horário; a professora aceita, recusa ou chama no WhatsApp), ficha do aluno só para a professora (`fichas`) e alunos sem compras nem estoque. Peças com três níveis (privada, só a professora, todo o ateliê) valendo nas regras; o app lê as peças em três consultas (minhas, de todos, e as abertas à professora).
+- Nos dois ateliês: aviso para instalar o app no celular (Android instala direto; iPhone mostra o passo a passo).
+- Cada ateliê tem o **seu próprio projeto Firebase**: alunos, peças e fotos separados, e o limite grátis de um não atinge o outro.
+- Atualizou o `index.html`, atualizou todos os ateliês.
+- Plano da escola (o que já existe e o que falta): `ESCOLA.md`.
+
 ## Como retomar em outro chat
 
 Cole isto na nova conversa:
@@ -26,16 +43,21 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 
 - Repositório: `marceloratto/cifrAmem`, pasta `lulux/`. Publicação pelo GitHub Pages, direto do ramo `main` (leva uns 5 minutos).
 - Firebase: projeto **Atelier-Lulux** (`atelier-lulux`), só do Lulux. Usa Authentication (Google) e Firestore. Não usa Storage.
-- Dono: `marceloratto71@gmail.com` (em `firebase-config.js` e em `firestore.rules`).
+- Dono: `marceloratto71@gmail.com` (em `ateliers.js` e em `firestore.rules`).
+- Firebase da Juliana: **a criar**. Depois, colar a configuração em `ateliers.js` (`juliana.firebase`) e as regras de `ateliers/juliana/firestore.rules`.
 
 | Arquivo | Para que serve |
 | --- | --- |
 | `index.html` | O app inteiro: estilos, telas e lógica num arquivo só |
-| `firebase-config.js` | Configuração do Firebase e e-mail do dono |
-| `firestore.rules` | Regras do Firestore (coladas à mão no console) |
+| `ateliers.js` | Os ateliês: nome, cores, ícones, Firebase, donos, escola sim/não |
+| `ateliers/juliana/` | Logo, ícones, manifest e `firestore.rules` do Ateliê Juliana Elael |
+| `catalogo/artebrasil.json` | 424 produtos da Arte Brasil (esmaltes, engobes, corantes, argilas, matérias-primas) |
+| `catalogo/atualizar-artebrasil.py` | Baixa de novo a lista da Arte Brasil e regrava o catálogo |
+| `vendor/jsQR.js` | Leitor de QR para celulares sem leitor próprio (iPhone). Apache-2.0 |
+| `firestore.rules` | Regras do Firestore do Lulux (coladas à mão no console) |
 | `seed.json` | 6 sites e 14 inspirações iniciais |
 | `estoque-inicial.json` | 4 argilas, 8 matérias-primas, 2 esmaltes e a receita de verniz, lidos das etiquetas |
-| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v14` |
+| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v15` |
 | `manifest.webmanifest` | Nome e ícones do atalho no celular |
 | `lulux.webp` | Imagem da tela de entrada |
 | `lulux-escrita.png` | Escrita "Lulux" do topo (usada como máscara, acompanha o tema) |
@@ -87,6 +109,8 @@ Regras: o dono entra sempre; os outros entram quando o e-mail está em `pessoas`
 - Fotos por Câmera ou Galeria.
 - Visual: tons de barro, botões como placas de cerâmica tortas cortadas à mão, terracota nos principais, letras em baixo-relevo preenchidas de azul-cobalto, ícones nas abas, vaso do ícone na aba Peças.
 - Ficha técnica das argilas Terra Nova (links do fabricante).
+- Catálogo da Arte Brasil no cadastro de argila, esmalte e matéria-prima: busca por nome ou código e preenche nome, queima, link e anotação.
+- Botão "Ler QR code" no cadastro: câmera ao vivo ou foto. Endereço da Arte Brasil vira o produto do catálogo; outro endereço vai para a ficha técnica (argila) ou anotações.
 
 ## Pendências e limites conhecidos
 
@@ -100,17 +124,17 @@ Regras: o dono entra sempre; os outros entram quando o e-mail está em `pessoas`
 
 ## Ideias guardadas para depois
 
-Versão para a professora e os alunos: identidade visual por ateliê, módulos opcionais, visibilidade em três níveis (privada, só a professora, todo mundo), comentários da professora, mural tipo Instagram, notícias de sites de cerâmica e agenda de aulas. O detalhe do que foi decidido, sugerido e deixado em aberto está em `lulux/ESCOLA-ideias.md`. Há também um documento do Claude chamado "Programa de cerâmica: resumo da ideia".
+Escola (ateliê da Juliana): já existem identidade por ateliê, aulas e turmas, pedidos de cadastro e peças em três níveis (privada, só a professora, todo o ateliê). Faltam comentários da professora, mural, notícias e módulos opcionais. O que está feito e o que falta: `ESCOLA.md`. A lista original de ideias (decidido, sugerido e em aberto): `ESCOLA-ideias.md`.
 
 ## Como publicar uma mudança
 
 1. Editar os arquivos em `lulux/`.
-2. Se mudar `index.html`, ícones ou imagens, subir o número do cache em `sw.js` (`lulux-v15`, e assim por diante).
+2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` (`lulux-v16`, e assim por diante).
 3. Commit e push no ramo `main`.
 4. Esperar uns 5 minutos e recarregar o site.
-5. Se mudar `firestore.rules`, o Marcelo precisa colar e publicar as regras no console do Firebase.
+5. Se mudar `firestore.rules` (ou as regras de um ateliê), o Marcelo precisa colar e publicar as regras no console do Firebase daquele ateliê.
 
-Para testar sem Firebase: copiar o `index.html`, trocar o bloco de início (de `var cfg=window.LULUX_FIREBASE;` até o registro do service worker) por dados de mentira em `S` e abrir num navegador. Não publicar essa cópia.
+Para testar sem Firebase: copiar a pasta `lulux/`, tirar os três `<script>` do Firebase, trocar o bloco de início (de `var cfg=AT.firebase;` até o registro do service worker) por dados de mentira em `S` e servir a pasta (`python -m http.server`). Abrir `lulux/` e `lulux/?atelie=juliana`. Não publicar essa cópia.
 
 ## Preferências do Marcelo neste projeto
 

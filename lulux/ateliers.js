@@ -1,0 +1,83 @@
+/* Ateliês que usam este mesmo programa.
+   O programa é um só (index.html). O endereço escolhe o ateliê:
+     https://www.ciframem.com.br/lulux/                  → Lulux (padrão)
+     https://www.ciframem.com.br/lulux/?atelie=juliana   → Ateliê Juliana Elael
+     https://www.ciframem.com.br/juliana/                → leva para o endereço acima
+   Cada ateliê tem nome, cores, ícones, Firebase (dados e alunos) e donos próprios.
+   Atualizou o programa, atualizou todos os ateliês.
+   Os dados do Firebase não são senhas: a proteção está nas regras do Firestore de cada projeto. */
+window.ATELIES = {
+
+  lulux: {
+    nome: 'Lulux',
+    titulo: 'Lulux',
+    // Firebase: projeto Atelier-Lulux (atelier-lulux). Regras em firestore.rules.
+    firebase: {
+      apiKey: "AIzaSyDWhVPwqncHlK9oPxYOdZESVISaRuqz8qE",
+      authDomain: "atelier-lulux.firebaseapp.com",
+      projectId: "atelier-lulux",
+      storageBucket: "atelier-lulux.firebasestorage.app",
+      messagingSenderId: "372307770132",
+      appId: "1:372307770132:web:bc73d7491ba7effa382001"
+    },
+    donos: ['marceloratto71@gmail.com'],   // os mesmos de firestore.rules
+    estoqueInicial: true,                   // oferece estoque-inicial.json (etiquetas do Lulux)
+    escola: false,                          // sem aulas, turmas e pedidos de cadastro
+    textos: { fora: 'Da professora, por exemplo.', argilaFora: 'Argila da professora…', pedirA: 'ao dono' }
+    // Cores, letras e ícones do Lulux são os padrões do index.html.
+  },
+
+  juliana: {
+    nome: 'Ateliê Juliana Elael',
+    titulo: 'Juliana Elael',               // nome curto: atalho do celular e aba do navegador
+    marca: { nome: 'Juliana Elael', sub: 'Ateliê' },
+    pasta: 'ateliers/juliana/',             // ícones, logo e manifest
+    // Firebase: projeto próprio da Juliana (a criar). Regras em ateliers/juliana/firestore.rules.
+    firebase: null,
+    // Professora e administradores: aceitam alunos, montam turmas e horários. Os mesmos de ateliers/juliana/firestore.rules.
+    donos: ['julianaelael.atelie@gmail.com', 'marceloratto71@gmail.com'],
+    // A professora: só ela vê as peças que o aluno abrir "só para a professora". Os mesmos de firestore.rules (professora).
+    professoras: ['julianaelael.atelie@gmail.com'],
+    estoqueInicial: false,
+    escola: true,                           // aba Aulas, turmas, horários e pedidos de cadastro
+    textos: { fora: 'Trazido de casa ou de outro lugar, por exemplo.', argilaFora: 'Argila trazida de fora…', pedirA: 'à Juliana', professora: 'a Juliana' },
+    // Aulas, do folheto "Aulas de Cerâmica". A frequência e o valor são de cada aluno.
+    aulas: {
+      dias: [2, 3, 4, 5, 6],                // terça a sábado (0 = domingo)
+      periodos: [
+        { nome: 'Manhã', turma: 'de manhã', ini: '10:00', fim: '12:00' },
+        { nome: 'Tarde', turma: 'à tarde', ini: '14:00', fim: '16:00' },
+        { nome: 'Noite', turma: 'à noite', ini: '18:00', fim: '20:00', obs: 'consultar disponibilidade' }
+      ],
+      planos: [
+        { freq: '15', nome: 'Quinzenal', valor: 180 },
+        { freq: '7', nome: 'Semanal', valor: 300 }
+      ],
+      avisos: ['Aulas de 2 horas.', 'Aulas livres e projetos personalizados, individuais ou em grupo.', 'Argilas e queimas são cobradas à parte.']
+    },
+    contato: {
+      endereco: 'Rua José Muniz Pavão, 100, loja B · Nogueira, Petrópolis (RJ)',
+      whatsapp: '(24) 99258-7374',
+      instagram: 'julianaelael.atelie'
+    },
+    fonte: { css: 'https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap', display: '"Andika","Inter",system-ui,sans-serif' },
+    cor: { tema: '#fffaf2', fundo: '#f3e9da' },
+    // Cores tiradas do folheto e do logo: petróleo, areia e creme.
+    claro: {
+      '--bg': '#f3e9da', '--surface': '#fffaf2', '--ink': '#1e3438', '--muted': '#5d7477', '--line': '#e1d4c0',
+      '--accent': '#35575d', '--accent-ink': '#fbf6ec', '--soft': '#ecdfca', '--ok': '#4f8a6d', '--warn': '#9a5b1e', '--danger': '#b3261e',
+      '--g1': '#fffaf1', '--g2': '#ecdcc4', '--rim': '#bea07f', '--p1': '#55848b', '--p2': '#2d4f55', '--prim': '#1b363b',
+      '--azul': '#c8a57d', '--eng': '#2a4b51', '--eng-hi': 'rgba(255,255,255,.85)', '--eng-lo': 'rgba(20,45,50,.38)',
+      '--t-bgspk': '40,85,90', '--t-spk': '40,70,75', '--t-sh': '25,50,55', '--t-clay': '150,125,95',
+      '--t-psh': '20,50,56', '--t-pspk': '10,35,40', '--t-pdot': '225,240,236', '--t-peng': '8,30,34', '--t-peng-hi': '205,230,226',
+      '--risco-cor': '%23c8a57d'
+    },
+    escuro: {
+      '--bg': '#111d1f', '--surface': '#18282b', '--ink': '#ecf2ee', '--muted': '#a3b7b6', '--line': '#2a3f42',
+      '--accent': '#8fc3c4', '--accent-ink': '#0f1c1e', '--soft': '#223538', '--ok': '#8fc0aa', '--warn': '#e3b27a', '--danger': '#f08a80',
+      '--g1': '#2c4246', '--g2': '#1c2e31', '--rim': '#091416', '--p1': '#6f9fa4', '--p2': '#46767c', '--prim': '#1f4146',
+      '--azul': '#d8b98f', '--eng': '#e5cba6', '--eng-hi': 'rgba(255,255,255,.14)', '--eng-lo': 'rgba(0,0,0,.75)',
+      '--risco-cor': '%23d8b98f'
+    }
+  }
+};
