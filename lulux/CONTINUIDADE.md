@@ -100,7 +100,7 @@ Regras: o dono entra sempre; os outros entram quando o e-mail está em `pessoas`
 
 ## Ideias guardadas para depois
 
-Versão para a professora e os alunos: identidade visual por ateliê, módulos opcionais, visibilidade em três níveis (privada, só a professora, todo mundo), comentários da professora, mural tipo Instagram, notícias de sites de cerâmica e agenda de aulas. O resumo completo está num documento do Claude chamado "Programa de cerâmica: resumo da ideia".
+Versão para a professora e os alunos: identidade visual por ateliê, módulos opcionais, visibilidade em três níveis (privada, só a professora, todo mundo), comentários da professora, mural tipo Instagram, notícias de sites de cerâmica e agenda de aulas. O detalhe do que foi decidido, sugerido e deixado em aberto está em `lulux/ESCOLA-ideias.md`. Há também um documento do Claude chamado "Programa de cerâmica: resumo da ideia".
 
 ## Como publicar uma mudança
 
