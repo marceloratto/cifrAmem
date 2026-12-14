@@ -74,6 +74,7 @@ button{cursor:pointer}
 main{padding-block:16px 110px;display:flex;flex-direction:column;gap:14px}
 .vh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips>.mut{align-self:center;font-size:13px}
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink)}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.sm{padding:6px 10px;font-size:13px}
@@ -463,7 +464,7 @@ var COLS=['pecas','argilas','materiais','esmaltes','testes','fornadas','inspirac
 var SO_DONO=['fornadas','fornos','lancamentos'];
 var S={pedidos:[],fichas:[],contas:[],pesos:[]},loaded={};COLS.forEach(function(c){S[c]=[]});
 var db=null,assets=null,me=null,tab='pecas',sub={mat:'compras',insp:'album',pecas:'minhas',forn:'fora',contas:'mes',tes:'most',sim:'mix'};
-var filt={pecas:'todas',ta:'',te:'',it:'',ic:'',ito:'',itm:'',ix:''};
+var filt={pecas:'todas',pa:'',ta:'',te:'',it:'',ic:'',ito:'',itm:'',ix:''};
 var dbState='wait',F=null,A={},V={};
 
 function $(s,r){return (r||document).querySelector(s)}
@@ -590,6 +591,7 @@ A.entrar=function(){var s=$('#splash');if(s){s.classList.add('out');setTimeout(f
 A.tab=function(id){tab=id;lsSet(LS+'tab',id);window.scrollTo(0,0);render(true)};
 A.sub=function(id,b){sub[b.dataset.g]=id;render(true)};
 A.filtro=function(id){filt.pecas=id;render(true)};
+A.filtroAutor=function(id){filt.pa=id;render(true)};
 A.quem=function(){var l=S.pessoas.slice().sort(function(x,y){return String(x.nome).localeCompare(String(y.nome))});if(ESCOLA&&!isDono)l=l.filter(function(p){return p.id===userEmail});
   openSheet(ESCOLA?(isDono?'Alunos':'Sua conta'):'Usuários',(ESCOLA&&isDono?pedidosHtml():'')+'<div class="list">'+l.map(function(p){var fi=ESCOLA&&isDono?by('fichas',p.id):null,tel=(fi&&fi.tel)||p.tel;return '<div class="card">'+avatar(p.id,p.nome,'lg')+'<span class="col"><strong>'+esc(p.nome)+(ESCOLA&&AT.donos.indexOf(p.id)>=0?' <span class="tag">administra</span>':'')+'</strong><span class="mut">'+esc(p.id)+'</span>'+(isDono&&tel?'<span class="mut">WhatsApp: '+esc(tel)+'</span>':'')+(ESCOLA?turmasDe(p.id).map(function(t){return '<span class="mut">'+esc(t.nome||'Turma')+' · '+esc(quando(t))+' · '+esc(plNome(planoDe(t,p.id).freq).toLowerCase())+'</span>'}).join(''):'')+((isDono||p.id===userEmail)?'<span class="acts"><label class="btn sm ic-cam">Câmera<input type="file" accept="image/*" capture="user" data-av="'+esc(p.id)+'" hidden></label><label class="btn sm ic-gal">Galeria<input type="file" accept="image/*" data-av="'+esc(p.id)+'" hidden></label></span>':'')+'</span>'+(isDono&&p.id!==userEmail?'<button class="btn sm dan" data-act="del" data-col="pessoas" data-id="'+esc(p.id)+'">Excluir</button>':'')+'</div>'}).join('')+'</div>'
   +(isDono?'<div class="sec"><h3>'+(ESCOLA?'Adicionar aluno':'Novo usuário')+'</h3>'+fld('Nome',inp('u-nome','text','','maxlength="40"'))+fld('E-mail da conta Google',inp('u-mail','text','','inputmode="email" autocapitalize="none" autocomplete="off"'))+(ESCOLA?fld('WhatsApp (opcional)',inp('u-tel','tel','','maxlength="20" inputmode="tel" autocomplete="off"')):'')+'<div class="acts"><button class="btn pri" data-act="novoUser">Adicionar usuário</button></div></div>':'<p class="mut">'+(ESCOLA?'Só a professora adiciona alunos.':'Só o dono do caderno adiciona usuários.')+'</p>')
@@ -646,11 +648,17 @@ V.pecas=function(){var all=vis().slice().sort(function(a,b){return ESCOLA?String
   if(fq==='queima')l=all.filter(function(p){return p.etapa==='Secando'||p.etapa==='Esmaltada'});
   if(fq==='andamento')l=all.filter(function(p){return p.etapa!=='Pronta'});
   if(fq==='prontas')l=all.filter(function(p){return p.etapa==='Pronta'});
+  /* filtro por quem fez (só fora da escola): filt.pa é '' (todos), '-' (peça sem nome de autor) ou o nome. Só aparece se houver mais de um autor à vista. */
+  var auts=[],semA=false,aut=function(p){return String(p.autor||'').trim()};
+  if(!ESCOLA){all.forEach(function(p){var a=aut(p);if(!a)semA=true;else if(auts.indexOf(a)<0)auts.push(a)});auts.sort(function(a,b){return a.localeCompare(b)})}
+  if(auts.length+(semA?1:0)<2||(filt.pa==='-'?!semA:filt.pa&&auts.indexOf(filt.pa)<0))filt.pa='';
+  if(filt.pa)l=l.filter(function(p){var a=aut(p);return filt.pa==='-'?!a:a===filt.pa});
   var h='<div class="vh"><h2>Peças</h2><span class="acts"><button class="btn" data-act="novaAntiga">Peça antiga</button><button class="btn pri" data-act="novaPeca">Nova peça</button></span></div>'
    +(ESCOLA?seg('pecas',[['minhas','Minhas peças'],['escola',isDono?'Dos alunos':'Do ateliê']]):'');
   if(esc2&&!all.length)return h+empty('pecas',eProf()?'Aqui aparecem as peças dos alunos.':'Aqui aparecem as peças que os colegas e '+(TX.professora||'a professora')+' abrirem para todo o ateliê.');
   if(!all.length)return h+empty('pecas','Nenhuma peça registrada ainda. Cada peça ganha uma ficha com argila, esmaltes e fotos de cada fase.','novaPeca','Registrar a primeira peça');
   if(!(esc2&&!eProf()))h+='<div class="chips">'+[['todas','Todas'],['andamento','Em andamento'],['queima','Esperando queima'],['prontas','Prontas']].map(function(c){return '<button class="chip'+(filt.pecas===c[0]?' on':'')+'" data-act="filtro" data-id="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div>';
+  if(auts.length+(semA?1:0)>1)h+='<div class="chips" role="group" aria-label="Quem fez"><span class="mut">Quem fez</span>'+[['','Todos']].concat(auts.map(function(a){return [a,a]})).concat(semA?[['-','Sem nome']]:[]).map(function(c){return '<button class="chip'+(filt.pa===c[0]?' on':'')+'" data-act="filtroAutor" data-id="'+esc(c[0])+'"'+(filt.pa===c[0]?' aria-pressed="true"':'')+'>'+(c[0]&&c[0]!=='-'?avNome(c[0]):'')+esc(c[1])+'</button>'}).join('')+'</div>';
   if(!l.length)return h+'<div class="empty">Nenhuma peça neste filtro.</div>';
   return h+'<div class="list">'+l.map(function(p){var f=p.fotos||{};
     return '<button class="card" data-act="verPeca" data-id="'+esc(p.id)+'"><span class="th">'+img(f.final||f.biscoito||f.crua||p.refFoto)+'</span><span class="col"><span><span class="num">#'+esc(p.num)+'</span> <strong>'+esc(p.nome||'Peça')+'</strong>'+(p.surpresa?' <span class="tag warn">Surpresa</span>':'')+visTag(p)+(!p.argilaId&&minha(p)?' <span class="tag">completar</span>':'')+'</span><span class="mut">'+avNome(p.autor)+esc(p.autor||'')+(ESCOLA&&!minha(p)&&!eProf()?'':' · '+esc(argNome(p))+' · '+esc(etq(p.etapa||'')))+'</span>'+(ESCOLA&&!minha(p)&&!eProf()?'':track(p.etapa))+'</span></button>'}).join('')+'</div>'};
