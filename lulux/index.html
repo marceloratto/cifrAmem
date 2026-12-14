@@ -55,6 +55,7 @@ button{cursor:pointer}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .logo{width:30px;height:30px;border-radius:24%;flex:none}
+.logo-ig{display:flex;flex:none;border-radius:50%;-webkit-tap-highlight-color:transparent}.logo-ig:active{transform:scale(.94)}
 .wm{height:30px;aspect-ratio:732/200;background:var(--ink);-webkit-mask:url(lulux-escrita.png) center/contain no-repeat;mask:url(lulux-escrita.png) center/contain no-repeat}
 #splash{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px}
 #splash img{width:min(72vw,340px);height:auto;aspect-ratio:1;border-radius:13%}
@@ -360,7 +361,10 @@ details.aj[open]>summary{border-bottom:1px dashed var(--line)}
   if(a.id==='lulux'){s.src='lulux.webp';s.alt='Lulux';l.src='vaso.png';w.setAttribute('aria-label','Lulux');return}
   s.src=p+'logo.webp';s.alt=a.nome;s.className='round';l.src=p+'logo-mini.png';l.className='logo round';
   var m=a.marca||{nome:a.nome};w.className='wm txt';w.innerHTML='';var b=document.createElement('b');b.textContent=m.nome;w.appendChild(b);
-  if(m.sub){var sm=document.createElement('small');sm.textContent=m.sub;w.appendChild(sm)}})();
+  if(m.sub){var sm=document.createElement('small');sm.textContent=m.sub;w.appendChild(sm)}
+  /* o ícone do ateliê abre o Instagram dele (só quando o ateliê tem Instagram em ateliers.js) */
+  var ig=String((a.contato&&a.contato.instagram)||'').replace(/^@/,'');
+  if(/^[A-Za-z0-9_.]+$/.test(ig)){var k=document.createElement('a');k.href='https://www.instagram.com/'+ig+'/';k.target='_blank';k.rel='noopener';k.className='logo-ig';k.title='Instagram do ateliê';k.setAttribute('aria-label','Abrir o Instagram do ateliê');l.parentNode.insertBefore(k,l);k.appendChild(l)}})();
 </script>
 <div id="note" class="wrap" hidden></div>
 <main id="main" class="wrap"></main>
