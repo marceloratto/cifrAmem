@@ -367,6 +367,8 @@ input[type=time],input[type=tel],input[type=search]{width:100%;background:var(--
 .topact{display:flex;align-items:center;gap:8px;flex-shrink:0}
 #ajuda{width:38px;height:38px;padding:0;display:inline-grid;place-items:center;font-family:var(--display);font-weight:700;font-size:19px;line-height:1}
 .aj-intro{margin:0 0 12px;line-height:1.45}
+.aj-or{display:block;text-align:center;line-height:1.7;font-size:16px}
+.aj-or strong{display:inline-block;margin-top:4px;font-family:var(--display);font-size:22px}
 .aj-lista{display:flex;flex-direction:column;gap:10px}
 details.aj{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 details.aj>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px;cursor:pointer}
@@ -1611,6 +1613,8 @@ A.ajuda=function(){
   T.eu=ajTop('eu','Seu nome e sua foto','E como sair',
     'Toque no seu nome, no alto à direita.',
     ['Para trocar a foto: '+bt('Câmera')+' ou '+bt('Galeria')+' › '+bt('Salvar foto')+'.'].concat(fam&&isDono?['Para pôr alguém da família: '+bt('Adicionar usuário')+'.']:[]).concat(['Para sair: '+bt('Sair da conta')+'.']),'');
+  T.oracao=ajTop('fornadas','Oração do ceramista','Para ler antes de abrir o forno',
+    '<span class="aj-or">Que o esmalte não derreta.<br>Que nenhuma bolha exploda.<br>Que trincas não se revelem.<br>Que a alça não descole.<br>Que a temperatura faça sua curva.<br>Que a queima seja alta,<br>e a ansiedade, baixa.<br>E que, ao abrir o forno,<br><strong>nada quebrarás.</strong></span>',null,'');
   T.inst=ajTop('cel','Instalar no celular','O ícone na tela, como um app',
     'Com o app instalado, ele abre direto pelo ícone, sem procurar o endereço.',
     IOS?['Abra no <strong>Safari</strong>.','Toque em <strong>Compartilhar</strong> (o quadrado com a seta para cima).','Toque em <strong>Adicionar à Tela de Início</strong> › <strong>Adicionar</strong>.']
@@ -1618,7 +1622,7 @@ A.ajuda=function(){
     '','<div class="acts"><button class="btn sm" data-act="instalar">Como instalar</button></div>');
   var ordem=prof?['pedidos','aulasP','queimas','contasP','config','pecas','vis','etapas','peso','mat','testes','insp','eu','inst']
     :aluno?['pecas','etapas','vis','avisos','aulasA','peso','contasA','antiga','repete','testes','insp','eu','inst']
-    :['pecas','etapas','antiga','repete','mat','testes','forn','insp','eu','inst'];
+    :['oracao','pecas','etapas','antiga','repete','mat','testes','forn','insp','eu','inst'];
   openSheet('Como usar','<p class="aj-intro">Toque num assunto para abrir. As palavras em caixinha, como '+bt(aluno||prof||fam?'Nova peça':'Salvar')+', são os botões que você toca na tela.</p><div class="aj-lista">'+ordem.map(function(k){return T[k]||''}).join('')+'</div>'
     +'<p class="mut aj-fim">Ficou alguma dúvida? '+(ESCOLA&&!prof?'Pergunte para '+esc(PR)+' na aula.':'Mande uma mensagem para quem cuida do app.')+'</p>')};
 /* ---------- INSPIRAÇÃO ---------- */
