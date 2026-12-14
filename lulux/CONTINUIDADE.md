@@ -58,7 +58,7 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 | `firestore.rules` | Regras do Firestore do Lulux (coladas à mão no console) |
 | `seed.json` | 6 sites e 14 inspirações iniciais |
 | `estoque-inicial.json` | 4 argilas, 8 matérias-primas, 2 esmaltes e a receita de verniz, lidos das etiquetas |
-| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v21` |
+| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v22` |
 | `manifest.webmanifest` | Nome e ícones do atalho no celular |
 | `lulux.webp` | Imagem da tela de entrada |
 | `lulux-escrita.png` | Escrita "Lulux" do topo (usada como máscara, acompanha o tema) |
@@ -129,6 +129,7 @@ Como funciona por dentro (tudo em `index.html`, entre os comentários `SIMULADOR
 - **Palpites de partida**: `SIM_REGRAS` (pelo nome do material: cor esperada a uma porcentagem de uso típico sobre fundo branco, quanto encobre, cor do pó) e `SIM_ARG` (pelo nome da argila: queimada a 1240, a 1000 e crua). O usuário troca essas cores na ficha de cada corante e de cada argila, à mão ou tocando numa foto. `simPrior` transforma a cor esperada em `K` e `S`.
 - **Aferição**: cada teste real em `simtestes` entra em `simFit` (busca por coordenadas no logaritmo dos parâmetros, com um freio leve). Primeiro um ajuste com todos os testes; se houver testes nas duas queimas, cada queima é refinada só com os dela (`simParams(q)`). Com testes simulados, um teste já acerta o corante dele (ΔE perto de 1) e o plano de 10 testes deixa o erro fora da amostra perto de ΔE 2 a 3. Os pesos do freio estão em `simFit`.
 - **Cor pela foto**: o usuário toca primeiro num papel branco (corrige a luz) e depois no verniz; se a argila sem verniz aparece na foto, toca nela também e a cor da argila queimada é acertada junto (`pkAbre`, `simNorma`).
+- **Óxido e corante**: `simCfg` marca `ox` quando o material é óxido cru (nome com "óxido" ou "carbonato", ou as sete primeiras regras de `SIM_REGRAS`); nome com "corante" ou "pigmento" nunca é óxido. O Marcelo pediu um lembrete de que os óxidos são mais instáveis do que os corantes: aparece em Misturar e em Cores (`simLembrete`), os óxidos levam a etiqueta "óxido" e a barrinha de variação deles é mais larga (`simFaixa`; as larguras são estimativa minha, não medida).
 - A proporção da receita é a da página do CMC da Arte Brasil: para 100 g de pó, 50 mL de água e 70 mL de CMC líquido (10 g de CMC por litro de água morna, no liquidificador; 60 dias na geladeira). A anotação à mão do Marcelo (3 partes de pó, 2 de água, 1 de CMC) usa cerca de metade do CMC.
 - Estado do misturador (porcentagens, camadas, queima, gramas de pó) fica no aparelho, em `localStorage` (`cc-sim`).
 
@@ -156,7 +157,7 @@ Escola (ateliê da Juliana): já existem identidade por ateliê, aulas e turmas,
 ## Como publicar uma mudança
 
 1. Editar os arquivos em `lulux/`.
-2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` (`lulux-v22`, e assim por diante).
+2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` (`lulux-v23`, e assim por diante).
 3. Commit e push no ramo `main`.
 4. Esperar uns 5 minutos e recarregar o site.
 5. Se mudar `firestore.rules` (ou as regras de um ateliê), o Marcelo precisa colar e publicar as regras no console do Firebase daquele ateliê.

@@ -270,6 +270,7 @@ input[type=color]{width:46px;height:34px;padding:2px;flex:none;border:1.5px soli
 .simduo i{flex:1;display:block}
 .simrl{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .simrl span{font-family:var(--display);font-weight:700;font-size:17px}
+.simox{display:inline-block;vertical-align:middle;margin-left:4px;padding:2px 7px;border:1px solid var(--warn);border-radius:999px;color:var(--warn);font:700 10.5px/1.2 var(--body);letter-spacing:.04em;text-transform:uppercase}
 .simsplit{display:flex;width:100%;aspect-ratio:16/10}
 .simsplit i{flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center;padding:5px 2px;font-style:normal}
 .simsplit b{font-size:10.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
@@ -862,15 +863,16 @@ function simFit(P,tests){var ps=[],used={},err0=simErro(P,tests);
     if(!imp)d/=2;it++}
   return {P:P,err0:err0,err:simErro(P,tests),usos:used}}
 /* ---- simulador: palpites de partida ---- */
-/* [nome contém, cor esperada depois da queima, % de uso típico, encobre (0 a 1), máximo do controle, passo, chave dos avisos, cor do pó cru] */
+/* [nome contém, cor esperada depois da queima, % de uso típico, encobre (0 a 1), máximo do controle, passo, chave dos avisos, cor do pó cru, 1 = óxido cru]
+   As sete primeiras valem para o óxido puro; um "corante" ou "pigmento" com nome de metal (ex.: corante verde cromo) pula essas e cai na regra da cor. */
 var SIM_REGRAS=[
-  [/cromo/i,'#587c3e',2,0.5,4,0.1,'cromo','#6f8558'],
-  [/ferro/i,'#a2642b',6,0.03,12,0.5,'ferro','#93552f'],
-  [/cobalto/i,'#24439a',1,0.03,3,0.1,'','#3b3f52'],
-  [/cobre/i,'#3fa592',3,0.03,6,0.5,'','#3d4a42'],
-  [/mangan/i,'#6d4c57',4,0.1,8,0.5,'','#3a3534'],
-  [/n[ií]quel/i,'#7d7b5c',2,0.1,4,0.1,'','#5f6b5a'],
-  [/rutilo|tit[aâ]nio/i,'#d6be8c',6,0.5,10,0.5,'','#c9b08a'],
+  [/cromo/i,'#587c3e',2,0.5,4,0.1,'cromo','#6f8558',1],
+  [/ferro/i,'#a2642b',6,0.03,12,0.5,'ferro','#93552f',1],
+  [/cobalto/i,'#24439a',1,0.03,3,0.1,'','#3b3f52',1],
+  [/cobre/i,'#3fa592',3,0.03,6,0.5,'','#3d4a42',1],
+  [/mangan/i,'#6d4c57',4,0.1,8,0.5,'','#3a3534',1],
+  [/n[ií]quel/i,'#7d7b5c',2,0.1,4,0.1,'','#5f6b5a',1],
+  [/rutilo|tit[aâ]nio/i,'#d6be8c',6,0.5,10,0.5,'','#c9b08a',1],
   [/celeste|turquesa/i,'#7dbddb',6,0.2,12,0.5,'','#79b6dc'],
   [/amarelo/i,'#dcc24e',8,0.2,12,0.5,'','#e0b020'],
   [/roxo|violeta|lil[aá]s/i,'#8a6ba8',8,0.2,12,0.5,'roxo','#927fab'],
@@ -898,10 +900,10 @@ function fde(x){return num(x).toLocaleString('pt-BR',{minimumFractionDigits:1,ma
 function simCurto(n){n=String(n||'').replace(/\(.*?\)/g,'').replace(/corante\s+mineral\s*/i,'').replace(/^\s*[óo]xido\s+de\s+/i,'').replace(/\s+n\.?\s*\d+\w*/i,'').replace(/\s+EA[A-Z]*\d+/,'').replace(/\s+/g,' ').trim();return n?n.charAt(0).toUpperCase()+n.slice(1):''}
 function simLum(a){return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]}
 function simTx(h){var a=hexLin(h);return a&&simLum(a)>0.3?'#2b1d14':'#fff8ef'}
-function simCfg(m){var s=m.sim||{},r=null,i,n=m.nome||'';
-  if(!SIM_FORA.test(n))for(i=0;i<SIM_REGRAS.length;i++)if(SIM_REGRAS[i][0].test(n)){r=SIM_REGRAS[i];break}
-  var on=s.on!=null?!!s.on:!!r;r=r||[null,'#888888',6,0.2,12,0.5,'','#9a958e'];var ref=num(s.ref)>0?num(s.ref):r[2];
-  return {on:on,cor:hexOk(s.cor)?s.cor:r[1],ref:ref,op:s.op!=null?num(s.op):r[3],max:Math.max(r[4],Math.ceil(ref*1.5)),passo:r[5],chave:r[6],cru:hexOk(s.cru)?s.cru:r[7],palpite:!hexOk(s.cor),cruPalpite:!hexOk(s.cru)}}
+function simCfg(m){var s=m.sim||{},r=null,i,n=m.nome||'',pig=/corante|pigmento/i.test(n);
+  if(!SIM_FORA.test(n))for(i=0;i<SIM_REGRAS.length;i++){if(pig&&SIM_REGRAS[i][8])continue;if(SIM_REGRAS[i][0].test(n)){r=SIM_REGRAS[i];break}}
+  var on=s.on!=null?!!s.on:!!r,ox=!pig&&(/[óo]xido|carbonato/i.test(n)||!!(r&&r[8]));r=r||[null,'#888888',6,0.2,12,0.5,'','#9a958e'];var ref=num(s.ref)>0?num(s.ref):r[2];
+  return {on:on,ox:ox,cor:hexOk(s.cor)?s.cor:r[1],ref:ref,op:s.op!=null?num(s.op):r[3],max:Math.max(r[4],Math.ceil(ref*1.5)),passo:r[5],chave:r[6],cru:hexOk(s.cru)?s.cru:r[7],palpite:!hexOk(s.cor),cruPalpite:!hexOk(s.cru)}}
 /* cor de uma argila. k: 'alta' ou 'baixa' (queimada, sem verniz) ou 'cru'. Sem cor guardada, vale o palpite pelo nome. */
 function simArgCor(a,k){var s=a.simCor||{},i,j=k==='baixa'?2:k==='cru'?3:1,o;if(hexOk(s[k]))return {cor:s[k],palpite:false};
   if(k==='baixa'&&(o=hexLin(s.alta)))return {cor:linHex([o[0]*0.6+0.32,o[1]*0.6+0.296,o[2]*0.6+0.264]),palpite:true};
@@ -941,9 +943,10 @@ function simParams(q){var k=q==='baixa'?'baixa':'alta';if(simC.P&&simC.a===S.mat
 function simHex(itens,rgHex,cam,q){return linHex(simPred(simParams(q),itens,hexLin(rgHex)||SIMW,cam,q))}
 /* um corante sozinho, no uso típico, sobre fundo branco, 2 camadas, na queima escolhida: já com o que os testes ensinaram */
 function simQueimado(id,c){return linHex(simPred(simParams(SIM.q),[{m:id,p:c.ref}],SIMW,2,SIM.q))}
-/* quanto a cor pode variar: de camada fina e corante mais fraco a camada grossa e corante mais forte. Aperta conforme os testes chegam. */
+/* quanto a cor pode variar: de camada fina e corante mais fraco a camada grossa e corante mais forte. Aperta conforme os testes chegam.
+   Óxido cru é mais instável do que corante (pigmento já calcinado): a faixa dele é mais larga. As larguras são uma estimativa, não uma medida. */
 function simFaixa(itens,rgHex,cam,q){var P=simParams(q),rg=hexLin(rgHex)||SIMW,lo=[],hi=[];
-  itens.forEach(function(i){var u=simC.usos[i.m]||0,f=u>=3?[0.86,1.16]:u===2?[0.78,1.3]:u===1?[0.7,1.45]:[0.55,1.8];lo.push({m:i.m,p:i.p*f[0]});hi.push({m:i.m,p:i.p*f[1]})});
+  itens.forEach(function(i){var u=simC.usos[i.m]||0,m=by('materiais',i.m),f=m&&simCfg(m).ox?(u>=3?[0.78,1.28]:u===2?[0.68,1.48]:u===1?[0.58,1.7]:[0.4,2.3]):(u>=3?[0.86,1.16]:u===2?[0.78,1.3]:u===1?[0.7,1.45]:[0.55,1.8]);lo.push({m:i.m,p:i.p*f[0]});hi.push({m:i.m,p:i.p*f[1]})});
   return [linHex(simPred(P,lo,rg,cam*0.75,q)),linHex(simPred(P,hi,rg,cam*1.35,q))]}
 /* nome da cor em português */
 function corNome(hex){if(!hexOk(hex))return '';var n=parseInt(hex.slice(1),16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),L=(mx+mn)/2,d=mx-mn,Sa=d<1e-6?0:d/(1-Math.abs(2*L-1)),h=0,t;
@@ -996,6 +999,9 @@ function simAvisos(){var it=simItens(),r=[],tot=0,has={};
   return r.length?'<div class="msg"><strong>Atenção</strong><ul>'+r.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':''}
 
 /* ---- simulador: telas ---- */
+/* lembrete pedido pelo Marcelo: aparece quando há algum óxido entre os materiais */
+function simLembrete(){return simMats().some(function(x){return x.c.ox})?'<div class="msg"><strong>Lembrete:</strong> os óxidos são mais instáveis do que os corantes. A cor deles muda mais com a base do verniz, a dose, a temperatura e o forno. O corante já vem queimado de fábrica, para dar cor estável.</div>':''}
+function simOx(c){return c.ox?' <small class="simox">óxido</small>':''}
 /* plaquinha de teste: verniz em cima, argila sem verniz embaixo */
 function simPlaca(hx,arg,g){return '<span class="simplaca"><b class="'+g+'" style="background-color:'+hx+'"></b><i style="background-color:'+arg+'"></i></span>'}
 function simUm(a){var c=simArgCor(a,SIM.q),it=simItens(),hx=simHex(it,c.cor,SIM.cam,SIM.q);return {c:c,hx:hx,d:simDesc(it,hexLin(c.cor),SIM.cam,SIM.q),fx:simFaixa(it,c.cor,SIM.cam,SIM.q)}}
@@ -1014,12 +1020,12 @@ function simTopo(){return '<div class="simtop"><div class="fld"><span>Queima</sp
 function simMix(){var ms=simMats(),n=simC.n,h='';
   h+='<p class="mut">'+(n?'Aferido com '+n+(n===1?' teste real':' testes reais')+(simC.de!=null?' · diferença média ΔE '+fde(simC.de):'')+'.':'Sem testes reais ainda: as cores são palpites de partida.')+'</p>';
   h+=simTopo()+'<div class="simfita" id="sim-fita" style="--toph:'+simTopPx()+'px">'+simFitaHtml()+'</div>';
-  h+='<div class="sec"><h3>Corantes e óxidos</h3><p class="mut">Porcentagem sobre o peso do pó transparente. No quadrinho: pó à esquerda, queimado à direita.</p>'
+  h+='<div class="sec"><h3>Corantes e óxidos</h3><p class="mut">Porcentagem sobre o peso do pó transparente. No quadrinho: pó à esquerda, queimado à direita.</p>'+simLembrete()
     +ms.map(function(x){var id=esc(x.m.id),p=Math.min(x.c.max,num(SIM.pct[x.m.id])),u=simC.usos[x.m.id]||0;
-      return '<div class="slot simrow"><button class="simduo" data-act="simMat" data-id="'+id+'" aria-label="Ajustar as cores de '+esc(x.m.nome)+'"><i style="background-color:'+x.c.cru+'"></i><i class="vz" style="background-color:'+simQueimado(x.m.id,x.c)+'"></i></button><div class="col"><div class="simrl"><strong>'+esc(simCurto(x.m.nome))+'</strong><span class="tn" id="sim-v-'+id+'">'+fp(p)+'</span></div>'
+      return '<div class="slot simrow"><button class="simduo" data-act="simMat" data-id="'+id+'" aria-label="Ajustar as cores de '+esc(x.m.nome)+'"><i style="background-color:'+x.c.cru+'"></i><i class="vz" style="background-color:'+simQueimado(x.m.id,x.c)+'"></i></button><div class="col"><div class="simrl"><strong>'+esc(simCurto(x.m.nome))+simOx(x.c)+'</strong><span class="tn" id="sim-v-'+id+'">'+fp(p)+'</span></div>'
         +'<input type="range" min="0" max="'+x.c.max+'" step="'+x.c.passo+'" value="'+p+'" data-sim="'+id+'" id="sim-r-'+id+'" aria-label="'+esc(x.m.nome)+', porcentagem"><span class="mut">'+(u?'aferido com '+u+(u===1?' teste':' testes'):'palpite')+' · uso típico perto de '+fp(x.c.ref)+'</span></div></div>'}).join('')
     +'<div class="acts"><button class="btn sm" data-act="simZera">Zerar tudo</button></div></div>';
-  h+='<div class="sec"><h3>Cor prevista em cada argila</h3><div id="sim-res" class="grid">'+simResHtml()+'</div><p class="mut">Cada plaquinha: verniz em cima, argila sem verniz embaixo. A barrinha “variação” mostra até onde a cor pode ir, da camada fina à grossa. Toque numa argila para acertar a cor dela.</p></div>';
+  h+='<div class="sec"><h3>Cor prevista em cada argila</h3><div id="sim-res" class="grid">'+simResHtml()+'</div><p class="mut">Cada plaquinha: verniz em cima, argila sem verniz embaixo. A barrinha “variação” mostra até onde a cor pode ir, da camada fina à grossa; com óxido na mistura ela fica mais larga. Toque numa argila para acertar a cor dela.</p></div>';
   h+='<div id="sim-avisos">'+simAvisos()+'</div>';
   h+='<div class="sec"><h3>Receita</h3>'+fld('Pó transparente (g)',inp('sim-po','number',SIM.po,'inputmode="decimal" min="0" step="any"'))+'<ul class="simrec" id="sim-rec">'+simRecHtml()+'</ul>'
     +'<p class="mut">Proporção indicada pela Arte Brasil, a marca do pó e do CMC: para cada 100 g de pó, 50 mL de água e 70 mL de CMC líquido. Se ficar grosso, mais água. CMC líquido: 10 g de CMC (1 colher de sopa) em 1 litro de água morna, batido no liquidificador; na geladeira dura 60 dias. Misture primeiro os pós secos e, se puder, passe o verniz pronto na peneira.</p></div>';
@@ -1028,9 +1034,9 @@ function simMix(){var ms=simMats(),n=simC.n,h='';
 function simSplit(partes){return '<span class="simsplit">'+partes.map(function(p){return '<i'+(p[2]?' class="vz"':'')+' style="background-color:'+p[0]+';color:'+simTx(p[0])+'"><b>'+esc(p[1])+'</b></i>'}).join('')+'</span>'}
 function simNiveis(c){return [0,0.5,1,1.5].map(function(f){return Math.min(c.max,Math.round(c.ref*f/c.passo)*c.passo)}).map(function(v){return Math.round(v*100)/100})}
 function simTab(){var ms=simMats(),as=simArgs(),h='',q=SIM.q,cam=SIM.cam,out=simOutros();
-  h+='<div class="sec"><h3>Corantes e óxidos</h3><p class="mut">Como está no saco e a cor esperada depois da queima: sozinho, na porcentagem de uso típico, sobre fundo branco.</p><div class="grid">'
+  h+='<div class="sec"><h3>Corantes e óxidos</h3><p class="mut">Como está no saco e a cor esperada depois da queima: sozinho, na porcentagem de uso típico, sobre fundo branco.</p>'+simLembrete()+'<div class="grid">'
     +ms.map(function(x){var f=simQueimado(x.m.id,x.c),u=simC.usos[x.m.id]||0;
-      return '<button class="tile" data-act="simMat" data-id="'+esc(x.m.id)+'">'+simSplit([[x.c.cru,'pó'],[f,'queimado',1]])+'<span class="tb"><strong>'+esc(simCurto(x.m.nome))+'</strong><span class="simnome">'+esc(corNome(f))+' a '+fp(x.c.ref)+'</span><span class="mut">'+(x.c.op<0.1?'dissolve no verniz':x.c.op<0.35?'encobre pouco':x.c.op<0.65?'encobre a argila':'opaco')+' · '+(u?'aferido ('+u+')':'palpite')+'</span></span></button>'}).join('')
+      return '<button class="tile" data-act="simMat" data-id="'+esc(x.m.id)+'">'+simSplit([[x.c.cru,'pó'],[f,'queimado',1]])+'<span class="tb"><strong>'+esc(simCurto(x.m.nome))+simOx(x.c)+'</strong><span class="simnome">'+esc(corNome(f))+' a '+fp(x.c.ref)+'</span><span class="mut">'+(x.c.op<0.1?'dissolve no verniz':x.c.op<0.35?'encobre pouco':x.c.op<0.65?'encobre a argila':'opaco')+' · '+(u?'aferido ('+u+')':'palpite')+'</span></span></button>'}).join('')
     +'</div>'+(out.length?'<div class="acts"><button class="btn sm" data-act="simOutros">Outros materiais</button></div>':'')+'</div>';
   if(!as.length)return h+'<div class="empty"><span>Cadastre as argilas em Materiais para ver a cor do verniz em cada uma.</span></div>';
   h+=simTopo();
@@ -1041,7 +1047,7 @@ function simTab(){var ms=simMats(),as=simArgs(),h='',q=SIM.q,cam=SIM.cam,out=sim
   h+='<div class="sec"><h3>Cada corante em cada argila</h3><p class="mut">Cada um sozinho, no uso típico, com '+cam+(cam===1?' camada':' camadas')+', a '+simGrau(q)+' °C. Toque numa cor para levar ao misturador.</p><div class="simmx-w"><div class="simmx" style="grid-template-columns:minmax(78px,1.3fr) repeat('+as.length+',minmax(46px,1fr))"><span></span>'
     +as.map(function(a){var c=simArgCor(a,q);return '<span class="simmh"><i style="background-color:'+c.cor+'"></i>'+esc(simCurto(a.nome))+'</span>'}).join('')
     +'<span class="simml">Só o verniz</span>'+as.map(function(a){var c=simArgCor(a,q),hx=simHex([],c.cor,cam,q);return '<button class="simcel vz" data-act="simCel" data-id="" data-p="0" style="background-color:'+hx+'" aria-label="'+esc('Só o verniz em '+simCurto(a.nome)+': '+corNome(hx))+'"></button>'}).join('')
-    +ms.map(function(x){return '<span class="simml">'+esc(simCurto(x.m.nome))+'<small>'+fp(x.c.ref)+'</small></span>'+as.map(function(a){var c=simArgCor(a,q),hx=simHex([{m:x.m.id,p:x.c.ref}],c.cor,cam,q);
+    +ms.map(function(x){return '<span class="simml">'+esc(simCurto(x.m.nome))+'<small>'+fp(x.c.ref)+(x.c.ox?' · óxido':'')+'</small></span>'+as.map(function(a){var c=simArgCor(a,q),hx=simHex([{m:x.m.id,p:x.c.ref}],c.cor,cam,q);
         return '<button class="simcel vz" data-act="simCel" data-id="'+esc(x.m.id)+'" data-p="'+x.c.ref+'" style="background-color:'+hx+'" aria-label="'+esc(simCurto(x.m.nome)+' em '+simCurto(a.nome)+': '+corNome(hx))+'"></button>'}).join('')}).join('')
     +'</div></div></div>';
   var acha=function(id){for(var i=0;i<ms.length;i++)if(ms[i].m.id===id)return ms[i];return null},arg=by('argilas',filt.sg)||as[0],ac=simArgCor(arg,q);
@@ -1196,7 +1202,7 @@ A.simMat=function(id){var m=by('materiais',id);if(!m)return;var c=simCfg(m),u=si
   F.collect=function(){var x=F.d;if(!$('#sm-on'))return;x.on=$('#sm-on').checked;x.ref=Math.max(0.1,num($('#sm-ref').value)||c.ref);x.opSel=num($('#sm-op').value)};
   F.pinta=function(){simPintaCores(['cru','cor'])};
   F.draw=function(){var x=F.d,qm=simQueimado(id,c);
-    $('#sbody').innerHTML='<p class="mut">'+(u?'Já aferido com '+u+(u===1?' teste real.':' testes reais.'):'Por enquanto é um palpite pelo nome do material.')+' Os testes reais corrigem a cor queimada sozinhos.</p>'
+    $('#sbody').innerHTML='<p class="mut">'+(u?'Já aferido com '+u+(u===1?' teste real.':' testes reais.'):'Por enquanto é um palpite pelo nome do material.')+' Os testes reais corrigem a cor queimada sozinhos.'+(c.ox?' É um óxido: mais instável do que os corantes, então a cor real pode fugir mais do previsto. Vale fazer mais testes com ele.':'')+'</p>'
       +'<label class="chk"><input type="checkbox" id="sm-on"'+(x.on?' checked':'')+'><span><strong>Usar no simulador</strong><br><span class="mut">Desmarque o que não é corante.</span></span></label>'
       +corCampo('cru','Pó, como está no saco','',0)+corCampo('cor','Cor de partida depois da queima','Sozinho, no uso típico, sobre fundo branco, 2 camadas.',0)
       +(u?'<div class="slot"><span class="simsw" style="background-color:'+qm+'"></span><div class="col"><strong>O que os testes ensinaram</strong><span class="mut">'+esc(corNome(qm))+', na mesma condição.</span></div></div>':'')
