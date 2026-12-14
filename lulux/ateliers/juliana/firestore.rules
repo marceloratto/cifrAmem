@@ -4,6 +4,7 @@ rules_version = '2';
 // Os alunos entram quando o e-mail deles está em "pessoas".
 // Quem ainda não é aluno só pode mandar o próprio pedido de cadastro.
 // O financeiro (contas e lançamentos) fica só entre a Juliana e cada aluno.
+// Um aluno não vê os dados dos colegas: nem e-mail, nem plano, nem peso ou valor das peças.
 // Se mudar quem administra, troque a lista aqui e em ateliers.js (donos e professoras).
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -15,13 +16,24 @@ service cloud.firestore {
     function nivel(v) { return v in ['prof', 'todos']; }
     function texto(campo, max) { return !(campo in request.resource.data) || (request.resource.data[campo] is string && request.resource.data[campo].size() <= max); }
     function mexeu() { return request.resource.data.diff(resource.data).affectedKeys(); }
-    // campos da peça que só a professora preenche (pesos depois da queima, remessa, aviso de volta)
-    function daProfessora() { return ['pesoBisc', 'pesoPronta', 'biscEm', 'prontaEm', 'queima', 'voltou', 'voltouEm']; }
+    // campos da peça que só a professora preenche (remessa e aviso de volta)
+    function daProfessora() { return ['queima', 'voltou', 'voltouEm']; }
+    // pesos nunca ficam na peça: ficam em "pesos", que só o autor e a professora leem
+    function pesos() { return ['pesoCru', 'pesoBisc', 'pesoPronta', 'biscEm', 'prontaEm']; }
+    function semPesos() { return !request.resource.data.keys().hasAny(pesos()); }
+    function donoDaPeca(id) { return get(/databases/$(database)/documents/pecas/$(id)).data.por; }
 
-    // alunos: só quem administra altera
+    // alunos: cada um lê só a própria ficha; só quem administra vê a lista e altera
     match /pessoas/{e} {
-      allow read: if membro();
+      allow get: if dono() || (logado() && e == email());
+      allow list: if dono();
       allow write: if dono();
+    }
+    // foto de cada pessoa: cada um vê e troca só a sua
+    match /avatares/{e} {
+      allow get: if dono() || (membro() && e == email());
+      allow list: if dono();
+      allow write: if dono() || (membro() && e == email());
     }
     // pedidos de cadastro: cada pessoa mexe só no próprio; quem administra lê, aceita e recusa
     match /pedidos/{e} {
@@ -36,13 +48,13 @@ service cloud.firestore {
     match /fichas/{e} {
       allow read, write: if dono();
     }
-    // turmas e aulas marcadas: alunos veem, só a professora cria, muda e apaga
+    // turmas e aulas marcadas: o aluno vê só as dele; só a professora cria, muda e apaga
     match /turmas/{id} {
-      allow read: if membro();
+      allow read: if dono() || (membro() && email() in resource.data.alunos);
       allow write: if dono();
     }
     match /avulsas/{id} {
-      allow read: if membro();
+      allow read: if dono() || (membro() && email() in resource.data.alunos);
       allow write: if dono();
     }
     // argilas, esmaltes e matérias-primas: alunos veem, só quem administra altera (estoque e compras)
@@ -59,16 +71,27 @@ service cloud.firestore {
       allow write: if dono();
     }
     // peças: a professora vê todas. O aluno escolhe se os colegas veem (todos) ou não (prof).
-    // O aluno não mexe nos pesos da queima; a professora mexe só na etapa, nos pesos e na remessa.
+    // A peça não guarda peso; a professora mexe só na etapa e na remessa.
     match /pecas/{id} {
       allow read: if logado() && (resource.data.por == email() || professora()
         || (resource.data.vis == 'todos' && membro()));
-      allow create: if membro() && request.resource.data.por == email() && nivel(request.resource.data.vis)
+      allow create: if membro() && request.resource.data.por == email() && nivel(request.resource.data.vis) && semPesos()
         && (professora() || !request.resource.data.keys().hasAny(daProfessora()));
-      allow update: if (membro() && resource.data.por == email() && request.resource.data.por == email() && nivel(request.resource.data.vis)
-          && (professora() || !mexeu().hasAny(daProfessora())))
-        || (professora() && mexeu().hasOnly(['etapa', 'pesoCru', 'pesoBisc', 'pesoPronta', 'biscEm', 'prontaEm', 'queima', 'voltou', 'voltouEm']));
+      allow update: if (semPesos() || !mexeu().hasAny(pesos())) && (
+          (membro() && resource.data.por == email() && request.resource.data.por == email() && nivel(request.resource.data.vis)
+            && (professora() || !mexeu().hasAny(daProfessora())))
+          || (professora() && mexeu().hasOnly(['etapa', 'queima', 'voltou', 'voltouEm'])));
       allow delete: if membro() && resource.data.por == email();
+    }
+    // pesos de cada peça (o valor sai deles): só o autor e a professora leem.
+    // O aluno coloca só o peso cru; os outros pesos quem coloca é a professora.
+    match /pesos/{id} {
+      allow read: if logado() && (resource.data.por == email() || professora());
+      allow create: if logado() && request.resource.data.por == donoDaPeca(id)
+        && (professora() || (request.resource.data.por == email() && request.resource.data.keys().hasOnly(['por', 'pesoCru'])));
+      allow update: if logado() && request.resource.data.por == resource.data.por
+        && (professora() || (resource.data.por == email() && mexeu().hasOnly(['pesoCru'])));
+      allow delete: if professora() || (logado() && resource.data.por == email());
     }
     // fotos: seguem a peça; fotos de materiais e inspirações são de todos
     match /fotos/{id} {
@@ -100,9 +123,9 @@ service cloud.firestore {
       allow update: if professora()
         || (logado() && resource.data.aluno == email() && mexeu().hasOnly(['avisoPago']));
     }
-    // testes, inspirações, sites e avatares
+    // testes, inspirações e sites
     match /{colecao}/{id} {
-      allow read, write: if !(colecao in ['pessoas', 'pedidos', 'fichas', 'turmas', 'avulsas', 'argilas', 'esmaltes', 'materiais', 'pecas', 'fotos',
+      allow read, write: if !(colecao in ['pessoas', 'avatares', 'pedidos', 'fichas', 'turmas', 'avulsas', 'argilas', 'esmaltes', 'materiais', 'pecas', 'pesos', 'fotos',
         'fornos', 'fornadas', 'config', 'lancamentos', 'contas']) && membro();
     }
   }

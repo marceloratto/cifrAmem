@@ -116,3 +116,17 @@ A professora de cerâmica do Marcelo e da Luciana, Juliana Elael, usaria o progr
 
 - **Fotos:** ficam dentro do Firestore (1 GB grátis por projeto). Com uma turma inteira, isso enche; vai precisar de outro lugar para as fotos, possivelmente pago.
 - **Leituras:** o plano grátis tem limite diário de leituras. Com muitos alunos abrindo o app, pode ser preciso carregar só as peças de cada um.
+
+## Privacidade entre alunos (decidido em 13/12/2026)
+
+- **Decidido:** o colega vê só a foto, o nome da peça e quem fez. Argila e esmaltes aparecem só se o autor marcar "Mostrar argila e esmaltes para os colegas".
+- **Decidido:** peso e valor nunca aparecem para outros alunos. Eles ficam na coleção `pesos`, que as regras do Firebase deixam ler só o autor e a professora.
+- **Decidido:** o aluno não vê dados dos outros alunos. Ele lê só a própria ficha e a própria foto (`pessoas`, `avatares`) e só as turmas e aulas em que está. Na aula aparece "2 alunos, com você", sem nomes.
+- **Decidido:** o aluno não tem a aba Materiais. Ao cadastrar uma peça, as listas de argila e esmalte já trazem o que a professora cadastrou.
+- Etapa, data, técnica e anotações da peça de um colega ficam escondidas na tela. Elas continuam no registro da peça; separar por completo pediria uma coleção "vitrine" só com o que é público.
+
+## Ajuda (botão ?)
+
+- O botão "?" no alto abre "Como usar", com um assunto por vez, ícone, passo a passo e exemplo.
+- Os assuntos mudam conforme quem usa: família (Lulux), aluno ou professora. Os valores do exemplo saem das configurações do ateliê.
+- Ao mudar um botão de nome, conferir o texto da ajuda (função `A.ajuda` em `index.html`).
