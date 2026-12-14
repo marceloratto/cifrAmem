@@ -41,9 +41,9 @@ window.ATELIES = {
       messagingSenderId: '950220217287',
       appId: '1:950220217287:web:c9706aacff2bb0f89057e2'
     },
-    // Professora e administradores: aceitam alunos, montam turmas e horários. Os mesmos de ateliers/juliana/firestore.rules.
-    donos: ['julianaelael.atelie@gmail.com', 'marceloratto71@gmail.com'],
-    // A professora: só ela vê as peças que o aluno abrir "só para a professora". Os mesmos de firestore.rules (professora).
+    // Só a professora administra: aceita alunos, monta turmas, queimas e contas. Os mesmos de ateliers/juliana/firestore.rules.
+    donos: ['julianaelael.atelie@gmail.com'],
+    // A professora vê as peças de todos os alunos e cuida das queimas e das contas. Os mesmos de firestore.rules (professora).
     professoras: ['julianaelael.atelie@gmail.com'],
     estoqueInicial: false,
     escola: true,                           // aba Aulas, turmas, horários e pedidos de cadastro
@@ -62,6 +62,9 @@ window.ATELIES = {
       ],
       avisos: ['Aulas de 2 horas.', 'Aulas livres e projetos personalizados, individuais ou em grupo.', 'Argilas e queimas são cobradas à parte.']
     },
+    // Cobrança das peças (a Juliana muda em Configurações do ateliê). 'junto': um valor por kg do biscoito cobre argila e queimas.
+    cobranca: { modo: 'junto', kg: 65, argila: 0, bisc: 0, esm: 0 },
+    pix: { chave: 'julianaelael.atelie@gmail.com', nome: 'Juliana Elael', cidade: 'Petropolis' },
     contato: {
       endereco: 'Rua José Muniz Pavão, 100, loja B · Nogueira, Petrópolis (RJ)',
       whatsapp: '(24) 99258-7374',

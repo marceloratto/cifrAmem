@@ -32,10 +32,23 @@ A professora de cerâmica do Marcelo e da Luciana, Juliana Elael, usaria o progr
 ## Professora como administradora
 
 - **Feito:** quem está em `donos` administra: aceita alunos, monta turmas e horários.
+- **Decidido (13/12/2026):** só a Juliana administra o ateliê dela. O Marcelo saiu de `donos` e entra como aluno. Para testar o lado da professora, ele usa a prévia com dados de mentira. O financeiro fica só entre a Juliana e cada aluno.
 - **Feito:** pedidos de cadastro. Quem entra com o Google e ainda não é aluno vê os horários e valores do folheto e manda nome, WhatsApp, plano (semanal ou quinzenal), dia, horário e recado. A professora vê um aviso, aceita (a turma certa já vem escolhida; se ainda não existe, o app cria), recusa ou chama no WhatsApp.
 - **Feito:** WhatsApp e plano de cada aluno ficam numa ficha que só a professora vê (coleção `fichas`). O aluno vê só a própria conta.
 - **Feito:** os alunos não veem compras nem estoque. Em Materiais aparecem só argilas e esmaltes, sem quantidade e sem editar. Nas regras, só a professora altera argilas, esmaltes e matérias-primas.
-- **Sugestão:** fornadas só a professora altera.
+- **Feito:** queimas e contas só a professora vê e altera (regras do Firestore).
+- **Feito:** Configurações do ateliê (botão no nome da Juliana, em Queimas e em Contas): ligar ou desligar o controle de horários (aba Aulas) e o financeiro (aba Contas e valores), modo de cobrança, valores, Pix e nomes das etapas.
+
+## Queimas, pesos e contas (feito em 13/12/2026)
+
+- **Etapas da peça na escola:** Modelada, Secando, Na queima de biscoito, Biscoito, Esmaltada, Na queima de esmalte, Pronta. A Juliana troca os nomes em Configurações; por dentro o app guarda sempre os nomes originais.
+- **Queimas (aba Fornadas, que vira Queimas e só a professora vê):** cadastro dos ateliês de queima com o prazo de costume; remessa com tipo, ateliê, data de envio, previsão de volta (sai do prazo), peças escolhidas e outras peças sem ficha. Ao enviar, as peças passam para "Na queima" e o aluno vê onde estão e quando voltam. "Voltou da queima" pede o peso de cada peça, leva as peças para Biscoito ou Pronta e abre os botões de WhatsApp por aluno e um aviso para o grupo.
+- **Aviso no app:** o aluno vê "Sua peça voltou da queima" até tocar em Ok (vale por 14 dias).
+- **Pesos:** em kg com três casas. Peso cru (o aluno ou a Juliana), peso do biscoito e peso pronta (só a Juliana; as regras barram o aluno). Se digitar mais de 50, o app entende gramas.
+- **Cobrança:** padrão "tudo junto", R$ 65 por kg do biscoito (cobre argila e queimas). Opção "separado": argila pelo peso cru, biscoito e esmalte com valores próprios. A conta soma os kg do mês, multiplica e corta nos centavos, como no caderno da Juliana (3,573 kg × 65 = R$ 232,24).
+- **Contas (aba nova):** a Juliana vê cada aluno no mês com a prévia (mensalidade da turma + peças pesadas no mês + lançamentos), lança o que faltar (peças pelo peso, valor ou desconto), fecha a conta, marca como paga e manda pelo WhatsApp. "Quem está devendo" junta as contas fechadas e não pagas.
+- **Aluno:** vê as próprias contas, copia o Pix copia e cola (com o valor, gerado no app pela chave da Juliana) ou a chave, e toca em "Já paguei"; a Juliana recebe o aviso.
+- Coleções novas: `fornos`, `lancamentos`, `contas`, `config` (documento `geral`).
 
 ## Agenda de aulas
 
@@ -51,7 +64,9 @@ A professora de cerâmica do Marcelo e da Luciana, Juliana Elael, usaria o progr
 
 ## Quem vê a peça do aluno
 
-**Feito (13/12/2026).** Cada peça tem "Quem pode ver esta peça": Privada, Só a Juliana ou Todo o ateliê. Vale nas regras do Firestore, não só na tela: o app nem recebe a peça que a pessoa não pode ver. As fotos seguem o nível da peça.
+**Mudou em 13/12/2026:** o Marcelo decidiu que não existe peça que a Juliana não veja, porque complica a organização. Ficaram dois níveis: "Só a Juliana" (os colegas não veem) e "Todo o ateliê". A professora vê todas as peças.
+
+**Feito antes (13/12/2026).** Cada peça tem "Quem pode ver esta peça": Privada, Só a Juliana ou Todo o ateliê. Vale nas regras do Firestore, não só na tela: o app nem recebe a peça que a pessoa não pode ver. As fotos seguem o nível da peça.
 
 - Aluno: começa em "Só a Juliana". Professora: escolhe entre Privada e Todo o ateliê.
 - Aba Peças com "Minhas peças" e "Do ateliê" (para a professora, "Dos alunos").
