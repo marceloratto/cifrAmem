@@ -1620,8 +1620,8 @@ A.ajuda=function(){
     IOS?['Abra no <strong>Safari</strong>.','Toque em <strong>Compartilhar</strong> (o quadrado com a seta para cima).','Toque em <strong>Adicionar à Tela de Início</strong> › <strong>Adicionar</strong>.']
        :['Toque no menu do navegador: <strong>⋮</strong> no Chrome.','Escolha <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.'],
     '','<div class="acts"><button class="btn sm" data-act="instalar">Como instalar</button></div>');
-  var ordem=prof?['pedidos','aulasP','queimas','contasP','config','pecas','vis','etapas','peso','mat','testes','insp','eu','inst']
-    :aluno?['pecas','etapas','vis','avisos','aulasA','peso','contasA','antiga','repete','testes','insp','eu','inst']
+  var ordem=prof?['oracao','pedidos','aulasP','queimas','contasP','config','pecas','vis','etapas','peso','mat','testes','insp','eu','inst']
+    :aluno?['oracao','pecas','etapas','vis','avisos','aulasA','peso','contasA','antiga','repete','testes','insp','eu','inst']
     :['oracao','pecas','etapas','antiga','repete','mat','testes','forn','insp','eu','inst'];
   openSheet('Como usar','<p class="aj-intro">Toque num assunto para abrir. As palavras em caixinha, como '+bt(aluno||prof||fam?'Nova peça':'Salvar')+', são os botões que você toca na tela.</p><div class="aj-lista">'+ordem.map(function(k){return T[k]||''}).join('')+'</div>'
     +'<p class="mut aj-fim">Ficou alguma dúvida? '+(ESCOLA&&!prof?'Pergunte para '+esc(PR)+' na aula.':'Mande uma mensagem para quem cuida do app.')+'</p>')};
