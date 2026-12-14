@@ -3,14 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lulux</title>
-<meta name="description" content="Lulux, caderno de ateliê de cerâmica.">
-<meta name="theme-color" content="#fffaf3">
-<link rel="manifest" href="manifest.webmanifest?v=2">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
-<meta name="apple-mobile-web-app-title" content="Lulux">
+<script src="ateliers.js"></script>
+<script>
+/* Nome, ícones e manifest de cada ateliê já na primeira leitura da página.
+   Assim, ao pôr o app na tela do celular (iPhone e Android), o nome sugerido e o ícone saem do ateliê certo. */
+(function(){var L=window.ATELIES||{},q=null;try{q=new URLSearchParams(location.search).get('atelie')}catch(e){}
+  var id=(q&&Object.prototype.hasOwnProperty.call(L,q))?q:'lulux',a=L[id]||{},lx=id==='lulux',p=lx?'':(a.pasta||''),v=lx?'?v=2':'',t=a.titulo||a.nome||'Lulux';
+  function e(x){return String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+  document.write('<title>'+e(t)+'</title>'
+    +'<meta name="description" content="'+e((a.nome||'Lulux')+', caderno de ateliê de cerâmica.')+'">'
+    +'<meta name="theme-color" content="'+e(lx?'#fffaf3':((a.cor&&a.cor.tema)||'#fffaf3'))+'">'
+    +'<link rel="manifest" href="'+e(p+'manifest.webmanifest'+v)+'">'
+    +'<link rel="icon" type="image/png" sizes="48x48" href="'+e(p+'favicon-48.png'+v)+'">'
+    +'<link rel="icon" type="image/png" sizes="192x192" href="'+e(p+'icon-192.png'+v)+'">'
+    +'<link rel="apple-touch-icon" sizes="180x180" href="'+e(p+'apple-touch-icon.png'+v)+'">'
+    +'<meta name="apple-mobile-web-app-title" content="'+e(t)+'">')})();
+</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
@@ -322,7 +330,6 @@ details.aj[open]>summary{border-bottom:1px dashed var(--line)}
 .aj-fim{margin:14px 0 0}
 @media (max-width:430px){.topin{gap:8px}.topact{gap:6px}#ajuda{width:34px;height:34px;font-size:17px}#who{gap:6px;padding-inline:11px}#who::before{display:none}}
 </style>
-<script src="ateliers.js"></script>
 <script>
 /* Escolhe o ateliê pelo endereço (?atelie=juliana). Sem parâmetro, é o Lulux. */
 (function(){
