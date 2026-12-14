@@ -243,6 +243,61 @@ main{padding-bottom:130px}
 .btn.ic-cam{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E")}
 .btn.ic-gal{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='2.5'/%3E%3Ccircle cx='9' cy='10' r='1.6'/%3E%3Cpath d='M4 17l5-4 4 3 3-2.5 4 3.5'/%3E%3C/svg%3E")}
 .big figure:has(img.ext.broken){display:none}
+/* ---------- simulador de verniz: amostras de cor (as cores são dados, não mudam com o tema) ---------- */
+input[type=range]{width:100%;margin:0;min-height:30px;accent-color:var(--accent);background:transparent}
+input[type=color]{width:46px;height:34px;padding:2px;flex:none;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+.simtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.simtop .seg{flex-wrap:nowrap}
+.simn{min-width:26px;text-align:center;font-family:var(--display);font-size:20px}
+/* brilho do verniz: um reflexo no canto; o resto da amostra fica na cor exata */
+.vz{background-image:linear-gradient(135deg,rgba(255,255,255,.36) 0,rgba(255,255,255,.08) 20%,rgba(255,255,255,0) 38%),linear-gradient(0deg,rgba(0,0,0,.07),rgba(0,0,0,0) 30%)}
+.vza{background-image:linear-gradient(135deg,rgba(255,255,255,.14) 0,rgba(255,255,255,0) 42%)}
+/* plaquinha de teste: verniz em cima, argila sem verniz embaixo */
+.simplaca{display:flex;flex-direction:column;overflow:hidden;width:100%}
+.simplaca b{flex:1;display:block;min-height:0}
+.simplaca i{flex:none;height:20%;display:block;box-shadow:inset 0 3px 3px -3px rgba(0,0,0,.45)}
+.tile .simplaca{aspect-ratio:4/3}
+.simvar{display:flex;align-items:center;gap:6px}
+.simvar i{flex:1;height:10px;display:block;border-radius:5px;border:1px solid var(--line)}
+.simvar small{font-size:11px;color:var(--muted)}
+.simnome{font-weight:600;font-size:13.5px}
+.simfita{position:sticky;top:max(var(--toph,58px),env(safe-area-inset-top,0px));z-index:4;display:flex;gap:8px;padding:8px 0;background:var(--bg);overflow-x:auto;box-shadow:0 8px 8px -8px rgba(var(--t-sh),.45)}
+.simfita>span{flex:1 0 62px;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:center}
+.simfita small{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.simfita .simplaca{height:52px;border:1px solid var(--line);border-radius:10px 14px 9px 13px/13px 9px 14px 10px;box-shadow:0 2px 0 var(--rim)}
+.simrow{align-items:center}
+.simduo{flex:none;width:54px;height:54px;padding:0;display:flex;overflow:hidden;background:none;border:1px solid var(--line);border-radius:12px 16px 11px 15px/15px 11px 16px 12px;box-shadow:0 2px 0 var(--rim)}
+.simduo i{flex:1;display:block}
+.simrl{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.simrl span{font-family:var(--display);font-weight:700;font-size:17px}
+.simsplit{display:flex;width:100%;aspect-ratio:16/10}
+.simsplit i{flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center;padding:5px 2px;font-style:normal}
+.simsplit b{font-size:10.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.simmx-w{overflow-x:auto;padding-bottom:4px}
+.simmx{display:grid;gap:5px}
+.simmh{font-size:11px;font-weight:600;color:var(--muted);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;line-height:1.15;min-width:0;overflow-wrap:anywhere}
+.simmh i{width:100%;height:10px;border-radius:4px;display:block;border:1px solid var(--line)}
+.simml{font-size:12.5px;font-weight:600;line-height:1.15;display:flex;flex-direction:column;justify-content:center;min-width:0;overflow-wrap:anywhere}
+.simml small{font-weight:500;color:var(--muted);font-size:11px}
+.simcel{min-height:44px;padding:0;border:1px solid var(--line);border-radius:9px 12px 8px 11px/11px 8px 12px 9px;cursor:pointer}
+.simpar{flex:none;display:flex;width:88px;height:58px;overflow:hidden;border:1px solid var(--line);border-radius:12px 16px 11px 15px/15px 11px 16px 12px;box-shadow:0 2px 0 var(--rim);background:repeating-conic-gradient(var(--line) 0 25%,var(--surface) 0 50%) 0 0/14px 14px}
+.simpar i{flex:1;display:block}
+.simsw{flex:none;width:58px;height:58px;border:1px solid var(--line);border-radius:12px 16px 11px 15px/15px 11px 16px 12px;box-shadow:0 2px 0 var(--rim)}
+.simsw.vazio{background:repeating-conic-gradient(var(--line) 0 25%,var(--surface) 0 50%) 0 0/14px 14px}
+.simci{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.simrec{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:18px 22px 16px 20px/20px 16px 22px 18px;box-shadow:inset 0 0 0 1px var(--line),0 2px 0 var(--line)}
+.simrec li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line)}
+.simrec li:last-child{border-bottom:0}
+.msg ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.pk{display:flex;flex-direction:column;gap:8px}
+#pk-cv{display:block;width:100%;height:auto;border-radius:14px;background:var(--soft);cursor:crosshair;touch-action:manipulation}
+.simpl{display:flex;flex-direction:column;gap:6px}
+.simpli{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;text-align:left;font-size:14px;background:var(--surface);border:0;border-radius:14px 18px 13px 17px/17px 13px 18px 14px;box-shadow:inset 0 0 0 1px var(--line)}
+.simpli>span:nth-child(2){flex:1;min-width:0}
+.simpli i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--rim)}
+.simpli.ok{color:var(--muted)}
+.simpli.ok i{border-color:var(--ok);background:var(--ok)}
+.simpli.ok i::after{content:"";display:block;width:8px;height:4px;border-left:2px solid var(--surface);border-bottom:2px solid var(--surface);transform:translate(3px,3px) rotate(-45deg)}
 #splash-x{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:44px}
 /* marca escrita em letras (ateliês sem imagem da escrita) */
 .wm.txt{background:none;-webkit-mask:none;mask:none;height:auto;aspect-ratio:auto;display:flex;flex-direction:column;line-height:1.05;color:var(--ink);min-width:0}
@@ -403,10 +458,10 @@ var ICOMP=['Simples','Média','Complicada'];
 var IDIOMAS=['Inglês','Italiano','Português','Outro'];
 var AT=window.ATELIE,ESCOLA=!!AT.escola,TX=AT.textos,LS=AT.id==='lulux'?'cc-':'cc-'+AT.id+'-';
 if(ESCOLA)ETAPAS=['Modelada','Secando','Na queima de biscoito','Biscoito','Esmaltada','Na queima de esmalte','Pronta'];
-var COLS=['pecas','argilas','materiais','esmaltes','testes','fornadas','inspiracoes','links','pessoas','avatares'].concat(ESCOLA?['turmas','avulsas','fornos','lancamentos','config']:[]);
+var COLS=['pecas','argilas','materiais','esmaltes','testes','fornadas','inspiracoes','links','pessoas','avatares'].concat(ESCOLA?['turmas','avulsas','fornos','lancamentos','config']:[]).concat(AT.simulador?['simtestes']:[]);
 var SO_DONO=['fornadas','fornos','lancamentos'];
 var S={pedidos:[],fichas:[],contas:[],pesos:[]},loaded={};COLS.forEach(function(c){S[c]=[]});
-var db=null,assets=null,me=null,tab='pecas',sub={mat:'compras',insp:'album',pecas:'minhas',forn:'fora',contas:'mes'};
+var db=null,assets=null,me=null,tab='pecas',sub={mat:'compras',insp:'album',pecas:'minhas',forn:'fora',contas:'mes',tes:'most',sim:'mix'};
 var filt={pecas:'todas',ta:'',te:'',it:'',ic:'',ito:'',itm:'',ix:''};
 var dbState='wait',F=null,A={},V={};
 
@@ -479,7 +534,7 @@ function subscribe(){
       if(c==='avatares')setWho();
       if((c==='pessoas'||c==='avatares')&&quemOpen&&!/^u-/.test((document.activeElement||{}).id||''))A.quem();
       render();
-    },function(){clearTimeout(timer);dbState='err';note()});
+    },function(){if(c==='simtestes'){loaded[c]=true;return}clearTimeout(timer);dbState='err';note()});
   });
 }
 /* escola: a professora lê todas as peças; o aluno lê as dele e as abertas a todo o ateliê */
@@ -581,7 +636,7 @@ function empty(col,txt,act,lbl){if(!S[col].length&&!loaded[col]&&dbState==='wait
 function seg(g,items){return '<div class="seg">'+items.map(function(i){return '<button data-act="sub" data-g="'+g+'" data-id="'+i[0]+'"'+(sub[g]===i[0]?' class="on"':'')+'>'+esc(i[1])+'</button>'}).join('')+'</div>'}
 function track(et){var n=ETAPAS.length,i=ETAPAS.indexOf(et),h='<span class="track'+(i===n-1?' done':'')+'">';for(var k=0;k<n;k++)h+='<i'+(k<=i?' class="on"':'')+'></i>';return h+'</span>'}
 
-function render(force){var m=$('#main'),ae=document.activeElement;if(!force&&ae&&ae.tagName==='SELECT'&&m.contains(ae))return;if(ESCOLA)abasEscola();
+function render(force){var m=$('#main'),ae=document.activeElement;if(!force&&ae&&m.contains(ae)&&(ae.tagName==='SELECT'||ae.type==='range'||ae.id==='sim-po'))return;if(ESCOLA)abasEscola();
   m.innerHTML=aviso()+V[tab]();$$('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.id===tab)})}
 
 /* ---------- PEÇAS ---------- */
@@ -734,7 +789,9 @@ A.rmLote=function(id,b){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Co
   return put('esmaltes',id,d).then(function(ok){if(ok){e.lotes=d.lotes;A.verEsmalte(id)}})};
 
 /* ---------- TESTES ---------- */
-V.testes=function(){var h='<div class="vh"><h2>Mostruário de testes</h2><button class="btn pri" data-act="novoTeste">Novo teste</button></div>';
+V.testes=function(){var sm=AT.simulador?seg('tes',[['most','Mostruário'],['sim','Simulador de verniz']]):'';
+  if(AT.simulador&&sub.tes==='sim')return '<div class="vh"><h2>Simulador de verniz</h2></div>'+sm+simHtml();
+  var h='<div class="vh"><h2>Mostruário de testes</h2><button class="btn pri" data-act="novoTeste">Novo teste</button></div>'+sm;
   if(!S.testes.length)return h+empty('testes','Guarde aqui a foto do resultado de cada esmalte em cada argila, para consultar antes de esmaltar uma peça.');
   h+='<div class="filters"><select data-f="ta" id="f-ta" aria-label="Filtrar por argila">'+opts(S.argilas.map(function(a){return [a.id,a.nome]}),filt.ta,'Todas as argilas')+'</select><select data-f="te" id="f-te" aria-label="Filtrar por esmalte">'+opts(S.esmaltes.map(function(e){return [e.id,e.nome]}),filt.te,'Todos os esmaltes')+'</select></div>';
   var l=S.testes.filter(function(t){return (!filt.ta||t.argilaId===filt.ta)&&(!filt.te||t.esmalteId===filt.te)});
@@ -748,6 +805,413 @@ function testeForm(d){F={d:d};
 A.novoTeste=function(){testeForm({argilaId:filt.ta||'',esmalteId:filt.te||'',camadas:'',temp:'',data:today(),notas:''})};
 A.editaTeste=function(id){var t=by('testes',id);if(t)testeForm(clone(t))};
 A.salvaTeste=function(){F.collect();var d=F.d;if(!d.argilaId||!d.esmalteId){toast('Escolha a argila e o esmalte.');return}return put('testes',d.id,d).then(function(id){if(id){closeSheet();toast('Teste salvo.')}})};
+
+/* ---------- SIMULADOR DE VERNIZ (só no ateliê com simulador: true em ateliers.js) ----------
+   A conta: a camada de verniz é tratada como uma tinta transparente sobre a argila. Cada corante absorve (K) e
+   espalha (S) a luz em três faixas (vermelho, verde, azul), pela teoria de Kubelka-Munk; sem espalhamento ela
+   vira a lei de Beer-Lambert do vidro colorido. O brilho da superfície entra pela correção de Saunderson; a
+   argila entra como fundo e também "sangra" um pouco para dentro do verniz (bA na queima alta, bB na baixa).
+   As cores de partida são palpites (SIM_REGRAS, SIM_ARG); cada teste real guardado em "simtestes" reajusta
+   K e S dos corantes e a base do verniz (simFit). Não há IA: é só conta. */
+var SIMK1=0.04,SIMK2=0.4,SIMW=[0.90,0.90,0.88];
+var SIM0={k0:[0.012,0.012,0.018],s0:0.05,bA:0.08,bB:0.02};
+function sLin(v){v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)}
+function sEnc(x){x=Math.max(0,Math.min(1,x));return Math.round(255*(x<=0.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-0.055))}
+function hexOk(h){return /^#[0-9a-f]{6}$/i.test(h||'')}
+function hexLin(h){if(!hexOk(h))return null;var n=parseInt(h.slice(1),16);return [sLin(n>>16),sLin(n>>8&255),sLin(n&255)]}
+function linHex(a){return '#'+a.map(function(x){var s=sEnc(x).toString(16);return s.length<2?'0'+s:s}).join('')}
+function simKM(K,S,X,Rg){var sx=S*X;if(sx<1e-6)return Rg*Math.exp(-2*K*X);
+  var a=1+K/S,b2=a*a-1;if(b2<1e-12){var t=sx*(1-Rg);return (Rg+t)/(1+t)}
+  var b=Math.sqrt(b2),z=b*sx,ct=z>18?1:z<1e-5?1/z:(Math.exp(z)+Math.exp(-z))/(Math.exp(z)-Math.exp(-z));
+  return (1-Rg*(a-b*ct))/(a-Rg+b*ct)}
+function simSaun(R){return (1-SIMK1)*(1-SIMK2)*R/(1-SIMK2*R)}
+/* cor prevista (RGB linear). P: parâmetros; itens: [{m: id do material, p: % sobre o pó}]; rgL: argila queimada; cam: camadas; q: 'alta' ou 'baixa' */
+function simPred(P,itens,rgL,cam,q){var X=Math.max(0.25,cam/2),out=[0,0,0],be=q==='baixa'?P.bB:P.bA,c,i,m;
+  for(c=0;c<3;c++){var rg=Math.min(0.97,Math.max(0.01,rgL[c])),K=P.k0[c]+be*-Math.log(rg),Sc=P.s0;
+    for(i=0;i<itens.length;i++){m=P.m[itens[i].m];if(m){K+=itens[i].p*m.K[c];Sc+=itens[i].p*m.S}}
+    out[c]=simSaun(simKM(K,Sc,X,rg))}
+  return out}
+/* palpite de partida de um corante: K (por faixa) e S que dão a cor "cor" a "ref" % sobre fundo branco (SIMW), 2 camadas, queima alta.
+   Corante que dissolve (encobre perto de zero) fica só com absorção: vidro colorido. Pigmento ganha um pouco de espalhamento cinza. */
+var SIMKMIN=0.003;
+function simPrior(cfg){var T=hexLin(cfg.cor)||[0.3,0.3,0.3],ref=Math.max(0.1,cfg.ref),Sm=Math.max(1e-4,cfg.op*2/ref),K=[0,0,0],c,i;
+  for(c=0;c<3;c++){var kb=SIM0.k0[c]+SIM0.bA*-Math.log(SIMW[c]),f=function(k){return simSaun(simKM(kb+ref*k,SIM0.s0+ref*Sm,1,SIMW[c]))},lo=SIMKMIN,hi=8;
+    if(f(lo)<=T[c]){K[c]=lo;continue}
+    for(i=0;i<50;i++){var mid=(lo+hi)/2;if(f(mid)>T[c])lo=mid;else hi=mid}
+    K[c]=(lo+hi)/2}
+  return {K:K,S:Sm}}
+function simG(x){return Math.pow(Math.max(0,x),1/2.2)}
+function simErro(P,tests){if(!tests.length)return null;var e=0;tests.forEach(function(t){var r=simPred(P,t.itens,t.rg,t.cam,t.q);for(var c=0;c<3;c++){var d=simG(r[c])-simG(t.obs[c]);e+=d*d}});return Math.sqrt(e/(3*tests.length))}
+/* ajuste pelos testes reais: busca por coordenadas no logaritmo dos parâmetros, com um freio leve (w) para ficar perto dos palpites
+   quando os testes não decidem. Pesos escolhidos com testes simulados: um teste já acerta o corante dele (ΔE perto de 1). */
+function simFit(P,tests){var ps=[],used={},err0=simErro(P,tests);
+  tests.forEach(function(t){t.itens.forEach(function(it){if(P.m[it.m])used[it.m]=(used[it.m]||0)+1})});
+  Object.keys(used).forEach(function(id){var m=P.m[id];[0,1,2].forEach(function(c){ps.push({o:m.K,k:c,w:0.00005,lim:3.2})});ps.push({o:m,k:'S',w:0.0005,lim:1.6})});
+  [0,1,2].forEach(function(c){ps.push({o:P.k0,k:c,w:0.0005,lim:1.4})});
+  ps.push({o:P,k:'s0',w:0.0005,lim:1.4});
+  if(tests.some(function(t){return t.q!=='baixa'}))ps.push({o:P,k:'bA',w:0.001,lim:1.2});
+  if(tests.some(function(t){return t.q==='baixa'}))ps.push({o:P,k:'bB',w:0.001,lim:1.2});
+  ps.forEach(function(p){p.v0=Math.log(Math.max(1e-6,p.o[p.k]));p.v=p.v0});
+  function loss(){var e=0,i,c,t,r,d;for(i=0;i<tests.length;i++){t=tests[i];r=simPred(P,t.itens,t.rg,t.cam,t.q);for(c=0;c<3;c++){d=simG(r[c])-simG(t.obs[c]);e+=d*d/3}}
+    for(i=0;i<ps.length;i++){d=ps[i].v-ps[i].v0;e+=ps[i].w*d*d}return e}
+  var cur=loss(),d=0.6,it=0;
+  while(d>0.02&&it<120){var imp=false;
+    ps.forEach(function(p){var old=p.v,best=cur,bv=old;
+      [old+d,old-d].forEach(function(v){if(Math.abs(v-p.v0)>p.lim)return;p.v=v;p.o[p.k]=Math.exp(v);var e=loss();if(e<best-1e-10){best=e;bv=v}});
+      p.v=bv;p.o[p.k]=Math.exp(bv);if(bv!==old){cur=best;imp=true}});
+    if(!imp)d/=2;it++}
+  return {P:P,err0:err0,err:simErro(P,tests),usos:used}}
+/* ---- simulador: palpites de partida ---- */
+/* [nome contém, cor esperada depois da queima, % de uso típico, encobre (0 a 1), máximo do controle, passo, chave dos avisos, cor do pó cru] */
+var SIM_REGRAS=[
+  [/cromo/i,'#587c3e',2,0.5,4,0.1,'cromo','#6f8558'],
+  [/ferro/i,'#a2642b',6,0.03,12,0.5,'ferro','#93552f'],
+  [/cobalto/i,'#24439a',1,0.03,3,0.1,'','#3b3f52'],
+  [/cobre/i,'#3fa592',3,0.03,6,0.5,'','#3d4a42'],
+  [/mangan/i,'#6d4c57',4,0.1,8,0.5,'','#3a3534'],
+  [/n[ií]quel/i,'#7d7b5c',2,0.1,4,0.1,'','#5f6b5a'],
+  [/rutilo|tit[aâ]nio/i,'#d6be8c',6,0.5,10,0.5,'','#c9b08a'],
+  [/celeste|turquesa/i,'#7dbddb',6,0.2,12,0.5,'','#79b6dc'],
+  [/amarelo/i,'#dcc24e',8,0.2,12,0.5,'','#e0b020'],
+  [/roxo|violeta|lil[aá]s/i,'#8a6ba8',8,0.2,12,0.5,'roxo','#927fab'],
+  [/coral|salm[aã]o|rosa/i,'#d68d74',8,0.2,12,0.5,'coral','#84615f'],
+  [/vermelho/i,'#b4463c',8,0.2,12,0.5,'','#a2483c'],
+  [/verde/i,'#4f8d5b',6,0.2,12,0.5,'','#5f8a62'],
+  [/laranja/i,'#d98a3f',8,0.2,12,0.5,'','#d08840'],
+  [/azul/i,'#3560aa',6,0.2,12,0.5,'','#3f5f9c'],
+  [/marrom|castanho/i,'#6c4b31',6,0.2,12,0.5,'','#6a4a34'],
+  [/preto/i,'#2d2b2b',6,0.4,12,0.5,'','#2b2a2a'],
+  [/cinza/i,'#8a8f93',6,0.2,12,0.5,'','#8a8d90']];
+var SIM_FORA=/transparente|cmc|carboxi|caulim|feldspato|quartzo|s[ií]lica|frita|calc[aá]rio|talco|bentonita|alumina|dolomita/i;
+/* [nome contém, queimada a 1240 °C, queimada a 1000 °C, crua] */
+var SIM_ARG=[[/branc/i,'#ebe6da','#f1eadf','#96794f'],[/netuno/i,'#70849a','#95a4b3','#4f504e'],[/damasco/i,'#d7a37b','#e5b999','#6a4f40'],[/s[eé]pia/i,'#6b4b38','#a8795d','#5d5b57'],
+  [/pret/i,'#2e2a28','#6b5a52','#4a4644'],[/vermelh|terracota/i,'#b05f3b','#c9764f','#8a5a44'],[/creme|marfim/i,'#e0cfae','#ead9bf','#a89878'],[/azul/i,'#70849a','#95a4b3','#4f504e']];
+var SIM_REAT=18;
+var SIM_OP=[[0.03,'Não: dissolve no verniz'],[0.2,'Pouco'],[0.5,'Médio'],[0.8,'Muito: fica opaco']];
+var SIM=(function(){var o={};try{o=JSON.parse(lsGet(LS+'sim')||'{}')||{}}catch(e){}return {pct:o.pct&&typeof o.pct==='object'?o.pct:{},cam:Math.min(4,Math.max(1,Math.round(num(o.cam))||2)),q:o.q==='baixa'?'baixa':'alta',po:num(o.po)||100,linha:''}})();
+function simGuarda(){lsSet(LS+'sim',JSON.stringify({pct:SIM.pct,cam:SIM.cam,q:SIM.q,po:SIM.po}))}
+function simGrau(q){return q==='baixa'?'1000':'1240'}
+function fp(p){return num(p).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%'}
+function fgr(g){g=num(g);var d=g<10?2:1;return g.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+' g'}
+function fml(v){return Math.round(num(v)).toLocaleString('pt-BR')+' mL'}
+function fde(x){return num(x).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})}
+function simCurto(n){n=String(n||'').replace(/\(.*?\)/g,'').replace(/corante\s+mineral\s*/i,'').replace(/^\s*[óo]xido\s+de\s+/i,'').replace(/\s+n\.?\s*\d+\w*/i,'').replace(/\s+EA[A-Z]*\d+/,'').replace(/\s+/g,' ').trim();return n?n.charAt(0).toUpperCase()+n.slice(1):''}
+function simLum(a){return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]}
+function simTx(h){var a=hexLin(h);return a&&simLum(a)>0.3?'#2b1d14':'#fff8ef'}
+function simCfg(m){var s=m.sim||{},r=null,i,n=m.nome||'';
+  if(!SIM_FORA.test(n))for(i=0;i<SIM_REGRAS.length;i++)if(SIM_REGRAS[i][0].test(n)){r=SIM_REGRAS[i];break}
+  var on=s.on!=null?!!s.on:!!r;r=r||[null,'#888888',6,0.2,12,0.5,'','#9a958e'];var ref=num(s.ref)>0?num(s.ref):r[2];
+  return {on:on,cor:hexOk(s.cor)?s.cor:r[1],ref:ref,op:s.op!=null?num(s.op):r[3],max:Math.max(r[4],Math.ceil(ref*1.5)),passo:r[5],chave:r[6],cru:hexOk(s.cru)?s.cru:r[7],palpite:!hexOk(s.cor),cruPalpite:!hexOk(s.cru)}}
+/* cor de uma argila. k: 'alta' ou 'baixa' (queimada, sem verniz) ou 'cru'. Sem cor guardada, vale o palpite pelo nome. */
+function simArgCor(a,k){var s=a.simCor||{},i,j=k==='baixa'?2:k==='cru'?3:1,o;if(hexOk(s[k]))return {cor:s[k],palpite:false};
+  if(k==='baixa'&&(o=hexLin(s.alta)))return {cor:linHex([o[0]*0.6+0.32,o[1]*0.6+0.296,o[2]*0.6+0.264]),palpite:true};
+  if(k==='alta'&&(o=hexLin(s.baixa)))return {cor:linHex(o.map(function(v){return Math.pow(v,1.35)})),palpite:true};
+  for(i=0;i<SIM_ARG.length;i++)if(SIM_ARG[i][0].test(a.nome||''))return {cor:SIM_ARG[i][j],palpite:true};
+  return {cor:['','#d6c5ab','#e2d3bd','#8a7a66'][j],palpite:true}}
+function simMats(){return S.materiais.map(function(m){return {m:m,c:simCfg(m)}}).filter(function(x){return x.c.on}).sort(function(a,b){return String(a.m.nome).localeCompare(String(b.m.nome))})}
+function simOutros(){return S.materiais.filter(function(m){return !simCfg(m).on}).sort(function(a,b){return String(a.nome).localeCompare(String(b.nome))})}
+/* argilas da mais clara para a mais escura (pela cor da queima alta, para a ordem não mudar com a queima escolhida) */
+function simArgs(){return S.argilas.map(function(a){return {a:a,y:simLum(hexLin(simArgCor(a,'alta').cor))}}).sort(function(x,y){return y.y-x.y||String(x.a.nome).localeCompare(String(y.a.nome))}).map(function(x){return x.a})}
+function simArgsOu(){var as=simArgs();return as.length?as:[{id:'',nome:'Argila clara'}]}
+function simItens(){var r=[];simMats().forEach(function(x){var p=Math.min(x.c.max,num(SIM.pct[x.m.id]));if(p>0)r.push({m:x.m.id,p:p})});return r}
+function simTestes(){var r=[];(S.simtestes||[]).forEach(function(t){var a=by('argilas',t.argilaId),obs=hexLin(t.cor);if(!a||!obs)return;var q=t.queima==='baixa'?'baixa':'alta',ok=true,it=[];
+    (t.itens||[]).forEach(function(i){var m=by('materiais',i.m),p=num(i.p);if(p<=0)return;if(!m||!simCfg(m).on){ok=false;return}it.push({m:i.m,p:p})});
+    if(ok)r.push({id:t.id,itens:it,rg:hexLin(t.fundo)||hexLin(simArgCor(a,q).cor),cam:Math.max(1,num(t.camadas)||2),q:q,obs:obs})});return r}
+function linLab(a){var X=(0.4124*a[0]+0.3576*a[1]+0.1805*a[2])/0.9505,Y=simLum(a),Z=(0.0193*a[0]+0.1192*a[1]+0.9505*a[2])/1.089;
+  function f(t){return t>0.008856?Math.pow(t,1/3):7.787*t+16/116}return [116*f(Y)-16,500*(f(X)-f(Y)),200*(f(Y)-f(Z))]}
+/* diferença de cor (ΔE no espaço CIELAB): abaixo de 3 quase não se vê; acima de 10 é outra cor */
+function simDE(a,b){var x=linLab(a),y=linLab(b);return Math.sqrt(Math.pow(x[0]-y[0],2)+Math.pow(x[1]-y[1],2)+Math.pow(x[2]-y[2],2))}
+var simC={P:null,sig:'',n:0,de0:null,de:null,usos:{},a:null,b:null,c:null};
+function simSujo(){simC.a=null}
+function simCopia(P){var o={k0:P.k0.slice(),s0:P.s0,bA:P.bA,bB:P.bB,m:{}};Object.keys(P.m).forEach(function(id){o.m[id]={K:P.m[id].K.slice(),S:P.m[id].S}});return o}
+function simDEm(sel,ts){if(!ts.length)return null;var s=0;ts.forEach(function(t){s+=simDE(simPred(sel(t),t.itens,t.rg,t.cam,t.q),t.obs)});return s/ts.length}
+/* parâmetros do simulador para uma queima ('alta' ou 'baixa'): palpites + ajuste pelos testes reais.
+   Primeiro um ajuste com todos os testes; se houver testes nas duas queimas, cada queima é refinada só com os dela.
+   Só refaz a conta quando os dados mudam. */
+function simParams(q){var k=q==='baixa'?'baixa':'alta';if(simC.P&&simC.a===S.materiais&&simC.b===S.argilas&&simC.c===S.simtestes)return simC.P[k];
+  var ms=simMats(),ts=simTestes(),sig=JSON.stringify([ms.map(function(x){return [x.m.id,x.c.cor,x.c.ref,x.c.op]}),ts]);
+  simC.a=S.materiais;simC.b=S.argilas;simC.c=S.simtestes;if(simC.P&&simC.sig===sig)return simC.P[k];
+  var P0={k0:SIM0.k0.slice(),s0:SIM0.s0,bA:SIM0.bA,bB:SIM0.bB,m:{}};ms.forEach(function(x){P0.m[x.m.id]=simPrior(x.c)});
+  var Pa=P0,Pb=P0,usos={};
+  try{var Pj=simCopia(P0),r=ts.length?simFit(Pj,ts):{usos:{}},ta=ts.filter(function(t){return t.q!=='baixa'}),tb=ts.filter(function(t){return t.q==='baixa'});Pa=Pb=Pj;usos=r.usos||{};
+    if(ta.length&&tb.length){Pa=simCopia(Pj);simFit(Pa,ta);Pb=simCopia(Pj);simFit(Pb,tb)}}
+  catch(e){Pa=Pb=P0;usos={}}   /* se o ajuste falhar, o simulador continua com os palpites */
+  simC.P={alta:Pa,baixa:Pb};simC.sig=sig;simC.n=ts.length;simC.usos=usos;
+  simC.de0=simDEm(function(){return P0},ts);simC.de=simDEm(function(t){return t.q==='baixa'?Pb:Pa},ts);return simC.P[k]}
+function simHex(itens,rgHex,cam,q){return linHex(simPred(simParams(q),itens,hexLin(rgHex)||SIMW,cam,q))}
+/* um corante sozinho, no uso típico, sobre fundo branco, 2 camadas, na queima escolhida: já com o que os testes ensinaram */
+function simQueimado(id,c){return linHex(simPred(simParams(SIM.q),[{m:id,p:c.ref}],SIMW,2,SIM.q))}
+/* quanto a cor pode variar: de camada fina e corante mais fraco a camada grossa e corante mais forte. Aperta conforme os testes chegam. */
+function simFaixa(itens,rgHex,cam,q){var P=simParams(q),rg=hexLin(rgHex)||SIMW,lo=[],hi=[];
+  itens.forEach(function(i){var u=simC.usos[i.m]||0,f=u>=3?[0.86,1.16]:u===2?[0.78,1.3]:u===1?[0.7,1.45]:[0.55,1.8];lo.push({m:i.m,p:i.p*f[0]});hi.push({m:i.m,p:i.p*f[1]})});
+  return [linHex(simPred(P,lo,rg,cam*0.75,q)),linHex(simPred(P,hi,rg,cam*1.35,q))]}
+/* nome da cor em português */
+function corNome(hex){if(!hexOk(hex))return '';var n=parseInt(hex.slice(1),16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),L=(mx+mn)/2,d=mx-mn,Sa=d<1e-6?0:d/(1-Math.abs(2*L-1)),h=0,t;
+  if(d>1e-6){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}
+  if(L<0.09)return 'preto';
+  if(L>0.85)return d<0.05?'branco':h>=15&&h<75?'creme':h>=75&&h<170?'branco esverdeado':h>=170&&h<265?'branco azulado':'branco rosado';
+  if(Sa<0.07)return L>0.68?'cinza-claro':L>0.33?'cinza':'cinza-escuro';
+  if(Sa<0.16){t=L>0.66?'cinza-claro':L>0.33?'cinza':'cinza-escuro';
+    return t+(h<20||h>=340?' rosado':h<75?(L>0.6?' amarelado':' amarronzado'):h<170?' esverdeado':h<265?' azulado':' arroxeado')}
+  if(h>=10&&h<46){if(L<0.3)return 'marrom-escuro';if(L<0.46)return h<26&&Sa>0.4?'marrom-avermelhado':'marrom';
+    if(Sa<(L>0.6?0.42:0.36))return L>0.74?'bege':'areia';
+    if(h<22)return L>0.6?'salmão':'terracota';if(h<38)return Sa>0.8?'laranja':L>0.62?'pêssego':'caramelo';return Sa>0.55?'amarelo-ouro':'ocre'}
+  if(h<10||h>=345)t=L<0.3?'vinho':L>0.7?'rosa':Sa<0.35?(L>0.5?'rosa-antigo':'marrom rosado'):'vermelho';
+  else if(h<68)t=L<0.3?'oliva-escuro':L<0.45?'mostarda':'amarelo';
+  else if(h<100)t=L<0.45?'verde-musgo':h<90?'verde-limão':L>0.6?'verde-claro':'verde';
+  else if(h<150)t=L<0.3?'verde-escuro':L>0.65?'verde-claro':'verde';
+  else if(h<172)t=L>0.65?'verde-água':'verde-azulado';
+  else if(h<190)t=L>0.72?'turquesa-claro':'turquesa';
+  else if(h<255)t=L<0.3?'azul-marinho':L>0.62?'azul-claro':'azul';
+  else if(h<290)t=L>0.7?'lilás':L<0.3?'roxo-escuro':'roxo';
+  else t=L>0.72?'rosa-claro':L<0.3?'vinho':Sa<0.35?'malva':'rosa';
+  if(Sa<0.3&&!/musgo|oliva|malva|vinho|mostarda|antigo|rosado/.test(t))t+=' acinzentado';
+  return t}
+/* brilho, cobertura e reação com a argila, em poucas palavras. g: classe do brilho da plaquinha; reat: quanto a cor muda da camada fina à grossa (ΔE) */
+function simDesc(itens,rgL,cam,q){var P=simParams(q),tot=0,cr=0,fe=0,esp=P.s0,X=Math.max(0.25,cam/2);
+  itens.forEach(function(i){tot+=i.p;var m=by('materiais',i.m),k=m?simCfg(m).chave:'';if(k==='cromo')cr+=i.p;if(k==='ferro')fe+=i.p;if(P.m[i.m])esp+=i.p*P.m[i.m].S});esp*=X;
+  var br=(cr>=3||tot>=16)?'fosco':(cr>=1.5||tot>=11)?'acetinado':(q==='alta'||fe>4)?'muito brilhante':'brilhante',cob=esp<0.3?'transparente':esp<1?'translúcido':'opaco',
+    Y=simLum(rgL),reat=simDE(simPred(P,itens,rgL,cam*0.5,q),simPred(P,itens,rgL,cam*1.5,q)),re;
+  if(reat>=SIM_REAT)re=Y<0.3?'Reativo: a argila aparece onde a camada afina.':'Reativo: clareia bastante onde a camada afina.';
+  else if(cob==='opaco')re='Encobre a argila: cor uniforme.';
+  else if(Y<0.12)re='A argila escura domina a cor.';
+  else if(reat>=8)re='Muda de tom conforme a espessura.';
+  else re=Y<0.5?'A cor da argila aparece por baixo.':'Cor uniforme.';
+  return {linha:br+' · '+cob,reac:re,reat:reat,g:br==='fosco'?'':br==='acetinado'?'vza':'vz'}}
+/* o pó transparente cadastrado nas matérias-primas e a temperatura escrita no nome dele (ex.: "(1000 °C)") */
+function simBase(){var b=null;S.materiais.forEach(function(m){if(!b&&/transparente/i.test(m.nome||''))b=m});var t=b&&/(\d{3,4})\s*°?\s*C\b/i.exec(b.nome||'');return {m:b,t:t?num(t[1]):0}}
+function simAvisos(){var it=simItens(),r=[],tot=0,has={};
+  it.forEach(function(i){tot+=i.p;var m=by('materiais',i.m),k=m?simCfg(m).chave:'';if(k)has[k]=(has[k]||0)+i.p});
+  var base=simBase();
+  if(SIM.q==='alta'&&base.t&&base.t<1150)r.push('O pó transparente é de '+base.t+' °C. A 1240 °C ele fica muito mais líquido e pode escorrer: teste antes numa plaquinha deitada.');
+  if(SIM.q==='baixa'&&S.argilas.some(function(a){return num(a.temp)>=1150}))r.push('A 1000 °C as argilas de alta temperatura ficam porosas e mais claras: serve para peça decorativa, não para louça de uso.');
+  if(SIM.q==='baixa'&&base.t>=1150)r.push('O pó transparente é de '+base.t+' °C: a 1000 °C ele não derrete por completo.');
+  if(SIM.cam>=3)r.push('A Arte Brasil recomenda 1 a 2 camadas finas do transparente. Em excesso ele pode ficar esbranquiçado.');
+  if(has.ferro>4)r.push('Óxido de ferro acima de 4% funciona como fundente: o verniz fica mais líquido.');
+  if(has.cromo)r.push('Óxido de cromo é forte: de 0,5 a 2% já fecha o verde. Acima de 1220 °C ele evapora e pode manchar outros esmaltes no forno; perto de esmalte com estanho, dá rosa.');
+  if(has.roxo)r.push('Roxo é a cor mais incerta: depende da base do verniz e pode puxar para cinza ou azul. Teste antes.');
+  if(has.coral)r.push('Coral e rosa dependem da base do verniz e podem desbotar. Teste antes.');
+  if(has.cromo&&(has.roxo||has.coral))r.push('Cromo junto com roxo ou coral costuma sujar a cor.');
+  if(tot>10)r.push('Os corantes somam '+fp(tot)+'. Os fabricantes indicam de 1 a 10% no total.');
+  return r.length?'<div class="msg"><strong>Atenção</strong><ul>'+r.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':''}
+
+/* ---- simulador: telas ---- */
+/* plaquinha de teste: verniz em cima, argila sem verniz embaixo */
+function simPlaca(hx,arg,g){return '<span class="simplaca"><b class="'+g+'" style="background-color:'+hx+'"></b><i style="background-color:'+arg+'"></i></span>'}
+function simUm(a){var c=simArgCor(a,SIM.q),it=simItens(),hx=simHex(it,c.cor,SIM.cam,SIM.q);return {c:c,hx:hx,d:simDesc(it,hexLin(c.cor),SIM.cam,SIM.q),fx:simFaixa(it,c.cor,SIM.cam,SIM.q)}}
+function simFitaHtml(){return simArgsOu().map(function(a){var u=simUm(a);return '<span>'+simPlaca(u.hx,u.c.cor,u.d.g)+'<small>'+esc(simCurto(a.nome))+'</small></span>'}).join('')}
+function simResHtml(){return simArgsOu().map(function(a){var u=simUm(a);
+    return '<button class="tile" data-act="simArg" data-id="'+esc(a.id)+'">'+simPlaca(u.hx,u.c.cor,u.d.g)+'<span class="tb"><strong>'+esc(simCurto(a.nome))+'</strong><span class="simnome">'+esc(corNome(u.hx))+'</span><span class="simvar"><i style="background-image:linear-gradient(90deg,'+u.fx[0]+','+u.hx+','+u.fx[1]+')"></i><small>variação</small></span><span class="mut">'+esc(u.d.linha)+'</span>'+(u.d.reac?'<span class="mut">'+esc(u.d.reac)+'</span>':'')+(u.c.palpite?'<span class="mut">argila: palpite</span>':'')+'</span></button>'}).join('')}
+function simRecHtml(){var it=simItens(),po=Math.max(0,num(SIM.po)),seco=po,h='<li><span>Pó transparente</span><strong class="tn">'+fgr(po)+'</strong></li>';
+  it.forEach(function(i){var g=po*i.p/100;seco+=g;h+='<li><span>'+esc(simCurto(nm('materiais',i.m)))+' · '+fp(i.p)+'</span><strong class="tn">'+fgr(g)+'</strong></li>'});
+  return h+'<li><span>Água</span><strong class="tn">'+fml(seco*0.5)+'</strong></li><li><span>CMC líquido</span><strong class="tn">'+fml(seco*0.7)+'</strong></li>'}
+function simPinta(){var e=$('#sim-fita');if(e)e.innerHTML=simFitaHtml();e=$('#sim-res');if(e)e.innerHTML=simResHtml();e=$('#sim-rec');if(e)e.innerHTML=simRecHtml();e=$('#sim-avisos');if(e)e.innerHTML=simAvisos()}
+/* a fita de resultados gruda logo abaixo do cabeçalho; quando o cabeçalho sai da tela, ela sobe para o topo */
+function simTopPx(){var tp=$('.top');return tp?Math.max(0,Math.round(tp.getBoundingClientRect().bottom)):0}
+window.addEventListener('scroll',function(){var f=document.getElementById('sim-fita');if(!f)return;var v=simTopPx()+'px';if(f.style.getPropertyValue('--toph')!==v)f.style.setProperty('--toph',v)},{passive:true});
+function simTopo(){return '<div class="simtop"><div class="fld"><span>Queima</span><div class="seg">'+[['baixa','1000 °C'],['alta','1240 °C']].map(function(x){return '<button data-act="simQ" data-id="'+x[0]+'"'+(SIM.q===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div></div>'
+    +'<div class="fld"><span>Camadas</span><div class="step"><button type="button" class="btn sm" data-act="simCam" data-id="-1" aria-label="Menos uma camada">−</button><strong class="simn tn">'+SIM.cam+'</strong><button type="button" class="btn sm" data-act="simCam" data-id="1" aria-label="Mais uma camada">+</button></div></div></div>'}
+function simMix(){var ms=simMats(),n=simC.n,h='';
+  h+='<p class="mut">'+(n?'Aferido com '+n+(n===1?' teste real':' testes reais')+(simC.de!=null?' · diferença média ΔE '+fde(simC.de):'')+'.':'Sem testes reais ainda: as cores são palpites de partida.')+'</p>';
+  h+=simTopo()+'<div class="simfita" id="sim-fita" style="--toph:'+simTopPx()+'px">'+simFitaHtml()+'</div>';
+  h+='<div class="sec"><h3>Corantes e óxidos</h3><p class="mut">Porcentagem sobre o peso do pó transparente. No quadrinho: pó à esquerda, queimado à direita.</p>'
+    +ms.map(function(x){var id=esc(x.m.id),p=Math.min(x.c.max,num(SIM.pct[x.m.id])),u=simC.usos[x.m.id]||0;
+      return '<div class="slot simrow"><button class="simduo" data-act="simMat" data-id="'+id+'" aria-label="Ajustar as cores de '+esc(x.m.nome)+'"><i style="background-color:'+x.c.cru+'"></i><i class="vz" style="background-color:'+simQueimado(x.m.id,x.c)+'"></i></button><div class="col"><div class="simrl"><strong>'+esc(simCurto(x.m.nome))+'</strong><span class="tn" id="sim-v-'+id+'">'+fp(p)+'</span></div>'
+        +'<input type="range" min="0" max="'+x.c.max+'" step="'+x.c.passo+'" value="'+p+'" data-sim="'+id+'" id="sim-r-'+id+'" aria-label="'+esc(x.m.nome)+', porcentagem"><span class="mut">'+(u?'aferido com '+u+(u===1?' teste':' testes'):'palpite')+' · uso típico perto de '+fp(x.c.ref)+'</span></div></div>'}).join('')
+    +'<div class="acts"><button class="btn sm" data-act="simZera">Zerar tudo</button></div></div>';
+  h+='<div class="sec"><h3>Cor prevista em cada argila</h3><div id="sim-res" class="grid">'+simResHtml()+'</div><p class="mut">Cada plaquinha: verniz em cima, argila sem verniz embaixo. A barrinha “variação” mostra até onde a cor pode ir, da camada fina à grossa. Toque numa argila para acertar a cor dela.</p></div>';
+  h+='<div id="sim-avisos">'+simAvisos()+'</div>';
+  h+='<div class="sec"><h3>Receita</h3>'+fld('Pó transparente (g)',inp('sim-po','number',SIM.po,'inputmode="decimal" min="0" step="any"'))+'<ul class="simrec" id="sim-rec">'+simRecHtml()+'</ul>'
+    +'<p class="mut">Proporção indicada pela Arte Brasil, a marca do pó e do CMC: para cada 100 g de pó, 50 mL de água e 70 mL de CMC líquido. Se ficar grosso, mais água. CMC líquido: 10 g de CMC (1 colher de sopa) em 1 litro de água morna, batido no liquidificador; na geladeira dura 60 dias. Misture primeiro os pós secos e, se puder, passe o verniz pronto na peneira.</p></div>';
+  h+='<div class="acts"><button class="btn pri" data-act="simNovo">Registrar resultado real</button><button class="btn" data-act="simRec">Guardar como receita</button></div>';
+  return h+'<details class="cx"><summary>Como o simulador calcula</summary><p class="mut">O verniz é tratado como uma camada de vidro colorido sobre a argila. Cada corante absorve e espalha a luz do seu jeito (teoria de Kubelka-Munk, a mesma usada para prever cor de tintas), e a argila aparece mais ou menos conforme a camada é fina ou transparente.</p><p class="mut">As cores de partida são valores típicos de cada corante e óxido. A química de verdade (base do verniz, forno, atmosfera) só os seus testes mostram: é com eles que o simulador se corrige. Não substitui a plaquinha de teste.</p></details>'}
+function simSplit(partes){return '<span class="simsplit">'+partes.map(function(p){return '<i'+(p[2]?' class="vz"':'')+' style="background-color:'+p[0]+';color:'+simTx(p[0])+'"><b>'+esc(p[1])+'</b></i>'}).join('')+'</span>'}
+function simNiveis(c){return [0,0.5,1,1.5].map(function(f){return Math.min(c.max,Math.round(c.ref*f/c.passo)*c.passo)}).map(function(v){return Math.round(v*100)/100})}
+function simTab(){var ms=simMats(),as=simArgs(),h='',q=SIM.q,cam=SIM.cam,out=simOutros();
+  h+='<div class="sec"><h3>Corantes e óxidos</h3><p class="mut">Como está no saco e a cor esperada depois da queima: sozinho, na porcentagem de uso típico, sobre fundo branco.</p><div class="grid">'
+    +ms.map(function(x){var f=simQueimado(x.m.id,x.c),u=simC.usos[x.m.id]||0;
+      return '<button class="tile" data-act="simMat" data-id="'+esc(x.m.id)+'">'+simSplit([[x.c.cru,'pó'],[f,'queimado',1]])+'<span class="tb"><strong>'+esc(simCurto(x.m.nome))+'</strong><span class="simnome">'+esc(corNome(f))+' a '+fp(x.c.ref)+'</span><span class="mut">'+(x.c.op<0.1?'dissolve no verniz':x.c.op<0.35?'encobre pouco':x.c.op<0.65?'encobre a argila':'opaco')+' · '+(u?'aferido ('+u+')':'palpite')+'</span></span></button>'}).join('')
+    +'</div>'+(out.length?'<div class="acts"><button class="btn sm" data-act="simOutros">Outros materiais</button></div>':'')+'</div>';
+  if(!as.length)return h+'<div class="empty"><span>Cadastre as argilas em Materiais para ver a cor do verniz em cada uma.</span></div>';
+  h+=simTopo();
+  h+='<div class="sec"><h3>Argilas</h3><p class="mut">Crua, queimada a '+simGrau(q)+' °C sem verniz e com o verniz transparente puro. Toque para acertar as cores.</p><div class="grid">'
+    +as.map(function(a){var cr=simArgCor(a,'cru'),c=simArgCor(a,q),v=simHex([],c.cor,cam,q),lum=simLum(hexLin(c.cor));
+      return '<button class="tile" data-act="simArg" data-id="'+esc(a.id)+'">'+simSplit([[cr.cor,'crua'],[c.cor,'queimada'],[v,'verniz',1]])+'<span class="tb"><strong>'+esc(simCurto(a.nome))+'</strong><span class="simnome">'+esc(corNome(c.cor))+'</span><span class="mut">'+(lum<0.12?'escurece muito o verniz':lum<0.5?'puxa a cor do verniz':'quase não muda o verniz')+(c.palpite?' · palpite':'')+'</span></span></button>'}).join('')+'</div></div>';
+  if(!ms.length)return h;
+  h+='<div class="sec"><h3>Cada corante em cada argila</h3><p class="mut">Cada um sozinho, no uso típico, com '+cam+(cam===1?' camada':' camadas')+', a '+simGrau(q)+' °C. Toque numa cor para levar ao misturador.</p><div class="simmx-w"><div class="simmx" style="grid-template-columns:minmax(78px,1.3fr) repeat('+as.length+',minmax(46px,1fr))"><span></span>'
+    +as.map(function(a){var c=simArgCor(a,q);return '<span class="simmh"><i style="background-color:'+c.cor+'"></i>'+esc(simCurto(a.nome))+'</span>'}).join('')
+    +'<span class="simml">Só o verniz</span>'+as.map(function(a){var c=simArgCor(a,q),hx=simHex([],c.cor,cam,q);return '<button class="simcel vz" data-act="simCel" data-id="" data-p="0" style="background-color:'+hx+'" aria-label="'+esc('Só o verniz em '+simCurto(a.nome)+': '+corNome(hx))+'"></button>'}).join('')
+    +ms.map(function(x){return '<span class="simml">'+esc(simCurto(x.m.nome))+'<small>'+fp(x.c.ref)+'</small></span>'+as.map(function(a){var c=simArgCor(a,q),hx=simHex([{m:x.m.id,p:x.c.ref}],c.cor,cam,q);
+        return '<button class="simcel vz" data-act="simCel" data-id="'+esc(x.m.id)+'" data-p="'+x.c.ref+'" style="background-color:'+hx+'" aria-label="'+esc(simCurto(x.m.nome)+' em '+simCurto(a.nome)+': '+corNome(hx))+'"></button>'}).join('')}).join('')
+    +'</div></div></div>';
+  var acha=function(id){for(var i=0;i<ms.length;i++)if(ms[i].m.id===id)return ms[i];return null},arg=by('argilas',filt.sg)||as[0],ac=simArgCor(arg,q);
+  if(ms.length>1){var A1=acha(filt.sa)||ms[0],B1=acha(filt.sb);if(!B1||B1===A1)B1=ms[0]===A1?ms[1]:ms[0];
+    var la=simNiveis(A1.c),lb=simNiveis(B1.c),mo=ms.map(function(x){return [x.m.id,simCurto(x.m.nome)]});
+    h+='<div class="sec"><h3>Mistura de dois</h3><p class="mut">Linhas: '+esc(simCurto(A1.m.nome))+'. Colunas: '+esc(simCurto(B1.m.nome))+'. Sobre '+esc(simCurto(arg.nome))+'.</p>'
+      +'<div class="filters"><select data-f="sa" id="f-sa" aria-label="Corante das linhas">'+opts(mo,A1.m.id)+'</select><select data-f="sb" id="f-sb" aria-label="Corante das colunas">'+opts(mo,B1.m.id)+'</select><select data-f="sg" id="f-sg" aria-label="Argila">'+opts(as.map(function(a){return [a.id,simCurto(a.nome)]}),arg.id)+'</select></div>'
+      +'<div class="simmx-w"><div class="simmx" style="grid-template-columns:minmax(40px,auto) repeat('+lb.length+',minmax(46px,1fr))"><span></span>'+lb.map(function(p){return '<span class="simmh tn">'+fp(p)+'</span>'}).join('')
+      +la.map(function(pa){return '<span class="simml tn">'+fp(pa)+'</span>'+lb.map(function(pb){var it=[];if(pa>0)it.push({m:A1.m.id,p:pa});if(pb>0)it.push({m:B1.m.id,p:pb});var hx=simHex(it,ac.cor,cam,q);
+          return '<button class="simcel vz" data-act="simCel2" data-id="'+esc(A1.m.id)+'" data-p="'+pa+'" data-b="'+esc(B1.m.id)+'" data-pb="'+pb+'" style="background-color:'+hx+'" aria-label="'+esc(fp(pa)+' de '+simCurto(A1.m.nome)+' com '+fp(pb)+' de '+simCurto(B1.m.nome)+': '+corNome(hx))+'"></button>'}).join('')}).join('')
+      +'</div></div></div>'}
+  var sel=acha(SIM.linha)||ms[0],ps=[0,1/12,1/6,1/3,1/2,2/3,1].map(function(f){return Math.round(sel.c.max*f/sel.c.passo)*sel.c.passo}).map(function(v){return Math.round(v*100)/100});
+  h+='<div class="sec"><h3>Escala de um corante</h3><p class="mut">Do verniz puro ao mais carregado, em cada argila.</p><div class="chips">'+ms.map(function(x){return '<button class="chip'+(x===sel?' on':'')+'" data-act="simLinha" data-id="'+esc(x.m.id)+'">'+esc(simCurto(x.m.nome))+'</button>'}).join('')+'</div>'
+    +'<div class="simmx-w"><div class="simmx" style="grid-template-columns:minmax(70px,1.2fr) repeat('+ps.length+',minmax(30px,1fr))"><span></span>'+ps.map(function(p){return '<span class="simmh tn">'+fp(p)+'</span>'}).join('')
+    +as.map(function(a){var c=simArgCor(a,q);return '<span class="simml">'+esc(simCurto(a.nome))+'</span>'+ps.map(function(p){var hx=simHex(p>0?[{m:sel.m.id,p:p}]:[],c.cor,cam,q);
+        return '<button class="simcel vz" data-act="simCel" data-id="'+esc(sel.m.id)+'" data-p="'+p+'" style="background-color:'+hx+'" aria-label="'+esc(simCurto(sel.m.nome)+' a '+fp(p)+' em '+simCurto(a.nome)+': '+corNome(hx))+'"></button>'}).join('')}).join('')
+    +'</div></div></div>';
+  return h}
+function simResumo(t){var it=(t.itens||[]).filter(function(i){return num(i.p)>0}).map(function(i){return simCurto(nm('materiais',i.m))+' '+fp(i.p)});
+  return (it.length?it.join(' + '):'Só o transparente')+' · '+(num(t.camadas)||2)+' cam. · '+simGrau(t.queima)+' °C'}
+/* os testes que mais ensinam: o transparente puro em cada argila e cada corante sozinho na argila mais clara */
+function simPlano(){var ts=S.simtestes||[],r=[],as=simArgs(),clara=as[0];
+  as.forEach(function(a){r.push({ok:ts.some(function(t){return t.argilaId===a.id&&!(t.itens||[]).length}),t:'Só o transparente em '+simCurto(a.nome),arg:a.id,it:[]})});
+  if(clara)simMats().forEach(function(x){r.push({ok:ts.some(function(t){var it=t.itens||[];return it.length===1&&it[0].m===x.m.id}),t:simCurto(x.m.nome)+' a '+fp(x.c.ref)+' em '+simCurto(clara.nome),arg:clara.id,it:[{m:x.m.id,p:x.c.ref}]})});
+  return r}
+function simReal(){var l=(S.simtestes||[]).slice().sort(function(a,b){return String(b.data||'').localeCompare(String(a.data||''))}),ok={},h='',pl=simPlano(),feitos=pl.filter(function(p){return p.ok}).length;
+  simParams();simTestes().forEach(function(t){ok[t.id]=t});
+  h+='<p class="mut">Cada plaquinha queimada que você registra ensina o simulador: ele compara a cor que previu com a que saiu do forno e corrige os corantes e o verniz.</p><div class="acts"><button class="btn pri" data-act="simNovo">Registrar resultado real</button></div>';
+  if(simC.n&&simC.de!=null&&simC.de0!=null)h+='<div class="msg">Diferença média entre o simulador e o forno: <strong>ΔE '+fde(simC.de)+'</strong> (com os palpites de partida seria '+fde(simC.de0)+'). Quanto menor, melhor: abaixo de 5 as cores já ficam bem próximas.</div>';
+  if(l.length)h+='<div class="sec"><h3>Registrados</h3><div class="list">'+l.map(function(t){var u=ok[t.id],pv=u?simPred(simParams(u.q),u.itens,u.rg,u.cam,u.q):null,prev=pv?linHex(pv):'';
+    return '<button class="card" data-act="simEdita" data-id="'+esc(t.id)+'"><span class="simpar"><i style="background-color:'+(prev||'transparent')+'"></i><i style="background-color:'+(hexOk(t.cor)?t.cor:'transparent')+'"></i></span><span class="col"><strong>'+esc(simCurto(nm('argilas',t.argilaId)))+'</strong><span class="mut">'+esc(simResumo(t))+'</span>'
+      +(u?'<span class="mut">'+esc(fdate(t.data))+(t.data?' · ':'')+'ΔE '+fde(simDE(pv,u.obs))+'</span>':'<span class="mut">Fora do ajuste: falta a argila ou um material.</span>')+'</span></button>'}).join('')+'</div><p class="mut">Em cada teste: à esquerda o que o simulador diz agora, à direita a cor real.</p></div>';
+  if(pl.length)h+='<div class="sec"><h3>Testes que mais ensinam</h3><p class="mut">Feitos '+feitos+' de '+pl.length+'. Use 2 camadas e fotografe com um papel branco ao lado.</p><div class="simpl">'+pl.map(function(p,k){
+    return p.ok?'<span class="simpli ok"><i></i><span>'+esc(p.t)+'</span><span class="tag ok">feito</span></span>':'<button class="simpli" data-act="simPlanoNovo" data-id="'+k+'"><i></i><span>'+esc(p.t)+'</span><span class="tag">registrar</span></button>'}).join('')+'</div></div>';
+  return h}
+function simHtml(){simParams();var ms=simMats();
+  if(!ms.length)return '<div class="empty"><span>Cadastre os corantes e óxidos em Materiais, na parte de matérias-primas. Eles aparecem aqui sozinhos.</span>'+(simOutros().length?'<button class="btn" data-act="simOutros">Escolher entre os materiais</button>':'')+'</div>';
+  return seg('sim',[['mix','Misturar'],['tab','Cores'],['real','Testes reais'+(simC.n?' ('+simC.n+')':'')]])+(sub.sim==='tab'?simTab():sub.sim==='real'?simReal():simMix())}
+/* guarda a mistura como receita própria em Materiais > Esmaltes: lá entram as versões e as misturas que descontam o estoque */
+function simRecItens(){var po=Math.max(0,num(SIM.po)),seco=po,tr=null,cmc=null,r=[];
+  tr=simBase().m;S.materiais.forEach(function(m){if(!cmc&&/cmc|carboxi/i.test(m.nome||''))cmc=m});
+  if(tr)r.push({m:tr.id,g:Math.round(po*100)/100});
+  simItens().forEach(function(i){var g=po*i.p/100;seco+=g;r.push({m:i.m,g:Math.round(g*100)/100})});
+  if(cmc)r.push({m:cmc.id,g:Math.round(seco*0.7)/100});   /* CMC líquido tem 10 g de pó por litro */
+  return {itens:r,seco:seco,tr:tr,cmc:cmc}}
+A.simRec=function(){if(num(SIM.po)<=0){toast('Diga quantos gramas de pó transparente.');return}
+  var as=simArgs(),hx=as.length?simUm(as[0]).hx:'',x=simRecItens();F=null;
+  openSheet('Guardar como receita',fld('Nome da receita',inp('sr-nome','text','Verniz '+(corNome(hx)||'novo'),'maxlength="60"'))+'<ul class="simrec">'+simRecHtml()+'</ul>'
+    +'<p class="mut">Vai para Materiais, em Esmaltes, como receita própria. Lá você registra cada mistura feita e o estoque das matérias-primas desconta sozinho.'+(x.tr?'':' Não achei o pó transparente nas matérias-primas: a receita vai só com os corantes.')+'</p><div class="acts"><button class="btn pri" data-act="simRecOk">Guardar</button></div>')};
+A.simRecOk=function(){var nome=$('#sr-nome').value.trim();if(!nome){toast('Dê um nome para a receita.');return}
+  var x=simRecItens(),it=simItens(),as=simArgs(),hx=as.length?simUm(as[0]).hx:'';if(!x.itens.length){toast('Não há o que guardar: cadastre o pó transparente ou escolha um corante.');return}
+  var nota='Do simulador: '+(it.length?it.map(function(i){return simCurto(nm('materiais',i.m))+' '+fp(i.p)}).join(' + '):'só o transparente')+'. Água: '+fml(x.seco*0.5)+'. CMC líquido: '+fml(x.seco*0.7)+'. '+SIM.cam+(SIM.cam===1?' camada':' camadas')+' a '+simGrau(SIM.q)+' °C.';
+  return put('esmaltes',null,{nome:nome,tipo:'receita',cor:hx?corNome(hx)+' (previsto)':'',temp:simGrau(SIM.q),quant:'',minimo:'',notas:'',versoes:[{v:1,data:today(),itens:x.itens,notas:nota}],lotes:[]})
+    .then(function(id){if(id){closeSheet();toast('Receita guardada em Materiais, em Esmaltes.')}})};
+A.simQ=function(id){SIM.q=id==='baixa'?'baixa':'alta';simGuarda();render(true)};
+A.simCam=function(id){SIM.cam=Math.min(4,Math.max(1,SIM.cam+num(id)));simGuarda();render(true)};
+A.simZera=function(){SIM.pct={};simGuarda();render(true)};
+A.simLinha=function(id){SIM.linha=id;render(true)};
+A.simCel=function(id,b){SIM.pct={};var p=num(b.dataset.p);if(id&&p>0)SIM.pct[id]=p;simGuarda();sub.sim='mix';window.scrollTo(0,0);render(true)};
+A.simCel2=function(id,b){SIM.pct={};var p=num(b.dataset.p),pb=num(b.dataset.pb);if(p>0)SIM.pct[id]=p;if(pb>0)SIM.pct[b.dataset.b]=pb;simGuarda();sub.sim='mix';window.scrollTo(0,0);render(true)};
+document.addEventListener('input',function(e){var t=e.target;if(!t||!t.dataset)return;
+  if(t.dataset.sim){SIM.pct[t.dataset.sim]=num(t.value);simGuarda();var v=document.getElementById('sim-v-'+t.dataset.sim);if(v)v.textContent=fp(t.value);simPinta();return}
+  if(t.id==='sim-po'){SIM.po=num(t.value);simGuarda();var r=$('#sim-rec');if(r)r.innerHTML=simRecHtml();return}
+  if(!F||!$('#sbody').contains(t))return;
+  if(t.dataset.cor&&F.d){F.d[t.dataset.cor]=t.value;if(F.pkRaw)delete F.pkRaw[t.dataset.cor];if(F.pinta)F.pinta();return}
+  if(F.prev)F.prev()});
+
+/* ---- pegar a cor de uma foto: toca no papel branco (referência de luz) e depois no que quer medir ---- */
+function fotoGet(id){if(fotoCache[id])return fotoCache[id];if(!fs||!okId(id))return Promise.resolve(null);fotoCache[id]=fs.collection('fotos').doc(id).get().then(function(d){return d.exists?d.data().d:null});return fotoCache[id]}
+/* corrige a luz da foto: o papel branco reflete perto de 90% */
+function simNorma(raw,ref){var a=hexLin(raw);if(!a)return '';var b=hexLin(ref);if(!b)return raw;return linHex(a.map(function(v,i){return Math.min(1,v/Math.max(0.05,b[i])*0.9)}))}
+function corCampo(campo,rot,dica,limpa){return '<div class="slot"><span class="simsw vazio" id="sw-'+campo+'"></span><div class="col"><strong id="lb-'+campo+'">'+esc(rot)+'</strong>'+(dica?'<span class="mut">'+esc(dica)+'</span>':'')+'<span class="simci"><label class="mut" for="ci-'+campo+'">Escolher à mão</label><input type="color" id="ci-'+campo+'" data-cor="'+campo+'" value="#888888">'+(limpa?'<button type="button" class="btn sm" data-act="simLimpa" data-id="'+campo+'">Limpar</button>':'')+'</span></div></div>'}
+function simPintaCores(campos){campos.forEach(function(c){var v=F.d[c],s=document.getElementById('sw-'+c),i=document.getElementById('ci-'+c),ok=hexOk(v);if(s){s.classList.toggle('vazio',!ok);s.style.backgroundColor=ok?v:''}if(i&&ok&&i.value!==v)i.value=v})}
+function pkDica(){var n='';F.pkModos.forEach(function(x){if(x[0]===F.pkModo)n=x[1]});return 'Agora toque na foto em cima de: '+n.toLowerCase()+'.'}
+function pkHtml(){return '<div class="pk"><div class="chips">'+F.pkModos.map(function(m){return '<button type="button" class="chip'+(F.pkModo===m[0]?' on':'')+'" data-act="pkModo" data-id="'+m[0]+'">'+esc(m[1])+'</button>'}).join('')+'</div><canvas id="pk-cv" width="8" height="8" role="img" aria-label="Foto para medir a cor"></canvas><p class="mut" id="pk-dica">'+esc(pkDica())+'</p></div>'}
+function pkLocal(dica){return '<div class="sec"><h3>Pegar a cor de uma foto</h3><p class="mut">'+esc(dica)+'</p><div class="acts"><label class="btn sm ic-cam">Câmera<input type="file" accept="image/*" capture="environment" data-pk id="pk-cam" hidden></label><label class="btn sm ic-gal">Galeria<input type="file" accept="image/*" data-pk id="pk-gal" hidden></label></div>'+(F.pkUrl?pkHtml():'')+'</div>'}
+A.pkModo=function(id){if(!F||!F.pkModos)return;F.pkModo=id;$$('#sbody .pk .chip').forEach(function(c){c.classList.toggle('on',c.dataset.id===id)});var d=$('#pk-dica');if(d)d.textContent=pkDica()};
+function pkPinta(){var cv=$('#pk-cv');if(!cv||!F||!F.pkImg)return null;var im=F.pkImg,iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;if(!iw||!ih)return null;var w=Math.min(900,iw),h=Math.max(1,Math.round(ih*w/iw));
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}var x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);return x}
+function pkMarcas(x){var cv=$('#pk-cv'),r=Math.max(7,cv.width/36),lw=Math.max(2,cv.width/180);Object.keys(F.pkM||{}).forEach(function(k){var p=F.pkM[k];x.lineWidth=lw*2.4;x.strokeStyle='rgba(0,0,0,.8)';x.beginPath();x.arc(p[0],p[1],r,0,6.3);x.stroke();x.lineWidth=lw;x.strokeStyle='#fff';x.beginPath();x.arc(p[0],p[1],r,0,6.3);x.stroke()})}
+function pkAbre(fotoId,url){var cv=$('#pk-cv');if(!cv||!F)return;var key=url||fotoId||'';
+  if(F.pkKey===key&&F.pkImg){var x=pkPinta();if(x)pkMarcas(x);return}
+  F.pkKey=key;F.pkImg=null;F.pkM={};var dono=F;
+  var go=function(u){if(!u||F!==dono||F.pkKey!==key)return;var im=new Image();im.onload=function(){if(F!==dono||F.pkKey!==key)return;F.pkImg=im;var x=pkPinta();if(x)pkMarcas(x)};im.src=u};
+  if(url)go(url);else if(fotoId)fotoGet(fotoId).then(go,function(){})}
+document.addEventListener('click',function(e){var cv=e.target;if(!cv||cv.id!=='pk-cv'||!F||!F.pkImg)return;
+  var r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*cv.width/r.width,py=(e.clientY-r.top)*cv.height/r.height,rad=Math.max(3,Math.round(cv.width/60)),x=pkPinta();if(!x)return;
+  var x0=Math.max(0,Math.round(px-rad)),y0=Math.max(0,Math.round(py-rad)),w=Math.min(cv.width-x0,2*rad+1),h=Math.min(cv.height-y0,2*rad+1),d,s=[0,0,0],n=0,i;if(w<1||h<1)return;
+  try{d=x.getImageData(x0,y0,w,h).data}catch(er){toast('Não consegui ler a cor desta foto.');return}
+  for(i=0;i<d.length;i+=4){s[0]+=sLin(d[i]);s[1]+=sLin(d[i+1]);s[2]+=sLin(d[i+2]);n++}
+  var modo=F.pkModo,m=[s[0]/n,s[1]/n,s[2]/n],hx=linHex(m);F.pkM=F.pkM||{};F.pkM[modo]=[px,py];pkMarcas(x);F.pkRaw=F.pkRaw||{};
+  if(modo==='ref'){F.d.ref=hx;Object.keys(F.pkRaw).forEach(function(k){F.d[k]=simNorma(F.pkRaw[k],hx)});
+    if(Math.max(m[0],m[1],m[2])>0.95)toast('O papel branco ficou estourado nesta foto. Se puder, tire outra com menos luz direta.');
+    if(F.pkModos[1])A.pkModo(F.pkModos[1][0])}
+  else{F.pkRaw[modo]=hx;F.d[modo]=simNorma(hx,F.d.ref)}
+  if(F.pinta)F.pinta()});
+document.addEventListener('change',function(e){var t=e.target;if(!t||!t.matches||!t.matches('input[data-pk]')||!F)return;var f=t.files&&t.files[0];if(!f)return;
+  if(F.collect)F.collect();if(F.pkUrl)try{URL.revokeObjectURL(F.pkUrl)}catch(er){}F.pkUrl=URL.createObjectURL(f);F.pkKey=null;F.pkRaw={};F.d.ref='';F.pkModo=F.pkModos[0][0];F.draw()});
+A.simLimpa=function(id){if(!F||!F.d)return;F.d[id]='';if(F.pkRaw)delete F.pkRaw[id];if(F.pkM)delete F.pkM[id];var x=pkPinta();if(x)pkMarcas(x);if(F.pinta)F.pinta()};
+
+/* ---- ficha de um teste real ---- */
+function simTesteForm(d){F={d:d,rowT:{itens:function(){return {m:'',p:''}}},pkModos:[['ref','Papel branco'],['cor','Verniz'],['fundo','Argila sem verniz']],pkModo:hexOk(d.ref)?'cor':'ref'};
+  F.collect=function(){var x=F.d;if(!$('#st-arg'))return;x.argilaId=$('#st-arg').value;x.queima=$('#st-q').value;x.camadas=Math.min(6,Math.max(1,Math.round(num($('#st-cam').value))||2));x.data=$('#st-data').value;x.notas=$('#st-notas').value;
+    x.itens=$$('#sbody .sr').map(function(r,i){return {m:$('#st-m-'+i).value,p:$('#st-p-'+i).value}})};
+  F.pinta=function(){simPintaCores(['cor','fundo']);var t=$('#lb-cor');if(t)t.textContent=hexOk(F.d.cor)?'Cor do verniz: '+corNome(F.d.cor):'Cor do verniz: falta escolher';
+    t=$('#lb-fundo');if(t)t.textContent=hexOk(F.d.fundo)?'Argila sem verniz: '+corNome(F.d.fundo):'Argila sem verniz (se aparecer na foto)';F.prev()};
+  F.prev=function(){var e=$('#st-prev');if(!e)return;F.collect();var x=F.d,a=by('argilas',x.argilaId),it=[],ok=!!a;
+    (x.itens||[]).forEach(function(i){var p=num(i.p);if(p<=0||!i.m)return;var m=by('materiais',i.m);if(!m||!simCfg(m).on)ok=false;else it.push({m:i.m,p:p})});
+    if(!ok){e.hidden=true;return}var q=x.queima==='baixa'?'baixa':'alta',fundo=hexOk(x.fundo)?x.fundo:simArgCor(a,q).cor,hx=simHex(it,fundo,x.camadas,q);e.hidden=false;
+    e.innerHTML='<span class="simpar"><i style="background-color:'+hx+'"></i><i style="background-color:'+(hexOk(x.cor)?x.cor:'transparent')+'"></i></span><div class="col"><strong>Simulador e forno</strong><span class="mut">À esquerda, o que o simulador prevê para esta receita: '+esc(corNome(hx))+'. À direita, a cor real.'+(hexOk(x.cor)?' Diferença: ΔE '+fde(simDE(hexLin(hx),hexLin(x.cor)))+'.':'')+'</span></div>'};
+  F.draw=function(){var x=F.d,mo=simMats().map(function(y){return [y.m.id,simCurto(y.m.nome)]});
+    $('#sbody').innerHTML=fld('Argila','<select id="st-arg">'+opts(simArgs().map(function(a){return [a.id,a.nome]}),x.argilaId,'Escolher')+'</select>')
+      +'<div class="row2">'+fld('Queima','<select id="st-q">'+opts([['alta','1240 °C'],['baixa','1000 °C']],x.queima)+'</select>')+fld('Camadas',inp('st-cam','number',x.camadas,'inputmode="numeric" min="1" max="6" step="1"'))+'</div>'
+      +fld('Data',inp('st-data','date',x.data))
+      +'<div class="sec"><h3>O que foi no verniz</h3><p class="mut">Porcentagem sobre o peso do pó transparente. Sem nenhum corante também vale: é o transparente puro.</p>'
+      +(x.itens||[]).map(function(i,k){return '<div class="rowx sr"><select id="st-m-'+k+'" aria-label="Corante ou óxido">'+opts(mo,i.m,'Corante ou óxido')+'</select>'+dec('st-p-'+k,i.p,'%')+'<button class="btn sm full" data-act="rmRow" data-list="itens" data-id="'+k+'">Remover</button></div>'}).join('')
+      +'<div class="acts"><button class="btn sm" data-act="addRow" data-id="itens">Adicionar corante</button></div></div>'
+      +'<div class="sec"><h3>Cor que saiu do forno</h3><p class="mut">Fotografe a plaquinha na luz do dia, sem reflexo, com um papel branco encostado nela. Na foto, toque primeiro no papel e depois no verniz.</p>'+slot('Foto da plaquinha','foto')+(x.foto?pkHtml():'')
+      +corCampo('cor','Cor do verniz','',0)+corCampo('fundo','Argila sem verniz','',1)+'</div><div class="slot" id="st-prev" hidden></div>'
+      +fld('Anotações','<textarea id="st-notas" placeholder="Escorreu, craquelou, ficou fosco…">'+esc(x.notas)+'</textarea>')+saveBar('simSalva','simtestes',x.id);
+    if(x.foto)pkAbre(x.foto);F.pinta()};
+  openSheet(d.id?'Teste real':'Novo teste real');F.draw()}
+function simTesteNovo(arg,it){simTesteForm({argilaId:arg||'',queima:SIM.q,camadas:arg?2:SIM.cam,data:today(),itens:it,cor:'',fundo:'',ref:'',foto:'',notas:''})}
+A.simNovo=function(){simTesteNovo('',simItens().map(function(i){return {m:i.m,p:i.p}}))};
+A.simPlanoNovo=function(k){var p=simPlano()[+k];if(p)simTesteNovo(p.arg,clone(p.it))};
+A.simEdita=function(id){var t=by('simtestes',id);if(t){var d=clone(t);d.itens=d.itens||[];simTesteForm(d)}};
+A.simSalva=function(){F.collect();var d=F.d;if(!d.argilaId){toast('Escolha a argila.');return}if(!hexOk(d.cor)){toast('Falta a cor do verniz: toque na foto ou escolha à mão.');return}
+  var soma={},it=[];(d.itens||[]).forEach(function(i){var p=num(i.p);if(i.m&&p>0)soma[i.m]=(soma[i.m]||0)+p});Object.keys(soma).forEach(function(m){it.push({m:m,p:Math.round(soma[m]*100)/100})});
+  var q=d.queima==='baixa'?'baixa':'alta',o={argilaId:d.argilaId,queima:q,camadas:d.camadas,data:d.data||'',itens:it,cor:d.cor,fundo:hexOk(d.fundo)?d.fundo:'',ref:hexOk(d.ref)?d.ref:'',foto:d.foto||'',notas:d.notas||'',por:me||''};
+  var a=by('argilas',d.argilaId),sc=null,k;if(a&&o.fundo&&simArgCor(a,q).palpite){sc={};for(k in (a.simCor||{}))sc[k]=a.simCor[k];sc[q]=o.fundo}
+  return put('simtestes',d.id,o).then(function(id){if(!id)return;if(sc){a.simCor=sc;upd('argilas',a.id,{simCor:sc})}simSujo();closeSheet();sub.tes='sim';sub.sim='real';toast(sc?'Guardado. A cor da argila queimada também foi acertada.':'Guardado. O simulador já aprendeu com este teste.');render(true)})};
+
+/* ---- cores de uma argila ---- */
+A.simArg=function(id){var a=by('argilas',id);if(!a)return;var q=SIM.q,c=simArgCor(a,q),cr=simArgCor(a,'cru');
+  F={d:{id:id,cru:cr.cor},q:q,ini:{cru:cr,q:c},pkModos:[['ref','Papel branco'],[q,'Argila queimada'],['cru','Argila crua']],pkModo:'ref'};F.d[q]=c.cor;
+  F.collect=function(){};F.pinta=function(){simPintaCores(['cru',q])};
+  F.draw=function(){$('#sbody').innerHTML='<p class="mut">Estas cores entram na conta do simulador.'+(c.palpite||cr.palpite?' Por enquanto são palpites pelo nome da argila: acerte com uma foto ou à mão.':'')+'</p>'
+      +pkLocal('Fotografe a peça queimada sem verniz na luz do dia, com um papel branco encostado. Toque primeiro no papel e depois na argila. A foto não fica guardada.')
+      +corCampo(q,'Queimada a '+simGrau(q)+' °C, sem verniz','É a cor que fica por baixo do verniz: a mais importante.',0)+corCampo('cru','Argila crua','Como ela sai do pacote. Só para reconhecer.',0)
+      +'<div class="acts"><button class="btn pri" data-act="simArgSalva">Salvar</button>'+(a.simCor&&(hexOk(a.simCor[q])||hexOk(a.simCor.cru))?'<button class="btn" data-act="simArgPalpite">Voltar ao palpite</button>':'')+'</div>';
+    F.pinta();if(F.pkUrl)pkAbre('',F.pkUrl)};
+  openSheet(simCurto(a.nome)||'Argila');F.draw()};
+A.simArgSalva=function(){var x=F.d,q=F.q,a=by('argilas',x.id);if(!a)return;var sc={},k;for(k in (a.simCor||{}))sc[k]=a.simCor[k];
+  if(hexOk(x.cru)&&(x.cru!==F.ini.cru.cor||!F.ini.cru.palpite))sc.cru=x.cru;if(hexOk(x[q])&&(x[q]!==F.ini.q.cor||!F.ini.q.palpite))sc[q]=x[q];
+  return upd('argilas',x.id,{simCor:sc}).then(function(ok){if(ok){a.simCor=sc;simSujo();closeSheet();toast('Cores da argila salvas.');render(true)}})};
+A.simArgPalpite=function(){var x=F.d,q=F.q,a=by('argilas',x.id);if(!a)return;var sc={},k;for(k in (a.simCor||{}))if(k!==q&&k!=='cru')sc[k]=a.simCor[k];
+  return upd('argilas',x.id,{simCor:sc}).then(function(ok){if(ok){a.simCor=sc;simSujo();closeSheet();toast('Voltou ao palpite.');render(true)}})};
+
+/* ---- como um corante ou óxido entra no simulador ---- */
+A.simMat=function(id){var m=by('materiais',id);if(!m)return;var c=simCfg(m),u=simC.usos[id]||0,perto=SIM_OP.reduce(function(a,b){return Math.abs(b[0]-c.op)<Math.abs(a[0]-c.op)?b:a})[0];
+  F={d:{id:id,on:true,cru:c.cru,cor:c.cor,ref:c.ref,opSel:perto},ini:c,pkModos:[['ref','Papel branco'],['cru','Pó']],pkModo:'ref'};
+  F.collect=function(){var x=F.d;if(!$('#sm-on'))return;x.on=$('#sm-on').checked;x.ref=Math.max(0.1,num($('#sm-ref').value)||c.ref);x.opSel=num($('#sm-op').value)};
+  F.pinta=function(){simPintaCores(['cru','cor'])};
+  F.draw=function(){var x=F.d,qm=simQueimado(id,c);
+    $('#sbody').innerHTML='<p class="mut">'+(u?'Já aferido com '+u+(u===1?' teste real.':' testes reais.'):'Por enquanto é um palpite pelo nome do material.')+' Os testes reais corrigem a cor queimada sozinhos.</p>'
+      +'<label class="chk"><input type="checkbox" id="sm-on"'+(x.on?' checked':'')+'><span><strong>Usar no simulador</strong><br><span class="mut">Desmarque o que não é corante.</span></span></label>'
+      +corCampo('cru','Pó, como está no saco','',0)+corCampo('cor','Cor de partida depois da queima','Sozinho, no uso típico, sobre fundo branco, 2 camadas.',0)
+      +(u?'<div class="slot"><span class="simsw" style="background-color:'+qm+'"></span><div class="col"><strong>O que os testes ensinaram</strong><span class="mut">'+esc(corNome(qm))+', na mesma condição.</span></div></div>':'')
+      +'<div class="row2">'+fld('Uso típico (%)',dec('sm-ref',x.ref))+fld('Encobre a argila?','<select id="sm-op">'+opts(SIM_OP,x.opSel)+'</select>')+'</div>'
+      +pkLocal('Para a cor do pó: fotografe um pouco do pó na luz do dia, com um papel branco ao lado. Toque primeiro no papel e depois no pó. A foto não fica guardada.')
+      +'<div class="acts"><button class="btn pri" data-act="simMatSalva">Salvar</button>'+(m.sim&&(hexOk(m.sim.cor)||hexOk(m.sim.cru))?'<button class="btn" data-act="simMatPalpite">Voltar ao palpite</button>':'')+'</div>';
+    F.pinta();if(F.pkUrl)pkAbre('',F.pkUrl)};
+  F.perto=perto;openSheet(simCurto(m.nome)||'Material');F.draw()};
+A.simMatSalva=function(){F.collect();var x=F.d,c=F.ini,m=by('materiais',x.id);if(!m)return;var s={on:!!x.on,ref:x.ref,op:x.opSel!==F.perto?x.opSel:c.op};
+  if(hexOk(x.cor)&&(x.cor!==c.cor||!c.palpite))s.cor=x.cor;if(hexOk(x.cru)&&(x.cru!==c.cru||!c.cruPalpite))s.cru=x.cru;
+  return upd('materiais',x.id,{sim:s}).then(function(ok){if(ok){m.sim=s;simSujo();closeSheet();toast('Salvo.');render(true)}})};
+A.simMatPalpite=function(){var x=F.d,m=by('materiais',x.id);if(!m)return;var s={on:true};
+  return upd('materiais',x.id,{sim:s}).then(function(ok){if(ok){m.sim=s;simSujo();closeSheet();toast('Voltou ao palpite.');render(true)}})};
+A.simOutros=function(){F=null;var l=simOutros();openSheet('Outros materiais','<p class="mut">Materiais que o simulador não usa. Toque em um para usar como corante e dizer a cor dele.</p><div class="list">'
+  +l.map(function(m){return '<button class="card" data-act="simMat" data-id="'+esc(m.id)+'"><span class="col"><strong>'+esc(m.nome)+'</strong></span></button>'}).join('')+'</div>')};
 
 /* ---------- FORNADAS ---------- */
 V.fornadas=function(){if(ESCOLA)return vQueimas();var h='<div class="vh"><h2>Fornadas</h2><button class="btn pri" data-act="novaFornada">Nova fornada</button></div>';

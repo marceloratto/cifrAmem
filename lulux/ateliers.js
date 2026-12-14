@@ -23,6 +23,7 @@ window.ATELIES = {
     donos: ['marceloratto71@gmail.com'],   // os mesmos de firestore.rules
     estoqueInicial: true,                   // oferece estoque-inicial.json (etiquetas do Lulux)
     escola: false,                          // sem aulas, turmas e pedidos de cadastro
+    simulador: true,                        // simulador de verniz na aba Testes (só no Lulux)
     textos: { fora: 'Da professora, por exemplo.', argilaFora: 'Argila da professora…', pedirA: 'ao dono' }
     // Cores, letras e ícones do Lulux são os padrões do index.html.
   },

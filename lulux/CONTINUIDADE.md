@@ -1,6 +1,6 @@
 # Lulux — arquivo de continuidade
 
-Atualizado em 13/12/2026. Serve para continuar o projeto em outra conversa sem perder nada.
+Atualizado em 14/12/2026. Serve para continuar o projeto em outra conversa sem perder nada.
 
 ## Ateliês: um programa, vários ateliês
 
@@ -11,7 +11,8 @@ O mesmo programa atende mais de um ateliê. O endereço escolhe qual:
 | Lulux (Marcelo, Luciana, Felipe) | https://www.ciframem.com.br/lulux/ | Não |
 | Ateliê Juliana Elael (professora e alunos) | https://www.ciframem.com.br/juliana/ (leva para `lulux/?atelie=juliana`) | Sim |
 
-- Tudo de cada ateliê fica em `ateliers.js`: nome, cores, letras, ícones, Firebase, quem administra e `escola`.
+- Tudo de cada ateliê fica em `ateliers.js`: nome, cores, letras, ícones, Firebase, quem administra, `escola` e `simulador`.
+- **Simulador de verniz: só no Lulux** (`simulador: true`). O ateliê da Juliana não mostra o simulador nem lê a coleção `simtestes`.
 - **Escola: não** (Lulux): o caderno como sempre foi.
 - **Escola: sim** (Juliana): aba Aulas (grade de turmas, plano semanal ou quinzenal de cada aluno, aulas marcadas, cancelar uma aula, mensalidades), pedidos de cadastro (quem entra com o Google e ainda não é aluno escolhe plano, dia e horário; a professora aceita, recusa ou chama no WhatsApp), ficha do aluno só para a professora (`fichas`) e alunos sem compras nem estoque. Peças com dois níveis (só a professora ou todo o ateliê) valendo nas regras; a professora lê todas as peças, o aluno lê as dele e as de todos. Etapas a mais (na queima de biscoito, na queima de esmalte) com nomes que a professora troca. Queimas com ateliês de queima, remessas, previsão de volta, pesos e aviso ao aluno. Aba Contas: conta do mês (mensalidade + kg do biscoito × valor + lançamentos), Pix copia e cola, "já paguei" e quem está devendo. Configurações do ateliê ligam ou desligam horários e financeiro. Só a Juliana administra; o Marcelo é aluno lá.
 - Nos dois ateliês: aviso para instalar o app no celular (Android instala direto; iPhone mostra o passo a passo).
@@ -57,7 +58,7 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 | `firestore.rules` | Regras do Firestore do Lulux (coladas à mão no console) |
 | `seed.json` | 6 sites e 14 inspirações iniciais |
 | `estoque-inicial.json` | 4 argilas, 8 matérias-primas, 2 esmaltes e a receita de verniz, lidos das etiquetas |
-| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v20` |
+| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v21` |
 | `manifest.webmanifest` | Nome e ícones do atalho no celular |
 | `lulux.webp` | Imagem da tela de entrada |
 | `lulux-escrita.png` | Escrita "Lulux" do topo (usada como máscara, acompanha o tema) |
@@ -80,10 +81,11 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 | `pessoas` | Usuários. Id = e-mail Google. Só o dono grava |
 | `avatares` | Foto de cada usuário (200 px). Id = e-mail |
 | `pecas` | Fichas das peças |
-| `argilas` | Argilas, com pacotes, temperatura, cone, ficha técnica, `fora` |
-| `materiais` | Matérias-primas e pigmentos |
+| `argilas` | Argilas, com pacotes, temperatura, cone, ficha técnica, `fora`. O simulador guarda aqui `simCor` (`alta`, `baixa`, `cru`) |
+| `materiais` | Matérias-primas e pigmentos. O simulador guarda aqui `sim` (`on`, `cor`, `cru`, `ref`, `op`) |
 | `esmaltes` | Prontos e de receita própria (`versoes`, `lotes`), `fora` |
 | `testes` | Mostruário: argila + esmalte + foto |
+| `simtestes` | Só no Lulux. Resultados reais do simulador: `argilaId`, `queima` (`alta` ou `baixa`), `camadas`, `itens` (`m`, `p` em %), `cor`, `fundo`, `ref`, `foto`, `data`, `notas`, `por` |
 | `fornadas` | Queimas: peças, data, temperatura, local |
 | `inspiracoes` | Álbum: foto própria (`foto`) ou imagem externa (`img`), link e classificação |
 | `links` | Sites de cerâmica |
@@ -106,18 +108,43 @@ Regras: o dono entra sempre; os outros entram quando o e-mail está em `pessoas`
 - Argila e esmalte "de fora do ateliê", direto na peça ou no cadastro.
 - Materiais: compras, argilas, esmaltes, matérias-primas; receitas com versões e misturas.
 - Testes de queima, fornadas (atualiza a etapa das peças), inspiração com filtros, sugestão e "fazer esta peça", sites com botão Traduzir.
+- Simulador de verniz (só no Lulux), na aba Testes. Ver a seção própria abaixo.
 - Fotos por Câmera ou Galeria.
 - Visual: tons de barro, botões como placas de cerâmica tortas cortadas à mão, terracota nos principais, letras em baixo-relevo preenchidas de azul-cobalto, ícones nas abas, vaso do ícone na aba Peças.
 - Ficha técnica das argilas Terra Nova (links do fabricante).
 - Catálogo da Arte Brasil no cadastro de argila, esmalte e matéria-prima: busca por nome ou código e preenche nome, queima, link e anotação.
 - Botão "Ler QR code" no cadastro: câmera ao vivo ou foto. Endereço da Arte Brasil vira o produto do catálogo; outro endereço vai para a ficha técnica (argila) ou anotações.
 
+## Simulador de verniz (só no Lulux)
+
+Fica na aba **Testes**, botão **Simulador de verniz**. Tem três partes:
+
+- **Misturar**: queima (1000 ou 1240 °C), camadas, um controle de porcentagem para cada corante e óxido, a cor prevista em cada argila (plaquinha com verniz em cima e argila sem verniz embaixo, barrinha de variação, nome da cor, brilho, cobertura e se é reativo), avisos, a receita em gramas e mL, "Registrar resultado real" e "Guardar como receita" (cria uma receita própria em Materiais, Esmaltes).
+- **Cores**: cada corante (pó e queimado), cada argila (crua, queimada, com verniz), a tabela de cada corante em cada argila, a mistura de dois corantes e a escala de um corante.
+- **Testes reais**: lista dos resultados registrados (simulado ao lado do real, com a diferença ΔE) e a lista dos testes que mais ensinam.
+
+Como funciona por dentro (tudo em `index.html`, entre os comentários `SIMULADOR DE VERNIZ` e `FORNADAS`):
+
+- Sem IA. A camada de verniz é tratada como tinta transparente sobre a argila: Kubelka-Munk em três faixas (RGB linear), com absorção `K` por faixa e espalhamento `S` de cada corante, correção de Saunderson para o brilho e um termo de "sangria" da argila para dentro do verniz (`bA` na queima alta, `bB` na baixa). Funções `simKM`, `simSaun`, `simPred`.
+- **Palpites de partida**: `SIM_REGRAS` (pelo nome do material: cor esperada a uma porcentagem de uso típico sobre fundo branco, quanto encobre, cor do pó) e `SIM_ARG` (pelo nome da argila: queimada a 1240, a 1000 e crua). O usuário troca essas cores na ficha de cada corante e de cada argila, à mão ou tocando numa foto. `simPrior` transforma a cor esperada em `K` e `S`.
+- **Aferição**: cada teste real em `simtestes` entra em `simFit` (busca por coordenadas no logaritmo dos parâmetros, com um freio leve). Primeiro um ajuste com todos os testes; se houver testes nas duas queimas, cada queima é refinada só com os dela (`simParams(q)`). Com testes simulados, um teste já acerta o corante dele (ΔE perto de 1) e o plano de 10 testes deixa o erro fora da amostra perto de ΔE 2 a 3. Os pesos do freio estão em `simFit`.
+- **Cor pela foto**: o usuário toca primeiro num papel branco (corrige a luz) e depois no verniz; se a argila sem verniz aparece na foto, toca nela também e a cor da argila queimada é acertada junto (`pkAbre`, `simNorma`).
+- A proporção da receita é a da página do CMC da Arte Brasil: para 100 g de pó, 50 mL de água e 70 mL de CMC líquido (10 g de CMC por litro de água morna, no liquidificador; 60 dias na geladeira). A anotação à mão do Marcelo (3 partes de pó, 2 de água, 1 de CMC) usa cerca de metade do CMC.
+- Estado do misturador (porcentagens, camadas, queima, gramas de pó) fica no aparelho, em `localStorage` (`cc-sim`).
+
+Limites, ditos também na tela:
+
+- As cores de partida dos corantes e das argilas são **palpites**. Só os testes reais dizem a cor de verdade. Nenhum teste real foi registrado ainda.
+- O pó transparente é de 1000 °C e as argilas são de 1222 a 1245 °C: o simulador avisa e deixa escolher a queima.
+- Conferido só em tela de teste (sem Firebase e sem celular de verdade): controles, tabelas, foto com toque, salvar, editar e excluir teste, fichas de cor, receita guardada, tema escuro e o ateliê da Juliana sem simulador.
+
 ## Pendências e limites conhecidos
 
 - **Imagens do Ceramic Arts Network não aparecem** no álbum (o site não deixa mostrar as imagens fora dele). São 10 fichas sem foto. Solução atual: abrir o link, tirar print e adicionar em Editar.
 - Quase tudo foi conferido só em tela de teste, sem o Firebase de verdade. Falta confirmar no uso real: envio de fotos, foto do usuário, cadastro de Luciana e Felipe, atalho com o vaso no celular.
 - Dúvida em aberto do Marcelo: "onde achamos as peças que cadastramos?". Ficou sem confirmação se as peças apareceram na aba Peças.
-- Conferir nas etiquetas: número do corante amarelo ("n.70…") e o final do nome do esmalte Azul Céu.
+- Corante amarelo: pelo catálogo da Arte Brasil é o n.700. O `estoque-inicial.json` já foi corrigido; o cadastro que o Marcelo importou antes pode ainda dizer "n.70" (corrigir o nome na ficha).
+- Conferir na etiqueta o final do nome do esmalte Azul Céu.
 - O transparente alcalino é de 1000 °C e as argilas são de cerca de 1240 °C: confirmar com a professora antes de usar em queima alta.
 - O PDF de especificações das argilas fica no site do fabricante; não há cópia no Lulux.
 - Existe uma versão antiga dentro do Claude (artifact), com dados separados. Não é mais usada.
@@ -129,7 +156,7 @@ Escola (ateliê da Juliana): já existem identidade por ateliê, aulas e turmas,
 ## Como publicar uma mudança
 
 1. Editar os arquivos em `lulux/`.
-2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` (`lulux-v21`, e assim por diante).
+2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` (`lulux-v22`, e assim por diante).
 3. Commit e push no ramo `main`.
 4. Esperar uns 5 minutos e recarregar o site.
 5. Se mudar `firestore.rules` (ou as regras de um ateliê), o Marcelo precisa colar e publicar as regras no console do Firebase daquele ateliê.
