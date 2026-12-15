@@ -360,6 +360,14 @@ footer img{width:46px;border-radius:50%;display:block;margin:0 auto 6px}
 .pdfpv p{margin:4px 0 8px;color:var(--mute);font-size:calc(14px*var(--fs))}
 .repn{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 @media(max-width:600px){.cmpg{grid-template-columns:minmax(0,1fr)}.modal>div.cmp .act{gap:6px}.modal>div.cmp .act .btn{flex:1 1 140px;min-height:42px;padding:0 10px;font-size:calc(14px*var(--fs));justify-content:center}}
+/* sincronização */
+.ib.sy{position:relative}.ib.sy::after{content:'';position:absolute;right:4px;top:4px;width:10px;height:10px;border-radius:50%;background:#b9ada6;box-shadow:0 0 0 2px var(--paper)}
+.ib.sy[data-st=ok]::after{background:#2f8a4b}.ib.sy[data-st=busy]::after{background:#e8a21f}.ib.sy[data-st=err]::after{background:var(--tomato)}
+.syf{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-flex;gap:5px;align-items:center;padding:0;min-height:0}
+.syf svg.i{width:15px;height:15px}
+.sydlg label.fl{display:grid;gap:6px;font-weight:800}
+.modal p.syst{font-weight:700;color:var(--ink);min-height:1.3em}
+.pop .syp{width:100%;justify-content:center}.pop small{display:block;color:var(--mute);margin-top:6px;font-size:calc(13px*var(--fs))}
 </style>
 <!-- Contagem de acessos anônima (GoatCounter, sem cookies): painel em https://ciframem.goatcounter.com -->
 <script data-goatcounter="https://ciframem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -458,7 +466,14 @@ cmpT:`Receita parecida no caderno`,cmpTSame:`Essa receita já está no caderno`,
 keepOld:`Manter a do caderno`,useNew:`Substituir pela nova`,keepBoth:`Manter as duas`,recT:`Recomendação do Claude`,recBusy:`O Claude está comparando as receitas…`,recFail:`Não deu para comparar agora. Escolha pelo que vê acima.`,recNoAi:`Configure a IA para receber a recomendação do Claude.`,recPick:`recomendado`,keptOld:`Ficou a receita que já estava no caderno.`,
 replNote:`Ao salvar, esta receita substitui “{t}” no caderno. Ficam o favorito e a foto da antiga, se a nova não tiver foto.`,fBox:`Backup`,
 pdfPrev:`Abrindo o PDF…`,pdfPages:`{n} páginas`,pdfRotHint:`Se as páginas estiverem de lado, gire até o texto ficar em pé. Isso ajuda a IA a ler a letra à mão.`,pdfRot:`Girar`,readingPages:`Lendo as páginas {a} a {b} de {n}…`,
-h13t:`Dietas, calorias, cadernos e repetidas`,h13:`<ul><li>Ao editar, em <b>Classificação</b>, marque as dietas (vegano, vegetariano, sem glúten, sem lactose, sem açúcar, sem ovo, sem castanhas e amendoim, low carb, rico em proteína) e as calorias. As calorias contam pela unidade escolhida em <b>Rende</b>: porção, fatia, pedaço ou unidade (ex.: bolo que rende 12 fatias).</li><li><b>Estimar com IA</b> preenche dietas e calorias. São estimativas: confira, principalmente se alguém tiver alergia ou intolerância.</li><li>A importação com IA já traz a classificação. Para as receitas antigas, use <b>Classificar com IA</b> na lista.</li><li>Em <b>Caderno</b>, diga de onde veio a receita: Caderno do Marcelo, Caderno Luciana novo, Caderno Luciana antigo ou um novo. Na importação, escolha o <b>Caderno de origem</b> antes de ler as receitas.</li><li>Na lista, filtre por caderno e por dieta, ou escreva o nome do caderno ou da dieta na busca.</li><li>Receitas repetidas: ao importar, o Matarello procura receitas iguais ou parecidas. Se achar, mostra as duas lado a lado, com as diferenças marcadas e a recomendação do Claude. Você escolhe: manter a do caderno, substituir pela nova ou manter as duas.</li><li>PDF escaneado: o Matarello lê todas as páginas, em lotes. Se as páginas estiverem de lado, toque em <b>Girar</b> antes de ler.</li></ul>`
+h13t:`Dietas, calorias, cadernos e repetidas`,h13:`<ul><li>Ao editar, em <b>Classificação</b>, marque as dietas (vegano, vegetariano, sem glúten, sem lactose, sem açúcar, sem ovo, sem castanhas e amendoim, low carb, rico em proteína) e as calorias. As calorias contam pela unidade escolhida em <b>Rende</b>: porção, fatia, pedaço ou unidade (ex.: bolo que rende 12 fatias).</li><li><b>Estimar com IA</b> preenche dietas e calorias. São estimativas: confira, principalmente se alguém tiver alergia ou intolerância.</li><li>A importação com IA já traz a classificação. Para as receitas antigas, use <b>Classificar com IA</b> na lista.</li><li>Em <b>Caderno</b>, diga de onde veio a receita: Caderno do Marcelo, Caderno Luciana novo, Caderno Luciana antigo ou um novo. Na importação, escolha o <b>Caderno de origem</b> antes de ler as receitas.</li><li>Na lista, filtre por caderno e por dieta, ou escreva o nome do caderno ou da dieta na busca.</li><li>Receitas repetidas: ao importar, o Matarello procura receitas iguais ou parecidas. Se achar, mostra as duas lado a lado, com as diferenças marcadas e a recomendação do Claude. Você escolhe: manter a do caderno, substituir pela nova ou manter as duas.</li><li>PDF escaneado: o Matarello lê todas as páginas, em lotes. Se as páginas estiverem de lado, toque em <b>Girar</b> antes de ler.</li></ul>`,
+syT:`Sincronizar receitas`,syOffP:`Entre com e-mail e senha. Com a mesma conta no celular e no computador, as receitas, os cadernos e as informações úteis ficam iguais nos dois.`,syOnP:`Conectado como {e}. O que você muda aqui aparece nos outros aparelhos em que entrar com esta conta.`,
+syEmail:`E-mail`,syPw:`Senha (mínimo 6 caracteres)`,syIn:`Entrar`,syCreate:`Criar conta`,syForgot:`Esqueci a senha`,syOut:`Sair`,syNow:`Sincronizar agora`,
+syBusy:`Sincronizando…`,syAt:`Sincronizado às {h}`,syOkShort:`sincronizado`,syOk:`Receitas sincronizadas`,syFail:`Não deu para sincronizar agora.`,syOffline:`Sem internet: as mudanças sobem quando a conexão voltar.`,
+syNoTable:`A tabela do Matarello ainda não existe no Supabase: falta rodar o SQL de instalação.`,syBad:`E-mail ou senha incorretos.`,syNotConf:`Confirme o e-mail primeiro: abra o link que chegou na sua caixa de entrada.`,syExists:`Esse e-mail já tem conta: toque em Entrar.`,syWeak:`Senha fraca: use pelo menos 6 caracteres.`,syRate:`Muitos e-mails em pouco tempo. Tente de novo daqui a alguns minutos.`,
+syCheckMail:`Enviamos um e-mail de confirmação para {e}. Abra o link, volte aqui e toque em Entrar. Se essa conta já existir, é só tocar em Entrar.`,syNeed:`Preencha o e-mail e a senha.`,syRecSent:`Se houver conta com esse e-mail, chega um link para trocar a senha.`,syNewPw:`Nova senha`,syPwOk:`Senha trocada`,syConfirmed:`E-mail confirmado. Sincronizando…`,syOutOk:`Você saiu. As receitas continuam neste aparelho.`,
+syLink:`Sincronizar entre aparelhos`,syOffShort:`As receitas estão só neste aparelho.`,syBar:`Estas receitas estão só neste aparelho. Entre para ver as mesmas no celular e no computador.`,deviceOnly:`Receitas guardadas neste aparelho`,
+h14t:`Sincronizar entre aparelhos`,h14:`<ul><li>No site, toque na nuvem do topo (no celular, em <b>Aa › Sincronização</b>) ou no link do rodapé e entre com e-mail e senha. Use a mesma conta em todos os aparelhos.</li><li>Na primeira vez, as receitas deste aparelho se juntam às da conta. Depois, cada mudança sobe sozinha, e os outros aparelhos recebem ao abrir o Matarello e a cada minuto.</li><li>Sem internet, tudo continua funcionando e as mudanças sobem quando a conexão voltar.</li><li>A versão dentro do Claude guarda as receitas à parte. Para levar receitas de lá para o site, use <b>Importar › Backup</b>.</li></ul>`
 },it:{
 lang:`Lingua`,pt:`Portoghese`,it:`Italiano`,help:`Come si usa`,theme:`Tema`,light:`Chiaro`,dark:`Scuro`,auto:`Automatico`,toLight:`Passa al tema chiaro`,toDark:`Passa al tema scuro`,font:`Dimensione del testo`,smaller:`Riduci il testo`,bigger:`Ingrandisci il testo`,display:`Aspetto`,
 importNav:`Importa`,newNav:`Nuova ricetta`,kicker:`Il quaderno di ricette`,
@@ -540,14 +555,21 @@ cmpT:`Ricetta simile nel quaderno`,cmpTSame:`Questa ricetta è già nel quaderno
 keepOld:`Tieni quella del quaderno`,useNew:`Sostituisci con la nuova`,keepBoth:`Tienile entrambe`,recT:`Consiglio di Claude`,recBusy:`Claude sta confrontando le ricette…`,recFail:`Non è stato possibile confrontarle ora. Scegli in base a quello che vedi.`,recNoAi:`Configura l'IA per ricevere il consiglio di Claude.`,recPick:`consigliato`,keptOld:`È rimasta la ricetta che era già nel quaderno.`,
 replNote:`Al salvataggio questa ricetta sostituisce «{t}» nel quaderno. Restano il preferito e la foto della vecchia, se la nuova non ha foto.`,fBox:`Backup`,
 pdfPrev:`Apro il PDF…`,pdfPages:`{n} pagine`,pdfRotHint:`Se le pagine sono di lato, ruotale finché il testo è dritto. Aiuta l'IA a leggere la scrittura a mano.`,pdfRot:`Ruota`,readingPages:`Leggo le pagine da {a} a {b} di {n}…`,
-h13t:`Diete, calorie, quaderni e ricette ripetute`,h13:`<ul><li>Quando modifichi, in <b>Classificazione</b> spunta le diete (vegano, vegetariano, senza glutine, senza lattosio, senza zucchero, senza uova, senza frutta a guscio e arachidi, low carb, ricco di proteine) e le calorie. Le calorie si contano per l'unità scelta in <b>Resa</b>: porzione, fetta, pezzo o unità (es.: torta da 12 fette).</li><li><b>Stima con l'IA</b> compila diete e calorie. Sono stime: controllale, soprattutto in caso di allergie o intolleranze.</li><li>L'importazione con l'IA porta già la classificazione. Per le ricette vecchie usa <b>Classifica con l'IA</b> nell'elenco.</li><li>In <b>Quaderno</b> indica da dove viene la ricetta: Caderno do Marcelo, Caderno Luciana novo, Caderno Luciana antigo o uno nuovo. Nell'importazione scegli il <b>Quaderno di origine</b> prima di leggere le ricette.</li><li>Nell'elenco filtra per quaderno e per dieta, oppure scrivi il nome del quaderno o della dieta nella ricerca.</li><li>Ricette ripetute: quando importi, il Matarello cerca ricette uguali o simili. Se ne trova, le mostra affiancate con le differenze evidenziate e il consiglio di Claude. Scegli tu: tenere quella del quaderno, sostituirla con la nuova o tenerle entrambe.</li><li>PDF scansionato: il Matarello legge tutte le pagine, a gruppi. Se le pagine sono di lato, tocca <b>Ruota</b> prima di leggere.</li></ul>`}};
+h13t:`Diete, calorie, quaderni e ricette ripetute`,h13:`<ul><li>Quando modifichi, in <b>Classificazione</b> spunta le diete (vegano, vegetariano, senza glutine, senza lattosio, senza zucchero, senza uova, senza frutta a guscio e arachidi, low carb, ricco di proteine) e le calorie. Le calorie si contano per l'unità scelta in <b>Resa</b>: porzione, fetta, pezzo o unità (es.: torta da 12 fette).</li><li><b>Stima con l'IA</b> compila diete e calorie. Sono stime: controllale, soprattutto in caso di allergie o intolleranze.</li><li>L'importazione con l'IA porta già la classificazione. Per le ricette vecchie usa <b>Classifica con l'IA</b> nell'elenco.</li><li>In <b>Quaderno</b> indica da dove viene la ricetta: Caderno do Marcelo, Caderno Luciana novo, Caderno Luciana antigo o uno nuovo. Nell'importazione scegli il <b>Quaderno di origine</b> prima di leggere le ricette.</li><li>Nell'elenco filtra per quaderno e per dieta, oppure scrivi il nome del quaderno o della dieta nella ricerca.</li><li>Ricette ripetute: quando importi, il Matarello cerca ricette uguali o simili. Se ne trova, le mostra affiancate con le differenze evidenziate e il consiglio di Claude. Scegli tu: tenere quella del quaderno, sostituirla con la nuova o tenerle entrambe.</li><li>PDF scansionato: il Matarello legge tutte le pagine, a gruppi. Se le pagine sono di lato, tocca <b>Ruota</b> prima di leggere.</li></ul>`,
+syT:`Sincronizza le ricette`,syOffP:`Accedi con e-mail e password. Con lo stesso account sul telefono e sul computer, ricette, quaderni e informazioni utili restano uguali su entrambi.`,syOnP:`Connesso come {e}. Quello che cambi qui compare sugli altri dispositivi in cui accedi con questo account.`,
+syEmail:`E-mail`,syPw:`Password (almeno 6 caratteri)`,syIn:`Accedi`,syCreate:`Crea account`,syForgot:`Ho dimenticato la password`,syOut:`Esci`,syNow:`Sincronizza ora`,
+syBusy:`Sincronizzazione…`,syAt:`Sincronizzato alle {h}`,syOkShort:`sincronizzato`,syOk:`Ricette sincronizzate`,syFail:`Non è stato possibile sincronizzare ora.`,syOffline:`Niente internet: le modifiche partono quando torna la connessione.`,
+syNoTable:`La tabella del Matarello non esiste ancora su Supabase: manca l'SQL di installazione.`,syBad:`E-mail o password errate.`,syNotConf:`Conferma prima l'e-mail: apri il link che ti è arrivato.`,syExists:`Questa e-mail ha già un account: tocca Accedi.`,syWeak:`Password debole: usa almeno 6 caratteri.`,syRate:`Troppe e-mail in poco tempo. Riprova tra qualche minuto.`,
+syCheckMail:`Abbiamo inviato un'e-mail di conferma a {e}. Apri il link, torna qui e tocca Accedi. Se l'account esiste già, basta toccare Accedi.`,syNeed:`Compila e-mail e password.`,syRecSent:`Se esiste un account con questa e-mail, arriva un link per cambiare la password.`,syNewPw:`Nuova password`,syPwOk:`Password cambiata`,syConfirmed:`E-mail confermata. Sincronizzazione…`,syOutOk:`Sei uscito. Le ricette restano su questo dispositivo.`,
+syLink:`Sincronizza tra dispositivi`,syOffShort:`Le ricette sono solo su questo dispositivo.`,syBar:`Queste ricette sono solo su questo dispositivo. Accedi per vedere le stesse sul telefono e sul computer.`,deviceOnly:`Ricette salvate su questo dispositivo`,
+h14t:`Sincronizzare tra dispositivi`,h14:`<ul><li>Sul sito tocca la nuvola in alto (sul telefono, <b>Aa › Sincronizzazione</b>) o il link in fondo alla pagina e accedi con e-mail e password. Usa lo stesso account su tutti i dispositivi.</li><li>La prima volta le ricette di questo dispositivo si uniscono a quelle dell'account. Poi ogni modifica parte da sola e gli altri dispositivi la ricevono quando apri il Matarello e ogni minuto.</li><li>Senza internet tutto continua a funzionare e le modifiche partono quando torna la connessione.</li><li>La versione dentro Claude tiene le ricette a parte. Per portarle sul sito usa <b>Importa › Backup</b>.</li></ul>`}};
 const S={book:'',diet:'',clsHide:false,pdfRot:0,fac:{},baker:pref('baker')==='1',recipes:[],q:'',cat:'',fav:false,tmOnly:false,sort:'rec',db:null,assets:null,sample:null,dl:null,mode:'local',ready:false,draft:null,serv:{},chk:{},view:'home',chipX:0,
  lang:pref('lang')||((navigator.language||'').toLowerCase().startsWith('it')?'it':'pt'),theme:pref('theme')||'auto',fs:Math.min(1.6,Math.max(.8,parseFloat(pref('fs'))||1))};
 const t=(k,v)=>{let s=T[S.lang][k]??T.pt[k]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 const at=(k,v)=>esc(t(k,v)).replace(/\n/g,'&#10;');
 
 const P={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/>',heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',play:'<path d="M8 5v14l11-7z"/>',plus:'<path d="M12 5v14M5 12h14"/>',back:'<path d="M15 5l-7 7 7 7"/>',fwd:'<path d="M9 5l7 7-7 7"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',upload:'<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',pdf:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 14h6M9 18h4"/>',video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',text:'<path d="M5 6h14M5 10h14M5 14h10M5 18h7"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',box:'<path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',chef:'<path d="M7 14a4 4 0 0 1-.6-7.9A5 5 0 0 1 17.6 6 4 4 0 0 1 17 14v6H7z"/><path d="M7 17h10"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',tm:'<path d="M7 4h10l-1 13H8z"/><path d="M17 7h2a2 2 0 0 1 0 4h-2.3M6 21h12M9 17l-1 4M15 17l1 4"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',bt:'<path d="M7 7l10 10-5 5V2l5 5L7 17"/>',wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/>',drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',thermo:'<path d="M10 4a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0z"/><path d="M12 9v7"/>',fan:'<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-7 4-7 0 3-2 5-4 7M14 12c4 0 7 1 7 4-3 0-5-2-7-4M12 14c0 4-1 7-4 7 0-3 2-5 4-7M10 12c-4 0-7-1-7-4 3 0 5 2 7 4"/>',rev:'<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>',aa:'<path d="M3 19l5-13 5 13M4.8 14.5h6.4M14 19l3.5-9 3.5 9M15.2 16h4.6"/>'};
-P.leaf='<path d="M4.5 19.5C4 11 9.6 4.5 19.5 4.5c0 9.9-6.4 15.4-15 15z"/><path d="M4.5 19.5 13 11"/>';P.flame='<path d="M12 21.5c-3.9 0-7-2.7-7-6.6 0-3.6 2.5-5.5 3.7-8.9 1 2.3 2.1 3.3 3.3 3.9.3-3 1.6-5.4 3.8-7.1.3 4.1 4.2 6.7 4.2 12 0 3.9-3.1 6.7-8 6.7z"/>';P.book='<path d="M5 4.5h12.5V18H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21h11v-3M9 8h5"/>';P.rot='<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4v4h-4"/>';
+P.leaf='<path d="M4.5 19.5C4 11 9.6 4.5 19.5 4.5c0 9.9-6.4 15.4-15 15z"/><path d="M4.5 19.5 13 11"/>';P.flame='<path d="M12 21.5c-3.9 0-7-2.7-7-6.6 0-3.6 2.5-5.5 3.7-8.9 1 2.3 2.1 3.3 3.3 3.9.3-3 1.6-5.4 3.8-7.1.3 4.1 4.2 6.7 4.2 12 0 3.9-3.1 6.7-8 6.7z"/>';P.book='<path d="M5 4.5h12.5V18H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21h11v-3M9 8h5"/>';P.cloud='<path d="M7 18.5h10.6a4 4 0 0 0 .5-8 6 6 0 0 0-11.7 1.3A3.6 3.6 0 0 0 7 18.5z"/>';P.rot='<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4v4h-4"/>';
 const ic=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]||''}</svg>`;
 const FLAG={pt:'<svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#009c3b"/><path d="M15 2.2 27.6 10.5 15 18.8 2.4 10.5z" fill="#ffdf00"/><circle cx="15" cy="10.5" r="5.2" fill="#002776"/><path d="M9.9 9.6c3.4-.7 7.2-.1 10.1 1.7" stroke="#fff" stroke-width=".9" fill="none"/></svg>',
  it:'<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>'};
@@ -581,7 +603,7 @@ function setLang(l){if(l===S.lang)return;let keep=null;if(S.view==='edit'&&$('#f
 function renderTop(){const fl=l=>`<button class="flag" data-lang="${l}" aria-pressed="${S.lang===l}" title="${t(l)}" aria-label="${t(l)}">${FLAG[l]}</button>`;
  $('#topbar').innerHTML=`<a class="logo" href="#"><img src="mascote-mini.jpg" alt=""><b>Matarello</b></a>
  <nav><button class="ib" id="helpb" title="${at('help')}" aria-label="${at('help')}">?</button><button class="ib" id="infob" title="${at('info')}" aria-label="${at('info')}">${ic('info')}</button>${fl('pt')}${fl('it')}<span class="sep wide"></span>
-  <span class="wide"><button class="ib" id="thb" title="${at(isDark()?'toLight':'toDark')}" aria-label="${at(isDark()?'toLight':'toDark')}">${ic(isDark()?'sun':'moon')}</button><button class="ib txt" data-fs="-.1" title="${at('smaller')}" aria-label="${at('smaller')}">A−</button><button class="ib txt" data-fs=".1" title="${at('bigger')}" aria-label="${at('bigger')}">A+</button></span>
+  <span class="wide">${window.claude?'':`<button class="ib sy" id="syb" data-st="off" title="${at('syT')}" aria-label="${at('syT')}">${ic('cloud')}</button>`}<button class="ib" id="thb" title="${at(isDark()?'toLight':'toDark')}" aria-label="${at(isDark()?'toLight':'toDark')}">${ic(isDark()?'sun':'moon')}</button><button class="ib txt" data-fs="-.1" title="${at('smaller')}" aria-label="${at('smaller')}">A−</button><button class="ib txt" data-fs=".1" title="${at('bigger')}" aria-label="${at('bigger')}">A+</button></span>
   <button class="ib narrow" id="aab" title="${at('display')}" aria-label="${at('display')}" aria-expanded="false">${ic('aa')}</button>
   <span class="sep wide"></span>
   <a class="btn" href="#importar" title="${at('importNav')}">${ic('upload')}<span>${t('importNav')}</span></a>
@@ -589,16 +611,18 @@ function renderTop(){const fl=l=>`<button class="flag" data-lang="${l}" aria-pre
  $('#topbar').querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
  $('#helpb').onclick=showHelp;$('#infob').onclick=showTips;$('#thb').onclick=()=>setTheme(isDark()?'light':'dark');
  $('#topbar').querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>setFs(+b.dataset.fs));
- $('#aab').onclick=e=>{e.stopPropagation();togglePop()}}
+ $('#aab').onclick=e=>{e.stopPropagation();togglePop()};const syb=$('#syb');if(syb){syb.onclick=()=>syDialog();drawSync()}}
 let popEl=null;
 function togglePop(){if(popEl){closePop();return}popEl=document.createElement('div');popEl.className='pop';popEl.onclick=e=>e.stopPropagation();document.body.append(popEl);refreshPop();$('#aab')?.setAttribute('aria-expanded','true');setTimeout(()=>addEventListener('click',closePop,{once:true}))}
 function closePop(){if(popEl){popEl.remove();popEl=null;$('#aab')?.setAttribute('aria-expanded','false')}}
 function refreshPop(){if(!popEl)return;popEl.innerHTML=`<div><h4>${t('theme')}</h4><div class="seg">${[['light','sun'],['dark','moon'],['auto','auto']].map(([v,i])=>`<button data-th="${v}" aria-pressed="${S.theme===v}">${ic(i)}${t(v)}</button>`).join('')}</div></div>
- <div><h4>${t('font')}</h4><div class="fsrow"><button class="ib txt" data-f="-.1" aria-label="${at('smaller')}">A−</button><b>${Math.round(S.fs*100)}%</b><button class="ib txt" data-f=".1" aria-label="${at('bigger')}">A+</button></div></div>`;
+ <div><h4>${t('font')}</h4><div class="fsrow"><button class="ib txt" data-f="-.1" aria-label="${at('smaller')}">A−</button><b>${Math.round(S.fs*100)}%</b><button class="ib txt" data-f=".1" aria-label="${at('bigger')}">A+</button></div></div>${window.claude?'':`<div><h4>${t('syT')}</h4><button class="btn syp" id="popsy">${ic('cloud')}${syncOn()?esc(SY.s.user.email):t('syIn')}</button><small>${esc(syncOn()?(syStatus()||t('syOkShort')):t('syOffShort'))}</small></div>`}`;
+ const ps=popEl.querySelector('#popsy');if(ps)ps.onclick=()=>{closePop();syDialog()};
  popEl.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>setTheme(b.dataset.th));popEl.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>setFs(+b.dataset.f))}
 mq.addEventListener?.('change',()=>{applyLook();renderTop()});
-function renderFoot(){$('#foot').innerHTML=`<img src="mascote-mini.jpg" alt="">${t('foot')}<br><span>${S.mode==='db'?t('cloud'):S.ready?t('device'):''}</span>`}
-function showHelp(){const sec=[['h1','plus','#d63a2c'],['h2','list','#e8a21f'],['h3','play','#2f8a4b'],['h4','upload','#c2577f'],['h5','search','#2f7aa8'],['h6','copy','#e0702a'],['h7','box','#6e5c54'],['h8','phone','#8e3b26'],['h10','tm','#1f5e34'],['h11','info','#2f7aa8'],['h12','drop','#1f6fa8'],['h13','leaf','#2f8a4b'],['h9','aa','#2b1d18']];
+function renderFoot(){const sy=S.mode!=='db'&&S.ready&&!window.claude?(syncOn()?`<button class="syf" id="syf">${ic('cloud')}${esc(SY.s.user.email)} · ${esc(syStatus()||t('syOkShort'))}</button>`:`${t('deviceOnly')} · <button class="syf" id="syf">${ic('cloud')}${t('syLink')}</button>`):'';
+ $('#foot').innerHTML=`<img src="mascote-mini.jpg" alt="">${t('foot')}<br><span>${S.mode==='db'?t('cloud'):sy}</span>`;const f=$('#syf');if(f)f.onclick=()=>syDialog()}
+function showHelp(){const sec=[['h1','plus','#d63a2c'],['h2','list','#e8a21f'],['h3','play','#2f8a4b'],['h4','upload','#c2577f'],['h5','search','#2f7aa8'],['h6','copy','#e0702a'],['h7','box','#6e5c54'],['h8','phone','#8e3b26'],['h10','tm','#1f5e34'],['h11','info','#2f7aa8'],['h12','drop','#1f6fa8'],['h13','leaf','#2f8a4b'],['h14','cloud','#2f7aa8'],['h9','aa','#2b1d18']];
  const m=modal(`<h3><img src="mascote-mini.jpg" alt="">${t('helpT')}</h3><p>${t('helpIntro')}</p>${sec.map(([k,i,c])=>`<section><span class="hic" style="--k:${c}">${ic(i)}</span><div><h4>${t(k+'t')}</h4><div>${S.mode==='db'&&T.pt[k+'db']?t(k+'db'):t(k)}</div></div></section>`).join('')}<div class="act"><button class="btn red" data-x>${t('gotIt')}</button></div>`,'help');
  m.querySelector('[data-x]').onclick=()=>m.remove()}
 
@@ -782,8 +806,8 @@ async function loadTips(){const defs=defaultTips().map(x=>({...x,lang:S.lang}));
  if(!Array.isArray(l)){l=[];seeded=[]}else if(!Array.isArray(seeded))seeded=defs.filter(x=>!/^d-sv-/.test(x.id)).map(x=>x.id);
  const add=defs.filter(x=>!seeded.includes(x.id)&&!l.some(y=>y.id===x.id));if(add.length){l=[...l,...add]}
  try{await idbSet('tips',l);await idbSet('tipsSeeded',defs.map(x=>x.id))}catch(e){}return l}
-async function storeTips(x,del){if(del)S.tips=S.tips.filter(y=>y.id!==x.id);else{const i=S.tips.findIndex(y=>y.id===x.id);if(i>=0)S.tips[i]=x;else S.tips.push(x)}
- if(S.mode==='db'){const ref=S.db.collection('tips').doc(x.id);if(del)await ref.delete();else await ref.set(JSON.parse(JSON.stringify(x)));try{await S.db.doc('meta/tips').set({init:true})}catch(e){}}else await idbSet('tips',JSON.parse(JSON.stringify(S.tips)))}
+async function storeTips(x,del){if(!del)x.rev=Date.now();if(del)S.tips=S.tips.filter(y=>y.id!==x.id);else{const i=S.tips.findIndex(y=>y.id===x.id);if(i>=0)S.tips[i]=x;else S.tips.push(x)}
+ if(S.mode==='db'){const ref=S.db.collection('tips').doc(x.id);if(del)await ref.delete();else await ref.set(JSON.parse(JSON.stringify(x)));try{await S.db.doc('meta/tips').set({init:true})}catch(e){}}else{await idbSet('tips',JSON.parse(JSON.stringify(S.tips)));markDirty('tip:'+x.id,del)}}
 function tipView(x){if(/^d-/.test(x.id)&&!x.edited){const d=defaultTips().find(y=>y.id===x.id);if(d)return{...x,...d}}
  if((x.lang||'pt')!==S.lang&&x.tr&&x.tr[S.lang])return{...x,...x.tr[S.lang]};return x}
 async function translateTips(){const need=S.tips.filter(x=>!(/^d-/.test(x.id)&&!x.edited)&&(x.lang||'pt')!==S.lang&&!(x.tr&&x.tr[S.lang]));if(!need.length||!aiReady())return false;const L=S.lang;
@@ -866,10 +890,10 @@ ${JSON.stringify(src)}`,[],null);
 function normalize(r,keepId){r=r||{};const cat=CATS.some(c=>c[0]===r.category)?r.category:'altro';
  const id=keepId&&/^[a-z0-9-]{3,40}$/i.test(r.id||'')?r.id:uid();
  const df={Facile:'Fácil',Media:'Média',Difficile:'Difícil',Easy:'Fácil',Medium:'Média',Hard:'Difícil'};const d=df[r.difficulty]||r.difficulty;
- return{id,title:String(r.title||'—').slice(0,140),subtitle:String(r.subtitle||'').slice(0,300),category:cat,servings:numServ(r.servings),prepMin:n0(r.prepMin),cookMin:n0(r.cookMin),difficulty:['Fácil','Média','Difícil'].includes(d)?d:'Média',ingredients:arr(r.ingredients),equipment:arr(r.equipment),steps:arr(r.steps),notes:String(r.notes||''),tags:arr(Array.isArray(r.tags)?r.tags:String(r.tags||'').split(',')).slice(0,12),photo:safeImg(r.photo),sourceUrl:String(r.sourceUrl||''),sourceLabel:String(r.sourceLabel||''),lang:r.lang==='it'?'it':'pt',tr:normTr(r.tr),orig:r.orig&&Array.isArray(r.orig.ingredients)?{ingredients:arr(r.orig.ingredients),servings:numServ(r.orig.servings)}:null,favorite:!!r.favorite,diets:normDiets(r.diets),kcal:normKcal(r.kcal??r.kcalPerUnit),unitp:UNITS.includes(r.unitp)?r.unitp:UNITS.includes(r.portionUnit)?r.portionUnit:'porcao',book:String(r.book||'').trim().slice(0,60),cls:!!r.cls,sv:normSv(r.sv),tm:TMS.includes(r.tm)?r.tm:(r.tm===true||/thermomix|bimby/i.test(String(r.tm||''))?'any':''),createdAt:r.createdAt||Date.now(),updatedAt:r.updatedAt||Date.now()}}
-async function persist(r,keepTime){if(!keepTime)r.updatedAt=Date.now();const i=S.recipes.findIndex(x=>x.id===r.id);if(i>=0)S.recipes[i]=r;else S.recipes.unshift(r);
- if(S.mode==='db'){try{await S.db.collection('recipes').doc(r.id).set(JSON.parse(JSON.stringify(r)))}catch(e){dbErr(e);throw e}}else lsSave()}
-async function remove(id){S.recipes=S.recipes.filter(x=>x.id!==id);if(S.mode==='db'){try{await S.db.collection('recipes').doc(id).delete()}catch(e){dbErr(e)}}else lsSave()}
+ return{id,title:String(r.title||'—').slice(0,140),subtitle:String(r.subtitle||'').slice(0,300),category:cat,servings:numServ(r.servings),prepMin:n0(r.prepMin),cookMin:n0(r.cookMin),difficulty:['Fácil','Média','Difícil'].includes(d)?d:'Média',ingredients:arr(r.ingredients),equipment:arr(r.equipment),steps:arr(r.steps),notes:String(r.notes||''),tags:arr(Array.isArray(r.tags)?r.tags:String(r.tags||'').split(',')).slice(0,12),photo:safeImg(r.photo),sourceUrl:String(r.sourceUrl||''),sourceLabel:String(r.sourceLabel||''),lang:r.lang==='it'?'it':'pt',tr:normTr(r.tr),orig:r.orig&&Array.isArray(r.orig.ingredients)?{ingredients:arr(r.orig.ingredients),servings:numServ(r.orig.servings)}:null,favorite:!!r.favorite,rev:+r.rev||0,diets:normDiets(r.diets),kcal:normKcal(r.kcal??r.kcalPerUnit),unitp:UNITS.includes(r.unitp)?r.unitp:UNITS.includes(r.portionUnit)?r.portionUnit:'porcao',book:String(r.book||'').trim().slice(0,60),cls:!!r.cls,sv:normSv(r.sv),tm:TMS.includes(r.tm)?r.tm:(r.tm===true||/thermomix|bimby/i.test(String(r.tm||''))?'any':''),createdAt:r.createdAt||Date.now(),updatedAt:r.updatedAt||Date.now()}}
+async function persist(r,keepTime){if(!keepTime)r.updatedAt=Date.now();r.rev=Date.now();const i=S.recipes.findIndex(x=>x.id===r.id);if(i>=0)S.recipes[i]=r;else S.recipes.unshift(r);
+ if(S.mode==='db'){try{await S.db.collection('recipes').doc(r.id).set(JSON.parse(JSON.stringify(r)))}catch(e){dbErr(e);throw e}}else{lsSave();markDirty('recipe:'+r.id)}}
+async function remove(id){S.recipes=S.recipes.filter(x=>x.id!==id);if(S.mode==='db'){try{await S.db.collection('recipes').doc(id).delete()}catch(e){dbErr(e)}}else{lsSave();markDirty('recipe:'+id,true)}}
 function dbErr(e){const c=e&&e.code;toast(c==='quota_exceeded'?t('dbQuota'):c==='invalid_argument'?t('dbRO'):t('dbFail'))}
 
 /* ---------- dietas, calorias, cadernos e repetidas ---------- */
@@ -914,7 +938,7 @@ function bindBookSel(sel,onSet){if(!sel)return;let cur=sel.value;sel.onchange=as
 function booksManager(focusNew){return new Promise(res=>{const ren={};let pick=null;
  const m=modal(`<h3>${ic('book')} ${t('booksT')}</h3><p>${t('booksP')}</p><div class="bkm" id="bkm"></div><div class="bkadd"><input id="bkn" maxlength="60" placeholder="${at('bookName')}" aria-label="${at('bookName')}"><button type="button" class="btn green" id="bka">${ic('plus')}${t('bookAdd')}</button></div><div class="act"><button class="btn" data-x>${t('close')}</button></div>`);
  const rm=m.remove.bind(m);m.remove=()=>{rm();res({pick,ren})};
- const body=m.querySelector('#bkm'),inp=m.querySelector('#bkn'),store=l=>pref('books',JSON.stringify(l)),cn=n=>n?n===1?t('bookN1'):t('bookN',{n}):t('bookN0');
+ const body=m.querySelector('#bkm'),inp=m.querySelector('#bkn'),store=l=>{pref('books',JSON.stringify(l));pref('booksRev',String(Date.now()));markDirty('meta:books')},cn=n=>n?n===1?t('bookN1'):t('bookN',{n}):t('bookN0');
  const draw=()=>{const l=bookList();body.innerHTML=l.map((b,i)=>`<div class="row"><input data-bi="${i}" value="${esc(b)}" maxlength="60" aria-label="${at('bookName')}"><small>${cn(bookCnt(b))}</small><button type="button" class="ib" data-bd="${i}" aria-label="${at('bookDel')}" title="${at('bookDel')}">${ic('trash')}</button></div>`).join('');
   body.querySelectorAll('[data-bi]').forEach(el=>el.onchange=async()=>{const old=l[+el.dataset.bi],nv=el.value.trim().slice(0,60);if(!nv||nv===old){el.value=old;return}if(bookList().includes(nv)){toast(t('bookExists'));el.value=old;return}
    const st=booksStored(),k=st.indexOf(old);if(k>=0)st[k]=nv;else st.push(nv);store(st);
@@ -960,6 +984,85 @@ function compareModal(old,nu,opt){opt=opt||{};return new Promise(res=>{let done=
  m.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{rm();fin(b.dataset.c)});
  if(aiReady()){ctl=new AbortController();aiJson(cmpPrompt(A,nu),[],ctl.signal).then(j=>{if(done)return;const rc=['existing','new','both'].includes(j&&j.recommend)?j.recommend:null;const box=m.querySelector('#recb');if(!box)return;if(!rc){box.textContent=t('recFail');return}
   box.innerHTML=`<b>${ic('spark')}${esc(t('recT'))}: ${esc(t(REC[rc]))}</b>${j.reason?`<span>${esc(String(j.reason))}</span>`:''}`;const bt=m.querySelector(`[data-c="${rc}"]`);if(bt){bt.classList.add('green');bt.insertAdjacentHTML('beforeend',`<span class="recbad">${esc(t('recPick'))}</span>`)}}).catch(e=>{if(done||e?.code==='cancelled')return;const box=m.querySelector('#recb');if(box)box.textContent=t('recFail')})}})}
+
+/* ---------- sincronização entre aparelhos (Supabase, só no site) ---------- */
+const SB={url:'https://btclszxukkyzdkphqaia.supabase.co',key:'sb_publishable_t-NkDcwHNwhFcQSo7C9vWg_C3JnCDff',tb:'matarello_items'};
+const SY={s:null,busy:false,again:false,err:'',timer:0,hash:null,started:false};
+const syncOn=()=>S.mode!=='db'&&!window.claude&&!!(SY.s&&SY.s.user);
+function syLoad(){try{SY.s=JSON.parse(pref('sb')||'null')}catch(e){SY.s=null}}
+function sySave(){pref('sb',SY.s?JSON.stringify(SY.s):'')}
+const dGet=()=>{try{return JSON.parse(pref('sbDirty')||'{}')||{}}catch(e){return{}}};
+const dPut=o=>pref('sbDirty',JSON.stringify(o));
+function dMark(k,del){const o=dGet();o[k]=(del?-1:1)*Date.now();dPut(o)}
+function dClear(k){const o=dGet();if(k in o){delete o[k];dPut(o)}}
+function markDirty(k,del){if(!syncOn())return;dMark(k,del);clearTimeout(SY.timer);SY.timer=setTimeout(()=>syncNow(),1500)}
+async function sbAuth(path,body,tk,method){let r;try{r=await fetch(SB.url+'/auth/v1/'+path,{method:method||'POST',headers:{apikey:SB.key,'content-type':'application/json',...(tk?{authorization:'Bearer '+tk}:{})},body:body?JSON.stringify(body):undefined})}catch(e){throw{net:1,msg:t('syOffline')}}
+ let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw{status:r.status,code:j.error_code||j.code||'',msg:j.msg||j.error_description||j.message||('HTTP '+r.status)};return j}
+function sySet(j){SY.s={at:j.access_token,rt:j.refresh_token,exp:Date.now()+((+j.expires_in||3600)-90)*1000,user:{id:j.user.id,email:j.user.email}};sySave()}
+function syOut(silent){SY.s=null;sySave();['sbSeq','sbDirty','sbAt'].forEach(k=>pref(k,''));SY.err='';drawSync();if(!silent)toast(t('syOutOk'))}
+async function syToken(){if(!SY.s)throw{code:'nologin'};if(Date.now()<SY.s.exp)return SY.s.at;
+ try{sySet(await sbAuth('token?grant_type=refresh_token',{refresh_token:SY.s.rt}));return SY.s.at}catch(e){if(!e.net&&e.status>=400&&e.status<500)syOut(true);throw e}}
+async function sbRest(method,q,body,prefer){const tk=await syToken();let r;try{r=await fetch(SB.url+'/rest/v1/'+SB.tb+(q||''),{method,headers:{apikey:SB.key,authorization:'Bearer '+tk,'content-type':'application/json',...(prefer?{prefer}:{})},body:body?JSON.stringify(body):undefined})}catch(e){throw{net:1,msg:t('syOffline')}}
+ if(!r.ok){let j={};try{j=await r.json()}catch(e){}throw{status:r.status,code:j.code||'',msg:(j.code==='PGRST205'||j.code==='42P01'||r.status===404)?t('syNoTable'):(j.message||('HTTP '+r.status))}}return method==='GET'?r.json():null}
+async function tipsArr(){if(!Array.isArray(S.tips))S.tips=await loadTips();return S.tips}
+const rv=x=>x?(+x.rev||+x.updatedAt||0):0;
+async function syApply(w){const k=w.kind+':'+w.id,dv=dGet()[k],gone=w.deleted||!w.data;
+ if(w.kind==='recipe'){const i=S.recipes.findIndex(x=>x.id===w.id),loc=i>=0?S.recipes[i]:null;
+  if(gone){if(loc&&!dv){S.recipes.splice(i,1);return 1}return 0}
+  const rem=normalize(w.data,true);if(!loc){if(dv<0)return 0;S.recipes.push(rem);dClear(k);return 1}
+  if(rv(rem)>rv(loc)){S.recipes[i]=rem;dClear(k);return 1}if(rv(rem)<rv(loc)&&!dv)dMark(k);return 0}
+ if(w.kind==='tip'){const l=await tipsArr(),i=l.findIndex(x=>x.id===w.id),loc=i>=0?l[i]:null;
+  if(gone){if(loc&&!dv){l.splice(i,1);return 2}return 0}if(!loc){if(dv<0)return 0;l.push(w.data);dClear(k);return 2}
+  if(rv(w.data)>rv(loc)){l[i]=w.data;dClear(k);return 2}if(rv(w.data)<rv(loc)&&!dv)dMark(k);return 0}
+ if(k==='meta:books'&&w.data&&Array.isArray(w.data.list)){const lr=+pref('booksRev')||0,wr=+w.data.rev||0;
+  if(!lr){const u=[...new Set([...w.data.list,...booksStored()])];pref('books',JSON.stringify(u));if(u.length>w.data.list.length){pref('booksRev',String(Date.now()));dMark(k)}else pref('booksRev',String(wr||1));return 1}
+  if(wr>lr){pref('books',JSON.stringify(w.data.list));pref('booksRev',String(wr));dClear(k);return 1}if(wr<lr&&!dv)dMark(k);return 0}
+ return 0}
+async function syPull(full){let since=full?0:(+pref('sbSeq')||0),ch=0,tch=0;const seen=new Set();
+ for(let p=0;p<500;p++){const rows=await sbRest('GET',`?select=kind,id,data,deleted,seq&seq=gt.${since}&order=seq.asc&limit=40`);
+  for(const w of rows){seen.add(w.kind+':'+w.id);since=Math.max(since,+w.seq||0);const x=await syApply(w);if(x===1)ch=1;if(x===2)tch=1}
+  if(rows.length<40)break}
+ pref('sbSeq',String(since));if(tch)try{await idbSet('tips',JSON.parse(JSON.stringify(S.tips)))}catch(e){}return{changed:!!ch,seen}}
+async function syPush(){const o=dGet(),ks=Object.keys(o);if(!ks.length)return;const uid=SY.s.user.id,rows=[];
+ for(const k of ks){const c=k.indexOf(':'),kind=k.slice(0,c),id=k.slice(c+1);let data=null;
+  if(o[k]>0){if(kind==='recipe')data=S.recipes.find(x=>x.id===id)||null;else if(kind==='tip')data=(await tipsArr()).find(x=>x.id===id)||null;else if(k==='meta:books')data={list:booksStored(),rev:+pref('booksRev')||1}}
+  rows.push({k,row:{user_id:uid,kind,id,data:data?JSON.parse(JSON.stringify(data)):null,deleted:!data}})}
+ for(let i=0;i<rows.length;){let j=i,sz=0;while(j<rows.length){const n=JSON.stringify(rows[j].row).length;if(j>i&&sz+n>2e6)break;sz+=n;j++}
+  const part=rows.slice(i,j);await sbRest('POST','?on_conflict=user_id,kind,id',part.map(x=>x.row),'resolution=merge-duplicates,return=minimal');
+  const cur=dGet();for(const x of part)if(cur[x.k]===o[x.k])delete cur[x.k];dPut(cur);i=j}}
+async function syncNow(full){if(!syncOn())return;if(SY.busy){SY.again=true;return}SY.busy=true;SY.err='';drawSync();
+ try{const f=!!full||!pref('sbSeq');const{changed,seen}=await syPull(f);
+  if(f){for(const r of S.recipes)if(!seen.has('recipe:'+r.id))dMark('recipe:'+r.id);for(const x of await tipsArr())if(!seen.has('tip:'+x.id))dMark('tip:'+x.id);if(!seen.has('meta:books')){if(!+pref('booksRev'))pref('booksRev',String(Date.now()));dMark('meta:books')}}
+  if(changed){lsSave();if(S.view==='home'||S.view==='recipe')route(true,true)}
+  await syPush();pref('sbAt',String(Date.now()))}
+ catch(e){if(!e||e.code!=='nologin')SY.err=(e&&e.msg)||t('syFail')}
+ finally{SY.busy=false;drawSync();if(SY.again){SY.again=false;setTimeout(()=>syncNow(),400)}}}
+function syStatus(){return SY.busy?t('syBusy'):SY.err?SY.err:+pref('sbAt')?t('syAt',{h:new Date(+pref('sbAt')).toLocaleTimeString(S.lang==='it'?'it-IT':'pt-BR',{hour:'2-digit',minute:'2-digit'})}):''}
+function drawSync(){const b=$('#syb');if(b){b.dataset.st=!syncOn()?'off':SY.busy?'busy':SY.err?'err':'ok';b.title=syncOn()?SY.s.user.email+' · '+(syStatus()||t('syOkShort')):t('syT')}if(S.ready)renderFoot();drawSyncBar();if(popEl)refreshPop()}
+function drawSyncBar(){const el=$('#syncbar');if(!el)return;if(window.claude||S.mode==='db'||syncOn()||pref('syncHide')==='1'||!S.recipes.length){el.innerHTML='';return}
+ el.innerHTML=`<div class="trbar"><span>${ic('cloud')}${t('syBar')}</span><button class="btn" id="syb2">${t('syIn')}</button><button class="btn quiet" id="syx">${t('notNow')}</button></div>`;$('#syb2').onclick=()=>syDialog();$('#syx').onclick=()=>{pref('syncHide','1');drawSyncBar()}}
+function syErr(e){const c=String(e&&e.code||''),m=String(e&&e.msg||'');if(e&&e.net)return t('syOffline');if(c==='invalid_credentials'||/invalid login/i.test(m))return t('syBad');if(c==='email_not_confirmed'||/not confirmed/i.test(m))return t('syNotConf');if(c==='user_already_exists'||/already registered/i.test(m))return t('syExists');if(c==='weak_password'||/at least 6/i.test(m))return t('syWeak');if(/rate limit/i.test(c+m))return t('syRate');return m||t('syFail')}
+const syBack=()=>encodeURIComponent(location.origin+location.pathname);
+async function syLogin(email,pw,create){const j=create?await sbAuth('signup?redirect_to='+syBack(),{email,password:pw}):await sbAuth('token?grant_type=password',{email,password:pw});
+ if(!j.access_token)return false;sySet(j);['sbSeq','sbDirty','sbAt'].forEach(k=>pref(k,''));await syncNow(true);return true}
+function syDialog(mode){const on=syncOn()&&mode!=='newpw';
+ const m=modal(on?`<h3>${ic('cloud')} ${t('syT')}</h3><p>${esc(t('syOnP',{e:SY.s.user.email}))}</p><p class="syst" id="sbst">${esc(syStatus())}</p><div class="act"><button class="btn" id="syout">${t('syOut')}</button><button class="btn red" id="synow">${ic('rot')}${t('syNow')}</button></div>`
+  :mode==='newpw'?`<h3>${ic('cloud')} ${t('syNewPw')}</h3><label class="fl">${t('syPw')}<input id="sbp" type="password" minlength="6" autocomplete="new-password"></label><p class="syst" id="sbst"></p><div class="act"><button class="btn red" id="sbsetpw">${t('save')}</button></div>`
+  :`<h3>${ic('cloud')} ${t('syT')}</h3><p>${t('syOffP')}</p><label class="fl">${t('syEmail')}<input id="sbe" type="email" autocomplete="email" inputmode="email"></label><label class="fl">${t('syPw')}<input id="sbp" type="password" minlength="6" autocomplete="current-password"></label><p class="syst" id="sbst"></p><div class="act"><button class="btn quiet" id="sbfg">${t('syForgot')}</button><button class="btn" id="sbnew">${t('syCreate')}</button><button class="btn red" id="sbin">${t('syIn')}</button></div>`,'sydlg');
+ const st=m.querySelector('#sbst'),q=s=>m.querySelector(s),val=s=>(q(s)?.value||'').trim();
+ const run=async(btn,fn)=>{const bs=m.querySelectorAll('button');bs.forEach(b=>b.disabled=true);st.innerHTML=spinMsg(t('syBusy'));try{await fn()}catch(e){st.textContent=syErr(e)}finally{bs.forEach(b=>b.disabled=false)}};
+ if(on){q('#syout').onclick=()=>{syOut();m.remove()};q('#synow').onclick=()=>run(0,async()=>{await syncNow(true);st.textContent=syStatus()});return}
+ if(mode==='newpw'){q('#sbsetpw').onclick=()=>run(0,async()=>{const p=val('#sbp');if(p.length<6){st.textContent=t('syWeak');return}await sbAuth('user',{password:p},await syToken(),'PUT');m.remove();toast(t('syPwOk'));syncNow(true)});return}
+ const go=create=>run(0,async()=>{const e=val('#sbe'),p=q('#sbp').value;if(!e||!p){st.textContent=t('syNeed');return}if(await syLogin(e,p,create)){m.remove();toast(SY.err||t('syOk'))}else st.textContent=t('syCheckMail',{e})});
+ q('#sbin').onclick=()=>go(false);q('#sbnew').onclick=()=>go(true);q('#sbp').onkeydown=e=>{if(e.key==='Enter')go(false)};
+ q('#sbfg').onclick=()=>run(0,async()=>{const e=val('#sbe');if(!e){st.textContent=t('syNeed');return}await sbAuth('recover?redirect_to='+syBack(),{email:e});st.textContent=t('syRecSent')});
+ setTimeout(()=>q('#sbe')?.focus(),60)}
+function syHash(){const h=location.hash;if(!/access_token=|error_description=/.test(h))return null;const p=Object.fromEntries(new URLSearchParams(h.slice(1)));try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}return p}
+async function syTake(h){if(h&&h.access_token){try{const u=await sbAuth('user',null,h.access_token,'GET');sySet({access_token:h.access_token,refresh_token:h.refresh_token,expires_in:h.expires_in,user:u});['sbSeq','sbDirty','sbAt'].forEach(k=>pref(k,''));if(h.type==='recovery')syDialog('newpw');else toast(t('syConfirmed'));await syncNow(true)}catch(e){toast(syErr(e))}}
+ else if(h&&h.error_description)toast(h.error_description.replace(/\+/g,' '))}
+async function syStart(){if(window.claude||SY.started)return;SY.started=true;drawSync();
+ const h=SY.hash;SY.hash=null;if(h)await syTake(h);else if(syncOn())syncNow();
+ addEventListener('online',()=>syncNow());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});setInterval(()=>{if(document.visibilityState==='visible')syncNow()},60000)}
 
 /* ---------- IA ---------- */
 const KEY='apikey',MODEL='model';
@@ -1015,7 +1118,7 @@ const tmLabel=v=>v==='any'?t('tmName'):'Thermomix '+v;
 function stepTime(s){const h=s.match(/(\d+(?:[.,]\d+)?)\s*(?:a\s*\d+\s*)?(?:h|horas?|ore|ora)\b/i),m=s.match(/(\d+)\s*(?:a\s*\d+\s*)?(?:min|minutos?|minuti|minuto)\b/i);let x=0;if(h)x+=parseFloat(h[1].replace(',','.'))*60;if(m)x+=+m[1];return x>0&&x<=24*60?Math.round(x):0}
 
 /* ---------- rotas ---------- */
-function route(soft,keepScroll){const h=decodeURIComponent(location.hash.slice(1));let v='home',id=null;
+function route(soft,keepScroll){if(!window.claude&&/access_token=|error_description=/.test(location.hash)){const x=syHash();if(SY.started)syTake(x);else SY.hash=x}const h=decodeURIComponent(location.hash.slice(1));let v='home',id=null;
  if(h.startsWith('receita-')){v='recipe';id=h.slice(8)}else if(h.startsWith('editar-')){v='edit';id=h.slice(7)}else if(h==='nova'){v='edit'}else if(h==='importar'){v='import'}
  if(soft&&!keepScroll&&(!(v==='home'||v==='recipe')||v!==S.view))return;
  const y=scrollY;S.view=v;closePop();({home:renderHome,recipe:renderRecipe,edit:renderEdit,import:renderImport})[v](id);if(soft)scrollTo(0,y);else scrollTo(0,0)}
@@ -1057,7 +1160,7 @@ function renderHome(){const favs=S.recipes.filter(r=>r.favorite).length,cats=new
   <div class="chipsw"><button class="arr" id="arl" aria-label="${at('prevCats')}">${ic('back')}</button>
    <div class="chips" id="chips"><button class="chip ${!S.cat?'on':''}" data-cat="">${t('all')} <small>${S.recipes.length}</small></button>${CATS.map(c=>`<button class="chip ${S.cat===c[0]?'on':''}" data-cat="${c[0]}">${c[1]} <small>${esc(catDesc(c))} · ${cnt(c[0])}</small></button>`).join('')}</div>
    <button class="arr" id="arr" aria-label="${at('nextCats')}">${ic('fwd')}</button></div>
-  <div id="trall"></div><div id="clsall"></div><div class="grid" id="grid">${gridHTML()}</div>
+  <div id="syncbar"></div><div id="trall"></div><div id="clsall"></div><div class="grid" id="grid">${gridHTML()}</div>
  </div></section>`;
  $('#sort').value=S.sort;
  $('#q').oninput=e=>{S.q=e.target.value;$('#grid').innerHTML=gridHTML()};
@@ -1066,7 +1169,7 @@ function renderHome(){const favs=S.recipes.filter(r=>r.favorite).length,cats=new
  const ch=$('#chips');ch.style.scrollBehavior='auto';ch.scrollLeft=S.chipX;ch.style.scrollBehavior='';
  ch.onscroll=()=>{S.chipX=ch.scrollLeft;updArrows()};
  $('#arl').onclick=()=>ch.scrollBy({left:-ch.clientWidth*.7});$('#arr').onclick=()=>ch.scrollBy({left:ch.clientWidth*.7});
- requestAnimationFrame(updArrows);drawTrAll();drawClsAll();
+ requestAnimationFrame(updArrows);drawTrAll();drawClsAll();drawSyncBar();
  app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{S.cat=b.dataset.cat;route(true,true)})}
 addEventListener('resize',updArrows);
 let trAllRun=false;
@@ -1469,10 +1572,10 @@ async function downloadSheet(r,sv,f){let ph=safeImg(r.photo);
  try{await saveFile(name+'.html',html,'text/html');toast(t('sheetSaved'))}catch(e){if(e?.code!=='declined')toast(t('sheetFail'))}}
 
 /* ---------- início do app ---------- */
-applyLook();renderTop();renderFoot();route();
+syLoad();SY.hash=window.claude?null:syHash();applyLook();renderTop();renderFoot();route();
 const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
 (async()=>{const local=(await lsLoad()).map(r=>normalize(r,true));
- if(!window.claude){S.recipes=local;S.ready=true;renderFoot();try{navigator.storage?.persist?.()}catch(e){}route(true,true);return}
+ if(!window.claude){S.recipes=local;S.ready=true;renderFoot();try{navigator.storage?.persist?.()}catch(e){}route(true,true);syStart();return}
  S.recipes=local;route(true,true);
  const[db,assets,sample,dl]=await Promise.all(['db','assets','sample','downloads'].map(use));
  S.assets=assets;S.sample=sample;S.dl=dl;
