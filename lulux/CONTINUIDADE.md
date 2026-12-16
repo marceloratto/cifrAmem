@@ -12,7 +12,7 @@ O mesmo programa atende mais de um ateliê. O endereço escolhe qual:
 | Ateliê Juliana Elael (professora e alunos) | https://www.ciframem.com.br/juliana/ (leva para `lulux/?atelie=juliana`) | Sim |
 
 - Tudo de cada ateliê fica em `ateliers.js`: nome, cores, letras, ícones, Firebase, quem administra, `escola` e `simulador`.
-- **Simulador de verniz: só no Lulux** (`simulador: true`). O ateliê da Juliana não mostra o simulador nem lê a coleção `simtestes`.
+- **Simulador de verniz: nos dois ateliês** (`simulador: true`). No da Juliana, só quem administra salva cores de corantes e argilas e guarda receita; alunos usam o simulador e registram testes reais (`simtestes`, liberado pela regra genérica do Firestore dela).
 - **Escola: não** (Lulux): o caderno como sempre foi.
 - **Escola: sim** (Juliana): aba Aulas (grade de turmas, plano semanal ou quinzenal de cada aluno, aulas marcadas, cancelar uma aula, mensalidades), pedidos de cadastro (quem entra com o Google e ainda não é aluno escolhe plano, dia e horário; a professora aceita, recusa ou chama no WhatsApp), ficha do aluno só para a professora (`fichas`) e alunos sem compras nem estoque. Peças com dois níveis (só a professora ou todo o ateliê) valendo nas regras; a professora lê todas as peças, o aluno lê as dele e as de todos. Etapas a mais (na queima de biscoito, na queima de esmalte) com nomes que a professora troca. Queimas com ateliês de queima, remessas, previsão de volta, pesos e aviso ao aluno. Aba Contas: conta do mês (mensalidade + kg do biscoito × valor + lançamentos), Pix copia e cola, "já paguei" e quem está devendo. Configurações do ateliê ligam ou desligam horários e financeiro. Só a Juliana administra; o Marcelo é aluno lá.
 - Nos dois ateliês: aviso para instalar o app no celular (Android instala direto; iPhone mostra o passo a passo).
@@ -58,7 +58,7 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 | `firestore.rules` | Regras do Firestore do Lulux (coladas à mão no console) |
 | `seed.json` | 6 sites e 14 inspirações iniciais |
 | `estoque-inicial.json` | 4 argilas, 8 matérias-primas, 2 esmaltes e a receita de verniz, lidos das etiquetas |
-| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v26` |
+| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v27` |
 | `manifest.webmanifest` | Nome e ícones do atalho no celular |
 | `lulux.webp` | Imagem da tela de entrada |
 | `lulux-escrita.png` | Escrita "Lulux" do topo (usada como máscara, acompanha o tema) |
@@ -116,7 +116,7 @@ Regras: o dono entra sempre; os outros entram quando o e-mail está em `pessoas`
 - Catálogo da Arte Brasil no cadastro de argila, esmalte e matéria-prima: busca por nome ou código e preenche nome, queima, link e anotação.
 - Botão "Ler QR code" no cadastro: câmera ao vivo ou foto. Endereço da Arte Brasil vira o produto do catálogo; outro endereço vai para a ficha técnica (argila) ou anotações.
 
-## Simulador de verniz (só no Lulux)
+## Simulador de verniz (Lulux e ateliê da Juliana)
 
 Fica na aba **Testes**, botão **Simulador de verniz**. Tem três partes:
 
@@ -133,6 +133,7 @@ Como funciona por dentro (tudo em `index.html`, entre os comentários `SIMULADOR
 - **Óxido e corante**: `simCfg` marca `ox` quando o material é óxido cru (nome com "óxido" ou "carbonato", ou as sete primeiras regras de `SIM_REGRAS`); nome com "corante" ou "pigmento" nunca é óxido. O Marcelo pediu um lembrete de que os óxidos são mais instáveis do que os corantes: aparece em Misturar e em Cores (`simLembrete`), os óxidos levam a etiqueta "óxido" e a barrinha de variação deles é mais larga (`simFaixa`; as larguras são estimativa minha, não medida).
 - A proporção da receita é a da página do CMC da Arte Brasil: para 100 g de pó, 50 mL de água e 70 mL de CMC líquido (10 g de CMC por litro de água morna, no liquidificador; 60 dias na geladeira). A anotação à mão do Marcelo (3 partes de pó, 2 de água, 1 de CMC) usa cerca de metade do CMC.
 - Estado do misturador (porcentagens, camadas, queima, gramas de pó) fica no aparelho, em `localStorage` (`cc-sim`).
+- **Escolher o que entra**: botão no topo do simulador; cada pessoa marca as argilas e os corantes que quer ver. Guarda só o que ficou de fora (`cc-simsel`, no aparelho), então o que for cadastrado depois já entra. A aferição continua usando todos os testes (`simMatsTodos`, `simArgsTodos`).
 
 Limites, ditos também na tela:
 
@@ -158,7 +159,7 @@ Escola (ateliê da Juliana): já existem identidade por ateliê, aulas e turmas,
 ## Como publicar uma mudança
 
 1. Editar os arquivos em `lulux/`.
-2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` (`lulux-v27`, e assim por diante).
+2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` (`lulux-v28`, e assim por diante).
 3. Commit e push no ramo `main`.
 4. Esperar uns 5 minutos e recarregar o site.
 5. Se mudar `firestore.rules` (ou as regras de um ateliê), o Marcelo precisa colar e publicar as regras no console do Firebase daquele ateliê.

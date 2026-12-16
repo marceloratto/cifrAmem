@@ -23,7 +23,7 @@ window.ATELIES = {
     donos: ['marceloratto71@gmail.com'],   // os mesmos de firestore.rules
     estoqueInicial: true,                   // oferece estoque-inicial.json (etiquetas do Lulux)
     escola: false,                          // sem aulas, turmas e pedidos de cadastro
-    simulador: true,                        // simulador de verniz na aba Testes (só no Lulux)
+    simulador: true,                        // simulador de verniz na aba Testes
     textos: { fora: 'Da professora, por exemplo.', argilaFora: 'Argila da professora…', pedirA: 'ao dono' }
     // Cores, letras e ícones do Lulux são os padrões do index.html.
   },
@@ -48,6 +48,7 @@ window.ATELIES = {
     professoras: ['julianaelael.atelie@gmail.com'],
     estoqueInicial: false,
     escola: true,                           // aba Aulas, turmas, horários e pedidos de cadastro
+    simulador: true,                        // simulador de verniz na aba Testes (cores e receitas: só quem administra muda)
     textos: { fora: 'Trazido de casa ou de outro lugar, por exemplo.', argilaFora: 'Argila trazida de fora…', pedirA: 'à Juliana', professora: 'a Juliana' },
     // Aulas, do folheto "Aulas de Cerâmica". A frequência e o valor são de cada aluno.
     aulas: {

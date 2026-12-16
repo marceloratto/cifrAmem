@@ -851,7 +851,7 @@ A.novoTeste=function(){testeForm({argilaId:filt.ta||'',esmalteId:filt.te||'',cam
 A.editaTeste=function(id){var t=by('testes',id);if(t)testeForm(clone(t))};
 A.salvaTeste=function(){F.collect();var d=F.d;if(!d.argilaId||!d.esmalteId){toast('Escolha a argila e o esmalte.');return}return put('testes',d.id,d).then(function(id){if(id){closeSheet();toast('Teste salvo.')}})};
 
-/* ---------- SIMULADOR DE VERNIZ (só no ateliê com simulador: true em ateliers.js) ----------
+/* ---------- SIMULADOR DE VERNIZ (nos ateliês com simulador: true em ateliers.js) ----------
    A conta: a camada de verniz é tratada como uma tinta transparente sobre a argila. Cada corante absorve (K) e
    espalha (S) a luz em três faixas (vermelho, verde, azul), pela teoria de Kubelka-Munk; sem espalhamento ela
    vira a lei de Beer-Lambert do vidro colorido. O brilho da superfície entra pela correção de Saunderson; a
@@ -954,10 +954,17 @@ function simArgCor(a,k){var s=a.simCor||{},i,j=k==='baixa'?2:k==='cru'?3:1,o;if(
   if(k==='alta'&&(o=hexLin(s.baixa)))return {cor:linHex(o.map(function(v){return Math.pow(v,1.35)})),palpite:true};
   for(i=0;i<SIM_ARG.length;i++)if(SIM_ARG[i][0].test(a.nome||''))return {cor:SIM_ARG[i][j],palpite:true};
   return {cor:['','#d6c5ab','#e2d3bd','#8a7a66'][j],palpite:true}}
-function simMats(){return S.materiais.map(function(m){return {m:m,c:simCfg(m)}}).filter(function(x){return x.c.on}).sort(function(a,b){return String(a.m.nome).localeCompare(String(b.m.nome))})}
+function simMatsTodos(){return S.materiais.map(function(m){return {m:m,c:simCfg(m)}}).filter(function(x){return x.c.on}).sort(function(a,b){return String(a.m.nome).localeCompare(String(b.m.nome))})}
+/* o que cada pessoa escolheu deixar de fora do simulador (fica só neste aparelho). Guarda o que sai, para tudo o que for cadastrado depois já entrar. */
+var SIMSEL=(function(){var o={};try{o=JSON.parse(lsGet(LS+'simsel')||'{}')||{}}catch(e){}return {xm:Array.isArray(o.xm)?o.xm:[],xa:Array.isArray(o.xa)?o.xa:[]}})();
+function simSelGuarda(){lsSet(LS+'simsel',JSON.stringify(SIMSEL))}
+function simMats(){return simMatsTodos().filter(function(x){return SIMSEL.xm.indexOf(x.m.id)<0})}
+/* no ateliê com alunos, só quem administra muda as cores e as receitas guardadas */
+function simPode(){return !ESCOLA||isDono}
 function simOutros(){return S.materiais.filter(function(m){return !simCfg(m).on}).sort(function(a,b){return String(a.nome).localeCompare(String(b.nome))})}
 /* argilas da mais clara para a mais escura (pela cor da queima alta, para a ordem não mudar com a queima escolhida) */
-function simArgs(){return S.argilas.map(function(a){return {a:a,y:simLum(hexLin(simArgCor(a,'alta').cor))}}).sort(function(x,y){return y.y-x.y||String(x.a.nome).localeCompare(String(y.a.nome))}).map(function(x){return x.a})}
+function simArgsTodos(){return S.argilas.map(function(a){return {a:a,y:simLum(hexLin(simArgCor(a,'alta').cor))}}).sort(function(x,y){return y.y-x.y||String(x.a.nome).localeCompare(String(y.a.nome))}).map(function(x){return x.a})}
+function simArgs(){return simArgsTodos().filter(function(a){return SIMSEL.xa.indexOf(a.id)<0})}
 function simArgsOu(){var as=simArgs();return as.length?as:[{id:'',nome:'Argila clara'}]}
 function simItens(){var r=[];simMats().forEach(function(x){var p=Math.min(x.c.max,num(SIM.pct[x.m.id]));if(p>0)r.push({m:x.m.id,p:p})});return r}
 function simTestes(){var r=[];(S.simtestes||[]).forEach(function(t){var a=by('argilas',t.argilaId),obs=hexLin(t.cor);if(!a||!obs)return;var q=t.queima==='baixa'?'baixa':'alta',ok=true,it=[];
@@ -975,7 +982,7 @@ function simDEm(sel,ts){if(!ts.length)return null;var s=0;ts.forEach(function(t)
    Primeiro um ajuste com todos os testes; se houver testes nas duas queimas, cada queima é refinada só com os dela.
    Só refaz a conta quando os dados mudam. */
 function simParams(q){var k=q==='baixa'?'baixa':'alta';if(simC.P&&simC.a===S.materiais&&simC.b===S.argilas&&simC.c===S.simtestes)return simC.P[k];
-  var ms=simMats(),ts=simTestes(),sig=JSON.stringify([ms.map(function(x){return [x.m.id,x.c.cor,x.c.ref,x.c.op]}),ts]);
+  var ms=simMatsTodos(),ts=simTestes(),sig=JSON.stringify([ms.map(function(x){return [x.m.id,x.c.cor,x.c.ref,x.c.op]}),ts]);
   simC.a=S.materiais;simC.b=S.argilas;simC.c=S.simtestes;if(simC.P&&simC.sig===sig)return simC.P[k];
   var P0={k0:SIM0.k0.slice(),s0:SIM0.s0,bA:SIM0.bA,bB:SIM0.bB,m:{}};ms.forEach(function(x){P0.m[x.m.id]=simPrior(x.c)});
   var Pa=P0,Pb=P0,usos={};
@@ -1059,7 +1066,7 @@ function simPinta(){var e=$('#sim-fita');if(e)e.innerHTML=simFitaHtml();e=$('#si
 /* a fita de resultados gruda logo abaixo do cabeçalho; quando o cabeçalho sai da tela, ela sobe para o topo */
 function simTopPx(){var tp=$('.top');return tp?Math.max(0,Math.round(tp.getBoundingClientRect().bottom)):0}
 window.addEventListener('scroll',function(){var f=document.getElementById('sim-fita');if(!f)return;var v=simTopPx()+'px';if(f.style.getPropertyValue('--toph')!==v)f.style.setProperty('--toph',v)},{passive:true});
-function simTopo(){return '<div class="simtop"><div class="fld"><span>Queima</span><div class="seg">'+[['baixa','1000 °C'],['alta','1240 °C']].map(function(x){return '<button data-act="simQ" data-id="'+x[0]+'"'+(SIM.q===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div></div>'
+function simTopo(){var nx=SIMSEL.xm.length+SIMSEL.xa.length;return '<div class="acts"><button class="btn sm" data-act="simSel">'+(nx?'Escolher o que entra ('+nx+' de fora)':'Escolher o que entra')+'</button></div><div class="simtop"><div class="fld"><span>Queima</span><div class="seg">'+[['baixa','1000 °C'],['alta','1240 °C']].map(function(x){return '<button data-act="simQ" data-id="'+x[0]+'"'+(SIM.q===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div></div>'
     +'<div class="fld"><span>Camadas</span><div class="step"><button type="button" class="btn sm" data-act="simCam" data-id="-1" aria-label="Menos uma camada">−</button><strong class="simn tn">'+SIM.cam+'</strong><button type="button" class="btn sm" data-act="simCam" data-id="1" aria-label="Mais uma camada">+</button></div></div></div>'}
 function simMix(){var ms=simMats(),n=simC.n,h='';
   h+='<p class="mut">'+(n?'Aferido com '+n+(n===1?' teste real':' testes reais')+(simC.de!=null?' · diferença média ΔE '+fde(simC.de):'')+'.':'Sem testes reais ainda: as cores são palpites de partida.')+'</p>';
@@ -1073,7 +1080,7 @@ function simMix(){var ms=simMats(),n=simC.n,h='';
   h+='<div id="sim-avisos">'+simAvisos()+'</div>';
   h+='<div class="sec"><h3>Receita</h3>'+fld('Pó transparente (g)',inp('sim-po','number',SIM.po,'inputmode="decimal" min="0" step="any"'))+'<ul class="simrec" id="sim-rec">'+simRecHtml()+'</ul>'
     +'<p class="mut">Proporção indicada pela Arte Brasil, a marca do pó e do CMC: para cada 100 g de pó, 50 mL de água e 70 mL de CMC líquido. Se ficar grosso, mais água. CMC líquido: 10 g de CMC (1 colher de sopa) em 1 litro de água morna, batido no liquidificador; na geladeira dura 60 dias. Misture primeiro os pós secos e, se puder, passe o verniz pronto na peneira.</p></div>';
-  h+='<div class="acts"><button class="btn pri" data-act="simNovo">Registrar resultado real</button><button class="btn" data-act="simRec">Guardar como receita</button></div>';
+  h+='<div class="acts"><button class="btn pri" data-act="simNovo">Registrar resultado real</button>'+(simPode()?'<button class="btn" data-act="simRec">Guardar como receita</button>':'')+'</div>';
   return h+'<details class="cx"><summary>Como o simulador calcula</summary><p class="mut">O verniz é tratado como uma camada de vidro colorido sobre a argila. Cada corante absorve e espalha a luz do seu jeito (teoria de Kubelka-Munk, a mesma usada para prever cor de tintas), e a argila aparece mais ou menos conforme a camada é fina ou transparente.</p><p class="mut">As cores de partida são valores típicos de cada corante e óxido. A química de verdade (base do verniz, forno, atmosfera) só os seus testes mostram: é com eles que o simulador se corrige. Não substitui a plaquinha de teste.</p></details>'}
 function simSplit(partes){return '<span class="simsplit">'+partes.map(function(p){return '<i'+(p[2]?' class="vz"':'')+' style="background-color:'+p[0]+';color:'+simTx(p[0])+'"><b>'+esc(p[1])+'</b></i>'}).join('')+'</span>'}
 function simNiveis(c){return [0,0.5,1,1.5].map(function(f){return Math.min(c.max,Math.round(c.ref*f/c.passo)*c.passo)}).map(function(v){return Math.round(v*100)/100})}
@@ -1081,7 +1088,7 @@ function simTab(){var ms=simMats(),as=simArgs(),h='',q=SIM.q,cam=SIM.cam,out=sim
   h+='<div class="sec"><h3>Corantes e óxidos</h3><p class="mut">Como está no saco e a cor esperada depois da queima: sozinho, na porcentagem de uso típico, sobre fundo branco.</p>'+simLembrete()+'<div class="grid">'
     +ms.map(function(x){var f=simQueimado(x.m.id,x.c),u=simC.usos[x.m.id]||0;
       return '<button class="tile" data-act="simMat" data-id="'+esc(x.m.id)+'">'+simSplit([[x.c.cru,'pó'],[f,'queimado',1]])+'<span class="tb"><strong>'+esc(simCurto(x.m.nome))+simOx(x.c)+'</strong><span class="simnome">'+esc(corNome(f))+' a '+fp(x.c.ref)+'</span><span class="mut">'+(x.c.op<0.1?'dissolve no verniz':x.c.op<0.35?'encobre pouco':x.c.op<0.65?'encobre a argila':'opaco')+' · '+(u?'aferido ('+u+')':'palpite')+'</span></span></button>'}).join('')
-    +'</div>'+(out.length?'<div class="acts"><button class="btn sm" data-act="simOutros">Outros materiais</button></div>':'')+'</div>';
+    +'</div>'+(out.length&&simPode()?'<div class="acts"><button class="btn sm" data-act="simOutros">Outros materiais</button></div>':'')+'</div>';
   if(!as.length)return h+'<div class="empty"><span>Cadastre as argilas em Materiais para ver a cor do verniz em cada uma.</span></div>';
   h+=simTopo();
   h+='<div class="sec"><h3>Argilas</h3><p class="mut">Crua, queimada a '+simGrau(q)+' °C sem verniz e com o verniz transparente puro. Toque para acertar as cores.</p><div class="grid">'
@@ -1128,6 +1135,7 @@ function simReal(){var l=(S.simtestes||[]).slice().sort(function(a,b){return Str
     return p.ok?'<span class="simpli ok"><i></i><span>'+esc(p.t)+'</span><span class="tag ok">feito</span></span>':'<button class="simpli" data-act="simPlanoNovo" data-id="'+k+'"><i></i><span>'+esc(p.t)+'</span><span class="tag">registrar</span></button>'}).join('')+'</div></div>';
   return h}
 function simHtml(){simParams();var ms=simMats();
+  if(!ms.length&&simMatsTodos().length)return '<div class="empty"><span>Você deixou todos os corantes de fora.</span><button class="btn" data-act="simSel">Escolher o que entra</button></div>';
   if(!ms.length)return '<div class="empty"><span>Cadastre os corantes e óxidos em Materiais, na parte de matérias-primas. Eles aparecem aqui sozinhos.</span>'+(simOutros().length?'<button class="btn" data-act="simOutros">Escolher entre os materiais</button>':'')+'</div>';
   return seg('sim',[['mix','Misturar'],['tab','Cores'],['real','Testes reais'+(simC.n?' ('+simC.n+')':'')]])+(sub.sim==='tab'?simTab():sub.sim==='real'?simReal():simMix())}
 /* guarda a mistura como receita própria em Materiais > Esmaltes: lá entram as versões e as misturas que descontam o estoque */
@@ -1146,6 +1154,18 @@ A.simRecOk=function(){var nome=$('#sr-nome').value.trim();if(!nome){toast('Dê u
   var nota='Do simulador: '+(it.length?it.map(function(i){return simCurto(nm('materiais',i.m))+' '+fp(i.p)}).join(' + '):'só o transparente')+'. Água: '+fml(x.seco*0.5)+'. CMC líquido: '+fml(x.seco*0.7)+'. '+SIM.cam+(SIM.cam===1?' camada':' camadas')+' a '+simGrau(SIM.q)+' °C.';
   return put('esmaltes',null,{nome:nome,tipo:'receita',cor:hx?corNome(hx)+' (previsto)':'',temp:simGrau(SIM.q),quant:'',minimo:'',notas:'',versoes:[{v:1,data:today(),itens:x.itens,notas:nota}],lotes:[]})
     .then(function(id){if(id){closeSheet();toast('Receita guardada em Materiais, em Esmaltes.')}})};
+A.simSel=function(){var ms=simMatsTodos(),as=simArgsTodos();F={d:{xm:SIMSEL.xm.slice(),xa:SIMSEL.xa.slice()}};
+  function lista(tit,k,itens){return '<div class="sec"><h3>'+tit+'</h3><div class="chips"><button class="chip" data-act="simSelTudo" data-id="'+k+'">Todos</button><button class="chip" data-act="simSelNada" data-id="'+k+'">Nenhum</button></div>'
+    +(itens.length?itens.map(function(i){return '<label class="chk"><input type="checkbox" data-sel="'+k+'" value="'+esc(i[0])+'"'+(F.d[k].indexOf(i[0])<0?' checked':'')+'><span><strong>'+esc(i[1])+'</strong>'+(i[2]?'<br><span class="mut">'+esc(i[2])+'</span>':'')+'</span></label>'}).join(''):'<p class="mut">Nada cadastrado ainda.</p>')+'</div>'}
+  F.collect=function(){['xm','xa'].forEach(function(k){F.d[k]=$$('#sbody input[data-sel="'+k+'"]').filter(function(i){return !i.checked}).map(function(i){return i.value})})};
+  F.draw=function(){$('#sbody').innerHTML='<p class="mut">Marque o que você tem e quer ver no simulador. O que for cadastrado depois já entra marcado. A escolha fica guardada só neste aparelho.</p>'
+    +lista('Argilas','xa',as.map(function(a){return [a.id,a.nome,a.fora?'de fora do ateliê':'']}))
+    +lista('Corantes e óxidos','xm',ms.map(function(x){return [x.m.id,x.m.nome,x.c.ox?'óxido':'corante']}))
+    +'<div class="acts"><button class="btn pri" data-act="simSelOk">Usar esta escolha</button></div>'};
+  openSheet('O que entra no simulador');F.draw()};
+A.simSelTudo=function(k){F.collect();F.d[k]=[];F.draw()};
+A.simSelNada=function(k){F.collect();F.d[k]=(k==='xa'?simArgsTodos().map(function(a){return a.id}):simMatsTodos().map(function(x){return x.m.id}));F.draw()};
+A.simSelOk=function(){F.collect();SIMSEL.xm=F.d.xm;SIMSEL.xa=F.d.xa;simSelGuarda();closeSheet();toast('Escolha guardada.');render(true)};
 A.simQ=function(id){SIM.q=id==='baixa'?'baixa':'alta';simGuarda();render(true)};
 A.simCam=function(id){SIM.cam=Math.min(4,Math.max(1,SIM.cam+num(id)));simGuarda();render(true)};
 A.simZera=function(){SIM.pct={};simGuarda();render(true)};
@@ -1202,8 +1222,8 @@ function simTesteForm(d){F={d:d,rowT:{itens:function(){return {m:'',p:''}}},pkMo
     (x.itens||[]).forEach(function(i){var p=num(i.p);if(p<=0||!i.m)return;var m=by('materiais',i.m);if(!m||!simCfg(m).on)ok=false;else it.push({m:i.m,p:p})});
     if(!ok){e.hidden=true;return}var q=x.queima==='baixa'?'baixa':'alta',fundo=hexOk(x.fundo)?x.fundo:simArgCor(a,q).cor,hx=simHex(it,fundo,x.camadas,q);e.hidden=false;
     e.innerHTML='<span class="simpar"><i style="background-color:'+hx+'"></i><i style="background-color:'+(hexOk(x.cor)?x.cor:'transparent')+'"></i></span><div class="col"><strong>Simulador e forno</strong><span class="mut">À esquerda, o que o simulador prevê para esta receita: '+esc(corNome(hx))+'. À direita, a cor real.'+(hexOk(x.cor)?' Diferença: ΔE '+fde(simDE(hexLin(hx),hexLin(x.cor)))+'.':'')+'</span></div>'};
-  F.draw=function(){var x=F.d,mo=simMats().map(function(y){return [y.m.id,simCurto(y.m.nome)]});
-    $('#sbody').innerHTML=fld('Argila','<select id="st-arg">'+opts(simArgs().map(function(a){return [a.id,a.nome]}),x.argilaId,'Escolher')+'</select>')
+  F.draw=function(){var x=F.d,mo=simMatsTodos().map(function(y){return [y.m.id,simCurto(y.m.nome)]});
+    $('#sbody').innerHTML=fld('Argila','<select id="st-arg">'+opts(simArgsTodos().map(function(a){return [a.id,a.nome]}),x.argilaId,'Escolher')+'</select>')
       +'<div class="row2">'+fld('Queima','<select id="st-q">'+opts([['alta','1240 °C'],['baixa','1000 °C']],x.queima)+'</select>')+fld('Camadas',inp('st-cam','number',x.camadas,'inputmode="numeric" min="1" max="6" step="1"'))+'</div>'
       +fld('Data',inp('st-data','date',x.data))
       +'<div class="sec"><h3>O que foi no verniz</h3><p class="mut">Porcentagem sobre o peso do pó transparente. Sem nenhum corante também vale: é o transparente puro.</p>'
@@ -1221,7 +1241,7 @@ A.simEdita=function(id){var t=by('simtestes',id);if(t){var d=clone(t);d.itens=d.
 A.simSalva=function(){F.collect();var d=F.d;if(!d.argilaId){toast('Escolha a argila.');return}if(!hexOk(d.cor)){toast('Falta a cor do verniz: toque na foto ou escolha à mão.');return}
   var soma={},it=[];(d.itens||[]).forEach(function(i){var p=num(i.p);if(i.m&&p>0)soma[i.m]=(soma[i.m]||0)+p});Object.keys(soma).forEach(function(m){it.push({m:m,p:Math.round(soma[m]*100)/100})});
   var q=d.queima==='baixa'?'baixa':'alta',o={argilaId:d.argilaId,queima:q,camadas:d.camadas,data:d.data||'',itens:it,cor:d.cor,fundo:hexOk(d.fundo)?d.fundo:'',ref:hexOk(d.ref)?d.ref:'',foto:d.foto||'',notas:d.notas||'',por:me||''};
-  var a=by('argilas',d.argilaId),sc=null,k;if(a&&o.fundo&&simArgCor(a,q).palpite){sc={};for(k in (a.simCor||{}))sc[k]=a.simCor[k];sc[q]=o.fundo}
+  var a=by('argilas',d.argilaId),sc=null,k;if(a&&o.fundo&&simPode()&&simArgCor(a,q).palpite){sc={};for(k in (a.simCor||{}))sc[k]=a.simCor[k];sc[q]=o.fundo}
   return put('simtestes',d.id,o).then(function(id){if(!id)return;if(sc){a.simCor=sc;upd('argilas',a.id,{simCor:sc})}simSujo();closeSheet();sub.tes='sim';sub.sim='real';toast(sc?'Guardado. A cor da argila queimada também foi acertada.':'Guardado. O simulador já aprendeu com este teste.');render(true)})};
 
 /* ---- cores de uma argila ---- */
@@ -1231,7 +1251,7 @@ A.simArg=function(id){var a=by('argilas',id);if(!a)return;var q=SIM.q,c=simArgCo
   F.draw=function(){$('#sbody').innerHTML='<p class="mut">Estas cores entram na conta do simulador.'+(c.palpite||cr.palpite?' Por enquanto são palpites pelo nome da argila: acerte com uma foto ou à mão.':'')+'</p>'
       +pkLocal('Fotografe a peça queimada sem verniz na luz do dia, com um papel branco encostado. Toque primeiro no papel e depois na argila. A foto não fica guardada.')
       +corCampo(q,'Queimada a '+simGrau(q)+' °C, sem verniz','É a cor que fica por baixo do verniz: a mais importante.',0)+corCampo('cru','Argila crua','Como ela sai do pacote. Só para reconhecer.',0)
-      +'<div class="acts"><button class="btn pri" data-act="simArgSalva">Salvar</button>'+(a.simCor&&(hexOk(a.simCor[q])||hexOk(a.simCor.cru))?'<button class="btn" data-act="simArgPalpite">Voltar ao palpite</button>':'')+'</div>';
+      +(simPode()?'<div class="acts"><button class="btn pri" data-act="simArgSalva">Salvar</button>'+(a.simCor&&(hexOk(a.simCor[q])||hexOk(a.simCor.cru))?'<button class="btn" data-act="simArgPalpite">Voltar ao palpite</button>':'')+'</div>':'<p class="mut">Só quem administra o ateliê salva as cores das argilas.</p>');
     F.pinta();if(F.pkUrl)pkAbre('',F.pkUrl)};
   openSheet(simCurto(a.nome)||'Argila');F.draw()};
 A.simArgSalva=function(){var x=F.d,q=F.q,a=by('argilas',x.id);if(!a)return;var sc={},k;for(k in (a.simCor||{}))sc[k]=a.simCor[k];
@@ -1252,7 +1272,7 @@ A.simMat=function(id){var m=by('materiais',id);if(!m)return;var c=simCfg(m),u=si
       +(u?'<div class="slot"><span class="simsw" style="background-color:'+qm+'"></span><div class="col"><strong>O que os testes ensinaram</strong><span class="mut">'+esc(corNome(qm))+', na mesma condição.</span></div></div>':'')
       +'<div class="row2">'+fld('Uso típico (%)',dec('sm-ref',x.ref))+fld('Encobre a argila?','<select id="sm-op">'+opts(SIM_OP,x.opSel)+'</select>')+'</div>'
       +pkLocal('Para a cor do pó: fotografe um pouco do pó na luz do dia, com um papel branco ao lado. Toque primeiro no papel e depois no pó. A foto não fica guardada.')
-      +'<div class="acts"><button class="btn pri" data-act="simMatSalva">Salvar</button>'+(m.sim&&(hexOk(m.sim.cor)||hexOk(m.sim.cru))?'<button class="btn" data-act="simMatPalpite">Voltar ao palpite</button>':'')+'</div>';
+      +(simPode()?'<div class="acts"><button class="btn pri" data-act="simMatSalva">Salvar</button>'+(m.sim&&(hexOk(m.sim.cor)||hexOk(m.sim.cru))?'<button class="btn" data-act="simMatPalpite">Voltar ao palpite</button>':'')+'</div>':'<p class="mut">Só quem administra o ateliê salva as cores dos corantes.</p>');
     F.pinta();if(F.pkUrl)pkAbre('',F.pkUrl)};
   F.perto=perto;openSheet(simCurto(m.nome)||'Material');F.draw()};
 A.simMatSalva=function(){F.collect();var x=F.d,c=F.ini,m=by('materiais',x.id);if(!m)return;var s={on:!!x.on,ref:x.ref,op:x.opSel!==F.perto?x.opSel:c.op};
