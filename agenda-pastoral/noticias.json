@@ -10,6 +10,33 @@
 {
 "fonte": "Vatican News",
 "nivel": "igreja",
+"titulo": "Ataques russos também atingem a cultura: mais de 350 artistas mortos na Ucrânia",
+"link": "https://www.vaticannews.va/pt/mundo/news/2026-12/bailarina-ucraniana-natalia-korobochka-morre-em-ataque-russo.html",
+"data": "2026-12-18T20:29:00+00:00",
+"resumo": "Dewsta vez, foi a bailarina Natalia Korobochka, morta durante um bombardeio russo em Zaporizhzhia. Segundo o Ministério da Cultura ucraniano, mais de 350 artistas perderam a vida…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/ansa/2022/11/13/15/1668349989035.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "Os Papas diante das Ideologias Modernas (V): Pio XI e o Combate aos Totalitarismos – Pe. Anderson Alves",
+"link": "https://diocesepetropolis.com.br/os-papas-diante-das-ideologias-modernas-v-pio-xi-e-o-combate-aos-totalitarismos-pe-anderson-alves/",
+"data": "2026-12-18T19:34:19+00:00",
+"resumo": "A década de 1930 foi um dos períodos mais turbulentos da história contemporânea. Enquanto a crise econômica provocada pela Grande Depressão abalava sociedades inteiras, regimes…",
+"img": ""
+},
+{
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "As antífonas do Ó – Pe. Leonardo João",
+"link": "https://diocesepetropolis.com.br/as-antifonas-do-o-pe-leonardo-joao/",
+"data": "2026-12-18T19:14:39+00:00",
+"resumo": "No dia 17 de dezembro começou as “Férias Maiores do Advento” (como uma “Semana Santa), que correspondem aos oito dias que antecedem a Solenidade da Natividade do Senhor. Nesse…",
+"img": ""
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
 "titulo": "Incêndio destrói igreja histórica dos cossacos na ilha de Khortytsia, Ucrânia",
 "link": "https://www.vaticannews.va/pt/igreja/news/2026-12/ucrania-incendio-igreja-historica-cossacos-ilha-khortytsia.html",
 "data": "2026-12-18T16:51:00+00:00",
@@ -206,15 +233,6 @@
 "img": ""
 },
 {
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Pizzaballa em Gaza para o Natal: visitas e encontros com toda a comunidade",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/pizzaballa-patriarca-latino-jerusalem-em-gaza-sagrada-familia.html",
-"data": "2026-12-17T14:45:00+00:00",
-"resumo": "O Patriarca Latino de Jerusalém chegou esta quinta-feira à Faixa de Gaza para a tradicional visita pastoral pré-natalina à paróquia da Sagrada Família. Com ele está também a…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/dicembre/17/2026-12-17-il-cardinale-pierbattista-pizzaballa-patriarca-latino-di-gerusalemme-e-arrivato1.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
 "fonte": "CNBB",
 "nivel": "nacional",
 "titulo": "Acolhida",
@@ -377,24 +395,6 @@
 "img": ""
 },
 {
-"fonte": "Diocese de Petrópolis",
-"nivel": "local",
-"titulo": "Padre Cássio destaca a confiança em Deus e o compromisso com a santidade durante homilia no Convento Madre Regina",
-"link": "https://diocesepetropolis.com.br/padre-cassio-destaca-a-confianca-em-deus-e-o-compromisso-com-a-santidade-durante-homilia-no-convento-madre-regina/",
-"data": "2026-12-09T19:43:05+00:00",
-"resumo": "Durante a celebração da solenidade da Imaculada Conceição da Bem-aventurada Virgem Maria, realizada no dia 8 de dezembro, na Capela do Convento Madre Regina, em Petrópolis, o…",
-"img": "https://diocesepetropolis.com.br/wp-content/uploads/2026/12/Missa-Padre-Cassio-convento-madre-regina-15.webp"
-},
-{
-"fonte": "Diocese de Petrópolis",
-"nivel": "local",
-"titulo": "Padre Cássio celebra missa pela solenidade da Imaculada Conceição e agradece acolhimento das Irmãs de Santa Catarina",
-"link": "https://diocesepetropolis.com.br/padre-cassio-celebra-missa-pela-solenidade-da-imaculada-conceicao-e-agradece-acolhimento-das-irmas-de-santa-catarina/",
-"data": "2026-12-09T19:37:41+00:00",
-"resumo": "A solenidade da Imaculada Conceição da Bem-aventurada Virgem Maria teve um significado especial, no dia 8 de dezembro, para as Irmãs de Santa Catarina, Virgem e Mártir. A…",
-"img": "https://diocesepetropolis.com.br/wp-content/uploads/2026/12/Missa-Padre-Cassio-convento-madre-regina-89.webp"
-},
-{
 "fonte": "Regional Leste 1 – CNBB",
 "nivel": "regional",
 "titulo": "Setor Universidades do Regional Leste 1 realiza encontro em Nova Iguaçu",
@@ -494,5 +494,5 @@
 "img": ""
 }
 ],
-"atualizado": "2026-12-18T18:13+00:00"
+"atualizado": "2026-12-18T22:13+00:00"
 }
