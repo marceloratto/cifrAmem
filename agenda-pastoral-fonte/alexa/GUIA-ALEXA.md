@@ -2,7 +2,7 @@
 
 ## Como está organizado
 
-- `lambda/` — código da skill (Node.js, Alexa-hosted).
+- `lambda/` — código da skill (Node.js, roda no AWS Lambda).
   - `index.js` — o que a Alexa pergunta e responde.
   - `agenda.js` — monta as frases (hoje, amanhã, semana, mês, próximo evento).
   - `firebase.js` — entra no Firebase **como a própria pessoa** (token Google da vinculação → `signInWithIdp` → API REST do Firestore). As regras do Firestore continuam valendo.
@@ -18,12 +18,20 @@
 2. **Criar evento por voz** (coordenadores) — a fazer.
 3. **Lembretes automáticos** — a fazer; vai precisar de um pequeno acréscimo nas regras do Firebase.
 
-## Instalar o código (console da Amazon)
+## Instalar o código (AWS Lambda)
 
-1. developer.amazon.com/alexa/console/ask › Agenda Pastoral › aba **Code**.
-2. **Import Code** › escolher `alexa-skill-codigo.zip` › confirmar que substitui os arquivos.
-3. **Deploy**.
-4. Aba **Build** › **Interaction Model** › **JSON Editor** › arrastar `alexa-modelo-pt-BR.json` (ou colar o conteúdo) › **Save** › **Build skill**.
+Desde 8/12/2026 a Amazon não cria mais skills "Alexa-hosted"; o código roda no **AWS Lambda** da conta AWS do Marcelo (cota gratuita permanente de 1 milhão de pedidos por mês).
+
+Montar o pacote: copiar os arquivos de `lambda/` para uma pasta, `npm i --omit=dev` e compactar o **conteúdo** (index.js na raiz do .zip) → `alexa-lambda.zip`.
+
+1. console.aws.amazon.com › região **N. Virginia (us-east-1)** › **Lambda** › **Create function** › Author from scratch › nome `agenda-pastoral-alexa` › Runtime **Node.js 22.x** › Create.
+2. **Code** › **Upload from** › **.zip file** › `alexa-lambda.zip` › Save. Em **Runtime settings**, o Handler deve ser `index.handler`.
+3. **Configuration** › **General configuration** › Edit › Timeout **10 s** › Save.
+4. **Add trigger** › **Alexa** (Alexa Skills Kit) › Skill ID verification **Enable** › colar o Skill ID › Add.
+5. Copiar o **Function ARN** (no alto, à direita).
+6. Console da Alexa › **Build** › **Endpoint** › **AWS Lambda ARN** › Default Region: colar o ARN › **Save**.
+7. **Build** › **Interaction Model** › **JSON Editor** › arrastar `alexa-modelo-pt-BR.json` › **Save** › **Build skill**.
+8. Opcional: AWS › **Billing** › **Budgets** › criar orçamento "Zero spend" para receber e-mail se houver qualquer cobrança.
 
 ## Vinculação de conta com o Google
 
@@ -47,4 +55,4 @@ Usa o cliente Web que o Firebase já criou (assim o Firebase aceita o login sem 
 1. No celular, app Alexa › Mais › Skills e jogos › Suas skills › **Dev** › Agenda Pastoral › **Ativar** › entrar com a conta Google da agenda.
 2. Na Alexa: "Alexa, abrir agenda pastoral", "Alexa, perguntar à agenda pastoral o que tem amanhã", "…qual o próximo evento".
 3. Também dá para testar no console: aba **Test** › "Development" › digitar a frase.
-4. Erros aparecem em **Code** › **CloudWatch Logs**.
+4. Erros aparecem na AWS: Lambda › agenda-pastoral-alexa › **Monitor** › **View CloudWatch logs**.
