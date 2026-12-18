@@ -1,0 +1,64 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "agenda pastoral",
+      "intents": [
+        { "name": "AMAZON.CancelIntent", "samples": [] },
+        { "name": "AMAZON.HelpIntent", "samples": [] },
+        { "name": "AMAZON.StopIntent", "samples": [] },
+        { "name": "AMAZON.NavigateHomeIntent", "samples": [] },
+        { "name": "AMAZON.FallbackIntent", "samples": [] },
+        {
+          "name": "AgendaIntent",
+          "slots": [{ "name": "data", "type": "AMAZON.DATE" }],
+          "samples": [
+            "o que tem {data}",
+            "o que tem para {data}",
+            "o que tem na agenda {data}",
+            "o que tem na minha agenda {data}",
+            "o que eu tenho {data}",
+            "o que temos {data}",
+            "o que vai ter {data}",
+            "que eventos tem {data}",
+            "quais os eventos {data}",
+            "quais são os eventos {data}",
+            "quais os eventos de {data}",
+            "eventos de {data}",
+            "eventos {data}",
+            "agenda de {data}",
+            "minha agenda de {data}",
+            "tem alguma coisa {data}",
+            "tem algum evento {data}",
+            "tem reunião {data}",
+            "o que tem",
+            "o que tem na agenda",
+            "o que eu tenho",
+            "quais são os eventos",
+            "ler a agenda",
+            "ler minha agenda",
+            "minha agenda"
+          ]
+        },
+        {
+          "name": "ProximoIntent",
+          "slots": [],
+          "samples": [
+            "qual o próximo evento",
+            "qual é o próximo evento",
+            "próximo evento",
+            "o próximo evento",
+            "qual o meu próximo evento",
+            "qual é o meu próximo compromisso",
+            "qual o próximo compromisso",
+            "quando é o próximo evento",
+            "o que vem por aí",
+            "o que vem a seguir",
+            "qual a próxima reunião",
+            "quando é a próxima reunião"
+          ]
+        }
+      ],
+      "types": []
+    }
+  }
+}

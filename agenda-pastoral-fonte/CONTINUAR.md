@@ -139,8 +139,17 @@ O script imprime a versão publicada (`var APPV='NNN · data hora'`). Na fonte, 
 | 210 | Evento online (três opções, link e senha) |
 | 211 | Ícone de vídeo · incluir link tocando no quadro |
 | 212 | Selo de versão com ícone de atualizar, no PC |
+| 213–214 | Colar convite do Zoom, Meet ou Teams no evento |
+| 215 | Backup feito por um administrador vale para todos (`config/backup`) |
+| 216 | Link do resumo da reunião online, por data (`atas.rsmLink`) |
+| 217 | Colar foto em Resultado e fotos · botão "Ver ata" na tela do evento |
+| 218 | Setas do mês fixas · cabeçalho não sai da tela em telas médias |
 
 Decisões que ele tomou e não devem ser refeitas: WhatsApp do aniversariante no aviso foi **cancelado** (exigiria mudar os termos de uso); avaliação do INAPAF é por dia (por isso pede voto duas vezes); turnos são criados depois de salvar o evento.
+
+## 8b. Skill da Alexa (em andamento, dez/2026)
+
+Tudo em `agenda-pastoral-fonte/alexa/` — ler `alexa/GUIA-ALEXA.md`. Skill "Agenda Pastoral", Alexa-hosted (Node.js), pt-BR, criada pelo Marcelo no console da Amazon. Login: vinculação de conta com o **Google** (cliente Web criado pelo Firebase); a skill troca o token por login do Firebase e lê o Firestore como a própria pessoa, então as regras valem. `core.js` é **gerado** do `index.html` (`node alexa/gerar-core.js`). Fase 1 (ouvir) pronta e testada só localmente (`teste` simulado no scratchpad); fase 2 (criar por voz) e fase 3 (lembretes; precisa de regras novas) a fazer. Plano combinado: testar com um grupo pequeno (beta, até 500, vence em 90 dias) e depois publicar na loja. Política de privacidade: `agenda-pastoral/privacidade.html`.
 
 ## 9. O que ficou em aberto
 
