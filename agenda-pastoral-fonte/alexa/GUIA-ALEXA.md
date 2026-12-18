@@ -2,7 +2,7 @@
 
 ## Como está organizado
 
-- `lambda/` — código da skill (Node.js, roda no AWS Lambda).
+- `lambda/` — código da skill (JavaScript, sem dependências). Roda na Supabase (via `supabase/alexa-agenda.ts`) ou no AWS Lambda.
   - `index.js` — o que a Alexa pergunta e responde.
   - `agenda.js` — monta as frases (hoje, amanhã, semana, mês, próximo evento).
   - `firebase.js` — entra no Firebase **como a própria pessoa** (token Google da vinculação → `signInWithIdp` → API REST do Firestore). As regras do Firestore continuam valendo.
@@ -10,7 +10,7 @@
 - `skill-package/` — modelo de voz (`interactionModels/custom/pt-BR.json`) e dados de publicação (`skill.json`).
 - Política de privacidade: `agenda-pastoral/privacidade.html` (https://www.ciframem.com.br/agenda-pastoral/privacidade.html).
 
-**Quando mudar no app** as regras de quem vê o quê ou de repetição de eventos: rodar `node alexa/gerar-core.js` (precisa de `npm i acorn`) e mandar o código de novo para a skill.
+**Quando mudar no app** as regras de quem vê o quê ou de repetição de eventos: rodar `node alexa/gerar-core.js` (precisa de `npm i acorn`), depois `node alexa/gerar-supabase.js`, e colar o novo `alexa-agenda.ts` na Supabase.
 
 ## Fases
 
@@ -18,20 +18,25 @@
 2. **Criar evento por voz** (coordenadores) — a fazer.
 3. **Lembretes automáticos** — a fazer; vai precisar de um pequeno acréscimo nas regras do Firebase.
 
-## Instalar o código (AWS Lambda)
+## Onde o código roda
 
-Desde 8/12/2026 a Amazon não cria mais skills "Alexa-hosted"; o código roda no **AWS Lambda** da conta AWS do Marcelo (cota gratuita permanente de 1 milhão de pedidos por mês).
+Desde 8/12/2026 a Amazon não cria mais skills "Alexa-hosted". Usamos uma **Edge Function da Supabase** (o mesmo projeto Supabase do Matarello, função `alexa-agenda`), sem custo e sem cartão. Alternativa: AWS Lambda (abaixo).
 
-Montar o pacote: copiar os arquivos de `lambda/` para uma pasta, `npm i --omit=dev` e compactar o **conteúdo** (index.js na raiz do .zip) → `alexa-lambda.zip`.
+- `lambda/skill.js` tem toda a lógica, sem SDK. `lambda/index.js` é a entrada para o Lambda.
+- `node alexa/gerar-supabase.js` gera `supabase/alexa-agenda.ts` (tudo num arquivo só, para colar no editor da Supabase), a partir de `supabase/casca.ts` + `lambda/*.js`.
+- A casca confere que o pedido veio da Alexa, como a Amazon exige para endpoints HTTPS: endereço do certificado (s3.amazonaws.com/echo.api/), validade, nome echo-api.amazon.com, cadeia até raiz conhecida (Amazon/Starfield/DigiCert), assinatura `Signature-256` do corpo, horário (150 s) e Skill ID.
 
-1. console.aws.amazon.com › região **N. Virginia (us-east-1)** › **Lambda** › **Create function** › Author from scratch › nome `agenda-pastoral-alexa` › Runtime **Node.js 22.x** › Create.
-2. **Code** › **Upload from** › **.zip file** › `alexa-lambda.zip` › Save. Em **Runtime settings**, o Handler deve ser `index.handler`.
-3. **Configuration** › **General configuration** › Edit › Timeout **10 s** › Save.
-4. **Add trigger** › **Alexa** (Alexa Skills Kit) › Skill ID verification **Enable** › colar o Skill ID › Add.
-5. Copiar o **Function ARN** (no alto, à direita).
-6. Console da Alexa › **Build** › **Endpoint** › **AWS Lambda ARN** › Default Region: colar o ARN › **Save**.
-7. **Build** › **Interaction Model** › **JSON Editor** › arrastar `alexa-modelo-pt-BR.json` › **Save** › **Build skill**.
-8. Opcional: AWS › **Billing** › **Budgets** › criar orçamento "Zero spend" para receber e-mail se houver qualquer cobrança.
+### Instalar na Supabase
+1. supabase.com/dashboard › projeto do Matarello › **Edge Functions** › **Deploy a new function** › **Via Editor**.
+2. Nome: `alexa-agenda`. Apagar o exemplo e colar todo o `supabase/alexa-agenda.ts` › **Deploy function**.
+3. Na função › **Details** (ou Settings) › desligar **Verify JWT with legacy secret / Enforce JWT verification** › Save.
+4. **Edge Functions › Secrets** › Add: `AGENDA_ALEXA_SKILL_ID` = Skill ID da skill.
+5. Alexa › **Build › Endpoint** › **HTTPS** › Default Region: `https://<projeto>.supabase.co/functions/v1/alexa-agenda` › certificado: "My development endpoint is a sub-domain of a domain that has a wildcard certificate from a certificate authority" › **Save Endpoints**.
+6. Alexa › **Build › Interaction Model › JSON Editor** › arrastar `skill-package/interactionModels/custom/pt-BR.json` › Save › **Build skill**.
+7. Erros: Supabase › Edge Functions › alexa-agenda › **Logs**.
+
+### Alternativa: AWS Lambda
+Copiar `lambda/*.js` e `package.json` (não há dependências), compactar com `index.js` na raiz, criar função Node.js 22.x em us-east-1, Upload .zip, Timeout 10 s, gatilho **Alexa** com o Skill ID, e colar o ARN em Build › Endpoint › AWS Lambda ARN.
 
 ## Vinculação de conta com o Google
 
@@ -55,4 +60,4 @@ Usa o cliente Web que o Firebase já criou (assim o Firebase aceita o login sem 
 1. No celular, app Alexa › Mais › Skills e jogos › Suas skills › **Dev** › Agenda Pastoral › **Ativar** › entrar com a conta Google da agenda.
 2. Na Alexa: "Alexa, abrir agenda pastoral", "Alexa, perguntar à agenda pastoral o que tem amanhã", "…qual o próximo evento".
 3. Também dá para testar no console: aba **Test** › "Development" › digitar a frase.
-4. Erros aparecem na AWS: Lambda › agenda-pastoral-alexa › **Monitor** › **View CloudWatch logs**.
+4. Erros aparecem na Supabase: Edge Functions › alexa-agenda › **Logs**.
