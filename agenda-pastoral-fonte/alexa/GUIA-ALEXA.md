@@ -58,6 +58,10 @@ Usa o cliente Web que o Firebase já criou (assim o Firebase aceita o login sem 
 ## Testar
 
 1. No celular, app Alexa › Mais › Skills e jogos › Suas skills › **Dev** › Agenda Pastoral › **Ativar** › entrar com a conta Google da agenda.
-2. Na Alexa: "Alexa, abrir agenda pastoral", "Alexa, perguntar à agenda pastoral o que tem amanhã", "…qual o próximo evento".
+2. Na Alexa: "Alexa, abrir agenda pastoral", "Alexa, pergunte para a agenda pastoral o que tem amanhã", "…qual o próximo evento".
 3. Também dá para testar no console: aba **Test** › "Development" › digitar a frase.
 4. Erros aparecem na Supabase: Edge Functions › alexa-agenda › **Logs**.
+
+## Loja e revisão da Amazon
+
+Textos da página da loja, respostas de privacidade, instruções para os revisores, conta de teste e ícones: ver `LOJA-ALEXA.md`.

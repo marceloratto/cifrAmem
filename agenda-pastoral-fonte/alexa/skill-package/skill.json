@@ -4,19 +4,32 @@
       "locales": {
         "pt-BR": {
           "name": "Agenda Pastoral",
-          "summary": "Ouça os eventos da Agenda da Pastoral Familiar: hoje, amanhã, na semana e o próximo evento.",
-          "description": "A skill Agenda Pastoral lê para você os eventos da Agenda da Pastoral Familiar (ciframem.com.br/agenda-pastoral). Você ouve apenas os eventos que já vê no aplicativo, com as mesmas permissões. Pergunte o que tem hoje, amanhã, num dia da semana, nesta semana, no fim de semana ou qual é o próximo evento. Para usar, vincule a mesma conta Google que você usa na agenda. É preciso ter cadastro aprovado na Agenda Pastoral.",
+          "summary": "Ouça os eventos da Agenda da Pastoral Familiar: o que tem hoje, amanhã, na semana e qual é o próximo evento.",
+          "description": "Ouça pela Alexa os eventos da Agenda da Pastoral Familiar (ciframem.com.br/agenda-pastoral).\n\nVocê pode perguntar:\n• o que tem hoje ou amanhã;\n• o que tem num dia, como sábado ou 20 de março;\n• o que tem nesta semana, no fim de semana ou neste mês;\n• qual é o próximo evento.\n\nA Alexa diz o nome de cada evento, o horário e o local, e avisa quando um evento foi cancelado.\n\nVocê ouve apenas os eventos que já vê no aplicativo, com as mesmas permissões de lá.\n\nPara usar:\n1. Tenha cadastro aprovado na Agenda da Pastoral Familiar.\n2. Ative a skill e vincule a mesma conta Google que você usa para entrar na agenda.\n\nA skill não guarda seus eventos nem gravações de voz.",
           "examplePhrases": [
             "Alexa, abrir agenda pastoral",
-            "Alexa, perguntar à agenda pastoral o que tem amanhã",
-            "Alexa, perguntar à agenda pastoral qual o próximo evento"
+            "Alexa, pergunte para a agenda pastoral o que tem amanhã",
+            "Alexa, pergunte para a agenda pastoral qual é o próximo evento"
           ],
-          "keywords": ["agenda", "pastoral", "pastoral familiar", "paróquia", "eventos", "igreja"]
+          "keywords": [
+            "agenda",
+            "pastoral",
+            "pastoral familiar",
+            "paróquia",
+            "igreja",
+            "eventos",
+            "calendário"
+          ],
+          "updatesDescription": "Primeira versão: ouça os eventos de hoje, de amanhã, de um dia, da semana, do mês e o próximo evento.",
+          "smallIconUri": "file://assets/images/icone-108.png",
+          "largeIconUri": "file://assets/images/icone-512.png"
         }
       },
       "isAvailableWorldwide": false,
-      "distributionCountries": ["BR"],
-      "testingInstructions": "Requer vinculação de conta com uma conta Google cadastrada na Agenda Pastoral. Uma conta de teste será informada no envio para certificação.",
+      "distributionCountries": [
+        "BR"
+      ],
+      "testingInstructions": "Requer vinculação de conta com uma conta Google cadastrada na Agenda Pastoral. Ver LOJA-ALEXA.md (a conta de teste é preenchida só no console).",
       "category": "CALENDARS_AND_REMINDERS"
     },
     "privacyAndCompliance": {
@@ -27,8 +40,7 @@
       "containsAds": false,
       "locales": {
         "pt-BR": {
-          "privacyPolicyUrl": "https://www.ciframem.com.br/agenda-pastoral/privacidade.html",
-          "termsOfUseUrl": "https://www.ciframem.com.br/agenda-pastoral/privacidade.html"
+          "privacyPolicyUrl": "https://www.ciframem.com.br/agenda-pastoral/privacidade.html"
         }
       }
     },
