@@ -588,6 +588,8 @@ function visBloco(v){var o=eProf()?[['prof','Só você','Os alunos não veem.'],
   return '<div class="fld"><span>Quem pode ver esta peça</span><div class="vis">'+o.map(function(x){return '<label class="chk"><input type="radio" name="p-vis" value="'+x[0]+'"'+(v===x[0]?' checked':'')+'><span><strong>'+esc(x[1])+'</strong><br><span class="mut">'+esc(x[2])+'</span></span></label>'}).join('')+'</div></div>'}
 function visLida(){var r=$('#sbody input[name="p-vis"]:checked');return r?r.value:''}
 function visPadrao(d){if(!ESCOLA)return;if(d.vis==='privada')d.vis='prof';if(!d.vis)d.vis=eProf()?'todos':'prof';if(!d.por){d.por=userEmail;d.autor=me}}
+/* só no Lulux: até 5 fotos por peça (crua, biscoito, final e mais duas) */
+function fotosMais(){return ESCOLA?'':slot('Mais uma foto','fotos.mais1')+slot('Mais uma foto','fotos.mais2')}
 function fotosVis(d){if(!ESCOLA||!fs)return;var f=d.fotos||{};['crua','biscoito','final'].forEach(function(k){if(okId(f[k]))fs.collection('fotos').doc(f[k]).update({vis:d.vis}).catch(function(){})})}
 function visTag(p){if(!ESCOLA)return '';if(p.por===userEmail)return p.vis!=='todos'?' <span class="tag">'+esc(eProf()?'só você':NIVEL.prof.toLowerCase())+'</span>':'';
   return p.vis!=='todos'?' <span class="tag">só para você</span>':''}
@@ -713,7 +715,7 @@ function pecaForm(d,title){visPadrao(d);F={d:d,rowT:{esmaltes:function(){return 
     +'<div class="sec"><h3>Esmaltes, na ordem de aplicação</h3><p class="mut">Várias camadas do mesmo esmalte: use uma linha só e aumente as camadas. Abra outra linha quando mudar de esmalte.</p>'
     +(x.esmaltes||[]).map(function(e,i){return '<div class="rowx er"><select class="full" id="pe-id-'+i+'">'+opts(S.esmaltes.map(function(g){return [g.id,g.nome+(g.fora?' · de fora':'')]}).concat([['__outro','Outro, de fora do ateliê']]),e.esmalteId,(i+1)+'º esmalte')+'</select>'+(e.esmalteId==='__outro'?'<input class="full" type="text" id="pe-o-'+i+'" value="'+esc(e.outro||'')+'" placeholder="Qual esmalte? (pode detalhar depois)">':'')+'<div class="fld"><span>Camadas</span><div class="step"><button type="button" class="btn sm" data-act="cam" data-id="'+i+'" data-d="-1" aria-label="Menos uma camada">−</button><input id="pe-cam-'+i+'" type="number" inputmode="numeric" min="1" step="1" value="'+esc(e.camadas||1)+'" aria-label="Camadas"><button type="button" class="btn sm" data-act="cam" data-id="'+i+'" data-d="1" aria-label="Mais uma camada">+</button></div></div><label class="fld"><span>Aplicação</span><select id="pe-apl-'+i+'">'+opts(APL,e.aplicacao==='Spray'?'Compressor':e.aplicacao)+'</select></label><button class="btn sm full" data-act="rmRow" data-list="esmaltes" data-id="'+i+'">Remover</button></div>'}).join('')
     +'<button class="btn sm" data-act="addRow" data-id="esmaltes">Adicionar esmalte</button></div>'
-    +'<div class="sec"><h3>Fotos</h3>'+(x.refFoto?'<div class="slot"><span class="th">'+img(x.refFoto)+'</span><div class="col"><strong>Referência</strong><span class="mut">Veio do álbum de inspiração.</span></div></div>':'')+slot('Peça crua','fotos.crua')+slot('Biscoito','fotos.biscoito')+slot('Peça final','fotos.final')+'</div>'
+    +'<div class="sec"><h3>Fotos</h3>'+(x.refFoto?'<div class="slot"><span class="th">'+img(x.refFoto)+'</span><div class="col"><strong>Referência</strong><span class="mut">Veio do álbum de inspiração.</span></div></div>':'')+slot('Peça crua','fotos.crua')+slot('Biscoito','fotos.biscoito')+slot('Peça final','fotos.final')+fotosMais()+'</div>'
     +fld('Anotações','<textarea id="p-notas" placeholder="Rachou na secagem, esmalte escorreu…">'+esc(x.notas)+'</textarea>')
     +saveBar('salvaPeca','pecas',x.id);
     $('#sbody').innerHTML=h;void a};
@@ -721,7 +723,7 @@ function pecaForm(d,title){visPadrao(d);F={d:d,rowT:{esmaltes:function(){return 
 A.novaAntiga=function(){F={d:{num:nextNum(),nome:'',autor:me,data:'',tecnica:'',argilaId:'',peso:'',etapa:'Pronta',surpresa:false,esmaltes:[],fotos:{},notas:'',antiga:true},vis:function(){return visLida()||F.d.vis||'todos'}};visPadrao(F.d);
   F.collect=function(){var x=F.d;x.nome=$('#g-nome').value.trim();x.autor=$('#g-autor')?$('#g-autor').value:x.autor;if(ESCOLA&&visLida())x.vis=visLida();x.notas=$('#g-notas').value};
   F.draw=function(){var x=F.d;$('#sbody').innerHTML='<p class="mut">Para peças já prontas. Só o nome é obrigatório; o resto você completa depois em Editar.</p>'
-    +slot('Foto da peça','fotos.final')+fld('O que é',inp('g-nome','text',x.nome,'placeholder="Placa, caneca, vaso…"'))
+    +slot('Foto da peça','fotos.final')+fotosMais()+fld('O que é',inp('g-nome','text',x.nome,'placeholder="Placa, caneca, vaso…"'))
     +(ESCOLA?'':fld('Quem fez','<select id="g-autor">'+opts(nomes(x.autor),x.autor)+'</select>'))
     +fld('O que você lembra','<textarea id="g-notas" placeholder="Argila clara, esmalte azul escuro…">'+esc(x.notas)+'</textarea>')+(ESCOLA?visBloco(x.vis):'')
     +'<div class="acts"><button class="btn pri" data-act="salvaAntiga">Salvar</button><button class="btn" data-act="salvaAntiga" data-mais="1">Salvar e cadastrar outra</button></div>'};
@@ -734,7 +736,7 @@ A.repetePeca=function(id){var p=by('pecas',id);if(!p||(ESCOLA&&!minha(p)&&!eProf
 A.salvaPeca=function(){F.collect();var d=F.d,pc=F.pcru;if(!d.nome){toast('Diga o que é a peça.');return}guardaJul(d);['pesoCru','pesoBisc','pesoPronta','biscEm','prontaEm'].forEach(function(k){delete d[k]});d.esmaltes=d.esmaltes.filter(function(e){return e.esmalteId});if(!d.criadoEm)d.criadoEm=new Date().toISOString();
   return put('pecas',d.id,d).then(function(id){if(id){fotosVis(d);if(ESCOLA&&pc!==undefined){var pp={id:id,por:d.por},w0=pz(pp);if(String(pc)!==String(w0.pesoCru==null?'':w0.pesoCru))pesoSet(pp,{pesoCru:pc})}closeSheet();toast('Peça salva.')}})};
 A.verPeca=function(id){var p=by('pecas',id);if(!p)return;var f=p.fotos||{},a=by('argilas',p.argilaId),outro=ESCOLA&&!minha(p)&&!eProf(),rec=!outro||!!p.receita;
-  var fotos=[['Referência',p.refFoto],['Peça crua',f.crua],['Biscoito',f.biscoito],['Peça final',f.final]].filter(function(x){return okId(x[1])});
+  var fotos=[['Referência',p.refFoto],['Peça crua',f.crua],['Biscoito',f.biscoito],['Peça final',f.final],['Mais uma foto',f.mais1],['Mais uma foto',f.mais2]].filter(function(x){return okId(x[1])});
   var forn=S.fornadas.filter(function(x){return (x.pecaIds||[]).indexOf(p.id)>=0});
   var h=(fotos.length?'<div class="big">'+fotos.map(function(x){return '<figure><span class="ph">'+img(x[1])+'</span><figcaption>'+esc(x[0])+'</figcaption></figure>'}).join('')+'</div>':'<p class="mut">Sem fotos ainda.'+(minha(p)?' Toque em Editar para adicionar.':'')+'</p>')
   +(outro?'':'<div class="sec"><h3>Etapa</h3><div class="steps">'+ETAPAS.map(function(e){return podeEtapa(p)?'<button class="chip'+(p.etapa===e?' on':'')+'" data-act="etapa" data-id="'+esc(p.id)+'" data-e="'+esc(e)+'">'+esc(etq(e))+'</button>':'<span class="chip'+(p.etapa===e?' on':'')+'">'+esc(etq(e))+'</span>'}).join('')+'</div></div>')
