@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Babbo Natale segreto</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Babbo Natale segreto">
+<meta property="og:title" content="Babbo Natale segreto">
+<meta property="og:description" content="O amigo oculto da família Manzini. Toque no link e participe!">
+<meta property="og:url" content="https://www.ciframem.com.br/babonatale/">
+<meta property="og:image" content="https://www.ciframem.com.br/babonatale/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Babbo Natale segreto: um ratinho de gorro de Papai Noel tocando violão diante de uma casa toscana">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="O amigo oculto da família Manzini. Toque no link e participe!">
 <meta name="claude:search" content="Babbo Natale segreto é um sorteador de amigo oculto (amigo secreto, Secret Santa) para a família. Quem organiza manda um link de enquete de brincadeira, em que cada pessoa digita o nome, tenta votar em roubar presentes e acaba votando em sortear, e avisa de volta pelo WhatsApp. Depois monta a lista, escolhe o dia do sorteio e manda um link individual por pessoa, em que o amigo oculto fica escondido num campo com um olho que mostra o nome por alguns segundos. Há regras e ideias de presente. Visual de Natal italiano em verde, branco e vermelho, com neve caindo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -410,9 +423,9 @@ function makePairs(names) {
   return drawPairs(names).map(function (p) { p.poll = !S.answered[keyOf(p.giver)]; return p; });
 }
 
-function copyBtn(link, label, host, onDone) {
+function copyBtn(link, label, host, onDone, cls) {
   var btn = h('button', {
-    class: 'btn btn-ghost btn-sm', type: 'button', 'aria-disabled': link ? null : 'true',
+    class: cls || 'btn btn-ghost btn-sm', type: 'button', 'aria-disabled': link ? null : 'true',
     onclick: function () {
       if (!link) return;
       var fallback = function () {
@@ -712,7 +725,9 @@ function viewReveal(r) {
         h('h2', null, 'Ainda não é o dia'),
         h('p', null, 'O sorteio já foi feito, ' + r.giver + '. Seu amigo oculto aparece neste link no dia ' + fmtDay(r.date) + ' (' + fmtWeekday(r.date) + ').'),
         h('p', { class: 'fine' }, (left === 1 ? 'Falta 1 dia.' : 'Faltam ' + left + ' dias.') + ' Guarde este link: ele funciona nesse dia e nos seguintes.')),
-      S.pairs && h('div', { class: 'reveal-actions' }, backBtn()));
+      h('div', { class: 'reveal-actions' },
+        h('button', { class: 'btn btn-snow btn-sm', type: 'button', onclick: function () { openIdeas(); } }, 'Preciso de sugestão'),
+        backBtn()));
   }
   function paintTag() {
     var input = h('input', { class: 'secret-input masked', type: 'text', readonly: true, value: MASK, autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Seu amigo oculto, escondido' });
@@ -781,12 +796,17 @@ function viewEnquete(phone) {
   function backBtn() {
     return isOrganizer() && h('button', { class: 'btn btn-line btn-sm', type: 'button', onclick: function () { location.hash = ''; } }, 'Voltar ao sorteio');
   }
-  function waLink() {
+  function waText() {
     var tried = attempts > 0
       ? ' Tentei roubar ' + attempts + (attempts === 1 ? ' vez' : ' vezes') + ', mas o programa me convenceu.'
       : ' Votei em sortear de primeira.';
-    var text = 'Oi! Aqui é ' + name + '. Respondi a enquete do Babbo Natale segreto da família Manzini: vai ser sorteio!' + tried;
-    return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
+    return 'Oi! Aqui é ' + name + '. Respondi a enquete do Babbo Natale segreto da família Manzini: vai ser sorteio!' + tried;
+  }
+  function waLink() {
+    return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(waText());
+  }
+  function ideasBtn() {
+    return h('button', { class: 'btn btn-snow btn-sm', type: 'button', onclick: function () { openIdeas(); } }, 'Preciso de sugestão');
   }
   function paintName() {
     var input = h('input', { id: 'seu-nome', class: 'big', type: 'text', maxlength: '60', autocomplete: 'given-name', autocapitalize: 'words', enterkeyhint: 'go', placeholder: 'Ex.: Maurício' });
@@ -812,10 +832,14 @@ function viewEnquete(phone) {
   }
   function paintDone() {
     var gift = h('div', { class: 'gift' }); gift.innerHTML = GIFT_SVG;
+    var copyHost = h('div', { class: 'stack' });
+    copyHost.append(copyBtn(waText(), 'Copiar a mensagem', copyHost, null, 'btn btn-ghost'));
     box.append(h('div', { class: 'card gate' }, gift,
       h('h2', null, 'Quase pronto, ' + name),
       h('p', null, 'Você votou em sortear. Agora avise quem organiza: toque no botão e envie a mensagem no WhatsApp.'),
       h('a', { class: 'btn btn-red', href: waLink(), target: '_blank', rel: 'noopener' }, 'Avisar no WhatsApp que votei'),
+      h('p', { class: 'fine' }, 'O WhatsApp não abriu? Toque em Copiar a mensagem e cole na conversa com quem organiza.'),
+      copyHost,
       h('p', { class: 'fine' }, 'Depois é só esperar. Quando o sorteio for feito, você recebe o seu link com o amigo oculto.')));
   }
   function paint(focusSel) {
@@ -824,8 +848,8 @@ function viewEnquete(phone) {
     if (stage === 'name') paintName();
     else if (stage === 'poll') paintPoll();
     else paintDone();
-    var back = backBtn();
-    if (back) box.append(h('div', { class: 'reveal-actions' }, back));
+    var back = backBtn(), ideas = stage === 'done' && ideasBtn();
+    if (ideas || back) box.append(h('div', { class: 'reveal-actions' }, ideas, back));
     if (focusSel) { var el = box.querySelector(focusSel); if (el) el.focus(); }
   }
   paint();
@@ -948,7 +972,7 @@ function openRules() {
     h('li', null, 'Faça algo para o seu amigo usando a sua experiência, a sua boa vontade e muito carinho.'),
     h('li', null, 'O que conta é o cuidado: algo feito à mão, uma comida, uma lembrança ou uma ideia que só você teria.'),
     h('li', null, 'Guarde o segredo até a hora da revelação.'),
-    h('li', null, 'Sem ideia? Depois de ver quem você tirou, toque em Preciso de sugestão.')));
+    h('li', null, 'Sem ideia? Toque em Preciso de sugestão.')));
 }
 
 function openIdeas() {
