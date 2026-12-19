@@ -8,6 +8,24 @@
 ],
 "itens": [
 {
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "Aprender com São José e com Maria! – Dom José Maria Pereira",
+"link": "https://diocesepetropolis.com.br/aprender-com-sao-jose-e-com-maria-dom-jose-maria-pereira/",
+"data": "2026-12-19T20:35:56+00:00",
+"resumo": "Estamos a poucos dias do Santo Natal e precisamos prepará-Lo. A preparação que Deus espera de cada um de nós é a interior, o nosso coração disposto a acolher Jesus. O anúncio do…",
+"img": ""
+},
+{
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "A Encarnação: o consentimento de MariaI – V Domingo do Advento – Pe. Leonardo João",
+"link": "https://diocesepetropolis.com.br/a-encarnacao-o-consentimento-de-mariai-v-domingo-do-advento-pe-leonardo-joao/",
+"data": "2026-12-19T20:18:36+00:00",
+"resumo": "O Quarto Domingo do Advento nos põe às portas do Natal. Se o Primeiro domingo despertou em nós a vigilância, o segundo nos convocou à conversão e o terceiro, por sua vez, fez…",
+"img": ""
+},
+{
 "fonte": "Vatican News",
 "nivel": "igreja",
 "titulo": "Ucrânia, Cuba, Venezuela: as correntes quebradas pela esperança do Natal",
@@ -377,24 +395,6 @@
 "img": ""
 },
 {
-"fonte": "Diocese de Petrópolis",
-"nivel": "local",
-"titulo": "Comunidade de São Charbel celebra Crisma de 28 jovens e adultos em Teresópolis",
-"link": "https://diocesepetropolis.com.br/comunidade-de-sao-charbel-celebra-crisma-de-28-jovens-e-adultos-em-teresopolis/",
-"data": "2026-12-10T15:32:38+00:00",
-"resumo": "A comunidade paroquial de São Charbel, em Teresópolis, celebrou, no dia 3 de dezembro, a Crisma de 28 jovens e adultos. A missa foi presidida pelo bispo diocesano, Dom Joel…",
-"img": "https://diocesepetropolis.com.br/wp-content/uploads/2026/12/Crisma-paroquia-sao-charbel-teresopolis-9.webp"
-},
-{
-"fonte": "Diocese de Petrópolis",
-"nivel": "local",
-"titulo": "Os Papas diante das Ideologias Modernas (IV): O Magistério Internacional de Bento XV – Pe. Anderson Alves",
-"link": "https://diocesepetropolis.com.br/os-papas-diante-das-ideologias-modernas-iv-o-magisterio-internacional-de-bento-xv-pe-anderson-alves/",
-"data": "2026-12-10T15:05:49+00:00",
-"resumo": "A atuação da Santa Sé durante a Primeira Guerra Mundial é frequentemente lembrada pelas tentativas frustradas de alcançar a paz imediata. No entanto, o legado do Papa Bento XV…",
-"img": ""
-},
-{
 "fonte": "Regional Leste 1 – CNBB",
 "nivel": "regional",
 "titulo": "Setor Universidades do Regional Leste 1 realiza encontro em Nova Iguaçu",
@@ -494,5 +494,5 @@
 "img": ""
 }
 ],
-"atualizado": "2026-12-19T19:11+00:00"
+"atualizado": "2026-12-19T22:22+00:00"
 }
