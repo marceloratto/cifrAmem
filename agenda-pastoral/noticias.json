@@ -8,6 +8,33 @@
 ],
 "itens": [
 {
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Ucrânia, Cuba, Venezuela: as correntes quebradas pela esperança do Natal",
+"link": "https://www.vaticannews.va/pt/mundo/news/2026-12/ucrania-cuba-venezuela-correntes-quebradas-esperanca.html",
+"data": "2026-12-19T15:01:00+00:00",
+"resumo": "A libertação de dezenas de prisioneiros de guerra e detentos abre novas possibilidades para o caminho da paz e da reconciliação. A Federação Russa e a Ucrânia trocam mais de 3.000…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/afp/2026/12/17/09/1797497571054.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Cavadini: saber que somos amados, é assim que a humanidade se cura",
+"link": "https://www.vaticannews.va/pt/vaticano/news/2026-12/cavadini-somos-amados-humanidade-teologia-bento-leao.html",
+"data": "2026-12-19T14:33:00+00:00",
+"resumo": "O teólogo estadunidense, agraciado com o Prêmio Ratzinger 2026, reflete sobre as raízes agostinianas do pensamento de Bento XVI e Leão XIV. Em entrevista à mídia vaticana, ele…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/ansa/2026/12/19/14/1797686230826.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "CNBB",
+"nivel": "nacional",
+"titulo": "A casa edificada por Deus e o sim que abre as portas ao Salvador",
+"link": "https://www.cnbb.org.br/dom-anuar-casa-edificada-por-deus-sim-abre-portas-ao-salvador/",
+"data": "2026-12-19T14:30:09+00:00",
+"resumo": "Dom Anuar Battisti Arcebispo Emérito de Maringá (PR) Amados irmãos e irmãs, vamos nos aproximando da Solenidade do Natal do Senhor. Ao longo das semanas anteriores deste tempo…",
+"img": ""
+},
+{
 "fonte": "CNBB",
 "nivel": "nacional",
 "titulo": "A morada incriada do Verbo e o silêncio contemplativo da Mãe de Deus",
@@ -134,24 +161,6 @@
 "img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/dicembre/03/libro-rodolfo-papa-natale-dettaglio-1.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
 },
 {
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "A visibilidade de Deus pela Encarnação do Verbo",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/visibilidade-deus-encarnacao-verbo.html",
-"data": "2026-12-19T07:46:00+00:00",
-"resumo": "Nós somos chamados a viver de uma forma intensa o mistério da encarnação do Verbo de Deus na história, assumindo-a como de fato Ele a assumiu, dando-lhe vida nova para que todos…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2023/12/10/PRESEPE-2023.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "2027: a nova (des)ordem mundial e os velhos desafios",
-"link": "https://www.vaticannews.va/pt/mundo/news/2026-12/2027-nova-des-ordem-mundial-velhos-desafios.html",
-"data": "2026-12-19T07:37:13+00:00",
-"resumo": "O mundo chega a 2027 com instrumentos extraordinários para enfrentar seus problemas e uma inquietante incapacidade política de fazê-lo. Nunca dispusemos de tantos conhecimentos…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2023/10/12/Youth-4-Climate-2023-giovani-ambiente-manifestazione-proteste.jpeg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
 "fonte": "Diocese de Petrópolis",
 "nivel": "local",
 "titulo": "Os Papas diante das Ideologias Modernas (V): Pio XI e o Combate aos Totalitarismos – Pe. Anderson Alves",
@@ -212,15 +221,6 @@
 "link": "https://www.cnbb.org.br/o-suspiro-que-abre-o-ceu-a-sabedoria-silenciosa-das-antifonas-do-o/",
 "data": "2026-12-18T12:48:21+00:00",
 "resumo": "Dom Anuar Battisti Arcebispo Emérito de Maringá (PR) Quando a Igreja nos ensina a silenciar a pressa de dezembro para redescobrir a arte de esperar com o coração aberto À medida…",
-"img": ""
-},
-{
-"fonte": "CNBB",
-"nivel": "nacional",
-"titulo": "“Você construirá uma casa para eu morar?”",
-"link": "https://www.cnbb.org.br/voce-construira-uma-casa-para-eu-morar/",
-"data": "2026-12-18T12:46:07+00:00",
-"resumo": "Dom Itacir Brassiani Bispo de Santa Cruz do Sul (RS) Apenas uma semana nos separa das festas natalinas. A cada dia que passa, a fervura do comércio que antecede estes festejos…",
 "img": ""
 },
 {
@@ -494,5 +494,5 @@
 "img": ""
 }
 ],
-"atualizado": "2026-12-19T14:23+00:00"
+"atualizado": "2026-12-19T19:11+00:00"
 }
