@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Babbo Natale segreto</title>
+<meta name="claude:search" content="Babbo Natale segreto é um sorteador de amigo oculto (amigo secreto, Secret Santa) para a família. Quem organiza manda um link de enquete de brincadeira, em que cada pessoa digita o nome, tenta votar em roubar presentes e acaba votando em sortear, e avisa de volta pelo WhatsApp. Depois monta a lista, escolhe o dia do sorteio e manda um link individual por pessoa, em que o amigo oculto fica escondido num campo com um olho que mostra o nome por alguns segundos. Há regras e ideias de presente. Visual de Natal italiano em verde, branco e vermelho, com neve caindo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600;700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: one centered column on a pine field. Paper cards for the steps, a kraft gift tag for the reveal. */
+  --pine: #0c3a2e;
+  --paper: #fbfaf6;
+  --ink: #16261f;
+  --red: #cf3128;
+  --kraft: #d2a569;
+  --gold: #f2c14e;
+  --snow: #f4f1e8;
+  --mute: #a8c7ba;
+  --line: rgba(22, 38, 31, 0.16);
+  --soft: #4a5b53;
+  --font-display: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--pine); }
+body {
+  margin: 0;
+  background: var(--pine);
+  color: var(--snow);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.wrap {
+  position: relative; z-index: 1;
+  max-width: 520px; margin: 0 auto;
+  padding: 28px 18px 40px;
+  display: flex; flex-direction: column; gap: 22px;
+}
+.top { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.logo { display: block; width: clamp(160px, 54vw, 240px); height: auto; border-radius: 28px; background: #fff; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3); margin-bottom: 18px; }
+.kicker { margin: 0 0 4px; color: var(--gold); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.8rem; }
+.subtitle { margin: 0; color: var(--snow); font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; line-height: 1.15; }
+h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.2rem, 9vw, 3rem); line-height: 1.02; text-wrap: balance; }
+#app { display: flex; flex-direction: column; gap: 18px; }
+.foot { margin: 0; color: var(--mute); font-size: 0.85rem; text-align: center; }
+
+.card {
+  background: var(--paper); color: var(--ink);
+  border-radius: 22px; padding: 22px 20px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+  display: flex; flex-direction: column; gap: 16px;
+}
+.card h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; line-height: 1.15; text-wrap: balance; }
+.card p { margin: 0; }
+.fine { font-size: 0.88rem; color: var(--soft); }
+.err { color: var(--red); font-weight: 600; font-size: 0.95rem; min-height: 0; }
+.err:empty { display: none; }
+
+.btn {
+  appearance: none; border: 0; cursor: pointer;
+  min-height: 52px; padding: 12px 20px; border-radius: 14px;
+  font: 700 1.05rem/1.1 var(--font-display);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  text-decoration: none; text-align: center;
+  transition: transform 0.12s, filter 0.12s;
+}
+.btn:active { transform: translateY(1px); }
+.btn:hover { filter: brightness(1.06); }
+.btn-red { background: var(--red); color: #fff; }
+.btn-pine { background: var(--pine); color: var(--snow); }
+.btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+.btn-snow { background: var(--snow); color: var(--pine); }
+.btn-line { background: transparent; color: var(--snow); box-shadow: inset 0 0 0 2px rgba(244, 241, 232, 0.4); }
+.btn-sm { min-height: 44px; padding: 8px 14px; font-size: 0.95rem; border-radius: 12px; }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.card :focus-visible { outline-color: var(--red); }
+
+/* enquete */
+.opts { display: flex; flex-direction: column; gap: 12px; }
+.opt {
+  position: relative; overflow: hidden; text-align: left;
+  border: 2px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: 16px; padding: 14px 16px; min-height: 72px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  cursor: pointer; font: inherit; width: 100%;
+}
+.opt-bar { position: absolute; inset: 0 auto 0 0; background: rgba(12, 58, 46, 0.13); z-index: 0; }
+.opt-roubar .opt-bar { background: rgba(207, 49, 40, 0.16); }
+.opt > :not(.opt-bar) { position: relative; z-index: 1; }
+.opt-roubar { transform: scale(var(--s, 1)); opacity: var(--o, 1); transform-origin: left center; }
+.opt-name { display: block; font: 800 1.25rem/1.1 var(--font-display); }
+.opt-sub { display: block; font-size: 0.92rem; color: var(--soft); margin-top: 2px; }
+.opt-votes { font: 800 1.3rem/1 var(--font-display); font-variant-numeric: tabular-nums; text-align: right; }
+.opt-votes small { display: block; font: 500 0.75rem var(--font-body); color: var(--soft); margin-top: 2px; }
+.bubble { background: #fbf0cf; border-left: 5px solid var(--gold); border-radius: 6px 14px 14px 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.bubble-who { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #7a5a10; }
+.bubble-text { font-size: 1.05rem; }
+
+/* nomes */
+label.lbl { font-weight: 700; font-size: 0.95rem; }
+.field { display: flex; gap: 10px; }
+input[type="text"], input[type="date"] {
+  flex: 1; min-width: 0; min-height: 52px; padding: 10px 14px;
+  border: 2px solid #b9c7bf; border-radius: 14px;
+  font: inherit; background: #fff; color: var(--ink);
+}
+.people { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.person { display: inline-flex; align-items: center; gap: 4px; background: #e3eee7; border-radius: 999px; padding: 4px 4px 4px 14px; font-weight: 600; max-width: 100%; }
+.person span { overflow-wrap: anywhere; }
+.person button { appearance: none; border: 0; background: transparent; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; color: var(--ink); font-size: 1.3rem; line-height: 1; }
+.person button:hover { background: rgba(22, 38, 31, 0.1); }
+.empty { color: var(--soft); font-size: 0.95rem; }
+.count { font-weight: 700; }
+
+/* links */
+.rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; padding: 12px 14px; border: 2px solid var(--line); border-radius: 16px; background: #fff; }
+.row.sent { border-color: var(--pine); background: #edf4ef; }
+.row-name { font: 800 1.1rem/1.15 var(--font-display); overflow-wrap: anywhere; }
+.row-state { font-size: 0.82rem; font-weight: 700; color: var(--soft); text-transform: uppercase; letter-spacing: 0.06em; }
+.row.sent .row-state { color: var(--pine); }
+.row-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.linkfield { grid-column: 1 / -1; font-size: 0.85rem !important; min-height: 44px !important; }
+.summary { font-weight: 700; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+
+/* revelação */
+.gift { display: flex; justify-content: center; }
+.reveal { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.reveal .card { width: 100%; }
+.gate, .tag-wrap, .reveal .note { text-align: center; }
+.tag-wrap { position: relative; width: min(100%, 340px); margin-top: 34px; transform-origin: 50% -30px; animation: swing 1.7s ease-out both; }
+.twine { position: absolute; left: 50%; top: -30px; width: 3px; height: 64px; margin-left: -1.5px; background: var(--red); border-radius: 2px; z-index: 2; }
+.tag {
+  position: relative;
+  background: radial-gradient(circle at 50% 34px, var(--pine) 0 9px, #9c7a44 9px 12px, transparent 12.5px), var(--kraft);
+  clip-path: polygon(24% 0, 76% 0, 100% 12%, 100% 100%, 0 100%, 0 12%);
+  color: #3a2910; padding: 72px 24px 32px;
+}
+.tag p { margin: 0; }
+.tag-label { font: 700 0.8rem var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.75; }
+.tag .secret { display: flex; gap: 8px; align-items: stretch; margin: 6px 0 10px; }
+.tag .secret-input { flex: 1; min-width: 0; min-height: 56px; padding: 4px 10px; text-align: center; font: 700 2.3rem/1.1 var(--font-hand); color: #3a2910; background: rgba(255, 255, 255, 0.4); border: 2px dashed rgba(58, 41, 16, 0.5); border-radius: 12px; }
+.tag .secret-input.masked { font: 700 1.6rem/1.1 var(--font-body); letter-spacing: 0.25em; }
+.eye { appearance: none; border: 0; cursor: pointer; flex: none; width: 56px; border-radius: 12px; background: #3a2910; color: #f6e7c9; display: inline-flex; align-items: center; justify-content: center; }
+.secret-bar { height: 5px; border-radius: 3px; background: rgba(58, 41, 16, 0.18); overflow: hidden; margin-bottom: 4px; }
+.secret-bar span { display: block; height: 100%; width: 0; background: var(--red); }
+.tag :focus-visible { outline-color: #3a2910; }
+.tag-rule { border: 0; border-top: 2px dashed rgba(58, 41, 16, 0.4); margin: 8px 0 14px; }
+.tag-from { font: 600 1.9rem/1 var(--font-hand); margin-top: 4px; overflow-wrap: anywhere; }
+.reveal .note { color: var(--snow); max-width: 30ch; }
+.reveal-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+/* regras e sugestões */
+.hdr-actions { margin-top: 14px; }
+[hidden] { display: none !important; }
+.overlay { position: fixed; inset: 0; z-index: 20; background: rgba(5, 26, 20, 0.84); overflow-y: auto; padding: 16px; }
+.sheet { max-width: 520px; margin: 0 auto; }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.rules { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 12px; }
+.seg { display: flex; gap: 6px; background: #e3eee7; padding: 4px; border-radius: 14px; }
+.seg button { flex: 1; appearance: none; border: 0; cursor: pointer; min-height: 44px; padding: 8px 10px; border-radius: 10px; background: transparent; color: var(--ink); font: 700 0.95rem/1.15 var(--font-display); }
+.seg button[aria-pressed="true"] { background: var(--pine); color: var(--snow); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { appearance: none; cursor: pointer; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--line); background: #fff; color: var(--ink); font: 700 0.98rem/1.1 var(--font-display); }
+.chip[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.ideas { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 8px; }
+.ideas-block { display: flex; flex-direction: column; gap: 8px; }
+.ideas-block h3 { margin: 0; font: 800 1.1rem/1.2 var(--font-display); }
+
+/* enquete e lista */
+input[type="text"].big { font-size: 1.25rem; min-height: 60px; }
+.grp { margin: 6px 0 0; font: 800 1rem/1.2 var(--font-display); }
+.row-note { grid-column: 1 / -1; font-size: 0.85rem; color: var(--soft); margin-top: -4px; }
+.row-actions .linkfield { flex: 1 1 100%; }
+.gate .btn { align-self: stretch; }
+@keyframes swing {
+  0% { transform: rotate(-9deg); }
+  25% { transform: rotate(6deg); }
+  50% { transform: rotate(-4deg); }
+  75% { transform: rotate(2deg); }
+  100% { transform: rotate(-1.5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header class="top">
+    <h1 class="sr-only">Babbo Natale segreto</h1>
+    <img class="logo" src="logo.jpg" width="560" height="560" alt="Babbo Natale segreto: um ratinho de gorro de Papai Noel tocando violão diante de uma casa toscana">
+    <p class="kicker">Buon Natale <span id="year">2026</span></p>
+    <p class="subtitle">O amigo oculto da família Manzini</p>
+    <div class="hdr-actions"><button id="btn-regras" class="btn btn-line btn-sm" type="button">Regras do amigo oculto</button></div>
+  </header>
+  <main id="app"></main>
+  <p class="foot">Nenhum nome fica guardado em servidor. Cada nome só existe dentro do link de quem o recebe.</p>
+</div>
+
+<script>
+'use strict';
+
+/* Endereço público desta página, usado para montar os links individuais. */
+var DEFAULT_BASE = 'https://www.ciframem.com.br/babonatale/';
+
+var MIN_PEOPLE = 3;
+var MAX_NAME = 28;
+var STORE = 'amigo-oculto-sorteio-v1';
+var BASE_KEY = 'amigo-oculto-base-v1';
+var PHONE_KEY = 'amigo-oculto-zap-v1';
+var organizerSeen = false;
+
+/* ---------- elementos ---------- */
+function h(tag, props) {
+  var el = document.createElement(tag);
+  var p = props || {};
+  Object.keys(p).forEach(function (k) {
+    var v = p[k];
+    if (v === null || v === undefined || v === false) return;
+    if (k === 'class') el.className = v;
+    else if (k.indexOf('on') === 0) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  });
+  Array.prototype.slice.call(arguments, 2).forEach(function add(kid) {
+    if (kid === null || kid === undefined || kid === false) return;
+    if (Array.isArray(kid)) { kid.forEach(add); return; }
+    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  });
+  return el;
+}
+
+/* ---------- sorteio ---------- */
+function randInt(n) {
+  var lim = Math.floor(4294967296 / n) * n, a = new Uint32Array(1), x;
+  do { crypto.getRandomValues(a); x = a[0]; } while (x >= lim);
+  return x % n;
+}
+function shuffle(arr) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = randInt(i + 1), t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+/* Embaralha até ninguém tirar a si mesmo. */
+function drawPairs(names) {
+  var idx = names.map(function (_, i) { return i; }), r;
+  do { r = shuffle(idx.slice()); } while (r.some(function (v, i) { return v === i; }));
+  return names.map(function (g, i) { return { giver: g, receiver: names[r[i]] }; });
+}
+
+/* ---------- código do link ---------- */
+var B32 = 'abcdefghijklmnopqrstuvwxyz234567';
+function toB32(bytes) {
+  var bits = 0, val = 0, out = '';
+  for (var i = 0; i < bytes.length; i++) {
+    val = (val << 8) | bytes[i]; bits += 8;
+    while (bits >= 5) { bits -= 5; out += B32[(val >>> bits) & 31]; }
+    val &= (1 << bits) - 1;
+  }
+  if (bits > 0) out += B32[(val << (5 - bits)) & 31];
+  return out;
+}
+function fromB32(s) {
+  var bits = 0, val = 0, out = [];
+  for (var i = 0; i < s.length; i++) {
+    var k = B32.indexOf(s[i]);
+    if (k < 0) return null;
+    val = (val << 5) | k; bits += 5;
+    if (bits >= 8) { bits -= 8; out.push((val >>> bits) & 255); val &= (1 << bits) - 1; }
+  }
+  return new Uint8Array(out);
+}
+function checksum(bytes) {
+  var c = 7;
+  for (var i = 0; i < bytes.length; i++) c = (c * 31 + bytes[i]) & 255;
+  return c;
+}
+function encodeToken(giver, receiver, date, poll) {
+  var extra = '';
+  if (isDay(date) || poll) extra += '\n' + (isDay(date) ? date : '');
+  if (poll) extra += '\n1';
+  var body = Array.from(new TextEncoder().encode(giver + '\n' + receiver + extra));
+  body.push(checksum(body));
+  return 'p-' + toB32(body);
+}
+function decodeToken(code) {
+  var bytes = fromB32(code.replace(/^p-/, ''));
+  if (!bytes || bytes.length < 4) return null;
+  var body = bytes.slice(0, -1);
+  if (checksum(body) !== bytes[bytes.length - 1]) return null;
+  var text;
+  try { text = new TextDecoder('utf-8', { fatal: true }).decode(body); } catch (e) { return null; }
+  var parts = text.split('\n');
+  if (parts.length < 2 || parts.length > 4 || !parts[0] || !parts[1]) return null;
+  if (parts[2] && !isDay(parts[2])) return null;
+  if (parts.length === 4 && parts[3] !== '1') return null;
+  return { giver: parts[0], receiver: parts[1], date: parts[2] || '', poll: parts[3] === '1' };
+}
+
+/* ---------- estado ---------- */
+var S = { screen: 'setup', names: [], pairs: null, sent: {}, base: '', restored: false, date: '', answered: {}, phone: '' };
+var app = document.getElementById('app');
+
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify({ pairs: S.pairs, sent: S.sent, names: S.names, date: S.date, answered: S.answered })); } catch (e) {}
+}
+function load() {
+  try { return JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { return null; }
+}
+function clearSaved() {
+  try { localStorage.removeItem(STORE); } catch (e) {}
+}
+function cleanBase(v) {
+  v = String(v || '').trim().split('#')[0];
+  return /^https?:\/\/\S+$/i.test(v) ? v : '';
+}
+function cleanName(s) {
+  return s.normalize('NFC').replace(/\s+/g, ' ').trim().slice(0, MAX_NAME).trim();
+}
+/* Nome digitado na enquete: primeira letra maiúscula em cada palavra, e sem GRITAR em caixa alta. */
+function niceName(s) {
+  var t = cleanName(s), small = { da: 1, de: 1, do: 1, das: 1, dos: 1, e: 1 };
+  if (t === t.toLocaleUpperCase('pt-BR') && t !== t.toLocaleLowerCase('pt-BR')) t = t.toLocaleLowerCase('pt-BR');
+  return t.split(' ').map(function (w, i) {
+    if (i > 0 && small[w.toLocaleLowerCase('pt-BR')]) return w.toLocaleLowerCase('pt-BR');
+    return w.charAt(0).toLocaleUpperCase('pt-BR') + w.slice(1);
+  }).join(' ');
+}
+function sameName(a, b) {
+  return a.toLocaleLowerCase('pt-BR') === b.toLocaleLowerCase('pt-BR');
+}
+function namesFromPairs() {
+  return S.pairs ? S.pairs.map(function (p) { return p.giver; }) : [];
+}
+
+function go(screen) {
+  S.screen = screen;
+  render();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- telas ---------- */
+var PERSUADE = [
+  'Tem certeza, {nome}? Roubar presente é a maior causa de briga em ceia. A pesquisa é minha, eu fiz agora, mas eu confio nela.',
+  'Pense na tia que passou três semanas escolhendo um presente e viu ele roubado em quatro segundos. Ela lembra até hoje.',
+  'Houve um problema técnico: seu voto em Roubar foi contado como Sortear. Acontece. Uma pena.',
+  'No fim, alguém sai da ceia com um par de meias e cara de decepção. Pode ser o vovô. Quer ser o motivo disso?',
+  'Tá bom, {nome}, você insistiu bastante e eu cansei. Mas quem manda aqui sou eu: vamos sortear. Ninguém vai tirar o próprio nome, prometo.'
+];
+
+/* Enquete de brincadeira, mostrada a quem abre o próprio link. n = toques em Roubar. */
+function pollCard(name, n, onSortear, onRoubar) {
+  var gaveUp = n >= 5, votes = 9 + n;
+  var sOpt = h('button', { class: 'opt opt-sortear', type: 'button', onclick: onSortear },
+    h('span', { class: 'opt-bar', style: 'width:100%' }),
+    h('span', null,
+      h('span', { class: 'opt-name' }, 'Sortear'),
+      h('span', { class: 'opt-sub' }, 'Cada um tira um nome, em segredo')),
+    h('span', { class: 'opt-votes' }, String(votes), h('small', null, 'votos')));
+  var rOpt = h('button', {
+      class: 'opt opt-roubar', type: 'button',
+      style: '--s:' + (1 - 0.07 * n).toFixed(2) + ';--o:' + (1 - 0.13 * n).toFixed(2),
+      'aria-disabled': gaveUp ? 'true' : null,
+      onclick: function () { if (!gaveUp) onRoubar(); }
+    },
+    h('span', { class: 'opt-bar', style: 'width:0%' }),
+    h('span', null,
+      h('span', { class: 'opt-name' }, 'Roubar'),
+      h('span', { class: 'opt-sub' }, 'Todo mundo rouba o presente de todo mundo')),
+    h('span', { class: 'opt-votes' }, '0', h('small', null, 'votos')));
+  return h('section', { class: 'card' },
+    h('h2', null, name + ', como vai ser o amigo oculto este ano?'),
+    h('div', { class: 'opts' }, sOpt, rOpt),
+    n > 0 && h('div', { class: 'bubble', role: 'status' },
+      h('p', { class: 'bubble-who' }, 'O programa'),
+      h('p', { class: 'bubble-text' }, PERSUADE[n - 1].replace(/\{nome\}/g, name))),
+    gaveUp && h('button', { class: 'btn btn-red', type: 'button', onclick: onSortear }, 'Vamos sortear'),
+    h('p', { class: 'fine' }, votes + ' votos. A enquete fecha amanhã.'));
+}
+
+/* ---------- organizador ---------- */
+function keyOf(name) { return name.toLocaleLowerCase('pt-BR'); }
+function isOrganizer() { return organizerSeen || !!S.pairs; }
+function cleanPhone(v) {
+  var d = String(v || '').replace(/\D/g, '');
+  if (d.length === 10 || d.length === 11) d = '55' + d;
+  return (d.length >= 12 && d.length <= 13) ? d : '';
+}
+function pollLink() {
+  var base = cleanBase(S.base), ph = cleanPhone(S.phone);
+  return base ? base + '#enquete' + (ph ? '-' + ph : '') : '';
+}
+/* Sorteia e marca quem ainda vai ver a enquete dentro do próprio link. */
+function makePairs(names) {
+  return drawPairs(names).map(function (p) { p.poll = !S.answered[keyOf(p.giver)]; return p; });
+}
+
+function copyBtn(link, label, host, onDone) {
+  var btn = h('button', {
+    class: 'btn btn-ghost btn-sm', type: 'button', 'aria-disabled': link ? null : 'true',
+    onclick: function () {
+      if (!link) return;
+      var fallback = function () {
+        if (host.querySelector('.linkfield')) return;
+        var f = h('input', { class: 'linkfield', type: 'text', readonly: true, value: link, 'aria-label': 'Link para copiar' });
+        host.append(f); f.focus(); f.select();
+        if (onDone) onDone();
+      };
+      try {
+        navigator.clipboard.writeText(link).then(function () {
+          btn.textContent = 'Copiado';
+          setTimeout(function () { btn.textContent = label; }, 1800);
+          if (onDone) onDone();
+        }, fallback);
+      } catch (e) { fallback(); }
+    }
+  }, label);
+  return btn;
+}
+
+/* Endereço da página, usado para montar todos os links. */
+function baseField(onChange) {
+  var input = h('input', { id: 'base', type: 'text', inputmode: 'url', autocomplete: 'off', spellcheck: 'false', value: S.base || null, placeholder: 'https://' });
+  var note = h('p', { class: 'fine' });
+  function upd() {
+    var ok = !!cleanBase(S.base);
+    note.textContent = ok
+      ? 'Os links usam este endereço. Só mude se a página mudar de lugar.'
+      : 'Cole aqui o endereço desta página, o mesmo que aparece na barra do navegador. Sem ele os links não funcionam.';
+    note.style.color = ok ? '' : 'var(--red)';
+    note.style.fontWeight = ok ? '' : '700';
+  }
+  input.addEventListener('input', function () {
+    S.base = input.value.trim();
+    try { localStorage.setItem(BASE_KEY, S.base); } catch (e) {}
+    upd();
+    if (onChange) onChange();
+  });
+  upd();
+  return h('div', { class: 'stack' }, h('label', { class: 'lbl', for: 'base' }, 'Endereço da página'), input, note);
+}
+
+/* Passo 1: o link da enquete que a família abre para votar. */
+function pollInvite() {
+  var phone = h('input', { id: 'zap', type: 'text', inputmode: 'tel', autocomplete: 'off', placeholder: '(11) 99999-8888', value: S.phone || null });
+  var phoneNote = h('p', { class: 'fine' });
+  var actions = h('div', { class: 'row-actions' });
+  function paint() {
+    var link = pollLink(), ph = cleanPhone(S.phone);
+    phoneNote.textContent = ph
+      ? 'Quem votar abre uma conversa com este número, com a mensagem pronta.'
+      : (S.phone ? 'Número incompleto. Digite o DDD e o número, por exemplo (11) 99999-8888.' : 'Sem número, quem votar escolhe o contato no WhatsApp.');
+    var msg = 'Oi! Participe da enquete do Babbo Natale segreto da família Manzini: ' + link + '\nÉ rapidinho: digite o seu nome e vote.';
+    actions.replaceChildren(
+      h('a', {
+        class: 'btn btn-pine btn-sm', target: '_blank', rel: 'noopener',
+        href: link ? 'https://wa.me/?text=' + encodeURIComponent(msg) : null,
+        'aria-disabled': link ? null : 'true',
+        onclick: function (e) { if (!link) e.preventDefault(); }
+      }, 'Enviar no WhatsApp'),
+      copyBtn(link, 'Copiar link da enquete', actions),
+      h('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: function () { location.hash = '#enquete' + (ph ? '-' + ph : ''); } }, 'Ver como fica'));
+  }
+  phone.addEventListener('input', function () {
+    S.phone = phone.value.trim();
+    try { localStorage.setItem(PHONE_KEY, S.phone); } catch (e) {}
+    paint();
+  });
+  paint();
+  return h('section', { class: 'card' },
+    h('h2', null, '1. Enquete'),
+    h('p', null, 'Mande o link da enquete para a família. Cada pessoa digita o nome, vota e toca num botão que manda a resposta para o seu WhatsApp.'),
+    h('p', { class: 'fine' }, 'A página não guarda as respostas sozinha. Você recebe uma mensagem de cada pessoa e marca, no passo 2, quem já respondeu.'),
+    h('div', { class: 'stack' }, h('label', { class: 'lbl', for: 'zap' }, 'Seu WhatsApp, com DDD'), phone, phoneNote),
+    baseField(paint),
+    actions);
+}
+
+/* Passo 2: quem participa, separando quem respondeu a enquete de quem não respondeu. */
+function viewSetup() {
+  if (!S.names.length && S.pairs) S.names = namesFromPairs();
+  var addAnswered = true;
+  var input = h('input', { id: 'nome', type: 'text', maxlength: '300', autocomplete: 'off', autocapitalize: 'words', enterkeyhint: 'done', placeholder: 'Ex.: Vovó Lúcia' });
+  var err = h('p', { class: 'err', role: 'status' });
+  var headYes = h('h3', { class: 'grp' }), headNo = h('h3', { class: 'grp' });
+  var listYes = h('ul', { class: 'people', 'aria-label': 'Responderam a enquete' });
+  var listNo = h('ul', { class: 'people', 'aria-label': 'Ainda não responderam' });
+  var count = h('p', { class: 'count' });
+  var hint = h('p', { class: 'fine' });
+  var drawBtn = h('button', { class: 'btn btn-red', type: 'button', onclick: doDraw }, 'Sortear agora');
+  var segYes = h('button', { type: 'button', onclick: function () { addAnswered = true; syncSeg(); input.focus(); } }, 'Respondeu a enquete');
+  var segNo = h('button', { type: 'button', onclick: function () { addAnswered = false; syncSeg(); input.focus(); } }, 'Não respondeu');
+  function syncSeg() {
+    segYes.setAttribute('aria-pressed', addAnswered ? 'true' : 'false');
+    segNo.setAttribute('aria-pressed', addAnswered ? 'false' : 'true');
+  }
+
+  function paint() {
+    listYes.replaceChildren(); listNo.replaceChildren();
+    var ny = 0, nn = 0;
+    S.names.forEach(function (name, i) {
+      var yes = !!S.answered[keyOf(name)];
+      if (yes) ny++; else nn++;
+      (yes ? listYes : listNo).append(h('li', { class: 'person' },
+        h('span', null, name),
+        h('button', { type: 'button', 'aria-label': 'Remover ' + name, onclick: function () {
+          delete S.answered[keyOf(name)]; S.names.splice(i, 1); paint(); input.focus();
+        } }, '×')));
+    });
+    if (!ny) listYes.append(h('li', { class: 'empty' }, 'Ninguém ainda.'));
+    if (!nn) listNo.append(h('li', { class: 'empty' }, 'Ninguém ainda.'));
+    headYes.textContent = 'Responderam a enquete (' + ny + ')';
+    headNo.textContent = 'Ainda não responderam (' + nn + ')';
+    var n = S.names.length;
+    count.textContent = n + (n === 1 ? ' pessoa no sorteio' : ' pessoas no sorteio');
+    hint.textContent = n < MIN_PEOPLE
+      ? 'Coloque pelo menos ' + MIN_PEOPLE + ' pessoas. Faltam ' + (MIN_PEOPLE - n) + '.'
+      : 'Tudo certo. Cada pessoa recebe um link só dela. Quem ainda não respondeu vê a enquete dentro do próprio link.';
+    drawBtn.disabled = n < MIN_PEOPLE;
+  }
+  function add() {
+    var parts = input.value.split(/[,;\n]+/).map(cleanName).filter(Boolean), dup = [];
+    if (!parts.length) { err.textContent = 'Digite um nome para adicionar.'; input.focus(); return; }
+    parts.forEach(function (p) {
+      if (S.names.some(function (x) { return sameName(x, p); })) dup.push(p);
+      else { S.names.push(p); if (addAnswered) S.answered[keyOf(p)] = true; }
+    });
+    input.value = '';
+    err.textContent = dup.length
+      ? dup.join(', ') + (dup.length === 1 ? ' já está' : ' já estão') + ' na lista. Se forem duas pessoas com o mesmo nome, use o sobrenome.'
+      : '';
+    paint(); input.focus();
+  }
+  function doDraw() {
+    if (S.names.length < MIN_PEOPLE) return;
+    S.pairs = makePairs(S.names);
+    S.sent = {};
+    S.restored = false;
+    save();
+    go('links');
+  }
+  syncSeg(); paint();
+
+  var card2 = h('section', { class: 'card' },
+    h('h2', null, '2. Quem participa'),
+    h('form', { class: 'stack', onsubmit: function (e) { e.preventDefault(); add(); } },
+      h('label', { class: 'lbl', for: 'nome' }, 'Adicionar pessoa'),
+      h('div', { class: 'seg', role: 'group', 'aria-label': 'Esta pessoa respondeu a enquete?' }, segYes, segNo),
+      h('div', { class: 'field' }, input, h('button', { class: 'btn btn-pine', type: 'submit' }, 'Adicionar')),
+      h('p', { class: 'fine' }, 'Dá para colar vários nomes de uma vez, separados por vírgula.'),
+      err),
+    headYes, listYes, headNo, listNo, count, hint, dateField(), drawBtn);
+  var frag = document.createDocumentFragment();
+  frag.append(pollInvite(), card2);
+  return frag;
+}
+
+function viewLinks() {
+  var summary = h('p', { class: 'summary' });
+  var rows = h('ul', { class: 'rows' });
+
+  function updateSummary() {
+    var done = S.pairs.filter(function (_, i) { return S.sent[i]; }).length;
+    summary.textContent = done + ' de ' + S.pairs.length + ' links enviados';
+  }
+  function paintRows() {
+    rows.replaceChildren();
+    var base = cleanBase(S.base);
+    S.pairs.forEach(function (p, i) {
+      var token = encodeToken(p.giver, p.receiver, S.date, p.poll);
+      var link = base ? base + '#' + token : '';
+      var li = h('li', { class: 'row' + (S.sent[i] ? ' sent' : '') });
+      var state = h('span', { class: 'row-state' }, S.sent[i] ? 'Enviado' : 'Falta enviar');
+      function mark() {
+        S.sent[i] = true; li.classList.add('sent'); state.textContent = 'Enviado'; save(); updateSummary();
+      }
+      var msg = 'Oi, ' + p.giver + '! Este é o seu link do Babbo Natale segreto da família Manzini: ' + link + '\n' +
+        (S.date ? 'Seu amigo oculto aparece no dia ' + fmtDay(S.date) + '. Abra o link nesse dia e toque no olho para ver.' : 'Abra o link e toque no olho para ver quem você tirou.') +
+        ' Só você vê. Não conte para ninguém!';
+      var wa = h('a', {
+        class: 'btn btn-pine btn-sm', target: '_blank', rel: 'noopener',
+        href: link ? 'https://wa.me/?text=' + encodeURIComponent(msg) : null,
+        'aria-disabled': link ? null : 'true',
+        onclick: function (e) { if (!link) { e.preventDefault(); return; } mark(); }
+      }, 'WhatsApp');
+      var actions = h('span', { class: 'row-actions' });
+      var open = h('button', {
+        class: 'btn btn-ghost btn-sm', type: 'button',
+        title: 'Ver aqui o amigo oculto de ' + p.giver,
+        onclick: function () { location.hash = '#' + token; }
+      }, 'Abrir aqui');
+      actions.append(wa, copyBtn(link, 'Copiar link', li, mark), open);
+      li.append(
+        h('span', { class: 'row-name' }, p.giver), state,
+        p.poll && h('span', { class: 'row-note' }, 'Ainda não respondeu: vê a enquete dentro do link.'),
+        actions);
+      rows.append(li);
+    });
+    updateSummary();
+  }
+
+  var redoConfirm = false, redoTimer = 0;
+  var redo = h('button', { class: 'btn btn-ghost', type: 'button', onclick: function () {
+    if (!redoConfirm) {
+      redoConfirm = true; redo.textContent = 'Toque de novo para gerar links novos';
+      redoTimer = setTimeout(function () { redoConfirm = false; redo.textContent = 'Refazer o sorteio'; }, 5000);
+      return;
+    }
+    clearTimeout(redoTimer);
+    S.names = namesFromPairs();
+    S.pairs = makePairs(S.names); S.sent = {}; S.restored = false; save();
+    render(); window.scrollTo(0, 0);
+  } }, 'Refazer o sorteio');
+  var edit = h('button', { class: 'btn btn-ghost', type: 'button', onclick: function () { S.names = namesFromPairs(); go('setup'); } }, 'Mudar os nomes ou a lista');
+
+  var needPoll = S.pairs.filter(function (p) { return p.poll; }).length;
+  paintRows();
+  return h('section', { class: 'card' },
+    h('h2', null, 'Sorteio feito'),
+    h('p', null, 'Mande para cada pessoa o link dela. No dia do sorteio, cada um toca no olho para ver quem tirou. Se você também participa, toque em Abrir aqui no seu nome e não abra os outros.'),
+    h('p', { class: 'fine' }, needPoll
+      ? needPoll + (needPoll === 1 ? ' pessoa ainda não respondeu a enquete e vê a brincadeira dentro do próprio link.' : ' pessoas ainda não responderam a enquete e veem a brincadeira dentro do próprio link.')
+      : 'Todos já responderam a enquete. Os links vão direto para o amigo oculto.'),
+    S.restored && h('p', { class: 'fine' }, 'Este é o último sorteio, guardado neste aparelho.'),
+    dateField(function () { S.sent = {}; save(); paintRows(); }),
+    summary, rows,
+    baseField(paintRows),
+    h('div', { class: 'stack' }, redo, edit));
+}
+
+/* ---------- datas ---------- */
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function todayISO() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function isDay(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || ''); }
+function dayFromISO(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function fmtDay(s) { return dayFromISO(s).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }); }
+function fmtWeekday(s) { return dayFromISO(s).toLocaleDateString('pt-BR', { weekday: 'long' }); }
+function daysUntil(s) { return Math.round((dayFromISO(s) - dayFromISO(todayISO())) / 86400000); }
+
+/* Campo "Dia do sorteio", usado na tela de nomes e na tela de links. */
+function dateField(onChange) {
+  var input = h('input', { id: 'dia', type: 'date', min: todayISO(), value: S.date || null });
+  var note = h('p', { class: 'fine' });
+  function upd() {
+    note.textContent = S.date
+      ? 'Antes de ' + fmtDay(S.date) + ', o link mostra só um aviso. Nesse dia o nome aparece escondido, e a pessoa toca no olho para ver por alguns segundos.'
+      : 'Sem data, cada pessoa vê o amigo oculto assim que abrir o link.';
+  }
+  input.addEventListener('input', function () {
+    S.date = isDay(input.value) ? input.value : '';
+    upd();
+    if (onChange) onChange();
+  });
+  upd();
+  return h('div', { class: 'stack' }, h('label', { class: 'lbl', for: 'dia' }, 'Dia do sorteio'), input, note);
+}
+
+var GIFT_SVG = '<svg viewBox="0 0 120 110" width="120" height="110" aria-hidden="true">' +
+  '<rect x="14" y="44" width="92" height="60" rx="6" fill="#cf3128"/>' +
+  '<rect x="8" y="30" width="104" height="22" rx="6" fill="#e2483d"/>' +
+  '<rect x="54" y="30" width="12" height="74" fill="#f2c14e"/>' +
+  '<path d="M60 30C42 6 16 14 30 28c9 7 24 2 30 2z" fill="none" stroke="#f2c14e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+  '<path d="M60 30C78 6 104 14 90 28c-9 7-24 2-30 2z" fill="none" stroke="#f2c14e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+  '</svg>';
+var EYE_ATTR = 'viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+var EYE = '<svg ' + EYE_ATTR + '><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+var EYE_OFF = '<svg ' + EYE_ATTR + '><path d="M3 3l18 18"/><path d="M10.6 5.1A10.5 10.5 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+var MASK = '••••••••';
+var SECRET_SECONDS = 6;
+function fitSize(name) {
+  var n = name.length;
+  return n > 24 ? '0.85rem' : n > 20 ? '1rem' : n > 16 ? '1.2rem' : n > 11 ? '1.5rem' : '2.3rem';
+}
+
+/* Quem abre o link passa por: enquete, aviso (se ainda não é o dia) e etiqueta com o campo escondido. */
+function viewReveal(r) {
+  var stage = r.poll ? 'poll' : ((r.date && r.date > todayISO()) ? 'wait' : 'tag'), attempts = 0, timer = 0, tick = 0;
+  var box = h('section', { class: 'reveal' });
+  var HINT = 'Toque no olho para ver. O nome aparece por ' + SECRET_SECONDS + ' segundos e some. Se esquecer, abra este link de novo.';
+
+  function afterPoll() {
+    stage = (r.date && r.date > todayISO()) ? 'wait' : 'tag';
+    paint(stage === 'tag' ? '.eye' : null);
+  }
+  function backBtn() {
+    return S.pairs && h('button', { class: 'btn btn-line btn-sm', type: 'button', onclick: function () { location.hash = ''; } }, 'Voltar ao sorteio');
+  }
+  function paintPoll() {
+    box.append(pollCard(r.giver, attempts, afterPoll,
+      function () { attempts = Math.min(attempts + 1, 5); paint(attempts >= 5 ? '.btn-red' : '.opt-roubar'); }));
+  }
+  function paintWait() {
+    var left = daysUntil(r.date);
+    var gift = h('div', { class: 'gift' }); gift.innerHTML = GIFT_SVG;
+    box.append(
+      h('div', { class: 'card gate' }, gift,
+        h('h2', null, 'Ainda não é o dia'),
+        h('p', null, 'O sorteio já foi feito, ' + r.giver + '. Seu amigo oculto aparece neste link no dia ' + fmtDay(r.date) + ' (' + fmtWeekday(r.date) + ').'),
+        h('p', { class: 'fine' }, (left === 1 ? 'Falta 1 dia.' : 'Faltam ' + left + ' dias.') + ' Guarde este link: ele funciona nesse dia e nos seguintes.')),
+      S.pairs && h('div', { class: 'reveal-actions' }, backBtn()));
+  }
+  function paintTag() {
+    var input = h('input', { class: 'secret-input masked', type: 'text', readonly: true, value: MASK, autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Seu amigo oculto, escondido' });
+    var eye = h('button', { class: 'eye', type: 'button', 'aria-pressed': 'false', 'aria-label': 'Mostrar o nome por alguns segundos' });
+    var bar = h('span');
+    var hint = h('p', { class: 'note' }, HINT);
+    eye.innerHTML = EYE;
+
+    function hide() {
+      clearTimeout(timer); clearInterval(tick);
+      input.value = MASK; input.classList.add('masked'); input.style.fontSize = '';
+      input.setAttribute('aria-label', 'Seu amigo oculto, escondido');
+      eye.setAttribute('aria-pressed', 'false'); eye.setAttribute('aria-label', 'Mostrar o nome por alguns segundos');
+      eye.innerHTML = EYE;
+      bar.style.transition = 'none'; bar.style.width = '0%';
+      hint.textContent = HINT;
+    }
+    function show() {
+      var left = SECRET_SECONDS;
+      input.value = r.receiver; input.classList.remove('masked'); input.style.fontSize = fitSize(r.receiver);
+      input.setAttribute('aria-label', 'Seu amigo oculto');
+      eye.setAttribute('aria-pressed', 'true'); eye.setAttribute('aria-label', 'Esconder o nome agora');
+      eye.innerHTML = EYE_OFF;
+      hint.textContent = 'O nome some em ' + left + ' s.';
+      bar.style.transition = 'none'; bar.style.width = '100%';
+      void bar.offsetWidth;
+      bar.style.transition = 'width ' + SECRET_SECONDS + 's linear'; bar.style.width = '0%';
+      tick = setInterval(function () { left--; if (left > 0) hint.textContent = 'O nome some em ' + left + ' s.'; }, 1000);
+      timer = setTimeout(hide, SECRET_SECONDS * 1000);
+    }
+    eye.addEventListener('click', function () { if (eye.getAttribute('aria-pressed') === 'true') hide(); else show(); });
+
+    box.append(
+      h('div', { class: 'tag-wrap', tabindex: '-1' },
+        h('div', { class: 'twine' }),
+        h('div', { class: 'tag' },
+          h('p', { class: 'tag-label' }, 'Per'),
+          h('div', { class: 'secret' }, input, eye),
+          h('div', { class: 'secret-bar' }, bar),
+          h('hr', { class: 'tag-rule' }),
+          h('p', { class: 'tag-label' }, 'Da'),
+          h('p', { class: 'tag-from' }, r.giver))),
+      hint,
+      h('div', { class: 'reveal-actions' },
+        h('button', { class: 'btn btn-snow btn-sm', type: 'button', onclick: function () { openIdeas(); } }, 'Preciso de sugestão'),
+        backBtn()));
+  }
+  function paint(focusSel) {
+    clearTimeout(timer); clearInterval(tick);
+    box.replaceChildren();
+    setRulesVisible(stage !== 'poll');
+    if (stage === 'poll') paintPoll();
+    else if (stage === 'wait') paintWait();
+    else paintTag();
+    if (focusSel) { var el = box.querySelector(focusSel); if (el) el.focus(); }
+  }
+  paint();
+  return box;
+}
+
+/* Parte 1: a enquete que a família abre para votar. Nada fica guardado: a resposta volta por WhatsApp. */
+function viewEnquete(phone) {
+  var stage = 'name', name = '', attempts = 0;
+  var box = h('section', { class: 'reveal' });
+
+  function backBtn() {
+    return isOrganizer() && h('button', { class: 'btn btn-line btn-sm', type: 'button', onclick: function () { location.hash = ''; } }, 'Voltar ao sorteio');
+  }
+  function waLink() {
+    var tried = attempts > 0
+      ? ' Tentei roubar ' + attempts + (attempts === 1 ? ' vez' : ' vezes') + ', mas o programa me convenceu.'
+      : ' Votei em sortear de primeira.';
+    var text = 'Oi! Aqui é ' + name + '. Respondi a enquete do Babbo Natale segreto da família Manzini: vai ser sorteio!' + tried;
+    return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
+  }
+  function paintName() {
+    var input = h('input', { id: 'seu-nome', class: 'big', type: 'text', maxlength: '60', autocomplete: 'given-name', autocapitalize: 'words', enterkeyhint: 'go', placeholder: 'Ex.: Maurício' });
+    var err = h('p', { class: 'err', role: 'status' });
+    box.append(h('form', {
+        class: 'card', onsubmit: function (e) {
+          e.preventDefault();
+          var v = niceName(input.value);
+          if (!v) { err.textContent = 'Digite o seu nome para continuar.'; input.focus(); return; }
+          name = v; stage = 'poll'; paint('.opt-sortear');
+        }
+      },
+      h('h2', null, 'Enquete da família Manzini'),
+      h('p', null, 'Digite o seu nome para votar.'),
+      h('label', { class: 'lbl', for: 'seu-nome' }, 'Seu nome'),
+      input, err,
+      h('button', { class: 'btn btn-red', type: 'submit' }, 'Continuar')));
+  }
+  function paintPoll() {
+    box.append(pollCard(name, attempts,
+      function () { stage = 'done'; paint('.btn-red'); },
+      function () { attempts = Math.min(attempts + 1, 5); paint(attempts >= 5 ? '.btn-red' : '.opt-roubar'); }));
+  }
+  function paintDone() {
+    var gift = h('div', { class: 'gift' }); gift.innerHTML = GIFT_SVG;
+    box.append(h('div', { class: 'card gate' }, gift,
+      h('h2', null, 'Quase pronto, ' + name),
+      h('p', null, 'Você votou em sortear. Agora avise quem organiza: toque no botão e envie a mensagem no WhatsApp.'),
+      h('a', { class: 'btn btn-red', href: waLink(), target: '_blank', rel: 'noopener' }, 'Avisar no WhatsApp que votei'),
+      h('p', { class: 'fine' }, 'Depois é só esperar. Quando o sorteio for feito, você recebe o seu link com o amigo oculto.')));
+  }
+  function paint(focusSel) {
+    box.replaceChildren();
+    setRulesVisible(stage === 'done');
+    if (stage === 'name') paintName();
+    else if (stage === 'poll') paintPoll();
+    else paintDone();
+    var back = backBtn();
+    if (back) box.append(h('div', { class: 'reveal-actions' }, back));
+    if (focusSel) { var el = box.querySelector(focusSel); if (el) el.focus(); }
+  }
+  paint();
+  return box;
+}
+
+function viewBadLink() {
+  return h('section', { class: 'card' },
+    h('h2', null, 'Esse link não abriu direito'),
+    h('p', null, 'Ele pode ter sido cortado quando foi enviado. Peça para quem organizou o sorteio mandar o seu link de novo.'));
+}
+
+/* ---------- regras e sugestões ---------- */
+var TYPES = [
+  { name: 'Artesanato', ideas: [
+    'Caneca ou xícara pintada à mão',
+    'Vela aromática feita em casa',
+    'Quadrinho bordado com uma frase que tem a cara da pessoa',
+    'Porta-retrato decorado com uma foto especial',
+    'Sabonete artesanal ou sachê de ervas',
+    'Peça de crochê ou tricô: gorro, cachecol ou marcador de livro'] },
+  { name: 'Comida', ideas: [
+    'Caixinha de pão de mel ou de brigadeiros',
+    'Geleia ou doce em calda feito em casa',
+    'Cesta de café da manhã com pão, queijo e frutas',
+    'Bolo de pote ou biscoitos decorados',
+    'Molho, tempero ou pimenta artesanal',
+    'A receita preferida da família escrita à mão, com os ingredientes já separados'] },
+  { name: 'Café, chá e bebidas', ideas: [
+    'Café moído na hora com uma xícara bonita',
+    'Seleção de chás com um infusor',
+    'Chocolate quente cremoso em um pote',
+    'Xarope caseiro de frutas',
+    'Garrafa térmica para o café ou o chimarrão',
+    'Suco natural ou limonada em uma garrafa decorada'] },
+  { name: 'Cuidado e bem-estar', ideas: [
+    'Kit de banho com sais e sabonete',
+    'Máscara de dormir e chá relaxante',
+    'Creme de mãos ou hidratante com cheirinho bom',
+    'Vale-massagem nos pés ou nas costas, feita por você',
+    'Meias quentinhas ou um par de pantufas',
+    'Carta de agradecimento escrita à mão'] },
+  { name: 'Casa e jardim', ideas: [
+    'Muda de planta ou suculenta em um vasinho pintado',
+    'Horta em pote com manjericão, hortelã ou cebolinha',
+    'Pano de prato bordado ou porta-copos',
+    'Vela ou luminária para a sala',
+    'Jogo americano ou toalha de mesa',
+    'Luvas e uma ferramenta pequena para o jardim'] },
+  { name: 'Lembranças', ideas: [
+    'Álbum ou mural com fotos de momentos juntos',
+    'Carta escrita à mão contando uma memória',
+    'Caixa com 12 bilhetes, um para abrir a cada mês',
+    'Foto antiga restaurada e emoldurada',
+    'Playlist com as músicas que marcaram a vida da pessoa',
+    'Livro de receitas ou de histórias da família, montado por você'] },
+  { name: 'Livros, filmes e música', ideas: [
+    'Livro que você amou, com uma dedicatória',
+    'Caderno e caneta bonitos',
+    'Revista de palavras cruzadas ou caça-palavras',
+    'Kit de pipoca com um filme escolhido a dedo',
+    'Disco ou playlist para ouvir juntos',
+    'Livro de poemas ou de crônicas curtas'] },
+  { name: 'Experiências', ideas: [
+    'Convite para um almoço ou jantar que você mesmo prepara',
+    'Piquenique no parque',
+    'Tarde de jogos de tabuleiro',
+    'Sessão de cinema em casa, com pipoca',
+    'Oficina para fazer juntos, de cerâmica ou de culinária',
+    'Vale-ajuda: um dia ajudando em uma tarefa que a pessoa não gosta'] }
+];
+
+var HOBBIES = [
+  { name: 'Cozinhar', ideas: ['Avental bordado com o nome', 'Tábua de corte de madeira', 'Kit de especiarias em potinhos', 'Receita da família escrita à mão', 'Colher de pau pirografada'] },
+  { name: 'Ler', ideas: ['Livro com dedicatória', 'Marcador de livro feito à mão', 'Luminária de leitura', 'Caneca e chá para a hora da leitura', 'Ecobag com uma frase de livro'] },
+  { name: 'Plantas e jardim', ideas: ['Muda de planta em vaso pintado', 'Horta em pote', 'Luvas de jardinagem', 'Borrifador bonito', 'Sementes com uma etiqueta escrita à mão'] },
+  { name: 'Música', ideas: ['Playlist feita para a pessoa', 'Moldura com a letra da música favorita', 'Palhetas personalizadas', 'Disco de um artista que ela ama', 'Caderno para letras e partituras'] },
+  { name: 'Esporte e ar livre', ideas: ['Garrafa térmica ou squeeze', 'Barrinhas de cereal caseiras para o caminho', 'Meias esportivas', 'Boné ou viseira', 'Vale-caminhada com você'] },
+  { name: 'Viajar', ideas: ['Mapa para marcar os lugares visitados', 'Nécessaire ou porta-documentos', 'Álbum de viagem com fotos impressas', 'Guia de um lugar que a pessoa sonha conhecer', 'Etiqueta de mala feita à mão'] },
+  { name: 'Costurar e tricotar', ideas: ['Novelos de lã ou linhas de bordado', 'Caixa para organizar o material', 'Almofada de alfinetes feita à mão', 'Revista ou livro de pontos', 'Tesoura pequena e bonita'] },
+  { name: 'Jogos e quebra-cabeças', ideas: ['Baralho ou jogo de tabuleiro', 'Quebra-cabeça com uma foto da família', 'Dados ou fichas personalizados', 'Livro de passatempos', 'Vale-uma-partida contra você'] },
+  { name: 'Filmes e séries', ideas: ['Kit de pipoca com temperos', 'Manta macia', 'Caneca do filme ou da série favorita', 'Vale-maratona em casa', 'Cartaz impresso e emoldurado'] },
+  { name: 'Futebol', ideas: ['Caneca ou almofada com o escudo do time', 'Quadro com o placar de um jogo inesquecível', 'Meias ou cachecol do time', 'Lanche especial para o dia do jogo', 'Vale-jogo na TV com petiscos'] }
+];
+
+var sheetState = null;
+function closeSheet() {
+  if (!sheetState) return;
+  var st = sheetState; sheetState = null;
+  st.root.remove();
+  document.body.style.overflow = st.overflow;
+  document.removeEventListener('keydown', st.onKey);
+  if (st.opener && st.opener.focus) st.opener.focus();
+}
+function openSheet(title, body) {
+  closeSheet();
+  var opener = document.activeElement;
+  var closeBtn = h('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: closeSheet }, 'Fechar');
+  var root = h('div', { class: 'overlay', onclick: function (e) { if (e.target === root) closeSheet(); } },
+    h('section', { class: 'card sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'sheet-title' },
+      h('div', { class: 'sheet-head' }, h('h2', { id: 'sheet-title' }, title), closeBtn),
+      body));
+  var onKey = function (e) { if (e.key === 'Escape') closeSheet(); };
+  document.addEventListener('keydown', onKey);
+  sheetState = { root: root, opener: opener, onKey: onKey, overflow: document.body.style.overflow };
+  document.body.style.overflow = 'hidden';
+  document.body.append(root);
+  closeBtn.focus();
+}
+
+/* O botão de regras só aparece depois que a enquete de brincadeira termina. */
+function setRulesVisible(v) {
+  var el = document.querySelector('.hdr-actions');
+  if (el) el.hidden = !v;
+}
+
+function openRules() {
+  openSheet('Regras do amigo oculto', h('ol', { class: 'rules' },
+    h('li', null, 'Não tem valor mínimo nem máximo.'),
+    h('li', null, 'Faça algo para o seu amigo usando a sua experiência, a sua boa vontade e muito carinho.'),
+    h('li', null, 'O que conta é o cuidado: algo feito à mão, uma comida, uma lembrança ou uma ideia que só você teria.'),
+    h('li', null, 'Guarde o segredo até a hora da revelação.'),
+    h('li', null, 'Sem ideia? Depois de ver quem você tirou, toque em Preciso de sugestão.')));
+}
+
+function openIdeas() {
+  var mode = 'tipo', typeIdx = 0, picked = {};
+  var body = h('div', { class: 'stack' });
+  function chips(items, isOn, prefix, onTap) {
+    return h('div', { class: 'chips' }, items.map(function (it, i) {
+      return h('button', {
+        class: 'chip', type: 'button', 'data-k': prefix + i,
+        'aria-pressed': isOn(i) ? 'true' : 'false',
+        onclick: function () { onTap(i); paint('[data-k="' + prefix + i + '"]'); }
+      }, it.name);
+    }));
+  }
+  function ideaList(ideas) {
+    return h('ul', { class: 'ideas' }, ideas.map(function (t) { return h('li', null, t); }));
+  }
+  function seg(key, label) {
+    return h('button', {
+      type: 'button', 'data-k': 'm-' + key, 'aria-pressed': mode === key ? 'true' : 'false',
+      onclick: function () { mode = key; paint('[data-k="m-' + key + '"]'); }
+    }, label);
+  }
+  function paint(focusSel) {
+    var part;
+    if (mode === 'tipo') {
+      part = [
+        h('p', null, 'Escolha um tipo de presente.'),
+        chips(TYPES, function (i) { return i === typeIdx; }, 't', function (i) { typeIdx = i; }),
+        h('div', { class: 'ideas-block' }, h('h3', null, TYPES[typeIdx].name), ideaList(TYPES[typeIdx].ideas))
+      ];
+    } else {
+      var chosen = HOBBIES.filter(function (_, i) { return picked[i]; });
+      part = [
+        h('p', null, 'O que o seu amigo gosta de fazer? Pode marcar mais de uma coisa.'),
+        chips(HOBBIES, function (i) { return !!picked[i]; }, 'h', function (i) { picked[i] = !picked[i]; }),
+        chosen.length
+          ? chosen.map(function (x) { return h('div', { class: 'ideas-block' }, h('h3', null, x.name), ideaList(x.ideas)); })
+          : h('p', { class: 'fine' }, 'Marque algo acima para ver as ideias.')
+      ];
+    }
+    body.replaceChildren(
+      h('div', { class: 'seg', role: 'group', 'aria-label': 'Como buscar ideias' },
+        seg('tipo', 'Por tipo de presente'), seg('gosto', 'Pelo que gosta de fazer')),
+      h('div', { class: 'stack' }, part));
+    if (focusSel) { var el = body.querySelector(focusSel); if (el) el.focus(); }
+  }
+  paint();
+  openSheet('Ideias de presente', body);
+}
+
+/* ---------- rota ---------- */
+function render() {
+  closeSheet();
+  setRulesVisible(true);
+  var m = /^#(p-[a-z2-7]+)$/.exec(location.hash);
+  var q = /^#enquete(?:-(\d{10,15}))?$/.exec(location.hash);
+  app.replaceChildren();
+  if (m) {
+    var r = decodeToken(m[1]);
+    app.append(r ? viewReveal(r) : viewBadLink());
+  } else if (q) app.append(viewEnquete(q[1] || ''));
+  else {
+    organizerSeen = true;
+    if (S.screen === 'links' && S.pairs) app.append(viewLinks());
+    else app.append(viewSetup());
+  }
+}
+
+function start(data) {
+  data = data || {};
+  if (data.screen) {
+    ['screen', 'names', 'pairs', 'sent', 'base', 'restored', 'date', 'answered', 'phone'].forEach(function (k) { if (k in data) S[k] = data[k]; });
+  } else {
+    var saved = load();
+    if (saved && saved.pairs && saved.pairs.length >= MIN_PEOPLE) {
+      S.pairs = saved.pairs; S.names = saved.names || []; S.sent = saved.sent || {}; S.date = isDay(saved.date) ? saved.date : ''; S.answered = saved.answered || {};
+      S.screen = 'links'; S.restored = true;
+    }
+  }
+  if (S.screen !== 'links') S.screen = 'setup';
+  if (!S.phone) { try { S.phone = localStorage.getItem(PHONE_KEY) || ''; } catch (e) {} }
+  if (!S.base) {
+    try { S.base = localStorage.getItem(BASE_KEY) || ''; } catch (e) {}
+    if (!cleanBase(S.base)) S.base = DEFAULT_BASE;
+  }
+  addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });
+  render();
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('btn-regras').addEventListener('click', openRules);
+window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(function () {
+  return { screen: S.screen, names: S.names, pairs: S.pairs, sent: S.sent, base: S.base, restored: S.restored, date: S.date, answered: S.answered, phone: S.phone };
+});
+if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start);
+else start(window.claude && window.claude.hot ? window.claude.hot.data : {});
+
+/* ---------- neve ---------- */
+(function () {
+  var c = document.getElementById('snow');
+  if (!c || !c.getContext || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ctx = c.getContext('2d'), W = 0, H = 0, flakes = [];
+  function size() {
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    c.width = Math.round(W * d); c.height = Math.round(H * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  size(); addEventListener('resize', size);
+  var N = Math.round(Math.min(60, Math.max(24, W / 12)));
+  for (var i = 0; i < N; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, v: 0.25 + Math.random() * 0.6, p: Math.random() * 6.28 });
+  function tick(t) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    flakes.forEach(function (f) {
+      f.y += f.v; f.x += Math.sin(t / 1800 + f.p) * 0.35;
+      if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
