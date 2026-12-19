@@ -177,7 +177,7 @@ input[type="text"], input[type="date"] {
 .reveal-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
 /* regras e sugestões */
-.hdr-actions { margin-top: 14px; }
+.hdr-actions { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 [hidden] { display: none !important; }
 .overlay { position: fixed; inset: 0; z-index: 20; background: rgba(5, 26, 20, 0.84); overflow-y: auto; padding: 16px; }
 .sheet { max-width: 520px; margin: 0 auto; }
@@ -219,7 +219,7 @@ input[type="text"].big { font-size: 1.25rem; min-height: 60px; }
     <img class="logo" src="logo.jpg" width="560" height="560" alt="Babbo Natale segreto: um ratinho de gorro de Papai Noel tocando violão diante de uma casa toscana">
     <p class="kicker">Buon Natale <span id="year">2026</span></p>
     <p class="subtitle">O amigo oculto da família Manzini</p>
-    <div class="hdr-actions"><button id="btn-regras" class="btn btn-line btn-sm" type="button">Regras do amigo oculto</button></div>
+    <div class="hdr-actions"><button id="btn-regras" class="btn btn-line btn-sm" type="button">Regras do amigo oculto</button><button id="btn-ideias" class="btn btn-snow btn-sm" type="button">Preciso de sugestão</button></div>
   </header>
   <main id="app"></main>
   <p class="foot">Nenhum nome fica guardado em servidor. Cada nome só existe dentro do link de quem o recebe.</p>
@@ -725,9 +725,7 @@ function viewReveal(r) {
         h('h2', null, 'Ainda não é o dia'),
         h('p', null, 'O sorteio já foi feito, ' + r.giver + '. Seu amigo oculto aparece neste link no dia ' + fmtDay(r.date) + ' (' + fmtWeekday(r.date) + ').'),
         h('p', { class: 'fine' }, (left === 1 ? 'Falta 1 dia.' : 'Faltam ' + left + ' dias.') + ' Guarde este link: ele funciona nesse dia e nos seguintes.')),
-      h('div', { class: 'reveal-actions' },
-        h('button', { class: 'btn btn-snow btn-sm', type: 'button', onclick: function () { openIdeas(); } }, 'Preciso de sugestão'),
-        backBtn()));
+      S.pairs && h('div', { class: 'reveal-actions' }, backBtn()));
   }
   function paintTag() {
     var input = h('input', { class: 'secret-input masked', type: 'text', readonly: true, value: MASK, autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Seu amigo oculto, escondido' });
@@ -805,9 +803,6 @@ function viewEnquete(phone) {
   function waLink() {
     return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(waText());
   }
-  function ideasBtn() {
-    return h('button', { class: 'btn btn-snow btn-sm', type: 'button', onclick: function () { openIdeas(); } }, 'Preciso de sugestão');
-  }
   function paintName() {
     var input = h('input', { id: 'seu-nome', class: 'big', type: 'text', maxlength: '60', autocomplete: 'given-name', autocapitalize: 'words', enterkeyhint: 'go', placeholder: 'Ex.: Maurício' });
     var err = h('p', { class: 'err', role: 'status' });
@@ -848,8 +843,8 @@ function viewEnquete(phone) {
     if (stage === 'name') paintName();
     else if (stage === 'poll') paintPoll();
     else paintDone();
-    var back = backBtn(), ideas = stage === 'done' && ideasBtn();
-    if (ideas || back) box.append(h('div', { class: 'reveal-actions' }, ideas, back));
+    var back = backBtn();
+    if (back) box.append(h('div', { class: 'reveal-actions' }, back));
     if (focusSel) { var el = box.querySelector(focusSel); if (el) el.focus(); }
   }
   paint();
@@ -1065,6 +1060,7 @@ function start(data) {
 
 document.getElementById('year').textContent = new Date().getFullYear();
 document.getElementById('btn-regras').addEventListener('click', openRules);
+document.getElementById('btn-ideias').addEventListener('click', function () { openIdeas(); });
 window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(function () {
   return { screen: S.screen, names: S.names, pairs: S.pairs, sent: S.sent, base: S.base, restored: S.restored, date: S.date, answered: S.answered, phone: S.phone };
 });
