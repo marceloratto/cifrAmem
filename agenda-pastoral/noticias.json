@@ -10,11 +10,74 @@
 {
 "fonte": "Vatican News",
 "nivel": "igreja",
+"titulo": "Natal: Deus nos ama!",
+"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/natal-deus-ama.html",
+"data": "2026-12-19T07:54:00+00:00",
+"resumo": "O Natal nos anuncia aquele que é “o caminho, a verdade e a vida” (João 14,6). Leia tudo",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/dicembre/03/libro-rodolfo-papa-natale-dettaglio-1.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "A visibilidade de Deus pela Encarnação do Verbo",
+"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/visibilidade-deus-encarnacao-verbo.html",
+"data": "2026-12-19T07:46:00+00:00",
+"resumo": "Nós somos chamados a viver de uma forma intensa o mistério da encarnação do Verbo de Deus na história, assumindo-a como de fato Ele a assumiu, dando-lhe vida nova para que todos…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2023/12/10/PRESEPE-2023.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "2027: a nova (des)ordem mundial e os velhos desafios",
+"link": "https://www.vaticannews.va/pt/mundo/news/2026-12/2027-nova-des-ordem-mundial-velhos-desafios.html",
+"data": "2026-12-19T07:37:13+00:00",
+"resumo": "O mundo chega a 2027 com instrumentos extraordinários para enfrentar seus problemas e uma inquietante incapacidade política de fazê-lo. Nunca dispusemos de tantos conhecimentos…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2023/10/12/Youth-4-Climate-2023-giovani-ambiente-manifestazione-proteste.jpeg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Antonio Cardoso na Canção e a Prece: A voz de Maria",
+"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/antonio-cardoso-cancao-prece-voz-maria.html",
+"data": "2026-12-19T07:00:00+00:00",
+"resumo": "O cantor, compositor e catequista está presente no Programa Brasileiro da Rádio Vaticano todos os domingos com o espaço especial intitulado \"A Canção e a Prece\". No programa de…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2024/aprile/13/Madonna-di-Ruzomberok---dettaglio.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Reflexão para o IV Domingo do Advento",
+"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/reflexao-iv-domingo-advento.html",
+"data": "2026-12-19T07:00:00+00:00",
+"resumo": "Deixemo-nos tocar por Deus. Cabe a Ele a conduzir Seu plano de amor para nós e nosso papel no mundo. Digamos como Maria, “Faça-se em mim segundo a tua palavra.” Leia tudo",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2021/12/18/Senza-titolo-11.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
 "titulo": "Ataques russos também atingem a cultura: mais de 350 artistas mortos na Ucrânia",
 "link": "https://www.vaticannews.va/pt/mundo/news/2026-12/bailarina-ucraniana-natalia-korobochka-morre-em-ataque-russo.html",
 "data": "2026-12-18T20:29:00+00:00",
 "resumo": "Dewsta vez, foi a bailarina Natalia Korobochka, morta durante um bombardeio russo em Zaporizhzhia. Segundo o Ministério da Cultura ucraniano, mais de 350 artistas perderam a vida…",
 "img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/ansa/2022/11/13/15/1668349989035.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "Os Papas diante das Ideologias Modernas (V): Pio XI e o Combate aos Totalitarismos – Pe. Anderson Alves",
+"link": "https://diocesepetropolis.com.br/os-papas-diante-das-ideologias-modernas-v-pio-xi-e-o-combate-aos-totalitarismos-pe-anderson-alves/",
+"data": "2026-12-18T19:34:19+00:00",
+"resumo": "A década de 1930 foi um dos períodos mais turbulentos da história contemporânea. Enquanto a crise econômica provocada pela Grande Depressão abalava sociedades inteiras, regimes…",
+"img": ""
+},
+{
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "As antífonas do Ó – Pe. Leonardo João",
+"link": "https://diocesepetropolis.com.br/as-antifonas-do-o-pe-leonardo-joao/",
+"data": "2026-12-18T19:14:39+00:00",
+"resumo": "No dia 17 de dezembro começou as “Férias Maiores do Advento” (como uma “Semana Santa), que correspondem aos oito dias que antecedem a Solenidade da Natividade do Senhor. Nesse…",
+"img": ""
 },
 {
 "fonte": "Vatican News",
@@ -98,6 +161,15 @@
 "img": ""
 },
 {
+"fonte": "Pastoral Familiar – Vida e Família",
+"nivel": "nacional",
+"titulo": "Não deixe para a última hora: inscreva-se já no Encontro dos Hospitais Católicos",
+"link": "https://vidaefamilia.org.br/nao-deixe-para-a-ultima-hora-inscreva-se-ja-no-encontro-dos-hospitais-catolicos/",
+"data": "2026-12-18T12:45:58+00:00",
+"resumo": "Seguem abertas as inscrições para o 2º Encontro Nacional de Hospitais Católicos. O evento é promovido pela Comissão Especial de Bioética da Conferência Nacional dos Bispos do…",
+"img": ""
+},
+{
 "fonte": "Vatican News",
 "nivel": "igreja",
 "titulo": "Papa: a vida de cada jovem é uma obra-prima única de Deus!",
@@ -125,31 +197,13 @@
 "img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/Luglio/15/untitled-2.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
 },
 {
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Papa aborda Igrejas orientais católicas, presentes no Brasil com mais de um milhão de fiéis",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/catequese.html",
-"data": "2026-12-18T09:52:00+00:00",
-"resumo": "Catequese de Leão XIV comentou o decreto conciliar Orientalium Ecclesiarum. No Brasil, maronitas, melquitas e ucranianos celebram em seus próprios ritos, em eparquias e em um…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2025/maggio/13/IMG_6098.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Curiosidades sobre a Igreja Católica: A Ordem dos Cavaleiros Templários",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/curiosidades-igreja-catolica-ordem-cavaleiros-templarios.html",
-"data": "2026-12-18T09:18:00+00:00",
-"resumo": "A Ordem dos Templários foi fundada por Hugo de Payens e nove cavaleiros franceses, após a Primeira Cruzada, realizada em 1099. Eles formaram uma ordem de cavaleiros, dando-lhes…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2019/12/13/basilica-717974.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Pasolini: de Ester e Maria, a coragem de não deixar que o medo decida",
-"link": "https://www.vaticannews.va/pt/vaticano/news/2026-12/pasolini-ester-maria-coragem-medo-papa-vaticano-advento.html",
-"data": "2026-12-18T09:04:00+00:00",
-"resumo": "Terceira e última meditação do Advento do pregador da Casa Pontifícia, na manhã desta sexta-feira, 18 de dezembro, na Sala Paulo VI, na presença do Papa Leão XIV. A figura da…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/srv/2026/12/18/2026-12-18-predica-di-avvento/1797583643371.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+"fonte": "Pastoral Familiar – Vida e Família",
+"nivel": "nacional",
+"titulo": "Advento em família: abrindo as portas para Jesus",
+"link": "https://vidaefamilia.org.br/advento-em-familia-abrindo-as-portas-para-jesus/",
+"data": "2026-12-18T10:00:03+00:00",
+"resumo": "Eis que, finalmente, chegamos à última semana do Advento! Dentro em breve celebraremos a belíssima Solenidade do Santo Natal de Nosso Senhor Jesus Cristo! Durante este tempo de…",
+"img": ""
 },
 {
 "fonte": "CNBB",
@@ -159,24 +213,6 @@
 "data": "2026-12-17T17:22:36+00:00",
 "resumo": "No subsídio, sobre as celebrações da Solenidade do Natal do Senhor e posteriores, o ponto alto, a celebração do Mistério da Encarnação, é desdobrado e ampliado nas festas que…",
 "img": "http://www.cnbb.org.br/wp-content/uploads/2026/12/Natal-ilustracao-960x541-1.png"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Comunidade Colo de Deus em Aparecida: a força do Evangelho",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/comunidade-colo-deus-aparecida-forca-evangelho.html",
-"data": "2026-12-17T16:06:00+00:00",
-"resumo": "Com cerca de quatro mil peregrinos reunidos em Aparecida (SP), o Geração Atômika 2026 evidencia a vitalidade da juventude católica brasileira e inaugura um novo tempo missionário:…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2024/luglio/11/Genfest-ad-AparecidaAEM.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Colômbia, mensagem de Natal dos bispos: desarmar os corações e depor as armas",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/colombia-mensagem-natal-bispos-desarmar-coracoes.html",
-"data": "2026-12-17T15:21:00+00:00",
-"resumo": "Por ocasião do início da Novena de Aguinaldos, a Conferência Episcopal da Colômbia (CEC) constata uma “realidade dolorosa” vivida com maior intensidade em algumas regiões do país,…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/afp/2026/12/15/08/1797321116879.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
 },
 {
 "fonte": "CNBB",
@@ -206,6 +242,159 @@
 "img": ""
 },
 {
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "Paróquia Santa Teresinha, em Magé, prepara iniciativas de formação para 2027 em sintonia com o Plano Pastoral",
+"link": "https://diocesepetropolis.com.br/paroquia-santa-teresinha-em-mage-prepara-iniciativas-de-formacao-para-2027-em-sintonia-com-o-plano-pastoral/",
+"data": "2026-12-16T15:01:27+00:00",
+"resumo": "Em sintonia com o Plano Pastoral da Diocese, que estabelece a Iniciação à Vida Cristã como prioridade para os próximos três anos, a Paróquia Santa Teresinha do Menino Jesus, em…",
+"img": ""
+},
+{
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "Dom Joel preside missa de reinauguração da Capela Nossa Senhora Aparecida do Hospital Alcides Carneiro",
+"link": "https://diocesepetropolis.com.br/dom-joel-preside-missa-de-reinauguracao-da-capela-nossa-senhora-aparecida-do-hospital-alcides-carneiro/",
+"data": "2026-12-16T13:35:46+00:00",
+"resumo": "O Hospital Alcides Carneiro (HAC) reinaugura a Capela Nossa Senhora Aparecida em uma cerimônia que contará com a presença do bispo diocesano, Dom Joel Portella Amado, que…",
+"img": ""
+},
+{
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "Diocese de Petrópolis promove Novena de Natal on-line",
+"link": "https://diocesepetropolis.com.br/diocese-de-petropolis-promove-novena-de-natal-on-line/",
+"data": "2026-12-14T19:59:56+00:00",
+"resumo": "Celebração, inspirada na novena da CNBB, será realizada entre os dias 15 e 23 de dezembro e terá a paz como tema central Com o objetivo de auxiliar os fiéis na preparação para o…",
+"img": ""
+},
+{
+"fonte": "Pastoral Familiar – Vida e Família",
+"nivel": "nacional",
+"titulo": "Pastoral Familiar de Nova Andradina realiza 3º Encontro Foranial",
+"link": "https://vidaefamilia.org.br/pastoral-familiar-de-nova-andradina-realiza-3o-encontro-foranial/",
+"data": "2026-12-14T17:15:49+00:00",
+"resumo": "A Pastoral Familiar da Forania de Nova Andradina, Diocese de Naviraí (MS), que integra o Regional Oeste 1 da Conferência Nacional dos Bispos do Brasil (CNBB), viveu um momento de…",
+"img": "https://vidaefamilia.org.br/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-13-at-11.03.31-2-150x150.jpeg"
+},
+{
+"fonte": "Pastoral Familiar – Vida e Família",
+"nivel": "nacional",
+"titulo": "Diocese de Nazaré (PE) anuncia criação da Escola Diocesana para Casais Catequistas",
+"link": "https://vidaefamilia.org.br/diocese-de-nazare-pe-anuncia-criacao-da-escola-diocesana-para-casais-catequistas/",
+"data": "2026-12-14T17:01:14+00:00",
+"resumo": "A Diocese de Nazaré (PE), que integra o Regional Nordeste 2 da Conferência Nacional dos Bispos do Brasil (CNBB), dará um passo significativo na renovação da preparação para o…",
+"img": "https://vidaefamilia.org.br/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-12-at-18.06.48-150x150.jpeg"
+},
+{
+"fonte": "Pastoral Familiar – Vida e Família",
+"nivel": "nacional",
+"titulo": "Advento em família: a alegria de esperar e acolher Jesus",
+"link": "https://vidaefamilia.org.br/advento-em-familia-a-alegria-de-esperar-e-acolher-jesus/",
+"data": "2026-12-13T23:11:52+00:00",
+"resumo": "Eis que chegamos à terceira semana do Advento! Estamos cada vez mais próximos do Natal. Se tivermos os ouvidos atentos, talvez consigamos ouvir o sino do burrinho da Família de…",
+"img": ""
+},
+{
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "Diocese de Petrópolis anuncia ordenação diaconal de dois seminaristas para 2027: Willian e Andrew",
+"link": "https://diocesepetropolis.com.br/diocese-de-petropolis-anuncia-ordenacao-diaconal-de-dois-seminaristas-para-2027-willian-e-andrew/",
+"data": "2026-12-13T11:00:06+00:00",
+"resumo": "A promessa de Jesus Cristo de permanecer com a humanidade todos os dias se concretiza de modo especial na Eucaristia, presença viva de seu Corpo e Sangue. Esse mistério continua a…",
+"img": ""
+},
+{
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "Fundamentos da Verdadeira Alegria! – Dom José Maria Pereira",
+"link": "https://diocesepetropolis.com.br/fundamentos-da-verdadeira-alegria-dom-jose-maria-pereira/",
+"data": "2026-12-12T19:00:40+00:00",
+"resumo": "Aproximando-se o dia de Natal, a Liturgia faz um convite à alegria! Exorta São Paulo: “Alegrai-vos sempre no Senhor! Repito, alegrai-vos!” (Fl 4, 4-7). Hoje, celebramos o lll…",
+"img": ""
+},
+{
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "Ser servo de Cristo não é ser insignificante: é receber uma missão e colocá-la a serviço – III Domingo do Advento – Pe. Leonardo João",
+"link": "https://diocesepetropolis.com.br/ser-servo-de-cristo-nao-e-ser-insignificante-e-receber-uma-missao-e-coloca-la-a-servico-iii-domingo-do-advento-pe-leonardo-joao/",
+"data": "2026-12-12T18:00:39+00:00",
+"resumo": "O terceiro domingo do Advento é conhecido como o domingo da alegria. Mas a alegria que a Igreja nos propõe não é fingir que tudo está bem, nem ignorar as preocupações e…",
+"img": ""
+},
+{
+"fonte": "Pastoral Familiar – Vida e Família",
+"nivel": "nacional",
+"titulo": "Nordeste 2 realiza Assembleia da Pastoral Familiar em Petrolina (PE)",
+"link": "https://vidaefamilia.org.br/nordeste-2-realiza-assembleia-da-pastoral-familiar-em-petrolina-pe/",
+"data": "2026-12-11T20:36:09+00:00",
+"resumo": "Às margens do Rio São Francisco, a Pastoral Familiar do Regional Nordeste 2 da Conferência Nacional dos Bispos do Brasil (CNBB) realizou sua XXVIII Assembleia nos dias 4, 5 e 6 de…",
+"img": "https://vidaefamilia.org.br/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-08.42.03-2-150x150.jpeg"
+},
+{
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "Encontro entre gerações de sacerdotes celebra a continuidade do ministério na Diocese de Petrópolis",
+"link": "https://diocesepetropolis.com.br/encontro-entre-geracoes-de-sacerdotes-celebra-a-continuidade-do-ministerio-na-diocese-de-petropolis/",
+"data": "2026-12-11T19:58:50+00:00",
+"resumo": "Monsenhor Geraldo Policarpo e padre Cássio Smanioto Castilho testemunham, em diferentes etapas da vida, a mesma alegria de servir a Cristo e à Igreja. A Diocese de Petrópolis…",
+"img": ""
+},
+{
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "Comunidade São Judas Tadeu, na Mosela, acolhe 11 adultos na caminhada de Iniciação à Vida Cristã",
+"link": "https://diocesepetropolis.com.br/comunidade-sao-judas-tadeu-na-mosela-acolhe-11-adultos-na-caminhada-de-iniciacao-a-vida-crista/",
+"data": "2026-12-11T18:41:28+00:00",
+"resumo": "A comunidade paroquial São Judas Tadeu, na Mosela, celebrou, na noite de quarta-feira, 9 de dezembro, a confirmação na fé de 11 adultos. Durante a celebração, dois deles também…",
+"img": "https://diocesepetropolis.com.br/wp-content/uploads/2026/12/Missa-Crisma-e-Batismo-Paroquia-Sao-Judas-Tadeu-Mosela-bispo-173.webp"
+},
+{
+"fonte": "Pastoral Familiar – Vida e Família",
+"nivel": "nacional",
+"titulo": "Hora da Palavra celebra os 20 anos do Documento de Aparecida. Peça já o seu com desconto!",
+"link": "https://vidaefamilia.org.br/hora-da-palavra-celebra-os-20-anos-do-documento-de-aparecida-peca-ja-o-seu-com-desconto/",
+"data": "2026-12-10T20:56:01+00:00",
+"resumo": "As famílias, comunidades e paróquias de todo o país já podem adquirir a nova edição do subsídio Hora da Palavra 2027. Neste ano, a publicação tem como tema “Famílias à luz do…",
+"img": ""
+},
+{
+"fonte": "Pastoral Familiar – Vida e Família",
+"nivel": "nacional",
+"titulo": "Papa: relançar a pastoral familiar e combater à violência doméstica",
+"link": "https://vidaefamilia.org.br/papa-relancar-a-pastoral-familiar-e-combater-a-violencia-domestica/",
+"data": "2026-12-10T18:02:27+00:00",
+"resumo": "O Papa Leão XIV escreveu uma carta dirigida aos líderes das Igrejas locais divulgada por ocasião da apresentação do Relatório de síntese do encontro “Dez anos após Amoris…",
+"img": ""
+},
+{
+"fonte": "Pastoral Familiar – Vida e Família",
+"nivel": "nacional",
+"titulo": "Vaticano publica relatório do encontro internacional de 10 anos da Amoris laetitia",
+"link": "https://vidaefamilia.org.br/vaticano-publica-relatorio-do-encontro-internacional-de-10-anos-da-amoris-laetitia/",
+"data": "2026-12-10T17:56:24+00:00",
+"resumo": "Uma década após a publicação da exortação apostólica Amoris laetitia, a Igreja Católica busca renovar sua forma de caminhar ao lado das famílias diante de um cenário global…",
+"img": ""
+},
+{
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "Comunidade de São Charbel celebra Crisma de 28 jovens e adultos em Teresópolis",
+"link": "https://diocesepetropolis.com.br/comunidade-de-sao-charbel-celebra-crisma-de-28-jovens-e-adultos-em-teresopolis/",
+"data": "2026-12-10T15:32:38+00:00",
+"resumo": "A comunidade paroquial de São Charbel, em Teresópolis, celebrou, no dia 3 de dezembro, a Crisma de 28 jovens e adultos. A missa foi presidida pelo bispo diocesano, Dom Joel…",
+"img": "https://diocesepetropolis.com.br/wp-content/uploads/2026/12/Crisma-paroquia-sao-charbel-teresopolis-9.webp"
+},
+{
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "Os Papas diante das Ideologias Modernas (IV): O Magistério Internacional de Bento XV – Pe. Anderson Alves",
+"link": "https://diocesepetropolis.com.br/os-papas-diante-das-ideologias-modernas-iv-o-magisterio-internacional-de-bento-xv-pe-anderson-alves/",
+"data": "2026-12-10T15:05:49+00:00",
+"resumo": "A atuação da Santa Sé durante a Primeira Guerra Mundial é frequentemente lembrada pelas tentativas frustradas de alcançar a paz imediata. No entanto, o legado do Papa Bento XV…",
+"img": ""
+},
+{
 "fonte": "Regional Leste 1 – CNBB",
 "nivel": "regional",
 "titulo": "Setor Universidades do Regional Leste 1 realiza encontro em Nova Iguaçu",
@@ -230,6 +419,15 @@
 "link": "https://cnbbleste1.org.br/2026/12/padres-coordenadores-de-pastoral-do-regional-leste-1-refletem-sobre-os-caminhos-da-evangelizacao/?utm_source=rss&utm_medium=rss&utm_campaign=padres-coordenadores-de-pastoral-do-regional-leste-1-refletem-sobre-os-caminhos-da-evangelizacao",
 "data": "2026-12-09T02:16:11+00:00",
 "resumo": "Encontro realizado em Niterói reuniu representantes das dioceses para momentos de formação, partilha e convivência, com foco nas novas Diretrizes Gerais da Ação Evangelizadora da…",
+"img": ""
+},
+{
+"fonte": "Pastoral Familiar – Vida e Família",
+"nivel": "nacional",
+"titulo": "Saiba como participar da Campanha para Evangelização 2026",
+"link": "https://vidaefamilia.org.br/saiba-como-participar-da-campanha-para-evangelizacao-2026/",
+"data": "2026-12-08T19:06:39+00:00",
+"resumo": "No próximo sábado (12) e domingo (13), 3º Domingo do Advento, as comunidades católicas de todo o país realizam a coleta da Campanha para a Evangelização. Promovida pela…",
 "img": ""
 },
 {
@@ -296,5 +494,5 @@
 "img": ""
 }
 ],
-"atualizado": "2026-12-19T01:28+00:00"
+"atualizado": "2026-12-19T08:10+00:00"
 }
