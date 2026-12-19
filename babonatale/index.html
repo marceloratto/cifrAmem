@@ -378,7 +378,7 @@ var PERSUADE = [
 
 /* Enquete de brincadeira, mostrada a quem abre o próprio link. n = toques em Roubar. */
 function pollCard(name, n, onSortear, onRoubar) {
-  var gaveUp = n >= 5, votes = 9 + n;
+  var gaveUp = n >= 5, votes = 5 + n;
   var sOpt = h('button', { class: 'opt opt-sortear', type: 'button', onclick: onSortear },
     h('span', { class: 'opt-bar', style: 'width:100%' }),
     h('span', null,
