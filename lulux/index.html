@@ -399,6 +399,12 @@ input[type=time],input[type=tel],input[type=search]{width:100%;background:var(--
 #qr-box::after{content:"";position:absolute;inset:18%;border:3px solid rgba(255,255,255,.85);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.28)}
 /* ajuda (botão ?) */
 .topact{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#versao{height:38px;padding:0 10px 0 8px;display:inline-flex;align-items:center;gap:4px;border-radius:999px;font-size:12.5px;font-variant-numeric:tabular-nums}
+#versao::before{content:"";width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:var(--ic-at) center/contain no-repeat;mask:var(--ic-at) center/contain no-repeat;--ic-at:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11a8 8 0 0 0-14.3-4.9L4 8'/%3E%3Cpath d='M4 3v5h5'/%3E%3Cpath d='M4 13a8 8 0 0 0 14.3 4.9L20 16'/%3E%3Cpath d='M20 21v-5h-5'/%3E%3C/svg%3E")}
+#versao.nova{background:var(--accent);color:#fff;text-shadow:none}
+#versao.gira::before{animation:vgira 1s linear infinite}
+@keyframes vgira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#versao.gira::before{animation:none}}
 #ajuda{width:38px;height:38px;padding:0;display:inline-grid;place-items:center;font-family:var(--display);font-weight:700;font-size:19px;line-height:1}
 .aj-intro{margin:0 0 12px;line-height:1.45}
 .aj-or{display:block;text-align:center;line-height:1.7;font-size:16px}
@@ -421,7 +427,7 @@ details.aj[open]>summary{border-bottom:1px dashed var(--line)}
 .aj-seta{color:var(--muted)}
 .aj-ok{font-weight:600}
 .aj-fim{margin:14px 0 0}
-@media (max-width:430px){.topin{gap:8px}.topact{gap:6px}#ajuda{width:34px;height:34px;font-size:17px}#who{gap:6px;padding-inline:11px}#who::before{display:none}}
+@media (max-width:430px){.topin{gap:8px}.topact{gap:6px}#ajuda{width:34px;height:34px;font-size:17px}#versao{height:34px;padding:0 8px 0 7px;font-size:12px}#who{gap:6px;padding-inline:11px}#who::before{display:none}}
 </style>
 <script>
 /* Escolhe o ateliê pelo endereço (?atelie=juliana). Sem parâmetro, é o Lulux. */
@@ -455,7 +461,7 @@ details.aj[open]>summary{border-bottom:1px dashed var(--line)}
 <body>
 
 <div id="splash"><img id="splash-img" alt=""><div id="splash-x"><span class="mut">Abrindo…</span></div></div>
-<header class="top"><div class="wrap topin"><span class="brand"><img class="logo" id="logo" alt=""><h1 class="wm" id="wm"></h1></span><span class="topact"><button id="ajuda" class="chip" data-act="ajuda" aria-label="Como usar o app" title="Como usar">?</button><button id="who" class="chip" data-act="quem">…</button></span></div></header>
+<header class="top"><div class="wrap topin"><span class="brand"><img class="logo" id="logo" alt=""><h1 class="wm" id="wm"></h1></span><span class="topact"><button id="versao" class="chip" data-act="atualizar" aria-label="Versão do app. Toque para atualizar" title="Toque para atualizar">v?</button><button id="ajuda" class="chip" data-act="ajuda" aria-label="Como usar o app" title="Como usar">?</button><button id="who" class="chip" data-act="quem">…</button></span></div></header>
 <script>
 (function(){var a=window.ATELIE,p=a.pasta||'',s=document.getElementById('splash-img'),l=document.getElementById('logo'),w=document.getElementById('wm');
   if(a.id==='lulux'){s.src='lulux.webp';s.alt='Lulux';l.src='vaso.png';w.setAttribute('aria-label','Lulux');return}
@@ -1997,6 +2003,16 @@ auth.onAuthStateChanged(function(u){
   }).catch(function(){negado(u)});
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+/* versão do app: é o número do cache em sw.js (lulux-vNN). Mude os dois juntos. A bolinha mostra a versão aberta e fica colorida quando há uma mais nova publicada. */
+var VERSAO=30;
+function versaoMostra(nova){var b=document.getElementById('versao');if(!b)return;b.textContent=nova?'nova v'+nova:'v'+VERSAO;b.classList.toggle('nova',!!nova);b.title=nova?'Versão nova publicada. Toque para atualizar':'Toque para procurar atualização'}
+function versaoChecar(){return fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lulux-v(\d+)/.exec(t),n=m?+m[1]:0;versaoMostra(n>VERSAO?n:0);return n}).catch(function(){return 0})}
+A.atualizar=function(){var b=document.getElementById('versao');if(b)b.classList.add('gira');toast('Procurando a versão mais nova…');
+  versaoChecar().then(function(n){if(n&&n<=VERSAO){if(b)b.classList.remove('gira');toast('Você já está na versão mais nova (v'+VERSAO+').');return}
+    var p=[];if('serviceWorker' in navigator)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update().catch(function(){})}))}));
+    if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('lulux-')===0}).map(function(k){return caches.delete(k)}))}));
+    Promise.all(p).then(function(){location.reload()},function(){location.reload()})})};
+versaoMostra(0);versaoChecar();document.addEventListener('visibilitychange',function(){if(!document.hidden)versaoChecar()});
 })();
 </script>
 
