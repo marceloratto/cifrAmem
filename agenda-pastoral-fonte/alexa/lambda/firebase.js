@@ -66,8 +66,10 @@ function val(v) {
 }
 function campos(f) { const o = {}; for (const k in f) o[k] = val(f[k]); return o; }
 function doc(d) { return { id: decodeURIComponent(d.name.split('/').pop()), ...campos(d.fields || {}) }; }
+// Igual a doc(), mas guarda também a hora da última gravação (para gravar sem atropelar quem gravou junto)
+function docHora(d) { const o = doc(d); Object.defineProperty(o, '_ut', { value: d.updateTime, enumerable: false }); return o; }
 
-// Valor comum -> valor do Firestore (para gravar, na fase 2)
+// Valor comum -> valor do Firestore (para gravar)
 function paraFs(x) {
   if (x === null || x === undefined) return { nullValue: null };
   if (typeof x === 'boolean') return { booleanValue: x };
@@ -80,7 +82,7 @@ function paraFs(x) {
 function cab(s) { return { Authorization: 'Bearer ' + s.idToken, 'Content-Type': 'application/json' }; }
 
 async function lerDoc(s, caminho) {
-  try { return doc(await pede(`${FS}/${caminho}`, { headers: cab(s) })); }
+  try { return docHora(await pede(`${FS}/${caminho}`, { headers: cab(s) })); }
   catch (e) { if (e.status === 404) return null; throw e; }
 }
 
@@ -111,6 +113,38 @@ async function consulta(s, colecao, campo, op, valor) {
   return (j || []).filter(x => x.document).map(x => doc(x.document));
 }
 
+// Lê uma coleção como o app: tudo (administrador ou quem vê todas as agendas) ou só as agendas que a pessoa vê
+function porAgenda(s, ME, colecao) {
+  const ver = ME.ver || ['todas'];
+  return ME.papel === 'admin' || ver.includes('todas') ? lerTudo(s, colecao) : consulta(s, colecao, 'ag', 'IN', ver.length ? ver.slice(0, 30) : ['-']);
+}
+
+// ---- Leituras usadas pelos assuntos novos (v2)
+const lerAvisos = (s, ME) => porAgenda(s, ME, 'avisos');
+const lerEscalas = (s, ME) => porAgenda(s, ME, 'escalas');
+const meusCientes = s => consulta(s, 'cientes', 'uid', 'EQUAL', s.email);
+const minhasRespostas = s => consulta(s, 'rsvp', 'uid', 'EQUAL', s.email);
+const lerAniversarios = s => lerTudo(s, 'aniversarios');
+
+// ---- Gravações. Sempre como a própria pessoa: as regras do Firestore decidem se pode.
+function seg(id) { return encodeURIComponent(id); }
+// Cria ou substitui um documento inteiro
+async function gravar(s, colecao, id, dados) {
+  const f = {}; for (const k in dados) f[k] = paraFs(dados[k]);
+  return pede(`${FS}/${colecao}/${seg(id)}`, { method: 'PATCH', headers: cab(s), body: JSON.stringify({ fields: f }) });
+}
+async function apagar(s, colecao, id) {
+  try { await pede(`${FS}/${colecao}/${seg(id)}`, { method: 'DELETE', headers: cab(s) }); }
+  catch (e) { if (e.status !== 404) throw e; }
+}
+// Troca só alguns campos, e só se ninguém gravou o documento depois da leitura (hora = _ut da leitura)
+async function trocarCampos(s, colecao, id, dados, hora) {
+  const f = {}, q = [];
+  for (const k in dados) { f[k] = paraFs(dados[k]); q.push('updateMask.fieldPaths=' + encodeURIComponent(k)); }
+  if (hora) q.push('currentDocument.updateTime=' + encodeURIComponent(hora));
+  return pede(`${FS}/${colecao}/${seg(id)}?${q.join('&')}`, { method: 'PATCH', headers: cab(s), body: JSON.stringify({ fields: f }) });
+}
+
 // Tudo o que a agenda precisa para responder, como o app carrega ao abrir (fbStart/fbSub)
 async function carregar(googleToken) {
   const s = await entrar(googleToken);
@@ -127,4 +161,5 @@ async function carregar(googleToken) {
   return { s, ME, EVS, meus: meus.map(e => ({ ...e, ag: 'particular' })), AGD, ACOMP: prefs && Array.isArray(prefs.acomp) ? prefs.acomp : [] };
 }
 
-module.exports = { entrar, carregar, lerDoc, consulta, paraFs, pede, FS, cab };
+module.exports = { entrar, carregar, lerDoc, consulta, paraFs, pede, FS, cab, busca,
+  lerAvisos, lerEscalas, meusCientes, minhasRespostas, lerAniversarios, gravar, apagar, trocarCampos };

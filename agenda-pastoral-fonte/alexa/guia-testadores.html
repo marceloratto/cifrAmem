@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Agenda Pastoral na Alexa · Guia para quem está testando</title>
+<!-- Fonte do PDF "Agenda Pastoral na Alexa - guia de teste". Gerar: node gerar-guia-pdf.js (precisa do Playwright e do Chrome). -->
+<style>
+@page{size:A4;margin:16mm 15mm 16mm}
+*{box-sizing:border-box}
+body{margin:0;font:12pt/1.5 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#1b1a17}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+.capa{display:flex;gap:14px;align-items:center;background:#8a1c3b;color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.capa img{width:64px;height:64px;border-radius:12px;flex:none;border:2px solid rgba(255,255,255,.35)}
+.capa h1{font-size:22pt}
+.capa p{margin:2px 0 0;opacity:.9;font-size:11pt}
+h2{font-size:15pt;color:#8a1c3b;margin:18px 0 6px;break-after:avoid}
+h2 i{font-style:normal;display:inline-block;background:#8a1c3b;color:#fff;border-radius:50%;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;font-size:.8em;margin-right:.4em;vertical-align:.1em}
+p{margin:.35em 0}
+ol.st{list-style:none;counter-reset:s;padding:0;margin:.4em 0}
+ol.st li{counter-increment:s;position:relative;padding-left:2.1em;margin:.45em 0}
+ol.st li::before{content:counter(s);position:absolute;left:0;top:.05em;width:1.5em;height:1.5em;border-radius:50%;background:#f3e3e8;color:#8a1c3b;font-weight:700;text-align:center;line-height:1.5em;font-size:.9em}
+.diga{display:inline;background:#f6f3ee;border:1px solid #e4ded3;border-radius:7px;padding:.05em .4em;font-weight:600;white-space:normal}
+.box{border:1px solid #e4ded3;border-radius:12px;padding:10px 14px;margin:8px 0;break-inside:avoid}
+.box b.t{display:block;font-size:12.5pt;margin-bottom:2px}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dica{background:#fbf5e4;border-left:4px solid #b88a1a;border-radius:0 10px 10px 0;padding:8px 12px;margin:10px 0;break-inside:avoid}
+.ok{background:#f1f6ee;border-left:4px solid #2e7a3c;border-radius:0 10px 10px 0;padding:8px 12px;margin:10px 0;break-inside:avoid}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:11pt}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid #e4ded3}
+th{font-size:9.5pt;text-transform:uppercase;letter-spacing:.04em;color:#6c6860}
+tr{break-inside:avoid}
+td:first-child{font-weight:700;color:#8a1c3b;width:21%}
+.mut{color:#6c6860;font-size:10.5pt}
+.quebra{break-before:page}
+footer{margin-top:16px;padding-top:8px;border-top:1px solid #e4ded3;color:#6c6860;font-size:9.5pt}
+</style>
+</head>
+<body>
+
+<div class="capa">
+ <img src="skill-package/assets/images/icone-512.png" alt="">
+ <div>
+  <h1>Agenda Pastoral na Alexa</h1>
+  <p>Guia para quem está testando · versão de teste, dezembro de 2026</p>
+ </div>
+</div>
+
+<p>Obrigado por ajudar a testar! Com a skill <b>Agenda Pastoral</b>, a Alexa lê para você a Agenda da Pastoral Familiar e marca a sua presença nos eventos, por voz. Você ouve e marca só o que já vê no aplicativo da agenda.</p>
+
+<h2><i>1</i>Antes de começar</h2>
+<ol class="st">
+ <li>Ter o <b>cadastro aprovado</b> na Agenda da Pastoral Familiar, com a sua conta Google.</li>
+ <li>Ter uma <b>Alexa</b> (aparelho Echo) ou o aplicativo <b>Amazon Alexa</b> no celular.</li>
+ <li>Ter recebido o <b>convite da Amazon</b> para testar. Ele chega por e-mail, no e-mail da sua conta Amazon.</li>
+</ol>
+
+<h2><i>2</i>Ativar e vincular (uma vez só)</h2>
+<ol class="st">
+ <li>No celular, abra o e-mail de convite da Amazon e toque no link para ativar.</li>
+ <li>O aplicativo Alexa abre na skill <b>Agenda Pastoral</b>. Toque em <b>Ativar para uso</b>.</li>
+ <li>Ele pede para <b>vincular a conta</b>: escolha a <b>mesma conta Google que você usa na agenda</b> e toque em <b>Permitir</b>.</li>
+ <li>Pronto. Aparece que a Agenda Pastoral foi vinculada.</li>
+</ol>
+<p class="mut">Não vinculou? No aplicativo Alexa: <b>Mais › Skills e jogos › Suas skills</b> › Agenda Pastoral › <b>Vincular conta</b>.</p>
+
+<h2><i>3</i>Dois jeitos de falar com ela</h2>
+<div class="dois">
+ <div class="box"><b class="t">Pergunta rápida</b>
+  <span class="diga">Alexa, pergunte para a agenda pastoral o que tem amanhã</span>
+  <p class="mut">Ela responde e encerra.</p></div>
+ <div class="box"><b class="t">Conversa</b>
+  <span class="diga">Alexa, abrir agenda pastoral</span>
+  <p class="mut">Depois é só falar, sem repetir “Alexa”. No fim de cada resposta ela pergunta “quer saber mais alguma coisa?”. Para sair: <b>não</b> ou <b>parar</b>.</p></div>
+</div>
+<div class="dica"><b>Para marcar presença, use a conversa.</b> Abra a skill e diga, por exemplo: <span class="diga">eu vou na reunião de sábado</span>.</div>
+
+<h2 class="quebra"><i>4</i>O que você pode dizer</h2>
+<table>
+ <tr><th>Assunto</th><th>Diga, por exemplo</th><th>O que acontece</th></tr>
+ <tr><td>Agenda</td><td><span class="diga">o que tem hoje</span> · <span class="diga">o que tem sábado</span> · <span class="diga">o que tem nesta semana</span> · <span class="diga">o que tem neste mês</span></td><td>Ela lê até 8 eventos. Se tiver mais, pergunta “quer ouvir?”.</td></tr>
+ <tr><td>Próximo e busca</td><td><span class="diga">qual é o próximo evento</span> · <span class="diga">quando é a próxima reunião</span> · <span class="diga">tem reunião amanhã</span></td><td>Diz o dia, a hora e o local. Avisa se o evento foi cancelado.</td></tr>
+ <tr><td>Presença</td><td><span class="diga">eu vou na reunião de sábado</span> · <span class="diga">talvez eu vá no encontro</span> · <span class="diga">eu não vou na reunião</span></td><td>Ela repete o evento e pergunta <b>“Confirma?”</b>. Só marca depois do seu <b>sim</b>. Se achar mais de um, pergunta qual: responda <span class="diga">o primeiro</span> ou <span class="diga">o segundo</span>.</td></tr>
+ <tr><td>Lembrete</td><td><span class="diga">sim</span> quando ela oferecer</td><td>Depois de falar de um evento, ela pergunta se quer um lembrete <b>uma hora antes</b> (evento de dia inteiro: às 8h do dia). Na primeira vez, ela pede a permissão de lembretes: responda <b>sim</b>.</td></tr>
+ <tr><td>Avisos</td><td><span class="diga">tem aviso novo</span></td><td>Lê os avisos dos últimos 7 dias que você ainda não marcou. A cada um, pergunta se quer marcar que está ciente: <b>sim</b> marca, <b>não</b> passa ao próximo.</td></tr>
+ <tr><td>Aniversários</td><td><span class="diga">quem faz aniversário esta semana</span></td><td>Aniversários, bodas e ordenações, com nome e paróquia, como no aplicativo.</td></tr>
+ <tr><td>Liturgia</td><td><span class="diga">que santo é hoje</span> · <span class="diga">qual a cor litúrgica</span></td><td>O dia litúrgico, a cor e o santo do dia.</td></tr>
+ <tr><td>Escala</td><td><span class="diga">qual é o meu turno</span> · <span class="diga">tem turno vago</span></td><td>Diz os seus turnos. Nos vagos (próximos 30 dias), você assume dizendo <span class="diga">o primeiro</span>, <span class="diga">o segundo</span>…</td></tr>
+ <tr><td>Outros</td><td><span class="diga">repita</span> · <span class="diga">ajuda</span> · <span class="diga">parar</span></td><td>Repete a última resposta, diz o que ela sabe fazer, ou encerra.</td></tr>
+</table>
+<div class="ok"><b>Atalho:</b> depois que ela falar de um evento, basta dizer <span class="diga">eu vou</span>.</div>
+
+<div style="break-inside:avoid">
+<h2><i>5</i>Ouvir a agenda toda manhã (opcional)</h2>
+<ol class="st">
+ <li>No aplicativo Alexa: <b>Mais › Rotinas › +</b>.</li>
+ <li>Em <b>Quando</b>, escolha um horário (por exemplo, todo dia às 7h) ou uma frase sua.</li>
+ <li>Em <b>Adicionar ação › Personalizado</b>, digite: <span class="diga">pergunte para a agenda pastoral o que tem hoje</span>.</li>
+ <li>Escolha a Alexa que vai falar e toque em <b>Salvar</b>.</li>
+</ol>
+</div>
+
+<h2><i>6</i>O que testar e como avisar</h2>
+<ul>
+ <li>Fale do <b>seu jeito</b>, não só com as frases deste guia. Quando ela não entender, é isso que a gente quer saber.</li>
+ <li>Depois de marcar presença, ciente ou turno pela Alexa, <b>confira no aplicativo da agenda</b> se ficou certo.</li>
+ <li>Teste o lembrete: ele tem de tocar uma hora antes do evento.</li>
+</ul>
+<div class="box"><b class="t">Para cada problema, mande para quem enviou este guia:</b>
+ <ol class="st" style="margin:.2em 0 0">
+  <li>O que você disse.</li>
+  <li>O que ela respondeu (ou fez).</li>
+  <li>O dia e a hora.</li>
+ </ol>
+ <p class="mut">Dica: no aplicativo Alexa, em <b>Mais › Configurações › Privacidade da Alexa › Revisar o histórico de voz</b>, aparece exatamente o que ela entendeu. Um print dessa tela ajuda muito.</p>
+</div>
+
+<h2><i>7</i>Bom saber</h2>
+<ul>
+ <li>Ela só marca alguma coisa depois do seu <b>sim</b>. Não cria, não muda e não apaga eventos nem avisos.</li>
+ <li>A skill não guarda seus eventos nem gravações de voz.</li>
+ <li>Criar evento por voz ainda não existe.</li>
+ <li>Para sair do teste: aplicativo Alexa › <b>Skills e jogos › Suas skills</b> › Agenda Pastoral › <b>Desativar</b>.</li>
+</ul>
+
+<footer>Agenda Pastoral Familiar · skill da Alexa em teste. Política de privacidade: ciframem.com.br/agenda-pastoral/privacidade.html</footer>
+</body>
+</html>

@@ -5,7 +5,10 @@ const C = require('./core');
 const SEM = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const FUSO = 'America/Sao_Paulo';
-const MAXFALA = 8;
+const MAXFALA = 8;          // quantos itens ela lê de uma vez; o resto vai para "quer ouvir os outros?"
+const DIAS_AVISO = 7;       // "aviso novo" = publicado nos últimos 7 dias e ainda não marcado como lido
+const DIAS_VAGO = 30;       // "tem turno vago?" procura nos próximos 30 dias
+const MIN_LEMBRETE = 60;    // lembrete 1 hora antes (dia inteiro: às 8h do dia)
 
 // "agora" no horário de Brasília: dia (como o app conta: meia-noite UTC do dia) e hora "HH:MM"
 function agora(d = new Date()) {
@@ -33,9 +36,11 @@ function ocorrencias(EV, de, ate) {
 
 // ---- texto falado
 function ssml(s) { return String(s || '').replace(/&/g, ' e ').replace(/</g, ' ').replace(/>/g, ' ').replace(/\s+/g, ' ').trim(); }
+const maiusc = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 function diaTxt(t, hoje, curto) {
   if (t === hoje) return 'hoje';
   if (t === hoje + C.DAY) return 'amanhã';
+  if (t === hoje - C.DAY) return 'ontem';
   const d = new Date(t), s = SEM[d.getUTCDay()];
   return curto && t > hoje && t < hoje + 7 * C.DAY ? s : `${s}, ${d.getUTCDate() === 1 ? 'primeiro' : d.getUTCDate()} de ${MES[d.getUTCMonth()]}`;
 }
@@ -45,6 +50,14 @@ function horaTxt(hm) {
   const h = +m[1], mi = m[2];
   if (mi === '00') return h === 1 ? 'à uma hora' : h === 0 ? 'à meia-noite' : h === 12 ? 'ao meio-dia' : `às ${h} horas`;
   return h === 1 ? `à 1:${mi}` : `às ${h}:${mi}`;
+}
+function faixaTxt(h, hf) {
+  const a = horaTxt(h);
+  if (!a) return '';
+  const m = /^(\d{1,2}):(\d{2})/.exec(hf || '');
+  if (!m) return a;
+  const b = m[2] === '00' ? `${+m[1]} horas` : `${+m[1]}:${m[2]}`;
+  return a.replace(/^às /, 'das ').replace(/^à /, 'da ').replace(/^ao /, 'do ').replace(/ horas$/, '') + ' às ' + b;
 }
 function ondeTxt(e) {
   if (e.onde === 'on') return 'online';
@@ -60,49 +73,72 @@ function itemTxt(e, t) {
   const onde = ondeTxt(e);
   return [quando, parte + ssml(e.title), onde ? ssml(onde) : ''].filter(Boolean).join(', ');
 }
+// Um evento numa data, para frases como "Reunião: sábado, 9 de janeiro, às 19:30, no Salão."
+function quandoTxt(e, t, hoje) {
+  const h = C.hDia(e, t), onde = ondeTxt(e);
+  return [diaTxt(t, hoje), e.all ? 'o dia todo' : h.s ? horaTxt(h.s) + (C.temHc(e) ? ', horário a confirmar' : '') : '', onde ? ssml(onde) : ''].filter(Boolean).join(', ');
+}
 function lista(itens) {
   if (itens.length < 2) return itens[0] || '';
   return itens.slice(0, -1).join('; ') + '; e ' + itens[itens.length - 1];
 }
 function plural(n, um, varios) { return n === 1 ? `1 ${um}` : `${n} ${varios}`; }
+const ORD = ['Primeiro', 'Segundo', 'Terceiro', 'Quarto', 'Quinto', 'Sexto', 'Sétimo', 'Oitavo'];
+
+// ---- Páginas: lê até MAXFALA itens e guarda o resto para "quer ouvir os outros?"
+// itens: [{d: texto do dia ou '', x: texto}]; itens do mesmo dia seguidos ficam juntos
+function pagina(itens) {
+  const ag = itens.slice(0, MAXFALA), resto = itens.slice(MAXFALA), partes = [];
+  for (const it of ag) {
+    const ult = partes[partes.length - 1];
+    if (ult && ult.d === it.d) ult.L.push(it.x); else partes.push({ d: it.d, L: [it.x] });
+  }
+  const fala = partes.map(p => (p.d ? maiusc(p.d) + ': ' : '') + lista(p.L)).join('. ') + '.';
+  return { fala, resto };
+}
+function maisTxt(resto, oque) {
+  return resto.length ? ` Ainda tem mais ${plural(resto.length, oque, oque + 's')}. Quer ouvir?` : '';
+}
 
 // Um dia
 function falaDia(EV, t, hoje) {
   const [o] = ocorrencias(EV, t, t);
-  const d = diaTxt(t, hoje), D = d[0].toUpperCase() + d.slice(1);
-  if (!o) return `${D} não há nada na sua agenda.`;
-  const L = o.L.slice(0, MAXFALA).map(e => itemTxt(e, t)), resto = o.L.length - L.length;
-  return `${D} ${t < hoje ? 'teve' : 'tem'} ${plural(o.L.length, 'evento', 'eventos')}: ${lista(L)}.${resto ? ` E mais ${plural(resto, 'evento', 'eventos')}; veja no aplicativo.` : ''}`;
+  const D = maiusc(diaTxt(t, hoje));
+  if (!o) return { fala: `${D} não há nada na sua agenda.`, resto: [] };
+  const p = pagina(o.L.map(e => ({ d: '', x: itemTxt(e, t) })));
+  const u = o.L.length === 1 && o.L[0].id && !C.evCanc(o.L[0], C.iso(t)) ? { ev: o.L[0].id, t } : null;
+  return { fala: `${D} ${t < hoje ? 'teve' : 'tem'} ${plural(o.L.length, 'evento', 'eventos')}: ${p.fala}${maisTxt(p.resto, 'evento')}`, resto: p.resto, unico: u };
 }
 
 // Vários dias (semana, fim de semana, mês)
 function falaPeriodo(EV, de, ate, hoje, nome) {
   const O = ocorrencias(EV, de, ate);
-  const tot = O.reduce((n, o) => n + o.L.length, 0);
-  if (!tot) return `${nome[0].toUpperCase() + nome.slice(1)} não há nada na sua agenda.`;
-  let n = 0;
-  const partes = [];
-  for (const o of O) {
-    if (n >= MAXFALA) break;
-    const L = o.L.slice(0, MAXFALA - n);
-    n += L.length;
-    partes.push(`${diaTxt(o.t, hoje, true)}: ${lista(L.map(e => itemTxt(e, o.t)))}`);
-  }
-  const resto = tot - n;
-  return `${nome[0].toUpperCase() + nome.slice(1)}, ${plural(tot, 'evento', 'eventos')}. ${partes.join('. ')}.${resto ? ` E mais ${plural(resto, 'evento', 'eventos')}; veja no aplicativo.` : ''}`;
+  const itens = [];
+  for (const o of O) for (const e of o.L) itens.push({ d: diaTxt(o.t, hoje, true), x: itemTxt(e, o.t) });
+  if (!itens.length) return { fala: `${maiusc(nome)} não há nada na sua agenda.`, resto: [] };
+  const p = pagina(itens);
+  return { fala: `${maiusc(nome)}, ${plural(itens.length, 'evento', 'eventos')}. ${maiusc(p.fala)}${maisTxt(p.resto, 'evento')}`, resto: p.resto };
 }
 
-// Próximo evento a partir de agora
-function falaProximo(EV, now) {
+// Continuação: "quer ouvir os outros?" -> sim
+function continuar(resto, oque) {
+  const p = pagina(resto);
+  return { fala: maiusc(p.fala) + (p.resto.length ? maisTxt(p.resto, oque) : ' Eram esses.'), resto: p.resto };
+}
+
+// Próximo evento a partir de agora; devolve também o evento (para lembrete ou presença)
+function proximo(EV, now) {
   const O = ocorrencias(EV, now.dia, now.dia + 366 * C.DAY);
   for (const o of O) for (const e of o.L) {
     if (C.evCanc(e, C.iso(o.t))) continue;
     if (o.t === now.dia && !e.all) { const h = C.hDia(e, o.t); if (h.s && (h.e || h.s) < now.hm) continue; }
-    const h = C.hDia(e, o.t), onde = ondeTxt(e);
-    const quando = [diaTxt(o.t, now.dia), e.all ? '' : h.s ? horaTxt(h.s) + (C.temHc(e) ? ', horário a confirmar' : '') : ''].filter(Boolean).join(', ');
-    return `O próximo evento é ${ssml(e.title)}, ${quando}${onde ? ', ' + ssml(onde) : ''}.`;
+    return { e, t: o.t };
   }
-  return 'Não achei nenhum evento marcado daqui para a frente.';
+  return null;
+}
+function falaProximo(EV, now) {
+  const p = proximo(EV, now);
+  return p ? `O próximo evento é ${ssml(p.e.title)}, ${quandoTxt(p.e, p.t, now.dia)}.` : 'Não achei nenhum evento marcado daqui para a frente.';
 }
 
 // Valor do slot AMAZON.DATE -> período
@@ -118,8 +154,12 @@ function periodo(v, hoje) {
   if ((m = /^(\d{4})-W(\d{1,2})(-WE)?$/.exec(v))) {
     const y = +m[1], w = +m[2], jan4 = Date.UTC(y, 0, 4), seg = jan4 - ((new Date(jan4).getUTCDay() + 6) % 7) * C.DAY + (w - 1) * 7 * C.DAY;
     if (m[3]) return { de: seg + 5 * C.DAY, ate: seg + 6 * C.DAY, nome: 'no fim de semana' };
-    const de = Math.max(seg, hoje <= seg + 6 * C.DAY && hoje >= seg ? hoje : seg);
-    return { de, ate: seg + 6 * C.DAY, nome: hoje >= seg && hoje <= seg + 6 * C.DAY ? 'nesta semana' : 'na semana de ' + diaTxt(seg, hoje) };
+    const atual = hoje >= seg && hoje <= seg + 6 * C.DAY;
+    // no domingo, "esta semana" quer dizer os próximos dias
+    if (atual && hoje === seg + 6 * C.DAY) return { de: hoje, ate: hoje + 7 * C.DAY, nome: 'nos próximos dias' };
+    if (atual) return { de: hoje, ate: seg + 6 * C.DAY, nome: 'nesta semana' };
+    const d = new Date(seg);
+    return { de: seg, ate: seg + 6 * C.DAY, nome: seg > hoje && seg - hoje <= 7 * C.DAY ? 'na próxima semana' : `na semana de ${d.getUTCDate() === 1 ? 'primeiro' : d.getUTCDate()} de ${MES[d.getUTCMonth()]}` };
   }
   if ((m = /^(\d{4})-(\d{2})$/.exec(v))) {
     const de = Date.UTC(+m[1], +m[2] - 1, 1), ate = Date.UTC(+m[1], +m[2], 0);
@@ -128,12 +168,200 @@ function periodo(v, hoje) {
   }
   return null;
 }
+const NAO_ENTENDI_DATA = 'Não entendi a data. Pode perguntar, por exemplo: o que tem amanhã, ou o que tem nesta semana.';
 
+// O que tem num dia ou período -> {fala, resto}
 function responder(EV, slotData, now) {
   const p = periodo(slotData, now.dia);
-  if (!p) return 'Não entendi a data. Pode perguntar, por exemplo: o que tem amanhã, ou o que tem nesta semana.';
+  if (!p) return { fala: NAO_ENTENDI_DATA, resto: [] };
   if (p.dia) return falaDia(EV, p.de, now.dia);
   return falaPeriodo(EV, p.de, p.ate, now.dia, p.nome);
 }
 
-module.exports = { agora, preparar, ocorrencias, falaDia, falaPeriodo, falaProximo, periodo, responder, ssml, horaTxt };
+// ---- Busca pelo nome ("quando é a próxima reunião?", "tem reunião amanhã?", "eu vou na reunião de sábado")
+function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+const VAZIAS = new Set('a o as os da do das dos de na no nas nos em para pra pro e um uma uns umas proxima proximo proximas proximos evento eventos minha meu nossa nosso dia que essa esse esta este aquela aquele la ai'.split(' '));
+function palavras(q) { return norm(q).split(' ').filter(w => w && !VAZIAS.has(w)); }
+// a palavra dita bate com alguma palavra do título? (aceita plural/singular e começo de palavra)
+function bateP(w, T) {
+  return T.some(x => x === w || (w.length >= 4 && x.length >= 4 && (x.startsWith(w) || w.startsWith(x))) ||
+    (w.length >= 6 && x.length >= 6 && x.slice(0, w.length - 2) === w.slice(0, w.length - 2)));
+}
+function nota(e, W) {
+  const T = norm((e.title || '') + ' ' + (e.tipo || '')).split(' ');
+  const n = W.filter(w => bateP(w, T)).length;
+  return n / W.length;
+}
+// Ocorrências que batem com o nome, do período (ou de hoje em diante). Tira as que já acabaram hoje.
+function buscar(EV, q, now, de, ate) {
+  const W = palavras(q);
+  if (!W.length) return [];
+  const ini = de == null ? now.dia : de, fim = ate == null ? now.dia + 366 * C.DAY : ate;
+  const O = ocorrencias(EV, ini, fim), achou = [];
+  let melhor = 0;
+  for (const o of O) for (const e of o.L) {
+    if (o.t === now.dia && !e.all && de == null) { const h = C.hDia(e, o.t); if (h.s && (h.e || h.s) < now.hm) continue; }
+    const n = nota(e, W);
+    if (n >= 0.6) { achou.push({ e, t: o.t, n }); if (n > melhor) melhor = n; }
+  }
+  return achou.filter(x => x.n === melhor);
+}
+// Um por evento (a primeira data de cada), na ordem das datas
+function porEvento(L) { const vis = new Set(), out = []; for (const x of L) if (!vis.has(x.e.id || x.e.title)) { vis.add(x.e.id || x.e.title); out.push(x); } return out; }
+// Termos que na verdade pedem outro assunto
+function assuntoDe(q) {
+  const n = ' ' + norm(q) + ' ';
+  if (/ (alguma coisa|algo|algum evento|evento|eventos|compromisso|compromissos|nada) /.test(n)) return 'agenda';
+  if (/ avisos? /.test(n)) return 'avisos';
+  if (/ aniversari/.test(n)) return 'aniversario';
+  if (/ (turnos?|escalas?) /.test(n)) return 'turno';
+  if (/ santos? /.test(n)) return 'liturgia';
+  return '';
+}
+// "Quando é a reunião?" / "Tem reunião amanhã?" -> {fala, ultimo}
+function falaBusca(EV, q, slotData, now) {
+  const p = slotData ? periodo(slotData, now.dia) : null;
+  if (slotData && !p) return { fala: NAO_ENTENDI_DATA };
+  const L = buscar(EV, q, now, p ? p.de : null, p ? p.ate : null), nomeQ = ssml(q);
+  if (p) {
+    const qd = p.dia ? diaTxt(p.de, now.dia) : p.nome;
+    if (!L.length) return { fala: `${maiusc(qd)} não tem ${nomeQ} na sua agenda.` };
+    if (L.every(x => C.evCanc(x.e, C.iso(x.t)))) {
+      const c = C.evCanc(L[0].e, C.iso(L[0].t));
+      return { fala: `${maiusc(qd)} ia ter ${ssml(L[0].e.title)}, mas foi cancelado.${c && c.motivo ? ' Motivo: ' + ssml(c.motivo) + (/[.!?]$/.test(c.motivo) ? '' : '.') : ''}` };
+    }
+    const it = L.slice(0, MAXFALA).map(x => (p.dia ? '' : diaTxt(x.t, now.dia, true) + ', ') + itemTxt(x.e, x.t));
+    return { fala: `Sim. ${maiusc(qd)} tem: ${lista(it)}.`, ultimo: L.length === 1 ? { ev: L[0].e.id, t: L[0].t } : null };
+  }
+  const ok = L.filter(x => !C.evCanc(x.e, C.iso(x.t)));
+  if (!ok.length) return { fala: L.length ? `Achei ${nomeQ}, mas ${L.length > 1 ? 'as datas foram canceladas' : 'foi cancelado'}.` : `Não achei ${nomeQ} na sua agenda daqui para a frente.` };
+  const ev = porEvento(ok), a = ev[0];
+  const canc = L.find(x => x.e.id === a.e.id && x.t < a.t && C.evCanc(x.e, C.iso(x.t)));
+  let fala = (canc ? `${ssml(a.e.title)} de ${diaTxt(canc.t, now.dia)} foi cancelado. A data seguinte: ` : `${ssml(a.e.title)}: `) + quandoTxt(a.e, a.t, now.dia) + '.';
+  const outros = ev.slice(1, 3);
+  if (outros.length) fala += ' Também achei: ' + lista(outros.map(x => `${ssml(x.e.title)}, ${diaTxt(x.t, now.dia)}`)) + '.';
+  return { fala, ultimo: { ev: a.e.id, t: a.t } };
+}
+
+// ---- Liturgia
+const CORES = { w: 'branca', g: 'verde', v: 'roxa', r: 'vermelha', p: 'rosa' };
+const ORDM = ['', 'primeiro', 'segundo', 'terceiro', 'quarto', 'quinto', 'sexto', 'sétimo', 'oitavo', 'nono', 'décimo'];
+function ordinal(n, fem) {
+  const dez = ['', 'décimo', 'vigésimo', 'trigésimo'], u = n % 10, d = Math.floor(n / 10);
+  let s = n <= 10 ? ORDM[n] : (dez[d] + (u ? ' ' + ORDM[u] : ''));
+  if (fem) s = s.split(' ').map(x => x.replace(/o$/, 'a')).join(' ');
+  return s || String(n);
+}
+const noTempo = s => (s === 'Quaresma' ? 'na ' : 'no ') + s;
+function falaLiturgia(t, hoje) {
+  const L = C.lit(t), d = new Date(t), dow = d.getUTCDay();
+  const santo = C.SANTOS[C.p2(d.getUTCMonth() + 1) + '-' + C.p2(d.getUTCDate())] || '';
+  const D = maiusc(diaTxt(t, hoje)), es = t < hoje ? 'foi' : 'é', hojeQ = t === hoje;
+  let fala;
+  if (L.cel && L.cel.n) fala = `${D}, a Igreja ${t < hoje ? 'celebrou' : 'celebra'}: ${ssml(L.cel.n.replace(/ · /g, ', '))}`;
+  else if (L.w) {
+    const m1 = /^(\d+)º Domingo (.+)$/.exec(L.w), m2 = /^(\d+)ª Semana (.+)$/.exec(L.w);
+    if (m1) fala = `${D} ${es} o ${ordinal(+m1[1])} domingo ${m1[2]}`;
+    else if (m2) fala = hojeQ ? `Hoje é ${SEM[dow]} da ${ordinal(+m2[1], true)} semana ${m2[2]}` : `${D}: ${ordinal(+m2[1], true)} semana ${m2[2]}`;
+    else fala = `${D}: ${ssml(L.w)}`;
+  } else fala = hojeQ ? `Hoje estamos ${noTempo(L.s)}` : `${D}: ${L.s}`;
+  fala += CORES[L.c] ? `, cor ${CORES[L.c]}.` : '.';
+  const nz = x => norm(x).split(' ').slice(0, 3).join(' ');
+  if (santo && !(L.cel && nz(L.cel.n) === nz(santo))) fala += ` Santo do dia: ${ssml(santo)}.`;
+  return fala;
+}
+
+// ---- Aniversários (mesmas regras do app: aniversário, bodas e ordenação; nunca a idade)
+function falaAniversarios(ANIV, slotData, now) {
+  const p = slotData ? periodo(slotData, now.dia) : { de: now.dia, ate: now.dia + 6 * C.DAY, nome: 'nesta semana' };
+  if (!p) return { fala: NAO_ENTENDI_DATA, resto: [] };
+  C.anivs(ANIV);
+  const itens = [];
+  for (let t = p.de; t <= p.ate; t += C.DAY) for (const x of C.anivDia(t)) {
+    const par = x.a.paroquia ? `, da ${ssml(String(x.a.paroquia).replace(/^Paróquia /, 'paróquia '))}` : '';
+    const nome = ssml(x.a.nome || '');
+    const txt = x.k === 'n' ? `aniversário de ${nome}${par}` : `${nome}, ${ssml(String(x.t).replace(' · ', ', '))}${par}`;
+    itens.push({ d: p.dia ? '' : diaTxt(t, now.dia, true), x: txt });
+  }
+  const qd = p.dia ? diaTxt(p.de, now.dia) : p.nome;
+  if (!itens.length) return { fala: `${maiusc(qd)} não há aniversários na agenda.`, resto: [] };
+  const pg = pagina(itens);
+  return { fala: `${maiusc(qd)}${p.dia ? ':' : '.'} ${p.dia ? pg.fala : maiusc(pg.fala)}${maisTxt(pg.resto, 'aniversário')}`, resto: pg.resto };
+}
+
+// ---- Avisos do mural
+function avisosNovos(AV, cientes, me, now) {
+  const hoje = C.iso(now.dia), lim = new Date(Date.now() - DIAS_AVISO * 864e5).toISOString();
+  const vis = new Set(C.AGS().map(a => a.id)), lidos = new Set(cientes.map(c => c.aviso));
+  return AV.filter(a => a && a.tipo !== 'oracao' && vis.has(a.ag) && C.avTarget(a) && (!a.ate || a.ate >= hoje) &&
+    (a.quando || '') >= lim && a.autor !== me && !lidos.has(a.id))
+    .sort((a, b) => (b.quando || '').localeCompare(a.quando || ''));
+}
+function textoCurto(s, max = 320) {
+  let t = String(s || '').replace(/https?:\/\/\S+/g, ' (link no aplicativo) ').replace(/[*_#>`]/g, ' ');
+  t = ssml(t);
+  if (t.length <= max) return /[.!?…]$/.test(t) ? t : t + '.';
+  const corte = t.lastIndexOf('. ', max);
+  if (t.length <= max) return t;
+  return (corte > 120 ? t.slice(0, corte + 1) : t.slice(0, max).replace(/\s+\S*$/, '') + '…') + ' O restante está no aplicativo.';
+}
+function falaAviso(a, i) {
+  const de = a.autorNome ? `, de ${ssml(a.autorNome)}` : '';
+  const tit = ssml(a.titulo || '');
+  return `${ORD[i] || 'Próximo'} aviso${de}: ${tit}${/[.!?]$/.test(tit) ? '' : '.'} ${textoCurto(a.texto)}`;
+}
+
+// ---- Escala por turnos (escalas/{evento}-turnos)
+function turnosDe(ESC, EV) {
+  const evs = new Map(EV.filter(e => e.id).map(e => [e.id, e])), out = [];
+  for (const d of ESC) {
+    if (!d || !Array.isArray(d.turnos)) continue;
+    const e = evs.get(d.ev || String(d.id).replace(/-turnos$/, ''));
+    if (!e) continue;
+    for (const t of d.turnos) if (t && t.d) out.push({ esc: d.id, e, u: t });
+  }
+  return out.sort((a, b) => a.u.d.localeCompare(b.u.d) || (a.u.h || '').localeCompare(b.u.h || ''));
+}
+function turnoTxt(x, hoje) {
+  const t = C.parse(x.u.d), h = faixaTxt(x.u.h, x.u.hf);
+  return [ssml(x.e.title), diaTxt(t, hoje), h, x.u.t ? ssml(x.u.t) : ''].filter(Boolean).join(', ');
+}
+const futuro = (x, now) => x.u.d > C.iso(now.dia) || (x.u.d === C.iso(now.dia) && (!x.u.h || (x.u.hf || x.u.h) >= now.hm));
+function falaMeusTurnos(ESC, EV, me, now) {
+  const L = turnosDe(ESC, EV).filter(x => futuro(x, now) && (x.u.p || []).some(p => p.uid === me) && !C.evCanc(x.e, x.u.d));
+  if (!L.length) return { fala: 'Você não está em nenhuma escala daqui para a frente. Para saber onde precisa de gente, pergunte: tem turno vago?', resto: [] };
+  const pg = pagina(L.map(x => ({ d: '', x: turnoTxt(x, now.dia) })));
+  return { fala: `Você está ${L.length === 1 ? 'neste turno' : 'nestes ' + L.length + ' turnos'}: ${pg.fala}${maisTxt(pg.resto, 'turno')}`, resto: pg.resto };
+}
+function turnosVagos(ESC, EV, me, now) {
+  const lim = C.iso(now.dia + DIAS_VAGO * C.DAY);
+  return turnosDe(ESC, EV).filter(x => futuro(x, now) && x.u.d <= lim && !C.evCanc(x.e, x.u.d) &&
+    (x.u.p || []).length < (+x.u.min || 0) && !(x.u.p || []).some(p => p.uid === me));
+}
+function opcoesTxt(n) { return n > 2 ? 'Diga o primeiro, o segundo ou o terceiro.' : 'Diga o primeiro ou o segundo.'; }
+function faltam(x) { const n = (+x.u.min || 0) - (x.u.p || []).length; return n === 1 ? 'falta 1 pessoa' : `faltam ${n} pessoas`; }
+
+// ---- Lembrete na Alexa: 1 hora antes do início (dia inteiro: 8h do dia). Devolve {quando, texto} ou null se já passou.
+function lembreteDe(titulo, dIso, hm, all, now, onde) {
+  let quando, texto;
+  if (all || !hm) { quando = `${dIso}T08:00:00`; texto = `Agenda Pastoral: hoje tem ${titulo}.`; }
+  else {
+    const [h, m] = hm.split(':').map(Number), base = Date.UTC(+dIso.slice(0, 4), +dIso.slice(5, 7) - 1, +dIso.slice(8, 10), h, m) - MIN_LEMBRETE * 60000;
+    const x = new Date(base);
+    quando = `${x.toISOString().slice(0, 16)}:00`;
+    texto = `Agenda Pastoral: ${titulo} começa daqui a uma hora, ${horaTxt(hm)}${onde ? ', ' + onde : ''}.`;
+  }
+  const agoraTxt = `${C.iso(now.dia)}T${now.hm}`;
+  if (quando.slice(0, 16) <= agoraTxt) return null;
+  return { quando, texto: ssml(texto).slice(0, 240) };
+}
+function lembreteEvento(e, t, now) {
+  const h = C.hDia(e, t);
+  return lembreteDe(ssml(e.title), C.iso(t), h.s, e.all, now, ssml(ondeTxt(e)));
+}
+
+module.exports = {
+  agora, preparar, ocorrencias, falaDia, falaPeriodo, continuar, proximo, falaProximo, periodo, responder, ssml, horaTxt, diaTxt, quandoTxt,
+  buscar, porEvento, assuntoDe, falaBusca, falaLiturgia, falaAniversarios, avisosNovos, falaAviso, turnosDe, turnoTxt, falaMeusTurnos,
+  turnosVagos, faltam, opcoesTxt, lembreteDe, lembreteEvento, maiusc, lista, ORD, MAXFALA, DIAS_AVISO, DIAS_VAGO, MIN_LEMBRETE,
+};

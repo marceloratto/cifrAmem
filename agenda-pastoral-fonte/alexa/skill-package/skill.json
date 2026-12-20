@@ -4,12 +4,12 @@
       "locales": {
         "pt-BR": {
           "name": "Agenda Pastoral",
-          "summary": "Ouça os eventos da Agenda da Pastoral Familiar: o que tem hoje, amanhã, na semana e qual é o próximo evento.",
-          "description": "Ouça pela Alexa os eventos da Agenda da Pastoral Familiar (ciframem.com.br/agenda-pastoral).\n\nVocê pode perguntar:\n• o que tem hoje ou amanhã;\n• o que tem num dia, como sábado ou 20 de março;\n• o que tem nesta semana, no fim de semana ou neste mês;\n• qual é o próximo evento.\n\nA Alexa diz o nome de cada evento, o horário e o local, e avisa quando um evento foi cancelado.\n\nVocê ouve apenas os eventos que já vê no aplicativo, com as mesmas permissões de lá.\n\nPara usar:\n1. Tenha cadastro aprovado na Agenda da Pastoral Familiar.\n2. Ative a skill e vincule a mesma conta Google que você usa para entrar na agenda.\n\nA skill não guarda seus eventos nem gravações de voz.",
+          "summary": "Ouça a Agenda da Pastoral Familiar e marque presença por voz: eventos, avisos, aniversários, liturgia do dia e escalas.",
+          "description": "Ouça pela Alexa a Agenda da Pastoral Familiar (ciframem.com.br/agenda-pastoral) e marque presença por voz.\n\nVocê pode perguntar:\n• o que tem hoje, amanhã, num dia, na semana ou no mês;\n• qual é o próximo evento, ou quando é a próxima reunião;\n• tem aviso novo (e marcar que está ciente);\n• quem faz aniversário esta semana;\n• que santo é hoje, e o tempo e a cor litúrgica;\n• qual é o meu turno, ou tem turno vago na escala (e assumir um turno).\n\nTambém pode dizer: eu vou na reunião de sábado (ou talvez, ou não vou). A Alexa confirma antes de marcar. E, se quiser, ela cria um lembrete uma hora antes do evento.\n\nVocê ouve e marca apenas o que já vê no aplicativo, com as mesmas permissões de lá.\n\nPara usar:\n1. Tenha cadastro aprovado na Agenda da Pastoral Familiar.\n2. Ative a skill e vincule a mesma conta Google que você usa para entrar na agenda.\n\nA skill não guarda seus eventos nem gravações de voz.",
           "examplePhrases": [
             "Alexa, abrir agenda pastoral",
             "Alexa, pergunte para a agenda pastoral o que tem amanhã",
-            "Alexa, pergunte para a agenda pastoral qual é o próximo evento"
+            "Alexa, pergunte para a agenda pastoral quando é a próxima reunião"
           ],
           "keywords": [
             "agenda",
@@ -18,9 +18,11 @@
             "paróquia",
             "igreja",
             "eventos",
-            "calendário"
+            "calendário",
+            "santo do dia",
+            "escala"
           ],
-          "updatesDescription": "Primeira versão: ouça os eventos de hoje, de amanhã, de um dia, da semana, do mês e o próximo evento.",
+          "updatesDescription": "Novidades: avisos do mural, aniversários, liturgia do dia, escala de trabalho, marcar presença por voz e lembretes.",
           "smallIconUri": "file://assets/images/icone-108.png",
           "largeIconUri": "file://assets/images/icone-512.png"
         }
@@ -47,6 +49,11 @@
     "apis": {
       "custom": {}
     },
-    "manifestVersion": "1.0"
+    "manifestVersion": "1.0",
+    "permissions": [
+      {
+        "name": "alexa::alerts:reminders:skill:readwrite"
+      }
+    ]
   }
 }

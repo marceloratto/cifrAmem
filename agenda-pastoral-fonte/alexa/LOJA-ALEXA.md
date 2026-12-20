@@ -13,22 +13,24 @@ Agenda Pastoral
 
 **One Sentence Description** (até 160 caracteres)
 ```
-Ouça os eventos da Agenda da Pastoral Familiar: o que tem hoje, amanhã, na semana e qual é o próximo evento.
+Ouça a Agenda da Pastoral Familiar e marque presença por voz: eventos, avisos, aniversários, liturgia do dia e escalas.
 ```
 
 **Detailed Description**
 ```
-Ouça pela Alexa os eventos da Agenda da Pastoral Familiar (ciframem.com.br/agenda-pastoral).
+Ouça pela Alexa a Agenda da Pastoral Familiar (ciframem.com.br/agenda-pastoral) e marque presença por voz.
 
 Você pode perguntar:
-• o que tem hoje ou amanhã;
-• o que tem num dia, como sábado ou 20 de março;
-• o que tem nesta semana, no fim de semana ou neste mês;
-• qual é o próximo evento.
+• o que tem hoje, amanhã, num dia, na semana ou no mês;
+• qual é o próximo evento, ou quando é a próxima reunião;
+• tem aviso novo (e marcar que está ciente);
+• quem faz aniversário esta semana;
+• que santo é hoje, e o tempo e a cor litúrgica;
+• qual é o meu turno, ou tem turno vago na escala (e assumir um turno).
 
-A Alexa diz o nome de cada evento, o horário e o local, e avisa quando um evento foi cancelado.
+Também pode dizer: eu vou na reunião de sábado (ou talvez, ou não vou). A Alexa confirma antes de marcar. E, se quiser, ela cria um lembrete uma hora antes do evento.
 
-Você ouve apenas os eventos que já vê no aplicativo, com as mesmas permissões de lá.
+Você ouve e marca apenas o que já vê no aplicativo, com as mesmas permissões de lá.
 
 Para usar:
 1. Tenha cadastro aprovado na Agenda da Pastoral Familiar.
@@ -39,7 +41,7 @@ A skill não guarda seus eventos nem gravações de voz.
 
 **What's new?**
 ```
-Primeira versão: ouça os eventos de hoje, de amanhã, de um dia, da semana, do mês e o próximo evento.
+Novidades: avisos do mural, aniversários, liturgia do dia, escala de trabalho, marcar presença por voz e lembretes.
 ```
 
 **Example Phrases** (precisam bater com as frases do modelo de voz)
@@ -50,7 +52,7 @@ Alexa, abrir agenda pastoral
 Alexa, pergunte para a agenda pastoral o que tem amanhã
 ```
 ```
-Alexa, pergunte para a agenda pastoral qual é o próximo evento
+Alexa, pergunte para a agenda pastoral quando é a próxima reunião
 ```
 
 **Small Skill Icon:** `icone-108.png` · **Large Skill Icon:** `icone-512.png`
@@ -59,7 +61,7 @@ Alexa, pergunte para a agenda pastoral qual é o próximo evento
 
 **Keywords**
 ```
-agenda, pastoral, pastoral familiar, paróquia, igreja, eventos, calendário
+agenda, pastoral, pastoral familiar, paróquia, igreja, eventos, calendário, santo do dia, escala
 ```
 
 **Privacy Policy URL**
@@ -81,28 +83,31 @@ https://www.ciframem.com.br/agenda-pastoral/privacidade.html
 
 **Testing Instructions** (trocar o e-mail e a senha da conta de teste; quem cola é o Marcelo, direto no console)
 ```
-This skill reads events from Agenda Pastoral, the calendar web app of the Pastoral Familiar ministry (https://www.ciframem.com.br/agenda-pastoral/). It only reads data: it does not create or change anything, and it does not store events or voice recordings.
+This skill reads and updates Agenda Pastoral, the calendar web app of the Pastoral Familiar ministry (https://www.ciframem.com.br/agenda-pastoral/). It reads events, notices, birthdays, the liturgical day and work rosters. Only when the user asks and confirms with "sim" (yes), it records in the app the same things the user can record there: attendance to an event (vou / talvez / não vou), "ciente" (read) on a notice, and joining a work shift. It can also create Alexa reminders (permission "Reminders", asked by voice). It does not store events or voice recordings.
 
-Account linking is required and uses Google Sign-In (the same Google account the person uses in the app). Only accounts registered and approved in the app can hear events. Other accounts hear a message asking them to request access in the app.
+Account linking is required and uses Google Sign-In (the same Google account the person uses in the app). Only accounts registered and approved in the app can use it. Other accounts hear a message asking them to request access in the app.
 
 Test account (Google):
 E-mail: [E-MAIL DA CONTA DE TESTE]
 Password: [SENHA DA CONTA DE TESTE]
-This account is registered in the app and sees a test agenda that has events on the next days.
+This account is registered in the app and sees only a test agenda, with events, a notice and a work roster on the next days.
 
 How to test:
 1. Enable the skill and link the account with the Google account above.
-2. Say: "Alexa, abrir agenda pastoral".
-3. Say: "Alexa, pergunte para a agenda pastoral o que tem amanhã".
-4. Say: "Alexa, pergunte para a agenda pastoral o que tem nesta semana".
-5. Say: "Alexa, pergunte para a agenda pastoral qual é o próximo evento".
+2. "Alexa, abrir agenda pastoral" and then "o que tem nesta semana".
+3. "quando é a próxima reunião" (she offers a reminder one hour before; answer "sim" to test the Reminders permission).
+4. "tem aviso novo" (answer "sim" to mark it as read).
+5. "eu vou na reunião" and confirm with "sim".
+6. "tem turno vago" and answer "o primeiro".
+7. "que santo é hoje".
+8. "parar".
 ```
 
 ## 3. Conta de teste para os revisores
 
 A Amazon entra na skill com uma conta Google. Para não expor eventos reais:
 1. Criar um Gmail novo só para isso, **sem verificação em duas etapas**. Entrar uma vez com ele no computador antes do envio.
-2. Na agenda, criar uma agenda **"Teste Alexa"** com 3 ou 4 eventos nos próximos dias (e mais alguns para as semanas seguintes, porque a revisão pode demorar).
+2. Na agenda, criar uma agenda **"Teste Alexa"** com 3 ou 4 eventos nos próximos dias (e mais alguns para as semanas seguintes, porque a revisão pode demorar). Um deles com o nome **Reunião**, outro com **escala de trabalho** (turnos com vaga), e um **aviso** nessa agenda, publicado perto do envio (a Alexa só lê como novos os avisos dos últimos 7 dias).
 3. Pedir acesso na agenda com o Gmail novo e aprovar como agente que vê **só** a agenda "Teste Alexa".
 4. Pôr o e-mail e a senha nas Testing Instructions. A senha não vai para mais ninguém.
 

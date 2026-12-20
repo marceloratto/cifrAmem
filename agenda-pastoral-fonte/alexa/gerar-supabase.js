@@ -2,7 +2,7 @@
 // Junta core.js, config.js, firebase.js, agenda.js e skill.js (de lambda/) e acrescenta a conferência
 // de que o pedido veio mesmo da Alexa (assinatura, data e Skill ID).   Rodar: node alexa/gerar-supabase.js
 const fs=require('fs'),path=require('path'),L=path.join(__dirname,'lambda');
-const MODS=['core','config','firebase','agenda','skill'];
+const MODS=['core','config','firebase','agenda','lembrete','skill'];
 const mod=n=>`__def('./${n}',function(module,exports,require){\n${fs.readFileSync(path.join(L,n+'.js'),'utf8')}\n});`;
 const casca=fs.readFileSync(path.join(__dirname,'supabase','casca.ts'),'utf8');
 const txt=casca.replace('/*__MODULOS__*/',`const __m:any={},__f:any={};

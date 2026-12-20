@@ -13,11 +13,67 @@ __def('./core',function(module,exports,require){
 // GERADO por alexa/gerar-core.js a partir de agenda-pastoral-fonte/index.html. Não editar à mão.
 'use strict';
 // Estado que o app tem no navegador; a skill preenche a cada pedido com usar().
-var mode='fb',ME=null,FBU=null,UID='',AGD=[],EV=[],AV=[],ENQ=[],MAT=[],ACOMP=[],AGUSOC=null,TODAY=0;
+var mode='fb',ME=null,FBU=null,UID='',AGD=[],EV=[],AV=[],ENQ=[],MAT=[],ACOMP=[],AGUSOC=null,TODAY=0,ANIV=[],MEMB=[];
 var DAY=864e5;
 var U=(y,m,d)=>Date.UTC(y,m-1,d);
 var iso=t=>new Date(t).toISOString().slice(0,10);
 var parse=s=>{const[a,b,c]=s.split('-').map(Number);return U(a,b,c)};
+var dow=t=>new Date(t).getUTCDay();
+var nextSun=t=>t+((7-dow(t))%7)*DAY;
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),x=h+l-7*m+114;return U(y,Math.floor(x/31),x%31+1)}
+var YC={};
+function ly(y){
+  if(YC[y])return YC[y];
+  const E=easter(y),ash=E-46*DAY,pent=E+49*DAY,x25=U(y,12,25),adv1=(dow(x25)?x25-dow(x25)*DAY:x25-7*DAY)-21*DAY,
+    epi=nextSun(U(y,1,2)),bapt=new Date(epi).getUTCDate()>=7?epi+DAY:epi+7*DAY,baptSun=dow(bapt)?bapt-DAY:bapt,m=new Map(),
+    A=(t,n,c,r)=>m.set(iso(t),{n,c,r});
+  A(U(y,2,2),'Apresentação do Senhor','w','F');
+  let j=U(y,3,19);if(j>=E-7*DAY&&j<=E+7*DAY)j=E-8*DAY;else if(!dow(j))j+=DAY;A(j,'São José, esposo da Virgem Maria','w','S');
+  let an=U(y,3,25);if(an>=E-7*DAY&&an<=E+7*DAY)an=E+8*DAY;else if(!dow(an))an+=DAY;A(an,'Anunciação do Senhor','w','S');
+  A(U(y,6,24),'Natividade de São João Batista','w','S');
+  A(nextSun(U(y,6,29)),'São Pedro e São Paulo, apóstolos','r','S');
+  A(U(y,8,6),'Transfiguração do Senhor','w','F');
+  A(nextSun(U(y,8,15)),'Assunção de Nossa Senhora','w','S');
+  A(U(y,9,14),'Exaltação da Santa Cruz','r','F');
+  A(U(y,10,12),'Nossa Senhora da Conceição Aparecida, Padroeira do Brasil','w','S');
+  const n1=U(y,11,1);A(dow(n1)===6?n1:nextSun(n1),'Todos os Santos','w','S');
+  A(U(y,11,2),'Comemoração dos Fiéis Defuntos (Finados)','v','S');
+  let im=U(y,12,8);if(!dow(im))im+=DAY;A(im,'Imaculada Conceição de Nossa Senhora','w','S');
+  A(U(y,1,1),'Santa Maria, Mãe de Deus','w','S');A(epi,'Epifania do Senhor','w','S');A(bapt,'Batismo do Senhor','w','F');
+  let sf=nextSun(U(y,12,26));if(sf>U(y,12,31))sf=U(y,12,30);A(sf,'Sagrada Família de Jesus, Maria e José','w','F');
+  A(x25,'Natal do Senhor','w','S');
+  A(E+69*DAY,'Imaculado Coração de Maria','w','M');
+  A(E+68*DAY,'Sagrado Coração de Jesus','w','S');
+  A(ash,'Quarta-feira de Cinzas · abertura da Campanha da Fraternidade','v','');
+  A(ash+25*DAY,'4º Domingo da Quaresma (Laetare)','p','');
+  A(adv1+14*DAY,'3º Domingo do Advento (Gaudete)','p','');
+  A(E-7*DAY,'Domingo de Ramos e da Paixão do Senhor','r','');
+  A(E-3*DAY,'Quinta-feira Santa · Missa da Ceia do Senhor','w','');
+  A(E-2*DAY,'Sexta-feira Santa · Paixão do Senhor','r','');
+  A(E-DAY,'Sábado Santo · Vigília Pascal','w','');
+  A(E,'Páscoa da Ressurreição do Senhor','w','S');
+  A(E+7*DAY,'2º Domingo da Páscoa · da Divina Misericórdia','w','');
+  A(E+42*DAY,'Ascensão do Senhor','w','S');
+  A(pent,'Pentecostes','r','S');
+  A(pent+7*DAY,'Santíssima Trindade','w','S');
+  A(E+60*DAY,'Corpus Christi · Santíssimo Corpo e Sangue de Cristo','w','S');
+  A(adv1-7*DAY,'Nosso Senhor Jesus Cristo, Rei do Universo','w','S');
+  return YC[y]={E,ash,pent,adv1,bapt,baptSun,m};
+}
+function lit(t){
+  const y=new Date(t).getUTCFullYear(),Y=ly(y),sun=!dow(t),W=(n,x)=>sun?`${n}º Domingo ${x}`:`${n}ª Semana ${x}`;
+  let s,c,w='';
+  if(t<=Y.bapt){s='Tempo do Natal';c='w'}
+  else if(t<Y.ash){s='Tempo Comum';c='g';w=W(Math.floor((t-Y.baptSun)/DAY/7)+1,'do Tempo Comum')}
+  else if(t<Y.E-3*DAY){s='Quaresma';c='v';const f=Y.ash+4*DAY;w=t<f?'Após as Cinzas':t>=Y.E-7*DAY?'Semana Santa':W(Math.floor((t-f)/DAY/7)+1,'da Quaresma')}
+  else if(t<Y.E){s='Tríduo Pascal';c='w'}
+  else if(t<=Y.pent){s='Tempo Pascal';c='w';w=t>Y.E&&t<Y.E+7*DAY?'Oitava da Páscoa':W(Math.floor((t-Y.E)/DAY/7)+1,'da Páscoa')}
+  else if(t<Y.adv1){s='Tempo Comum';c='g';const cr=Y.adv1-7*DAY,ps=t-dow(t)*DAY;w=W(34-Math.round((cr-ps)/DAY/7),'do Tempo Comum')}
+  else if(t<U(y,12,25)){s='Advento';c='v';w=W(Math.floor((t-Y.adv1)/DAY/7)+1,'do Advento')}
+  else{s='Tempo do Natal';c='w'}
+  const cel=Y.m.get(iso(t));if(cel){c=cel.c;if(sun&&cel.r)w=''}
+  return{s,c,w,cel,ano:['C','A','B'][(t>=Y.adv1?y+1:y)%3]};
+}
 var AG0=[
  {id:'pf-paroquia',name:'Paróquia',pastoral:'Pastoral Familiar',nivel:'Paroquial',color:'#1f6fd1'},
  {id:'pf-decanato',name:'Decanato',pastoral:'Pastoral Familiar',nivel:'Decanato',color:'#0b8a8f'},
@@ -47,6 +103,7 @@ function occE0(e,from,to,P){const s=parse(e.date),until=e.until?parse(e.until):I
   else if(e.rep==='l'){const last=Date.UTC(y,m+1,0);t=last-((new Date(last).getUTCDay()-wd+7)%7)*DAY}
   else{t=Date.UTC(y,m,dd);if(new Date(t).getUTCDate()!==dd)t=null}
   const base=Date.UTC(y,m,1);if(base>to||base>until)break;if(t)Q(t);if(e.rep==='y')y++;else m++}}
+var p2=n=>String(n).padStart(2,'0');
 function nivelDe(agid){return ag(agid)?.nivel||''}
 var NVR={'Paróquia':1,'Decanato':2,'Diocese':3,'Regional':4,'Brasil':5};
 var NVK={1:'paroquia',2:'decanato',3:'diocese'};
@@ -88,9 +145,24 @@ var LOC=[
  {nome:'Administração Apostólica Pessoal São João Maria Vianney',decanatos:[]}];
 function canSee(id){return id==='particular'||mode!=='fb'||!ME||ME.papel==='admin'||(ME.ver||['todas']).some(x=>x==='todas'||x===id)}
 function myId(){return mode==='fb'?(FBU?.email||'').toLowerCase():UID}
+var rsKey=(ev,d)=>ev+'~'+d;
+var safeSeg=s=>String(s).replace(/[^A-Za-z0-9_.~:@+-]/g,'-');
+function rsDia(ev,d){const e=EV.find(x=>x.id===ev),n=e?evSpan(e):0;if(!n)return{a:d,z:d};const a=iso(occStart(e,parse(d)));return{a,z:iso(parse(a)+n*DAY)}}
+function alvoVazio(a){const x=a.alvo||{};return!((x.dioceses||[]).length||(x.decanatos||[]).length||(x.paroquias||[]).length)}
+function avTarget(a){if(a&&a.pub){if(mode!=='fb'||!ME||a.autor===myId()||(ME.papel==='admin'&&!admSo()))return true;try{return visOkFor(ME,a,true)}catch{return true}}const so=admSo();if(alvoVazio(a)||mode!=='fb'||a.autor===myId()||(ME?.papel==='admin'&&!so))return true;const m=so?{...(ME||{}),...Object.fromEntries(Object.entries(memLoc(ME||{})).filter(([,v])=>v))}:ME||{},x=a.alvo;return(x.dioceses||[]).includes(m.diocese)||(x.decanatos||[]).includes(m.decanato)||(x.paroquias||[]).includes(m.paroquia)}
 var isAdm=()=>mode==='fb'&&ME?.papel==='admin';
+function anivDM(s){s=String(s||'').trim();let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return[+m[3],+m[2]];m=s.match(/^(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?$/);return m&&+m[1]>=1&&+m[1]<=31&&+m[2]>=1&&+m[2]<=12?[+m[1],+m[2]]:null}
+function anivAno(s){s=String(s||'');const m=s.match(/^(\d{4})-/)||s.match(/\/(\d{4})$/);return m?+m[1]:null}
+var anivK=s=>{const x=anivDM(s);return x?p2(x[0])+'/'+p2(x[1]):''};
+function anivFonte(){const m=new Map(ANIV.map(a=>[a.id,a]));if(MEMB.length)MEMB.forEach(x=>{if(x.nasc||x.casamento||x.ordenacao)m.set(x.id,{...(m.get(x.id)||{}),id:x.id,nome:x.nome||'',nasc:x.nasc||'',casamento:x.casamento||'',ordenacao:x.ordenacao||'',vocacao:x.vocacao||'',conjuge:x.conjuge||'',conjugeNome:x.conjugeNome||'',paroquia:x.paroquia||''})});return[...m.values()]}
+function casal(a,byId){const sp=a.conjuge&&byId.get(a.conjuge),nm=x=>String(x||'').trim();if(sp)return{...a,id:[a.id,sp.id].sort().join('+'),nome:`${nm(a.nome)} e ${nm(sp.nome)}`,sp};if(a.conjugeNome)return{...a,nome:`${nm(a.nome)} e ${nm(a.conjugeNome)}`};return a}
+function anivDia(t){if(mode!=='fb'||!ME)return[];const d=new Date(t),k=p2(d.getUTCDate())+'/'+p2(d.getUTCMonth()+1),o=[],F=anivFonte(),byId=new Map(F.map(a=>[a.id,a]));for(const a of F){if(anivK(a.nasc)===k)o.push({a,k:'n',t:'Aniversário'});if(anivK(a.casamento)===k){const sp=a.conjuge&&byId.get(a.conjuge);if(!(sp&&anivK(sp.casamento)===k&&sp.id<a.id)){const y=anivAno(a.casamento),n=y?new Date(t).getUTCFullYear()-y:0;o.push({a:casal(a,byId),k:'c',t:n>0?`${n} ${n===1?'ano':'anos'} de casados${BODAS[n]?' · '+bodasTxt(n):''}`:'Bodas de casamento'})}}if(anivK(a.ordenacao)===k){const y=anivAno(a.ordenacao),n=y?new Date(t).getUTCFullYear()-y:0,b=a.vocacao==='religioso'?'profissão religiosa':'ordenação';o.push({a,k:'o',t:n>0?`${n} ${n===1?'ano':'anos'} de ${b}${JUBILEU[n]?' · '+JUBILEU[n]:''}`:'Aniversário de '+b})}}return o}
 function evMeu(e){if(mode!=='fb'||!ME||e.ag==='particular'||(e.autor&&e.autor===myId())||(!e.pub&&!e.vis))return true;try{return visOkFor(ME,e,true)||acompVe(e)}catch{return true}}
 function evCanc(e,d){if(!e)return null;if(e.canc)return e.canc;if(!e.cancD||d==null)return null;return e.cancD[typeof d==='number'?iso(d):d]||null}
+var SANTOS={"01-01":"Santa Maria, Mãe de Deus","01-02":"São Basílio Magno e São Gregório Nazianzeno","01-03":"Santíssimo Nome de Jesus","01-07":"São Raimundo de Penyafort","01-13":"Santo Hilário","01-17":"Santo Antão","01-20":"São Sebastião e São Fabiano","01-21":"Santa Inês","01-22":"São Vicente, diácono e mártir","01-24":"São Francisco de Sales","01-25":"Conversão de São Paulo","01-26":"São Timóteo e São Tito","01-27":"Santa Ângela Mérici","01-28":"Santo Tomás de Aquino","01-31":"São João Bosco","02-02":"Apresentação do Senhor","02-03":"São Brás","02-05":"Santa Águeda","02-06":"São Paulo Miki e companheiros","02-08":"Santa Josefina Bakhita","02-10":"Santa Escolástica","02-11":"Nossa Senhora de Lourdes","02-14":"São Cirilo e São Metódio","02-17":"Sete Santos Fundadores dos Servitas","02-21":"São Pedro Damião","02-22":"Cátedra de São Pedro","02-23":"São Policarpo","03-04":"São Casimiro","03-07":"Santas Perpétua e Felicidade","03-08":"São João de Deus","03-09":"Santa Francisca Romana","03-17":"São Patrício","03-18":"São Cirilo de Jerusalém","03-19":"São José, esposo da Virgem Maria","03-23":"São Turíbio de Mogrovejo","03-25":"Anunciação do Senhor","04-02":"São Francisco de Paula","04-04":"Santo Isidoro","04-05":"São Vicente Ferrer","04-07":"São João Batista de La Salle","04-11":"Santo Estanislau","04-13":"São Martinho I","04-21":"Santo Anselmo","04-23":"São Jorge","04-24":"São Fidélis de Sigmaringa","04-25":"São Marcos, evangelista","04-28":"São Pedro Chanel e São Luís Maria Grignion de Montfort","04-29":"Santa Catarina de Sena","04-30":"São Pio V","05-01":"São José Operário","05-02":"Santo Atanásio","05-03":"São Filipe e São Tiago, apóstolos","05-12":"São Nereu, Santo Aquiles e São Pancrácio","05-13":"Nossa Senhora de Fátima","05-14":"São Matias, apóstolo","05-18":"São João I","05-20":"São Bernardino de Sena","05-21":"São Cristóvão Magallanes e companheiros","05-22":"Santa Rita de Cássia","05-25":"São Beda, o Venerável","05-26":"São Filipe Néri","05-27":"Santo Agostinho de Cantuária","05-29":"São Paulo VI","05-31":"Visitação de Nossa Senhora","06-01":"São Justino","06-02":"São Marcelino e São Pedro","06-03":"São Carlos Lwanga e companheiros","06-05":"São Bonifácio","06-06":"São Norberto","06-09":"São José de Anchieta","06-11":"São Barnabé, apóstolo","06-13":"Santo Antônio de Pádua","06-19":"São Romualdo","06-21":"São Luís Gonzaga","06-22":"São João Fisher e São Tomás More","06-24":"Natividade de São João Batista","06-27":"São Cirilo de Alexandria","06-28":"Santo Irineu","06-29":"São Pedro e São Paulo, apóstolos","06-30":"Primeiros Mártires da Igreja de Roma","07-03":"São Tomé, apóstolo","07-04":"Santa Isabel de Portugal","07-05":"Santo Antônio Maria Zaccaria","07-06":"Santa Maria Goretti","07-09":"Santa Paulina do Coração Agonizante de Jesus","07-11":"São Bento","07-13":"Santo Henrique","07-14":"São Camilo de Lellis","07-15":"São Boaventura","07-16":"Nossa Senhora do Carmo","07-17":"Bem-aventurado Inácio de Azevedo e companheiros","07-20":"Santo Apolinário","07-21":"São Lourenço de Bríndisi","07-22":"Santa Maria Madalena","07-23":"Santa Brígida","07-24":"São Charbel Makhluf","07-25":"São Tiago Maior, apóstolo","07-26":"São Joaquim e Santa Ana","07-29":"Santos Marta, Maria e Lázaro","07-30":"São Pedro Crisólogo","07-31":"Santo Inácio de Loyola","08-01":"Santo Afonso Maria de Ligório","08-02":"Santo Eusébio de Vercelli e São Pedro Julião Eymard","08-04":"São João Maria Vianney","08-05":"Dedicação da Basílica de Santa Maria Maior","08-06":"Transfiguração do Senhor","08-07":"São Sisto II e São Caetano","08-08":"São Domingos","08-09":"Santa Teresa Benedita da Cruz (Edith Stein)","08-10":"São Lourenço","08-11":"Santa Clara","08-12":"Santa Joana Francisca de Chantal","08-13":"Santa Dulce dos Pobres","08-14":"São Maximiliano Maria Kolbe","08-15":"Assunção de Nossa Senhora","08-16":"Santo Estêvão da Hungria","08-19":"São João Eudes","08-20":"São Bernardo","08-21":"São Pio X","08-22":"Nossa Senhora Rainha","08-23":"Santa Rosa de Lima","08-24":"São Bartolomeu, apóstolo","08-25":"São Luís de França e São José de Calasanz","08-27":"Santa Mônica","08-28":"Santo Agostinho","08-29":"Martírio de São João Batista","09-03":"São Gregório Magno","09-05":"Santa Teresa de Calcutá","09-08":"Natividade de Nossa Senhora","09-09":"São Pedro Claver","09-12":"Santíssimo Nome de Maria","09-13":"São João Crisóstomo","09-14":"Exaltação da Santa Cruz","09-15":"Nossa Senhora das Dores","09-16":"São Cornélio e São Cipriano","09-17":"São Roberto Belarmino","09-19":"São Januário","09-20":"Santo André Kim, São Paulo Chong e companheiros","09-21":"São Mateus, apóstolo e evangelista","09-23":"São Pio de Pietrelcina","09-26":"São Cosme e São Damião","09-27":"São Vicente de Paulo","09-28":"São Venceslau","09-29":"São Miguel, São Gabriel e São Rafael, arcanjos","09-30":"São Jerônimo","10-01":"Santa Teresinha do Menino Jesus","10-02":"Santos Anjos da Guarda","10-04":"São Francisco de Assis","10-05":"São Benedito, o Negro, e Santa Faustina","10-06":"São Bruno","10-07":"Nossa Senhora do Rosário","10-09":"São Dionísio e São João Leonardi","10-11":"São João XXIII","10-12":"Nossa Senhora da Conceição Aparecida","10-14":"São Calisto I","10-15":"Santa Teresa de Jesus (de Ávila)","10-16":"Santa Edviges e Santa Margarida Maria Alacoque","10-17":"Santo Inácio de Antioquia","10-18":"São Lucas, evangelista","10-19":"São Paulo da Cruz","10-22":"São João Paulo II","10-23":"São João de Capistrano","10-24":"Santo Antônio Maria Claret","10-25":"Santo Antônio de Sant'Ana Galvão (Frei Galvão)","10-28":"São Simão e São Judas Tadeu, apóstolos","11-01":"Todos os Santos","11-02":"Comemoração dos Fiéis Defuntos","11-03":"São Martinho de Lima","11-04":"São Carlos Borromeu","11-09":"Dedicação da Basílica do Latrão","11-10":"São Leão Magno","11-11":"São Martinho de Tours","11-12":"São Josafá","11-15":"Santo Alberto Magno","11-16":"Santa Margarida da Escócia e Santa Gertrudes","11-17":"Santa Isabel da Hungria","11-18":"Dedicação das Basílicas de São Pedro e São Paulo","11-19":"São Roque González e companheiros","11-21":"Apresentação de Nossa Senhora","11-22":"Santa Cecília","11-23":"São Clemente I e São Columbano","11-24":"Santo André Dung-Lac e companheiros","11-25":"Santa Catarina de Alexandria","11-27":"Nossa Senhora das Graças (da Medalha Milagrosa)","11-30":"Santo André, apóstolo","12-03":"São Francisco Xavier","12-04":"São João Damasceno","12-06":"São Nicolau","12-07":"Santo Ambrósio","12-08":"Imaculada Conceição de Nossa Senhora","12-09":"São João Diego","12-10":"Nossa Senhora de Loreto","12-11":"São Dâmaso I","12-12":"Nossa Senhora de Guadalupe","12-13":"Santa Luzia","12-14":"São João da Cruz","12-21":"São Pedro Canísio","12-23":"São João Câncio","12-26":"Santo Estêvão, primeiro mártir","12-27":"São João, apóstolo e evangelista","12-28":"Santos Inocentes","12-29":"São Tomás Becket","12-31":"São Silvestre I"};
+var BODAS={1:'Papel',2:'Algodão',3:'Couro',4:'Flores',5:'Madeira',6:'Perfume',7:'Latão',8:'Papoula',9:'Cerâmica',10:'Estanho',11:'Aço',12:'Seda',13:'Renda',14:'Marfim',15:'Cristal',16:'Turmalina',17:'Rosa',18:'Turquesa',19:'Água-marinha',20:'Porcelana',21:'Zircão',22:'Louça',23:'Palha',24:'Opala',25:'Prata',26:'Alexandrita',27:'Crisoprásio',28:'Hematita',29:'Erva',30:'Pérola',31:'Nácar',32:'Pinho',33:'Crizo',34:'Oliveira',35:'Coral',36:'Cedro',37:'Aventurina',38:'Carvalho',39:'Mármore',40:'Rubi',41:'Seda',42:'Prata dourada',43:'Azeviche',44:'Carbonato',45:'Safira',46:'Alabastro',47:'Jaspe',48:'Granito',49:'Heliotrópio',50:'Ouro',51:'Bronze',52:'Argila',53:'Antimônio',54:'Níquel',55:'Esmeralda',56:'Malaquita',57:'Lápis-lazúli',58:'Vidro',59:'Cereja',60:'Diamante',61:'Cobre',62:'Telurita',63:'Sândalo',64:'Fabulita',65:'Platina',66:'Ébano',67:'Neve',68:'Chumbo',69:'Mercúrio',70:'Vinho',71:'Zinco',72:'Aveia',73:'Manjerona',74:'Macieira',75:'Brilhante',76:'Cipreste',77:'Alfazema',78:'Benjoim',79:'Café',80:'Carvalho',81:'Cacau',82:'Cravo',83:'Begônia',84:'Crisântemo',85:'Girassol',86:'Hortênsia',87:'Nogueira',88:'Pera',89:'Figueira',90:'Álamo',91:'Pinheiro',92:'Salgueiro',93:'Imbuia',94:'Palmeira',95:'Sândalo',96:'Oliveira',97:'Abeto',98:'Pinheiro',99:'Salgueiro',100:'Jequitibá'};
+var JUBILEU={25:'Jubileu de Prata',50:'Jubileu de Ouro',60:'Jubileu de Diamante',75:'Jubileu de Brilhante'};
+function bodasTxt(n){return n>0&&BODAS[n]?'Bodas de '+BODAS[n]:''}
 function admSo(){return mode==='fb'&&!!ME&&ME.papel==='admin'&&!!ME.soCargo}
 function admOculta(e){if(e.ag==='particular'||(e.autor&&e.autor===myId())||(!e.vis&&!e.pub))return false;try{return!visOkFor(ME,e,true)&&!acompVe(e)}catch{return false}}
 function acompK(){if(!ME)return'';const lv=Math.max(1,coordNv(ME));return lv>=4?'':NVK[lv]}
@@ -98,7 +170,9 @@ function acompM(v){const k=acompK(),L=memLoc(ME),b={...ME,papel:ME.papel==='admi
 function acompVe(e){if(!ACOMP.length||mode!=='fb'||!ME||e.ag==='particular'||(!e.pub&&!e.vis))return false;try{return ACOMP.some(v=>visOkFor(acompM(v),e,true))}catch{return false}}
 function evRefs(e){const R=Array.isArray(e.refs)?e.refs.filter(r=>r&&r.k&&r.v):[];return[e,...R.map(r=>({...e,paroquia:'',decanato:'',diocese:'',[r.k]:r.v}))]}
 function usar(o){ME=o.ME;FBU={email:o.email};AGD=o.AGD||[];EV=o.EV||[];ACOMP=o.ACOMP||[];AGUSOC=null;TODAY=o.TODAY||0}
-module.exports={usar,AGS,ag,evVisOk,admSo,admOculta,occE,occStart,evSpan,hDia,temHc,evCanc,byTime,iso,parse,DAY,isCoordM,canSee,myId};
+function anivs(L){ANIV=L||[]}
+module.exports={usar,AGS,ag,evVisOk,admSo,admOculta,occE,occStart,evSpan,hDia,temHc,evCanc,byTime,iso,parse,DAY,isCoordM,canSee,myId,
+ lit,SANTOS,p2,anivs,anivDia,avTarget,rsKey,safeSeg,rsDia};
 
 });
 __def('./config',function(module,exports,require){
@@ -175,8 +249,10 @@ function val(v) {
 }
 function campos(f) { const o = {}; for (const k in f) o[k] = val(f[k]); return o; }
 function doc(d) { return { id: decodeURIComponent(d.name.split('/').pop()), ...campos(d.fields || {}) }; }
+// Igual a doc(), mas guarda também a hora da última gravação (para gravar sem atropelar quem gravou junto)
+function docHora(d) { const o = doc(d); Object.defineProperty(o, '_ut', { value: d.updateTime, enumerable: false }); return o; }
 
-// Valor comum -> valor do Firestore (para gravar, na fase 2)
+// Valor comum -> valor do Firestore (para gravar)
 function paraFs(x) {
   if (x === null || x === undefined) return { nullValue: null };
   if (typeof x === 'boolean') return { booleanValue: x };
@@ -189,7 +265,7 @@ function paraFs(x) {
 function cab(s) { return { Authorization: 'Bearer ' + s.idToken, 'Content-Type': 'application/json' }; }
 
 async function lerDoc(s, caminho) {
-  try { return doc(await pede(`${FS}/${caminho}`, { headers: cab(s) })); }
+  try { return docHora(await pede(`${FS}/${caminho}`, { headers: cab(s) })); }
   catch (e) { if (e.status === 404) return null; throw e; }
 }
 
@@ -220,6 +296,38 @@ async function consulta(s, colecao, campo, op, valor) {
   return (j || []).filter(x => x.document).map(x => doc(x.document));
 }
 
+// Lê uma coleção como o app: tudo (administrador ou quem vê todas as agendas) ou só as agendas que a pessoa vê
+function porAgenda(s, ME, colecao) {
+  const ver = ME.ver || ['todas'];
+  return ME.papel === 'admin' || ver.includes('todas') ? lerTudo(s, colecao) : consulta(s, colecao, 'ag', 'IN', ver.length ? ver.slice(0, 30) : ['-']);
+}
+
+// ---- Leituras usadas pelos assuntos novos (v2)
+const lerAvisos = (s, ME) => porAgenda(s, ME, 'avisos');
+const lerEscalas = (s, ME) => porAgenda(s, ME, 'escalas');
+const meusCientes = s => consulta(s, 'cientes', 'uid', 'EQUAL', s.email);
+const minhasRespostas = s => consulta(s, 'rsvp', 'uid', 'EQUAL', s.email);
+const lerAniversarios = s => lerTudo(s, 'aniversarios');
+
+// ---- Gravações. Sempre como a própria pessoa: as regras do Firestore decidem se pode.
+function seg(id) { return encodeURIComponent(id); }
+// Cria ou substitui um documento inteiro
+async function gravar(s, colecao, id, dados) {
+  const f = {}; for (const k in dados) f[k] = paraFs(dados[k]);
+  return pede(`${FS}/${colecao}/${seg(id)}`, { method: 'PATCH', headers: cab(s), body: JSON.stringify({ fields: f }) });
+}
+async function apagar(s, colecao, id) {
+  try { await pede(`${FS}/${colecao}/${seg(id)}`, { method: 'DELETE', headers: cab(s) }); }
+  catch (e) { if (e.status !== 404) throw e; }
+}
+// Troca só alguns campos, e só se ninguém gravou o documento depois da leitura (hora = _ut da leitura)
+async function trocarCampos(s, colecao, id, dados, hora) {
+  const f = {}, q = [];
+  for (const k in dados) { f[k] = paraFs(dados[k]); q.push('updateMask.fieldPaths=' + encodeURIComponent(k)); }
+  if (hora) q.push('currentDocument.updateTime=' + encodeURIComponent(hora));
+  return pede(`${FS}/${colecao}/${seg(id)}?${q.join('&')}`, { method: 'PATCH', headers: cab(s), body: JSON.stringify({ fields: f }) });
+}
+
 // Tudo o que a agenda precisa para responder, como o app carrega ao abrir (fbStart/fbSub)
 async function carregar(googleToken) {
   const s = await entrar(googleToken);
@@ -236,7 +344,8 @@ async function carregar(googleToken) {
   return { s, ME, EVS, meus: meus.map(e => ({ ...e, ag: 'particular' })), AGD, ACOMP: prefs && Array.isArray(prefs.acomp) ? prefs.acomp : [] };
 }
 
-module.exports = { entrar, carregar, lerDoc, consulta, paraFs, pede, FS, cab };
+module.exports = { entrar, carregar, lerDoc, consulta, paraFs, pede, FS, cab, busca,
+  lerAvisos, lerEscalas, meusCientes, minhasRespostas, lerAniversarios, gravar, apagar, trocarCampos };
 
 });
 __def('./agenda',function(module,exports,require){
@@ -247,7 +356,10 @@ const C = require('./core');
 const SEM = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const FUSO = 'America/Sao_Paulo';
-const MAXFALA = 8;
+const MAXFALA = 8;          // quantos itens ela lê de uma vez; o resto vai para "quer ouvir os outros?"
+const DIAS_AVISO = 7;       // "aviso novo" = publicado nos últimos 7 dias e ainda não marcado como lido
+const DIAS_VAGO = 30;       // "tem turno vago?" procura nos próximos 30 dias
+const MIN_LEMBRETE = 60;    // lembrete 1 hora antes (dia inteiro: às 8h do dia)
 
 // "agora" no horário de Brasília: dia (como o app conta: meia-noite UTC do dia) e hora "HH:MM"
 function agora(d = new Date()) {
@@ -275,9 +387,11 @@ function ocorrencias(EV, de, ate) {
 
 // ---- texto falado
 function ssml(s) { return String(s || '').replace(/&/g, ' e ').replace(/</g, ' ').replace(/>/g, ' ').replace(/\s+/g, ' ').trim(); }
+const maiusc = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 function diaTxt(t, hoje, curto) {
   if (t === hoje) return 'hoje';
   if (t === hoje + C.DAY) return 'amanhã';
+  if (t === hoje - C.DAY) return 'ontem';
   const d = new Date(t), s = SEM[d.getUTCDay()];
   return curto && t > hoje && t < hoje + 7 * C.DAY ? s : `${s}, ${d.getUTCDate() === 1 ? 'primeiro' : d.getUTCDate()} de ${MES[d.getUTCMonth()]}`;
 }
@@ -287,6 +401,14 @@ function horaTxt(hm) {
   const h = +m[1], mi = m[2];
   if (mi === '00') return h === 1 ? 'à uma hora' : h === 0 ? 'à meia-noite' : h === 12 ? 'ao meio-dia' : `às ${h} horas`;
   return h === 1 ? `à 1:${mi}` : `às ${h}:${mi}`;
+}
+function faixaTxt(h, hf) {
+  const a = horaTxt(h);
+  if (!a) return '';
+  const m = /^(\d{1,2}):(\d{2})/.exec(hf || '');
+  if (!m) return a;
+  const b = m[2] === '00' ? `${+m[1]} horas` : `${+m[1]}:${m[2]}`;
+  return a.replace(/^às /, 'das ').replace(/^à /, 'da ').replace(/^ao /, 'do ').replace(/ horas$/, '') + ' às ' + b;
 }
 function ondeTxt(e) {
   if (e.onde === 'on') return 'online';
@@ -302,49 +424,72 @@ function itemTxt(e, t) {
   const onde = ondeTxt(e);
   return [quando, parte + ssml(e.title), onde ? ssml(onde) : ''].filter(Boolean).join(', ');
 }
+// Um evento numa data, para frases como "Reunião: sábado, 9 de janeiro, às 19:30, no Salão."
+function quandoTxt(e, t, hoje) {
+  const h = C.hDia(e, t), onde = ondeTxt(e);
+  return [diaTxt(t, hoje), e.all ? 'o dia todo' : h.s ? horaTxt(h.s) + (C.temHc(e) ? ', horário a confirmar' : '') : '', onde ? ssml(onde) : ''].filter(Boolean).join(', ');
+}
 function lista(itens) {
   if (itens.length < 2) return itens[0] || '';
   return itens.slice(0, -1).join('; ') + '; e ' + itens[itens.length - 1];
 }
 function plural(n, um, varios) { return n === 1 ? `1 ${um}` : `${n} ${varios}`; }
+const ORD = ['Primeiro', 'Segundo', 'Terceiro', 'Quarto', 'Quinto', 'Sexto', 'Sétimo', 'Oitavo'];
+
+// ---- Páginas: lê até MAXFALA itens e guarda o resto para "quer ouvir os outros?"
+// itens: [{d: texto do dia ou '', x: texto}]; itens do mesmo dia seguidos ficam juntos
+function pagina(itens) {
+  const ag = itens.slice(0, MAXFALA), resto = itens.slice(MAXFALA), partes = [];
+  for (const it of ag) {
+    const ult = partes[partes.length - 1];
+    if (ult && ult.d === it.d) ult.L.push(it.x); else partes.push({ d: it.d, L: [it.x] });
+  }
+  const fala = partes.map(p => (p.d ? maiusc(p.d) + ': ' : '') + lista(p.L)).join('. ') + '.';
+  return { fala, resto };
+}
+function maisTxt(resto, oque) {
+  return resto.length ? ` Ainda tem mais ${plural(resto.length, oque, oque + 's')}. Quer ouvir?` : '';
+}
 
 // Um dia
 function falaDia(EV, t, hoje) {
   const [o] = ocorrencias(EV, t, t);
-  const d = diaTxt(t, hoje), D = d[0].toUpperCase() + d.slice(1);
-  if (!o) return `${D} não há nada na sua agenda.`;
-  const L = o.L.slice(0, MAXFALA).map(e => itemTxt(e, t)), resto = o.L.length - L.length;
-  return `${D} ${t < hoje ? 'teve' : 'tem'} ${plural(o.L.length, 'evento', 'eventos')}: ${lista(L)}.${resto ? ` E mais ${plural(resto, 'evento', 'eventos')}; veja no aplicativo.` : ''}`;
+  const D = maiusc(diaTxt(t, hoje));
+  if (!o) return { fala: `${D} não há nada na sua agenda.`, resto: [] };
+  const p = pagina(o.L.map(e => ({ d: '', x: itemTxt(e, t) })));
+  const u = o.L.length === 1 && o.L[0].id && !C.evCanc(o.L[0], C.iso(t)) ? { ev: o.L[0].id, t } : null;
+  return { fala: `${D} ${t < hoje ? 'teve' : 'tem'} ${plural(o.L.length, 'evento', 'eventos')}: ${p.fala}${maisTxt(p.resto, 'evento')}`, resto: p.resto, unico: u };
 }
 
 // Vários dias (semana, fim de semana, mês)
 function falaPeriodo(EV, de, ate, hoje, nome) {
   const O = ocorrencias(EV, de, ate);
-  const tot = O.reduce((n, o) => n + o.L.length, 0);
-  if (!tot) return `${nome[0].toUpperCase() + nome.slice(1)} não há nada na sua agenda.`;
-  let n = 0;
-  const partes = [];
-  for (const o of O) {
-    if (n >= MAXFALA) break;
-    const L = o.L.slice(0, MAXFALA - n);
-    n += L.length;
-    partes.push(`${diaTxt(o.t, hoje, true)}: ${lista(L.map(e => itemTxt(e, o.t)))}`);
-  }
-  const resto = tot - n;
-  return `${nome[0].toUpperCase() + nome.slice(1)}, ${plural(tot, 'evento', 'eventos')}. ${partes.join('. ')}.${resto ? ` E mais ${plural(resto, 'evento', 'eventos')}; veja no aplicativo.` : ''}`;
+  const itens = [];
+  for (const o of O) for (const e of o.L) itens.push({ d: diaTxt(o.t, hoje, true), x: itemTxt(e, o.t) });
+  if (!itens.length) return { fala: `${maiusc(nome)} não há nada na sua agenda.`, resto: [] };
+  const p = pagina(itens);
+  return { fala: `${maiusc(nome)}, ${plural(itens.length, 'evento', 'eventos')}. ${maiusc(p.fala)}${maisTxt(p.resto, 'evento')}`, resto: p.resto };
 }
 
-// Próximo evento a partir de agora
-function falaProximo(EV, now) {
+// Continuação: "quer ouvir os outros?" -> sim
+function continuar(resto, oque) {
+  const p = pagina(resto);
+  return { fala: maiusc(p.fala) + (p.resto.length ? maisTxt(p.resto, oque) : ' Eram esses.'), resto: p.resto };
+}
+
+// Próximo evento a partir de agora; devolve também o evento (para lembrete ou presença)
+function proximo(EV, now) {
   const O = ocorrencias(EV, now.dia, now.dia + 366 * C.DAY);
   for (const o of O) for (const e of o.L) {
     if (C.evCanc(e, C.iso(o.t))) continue;
     if (o.t === now.dia && !e.all) { const h = C.hDia(e, o.t); if (h.s && (h.e || h.s) < now.hm) continue; }
-    const h = C.hDia(e, o.t), onde = ondeTxt(e);
-    const quando = [diaTxt(o.t, now.dia), e.all ? '' : h.s ? horaTxt(h.s) + (C.temHc(e) ? ', horário a confirmar' : '') : ''].filter(Boolean).join(', ');
-    return `O próximo evento é ${ssml(e.title)}, ${quando}${onde ? ', ' + ssml(onde) : ''}.`;
+    return { e, t: o.t };
   }
-  return 'Não achei nenhum evento marcado daqui para a frente.';
+  return null;
+}
+function falaProximo(EV, now) {
+  const p = proximo(EV, now);
+  return p ? `O próximo evento é ${ssml(p.e.title)}, ${quandoTxt(p.e, p.t, now.dia)}.` : 'Não achei nenhum evento marcado daqui para a frente.';
 }
 
 // Valor do slot AMAZON.DATE -> período
@@ -360,8 +505,12 @@ function periodo(v, hoje) {
   if ((m = /^(\d{4})-W(\d{1,2})(-WE)?$/.exec(v))) {
     const y = +m[1], w = +m[2], jan4 = Date.UTC(y, 0, 4), seg = jan4 - ((new Date(jan4).getUTCDay() + 6) % 7) * C.DAY + (w - 1) * 7 * C.DAY;
     if (m[3]) return { de: seg + 5 * C.DAY, ate: seg + 6 * C.DAY, nome: 'no fim de semana' };
-    const de = Math.max(seg, hoje <= seg + 6 * C.DAY && hoje >= seg ? hoje : seg);
-    return { de, ate: seg + 6 * C.DAY, nome: hoje >= seg && hoje <= seg + 6 * C.DAY ? 'nesta semana' : 'na semana de ' + diaTxt(seg, hoje) };
+    const atual = hoje >= seg && hoje <= seg + 6 * C.DAY;
+    // no domingo, "esta semana" quer dizer os próximos dias
+    if (atual && hoje === seg + 6 * C.DAY) return { de: hoje, ate: hoje + 7 * C.DAY, nome: 'nos próximos dias' };
+    if (atual) return { de: hoje, ate: seg + 6 * C.DAY, nome: 'nesta semana' };
+    const d = new Date(seg);
+    return { de: seg, ate: seg + 6 * C.DAY, nome: seg > hoje && seg - hoje <= 7 * C.DAY ? 'na próxima semana' : `na semana de ${d.getUTCDate() === 1 ? 'primeiro' : d.getUTCDate()} de ${MES[d.getUTCMonth()]}` };
   }
   if ((m = /^(\d{4})-(\d{2})$/.exec(v))) {
     const de = Date.UTC(+m[1], +m[2] - 1, 1), ate = Date.UTC(+m[1], +m[2], 0);
@@ -370,43 +519,342 @@ function periodo(v, hoje) {
   }
   return null;
 }
+const NAO_ENTENDI_DATA = 'Não entendi a data. Pode perguntar, por exemplo: o que tem amanhã, ou o que tem nesta semana.';
 
+// O que tem num dia ou período -> {fala, resto}
 function responder(EV, slotData, now) {
   const p = periodo(slotData, now.dia);
-  if (!p) return 'Não entendi a data. Pode perguntar, por exemplo: o que tem amanhã, ou o que tem nesta semana.';
+  if (!p) return { fala: NAO_ENTENDI_DATA, resto: [] };
   if (p.dia) return falaDia(EV, p.de, now.dia);
   return falaPeriodo(EV, p.de, p.ate, now.dia, p.nome);
 }
 
-module.exports = { agora, preparar, ocorrencias, falaDia, falaPeriodo, falaProximo, periodo, responder, ssml, horaTxt };
+// ---- Busca pelo nome ("quando é a próxima reunião?", "tem reunião amanhã?", "eu vou na reunião de sábado")
+function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+const VAZIAS = new Set('a o as os da do das dos de na no nas nos em para pra pro e um uma uns umas proxima proximo proximas proximos evento eventos minha meu nossa nosso dia que essa esse esta este aquela aquele la ai'.split(' '));
+function palavras(q) { return norm(q).split(' ').filter(w => w && !VAZIAS.has(w)); }
+// a palavra dita bate com alguma palavra do título? (aceita plural/singular e começo de palavra)
+function bateP(w, T) {
+  return T.some(x => x === w || (w.length >= 4 && x.length >= 4 && (x.startsWith(w) || w.startsWith(x))) ||
+    (w.length >= 6 && x.length >= 6 && x.slice(0, w.length - 2) === w.slice(0, w.length - 2)));
+}
+function nota(e, W) {
+  const T = norm((e.title || '') + ' ' + (e.tipo || '')).split(' ');
+  const n = W.filter(w => bateP(w, T)).length;
+  return n / W.length;
+}
+// Ocorrências que batem com o nome, do período (ou de hoje em diante). Tira as que já acabaram hoje.
+function buscar(EV, q, now, de, ate) {
+  const W = palavras(q);
+  if (!W.length) return [];
+  const ini = de == null ? now.dia : de, fim = ate == null ? now.dia + 366 * C.DAY : ate;
+  const O = ocorrencias(EV, ini, fim), achou = [];
+  let melhor = 0;
+  for (const o of O) for (const e of o.L) {
+    if (o.t === now.dia && !e.all && de == null) { const h = C.hDia(e, o.t); if (h.s && (h.e || h.s) < now.hm) continue; }
+    const n = nota(e, W);
+    if (n >= 0.6) { achou.push({ e, t: o.t, n }); if (n > melhor) melhor = n; }
+  }
+  return achou.filter(x => x.n === melhor);
+}
+// Um por evento (a primeira data de cada), na ordem das datas
+function porEvento(L) { const vis = new Set(), out = []; for (const x of L) if (!vis.has(x.e.id || x.e.title)) { vis.add(x.e.id || x.e.title); out.push(x); } return out; }
+// Termos que na verdade pedem outro assunto
+function assuntoDe(q) {
+  const n = ' ' + norm(q) + ' ';
+  if (/ (alguma coisa|algo|algum evento|evento|eventos|compromisso|compromissos|nada) /.test(n)) return 'agenda';
+  if (/ avisos? /.test(n)) return 'avisos';
+  if (/ aniversari/.test(n)) return 'aniversario';
+  if (/ (turnos?|escalas?) /.test(n)) return 'turno';
+  if (/ santos? /.test(n)) return 'liturgia';
+  return '';
+}
+// "Quando é a reunião?" / "Tem reunião amanhã?" -> {fala, ultimo}
+function falaBusca(EV, q, slotData, now) {
+  const p = slotData ? periodo(slotData, now.dia) : null;
+  if (slotData && !p) return { fala: NAO_ENTENDI_DATA };
+  const L = buscar(EV, q, now, p ? p.de : null, p ? p.ate : null), nomeQ = ssml(q);
+  if (p) {
+    const qd = p.dia ? diaTxt(p.de, now.dia) : p.nome;
+    if (!L.length) return { fala: `${maiusc(qd)} não tem ${nomeQ} na sua agenda.` };
+    if (L.every(x => C.evCanc(x.e, C.iso(x.t)))) {
+      const c = C.evCanc(L[0].e, C.iso(L[0].t));
+      return { fala: `${maiusc(qd)} ia ter ${ssml(L[0].e.title)}, mas foi cancelado.${c && c.motivo ? ' Motivo: ' + ssml(c.motivo) + (/[.!?]$/.test(c.motivo) ? '' : '.') : ''}` };
+    }
+    const it = L.slice(0, MAXFALA).map(x => (p.dia ? '' : diaTxt(x.t, now.dia, true) + ', ') + itemTxt(x.e, x.t));
+    return { fala: `Sim. ${maiusc(qd)} tem: ${lista(it)}.`, ultimo: L.length === 1 ? { ev: L[0].e.id, t: L[0].t } : null };
+  }
+  const ok = L.filter(x => !C.evCanc(x.e, C.iso(x.t)));
+  if (!ok.length) return { fala: L.length ? `Achei ${nomeQ}, mas ${L.length > 1 ? 'as datas foram canceladas' : 'foi cancelado'}.` : `Não achei ${nomeQ} na sua agenda daqui para a frente.` };
+  const ev = porEvento(ok), a = ev[0];
+  const canc = L.find(x => x.e.id === a.e.id && x.t < a.t && C.evCanc(x.e, C.iso(x.t)));
+  let fala = (canc ? `${ssml(a.e.title)} de ${diaTxt(canc.t, now.dia)} foi cancelado. A data seguinte: ` : `${ssml(a.e.title)}: `) + quandoTxt(a.e, a.t, now.dia) + '.';
+  const outros = ev.slice(1, 3);
+  if (outros.length) fala += ' Também achei: ' + lista(outros.map(x => `${ssml(x.e.title)}, ${diaTxt(x.t, now.dia)}`)) + '.';
+  return { fala, ultimo: { ev: a.e.id, t: a.t } };
+}
+
+// ---- Liturgia
+const CORES = { w: 'branca', g: 'verde', v: 'roxa', r: 'vermelha', p: 'rosa' };
+const ORDM = ['', 'primeiro', 'segundo', 'terceiro', 'quarto', 'quinto', 'sexto', 'sétimo', 'oitavo', 'nono', 'décimo'];
+function ordinal(n, fem) {
+  const dez = ['', 'décimo', 'vigésimo', 'trigésimo'], u = n % 10, d = Math.floor(n / 10);
+  let s = n <= 10 ? ORDM[n] : (dez[d] + (u ? ' ' + ORDM[u] : ''));
+  if (fem) s = s.split(' ').map(x => x.replace(/o$/, 'a')).join(' ');
+  return s || String(n);
+}
+const noTempo = s => (s === 'Quaresma' ? 'na ' : 'no ') + s;
+function falaLiturgia(t, hoje) {
+  const L = C.lit(t), d = new Date(t), dow = d.getUTCDay();
+  const santo = C.SANTOS[C.p2(d.getUTCMonth() + 1) + '-' + C.p2(d.getUTCDate())] || '';
+  const D = maiusc(diaTxt(t, hoje)), es = t < hoje ? 'foi' : 'é', hojeQ = t === hoje;
+  let fala;
+  if (L.cel && L.cel.n) fala = `${D}, a Igreja ${t < hoje ? 'celebrou' : 'celebra'}: ${ssml(L.cel.n.replace(/ · /g, ', '))}`;
+  else if (L.w) {
+    const m1 = /^(\d+)º Domingo (.+)$/.exec(L.w), m2 = /^(\d+)ª Semana (.+)$/.exec(L.w);
+    if (m1) fala = `${D} ${es} o ${ordinal(+m1[1])} domingo ${m1[2]}`;
+    else if (m2) fala = hojeQ ? `Hoje é ${SEM[dow]} da ${ordinal(+m2[1], true)} semana ${m2[2]}` : `${D}: ${ordinal(+m2[1], true)} semana ${m2[2]}`;
+    else fala = `${D}: ${ssml(L.w)}`;
+  } else fala = hojeQ ? `Hoje estamos ${noTempo(L.s)}` : `${D}: ${L.s}`;
+  fala += CORES[L.c] ? `, cor ${CORES[L.c]}.` : '.';
+  const nz = x => norm(x).split(' ').slice(0, 3).join(' ');
+  if (santo && !(L.cel && nz(L.cel.n) === nz(santo))) fala += ` Santo do dia: ${ssml(santo)}.`;
+  return fala;
+}
+
+// ---- Aniversários (mesmas regras do app: aniversário, bodas e ordenação; nunca a idade)
+function falaAniversarios(ANIV, slotData, now) {
+  const p = slotData ? periodo(slotData, now.dia) : { de: now.dia, ate: now.dia + 6 * C.DAY, nome: 'nesta semana' };
+  if (!p) return { fala: NAO_ENTENDI_DATA, resto: [] };
+  C.anivs(ANIV);
+  const itens = [];
+  for (let t = p.de; t <= p.ate; t += C.DAY) for (const x of C.anivDia(t)) {
+    const par = x.a.paroquia ? `, da ${ssml(String(x.a.paroquia).replace(/^Paróquia /, 'paróquia '))}` : '';
+    const nome = ssml(x.a.nome || '');
+    const txt = x.k === 'n' ? `aniversário de ${nome}${par}` : `${nome}, ${ssml(String(x.t).replace(' · ', ', '))}${par}`;
+    itens.push({ d: p.dia ? '' : diaTxt(t, now.dia, true), x: txt });
+  }
+  const qd = p.dia ? diaTxt(p.de, now.dia) : p.nome;
+  if (!itens.length) return { fala: `${maiusc(qd)} não há aniversários na agenda.`, resto: [] };
+  const pg = pagina(itens);
+  return { fala: `${maiusc(qd)}${p.dia ? ':' : '.'} ${p.dia ? pg.fala : maiusc(pg.fala)}${maisTxt(pg.resto, 'aniversário')}`, resto: pg.resto };
+}
+
+// ---- Avisos do mural
+function avisosNovos(AV, cientes, me, now) {
+  const hoje = C.iso(now.dia), lim = new Date(Date.now() - DIAS_AVISO * 864e5).toISOString();
+  const vis = new Set(C.AGS().map(a => a.id)), lidos = new Set(cientes.map(c => c.aviso));
+  return AV.filter(a => a && a.tipo !== 'oracao' && vis.has(a.ag) && C.avTarget(a) && (!a.ate || a.ate >= hoje) &&
+    (a.quando || '') >= lim && a.autor !== me && !lidos.has(a.id))
+    .sort((a, b) => (b.quando || '').localeCompare(a.quando || ''));
+}
+function textoCurto(s, max = 320) {
+  let t = String(s || '').replace(/https?:\/\/\S+/g, ' (link no aplicativo) ').replace(/[*_#>`]/g, ' ');
+  t = ssml(t);
+  if (t.length <= max) return /[.!?…]$/.test(t) ? t : t + '.';
+  const corte = t.lastIndexOf('. ', max);
+  if (t.length <= max) return t;
+  return (corte > 120 ? t.slice(0, corte + 1) : t.slice(0, max).replace(/\s+\S*$/, '') + '…') + ' O restante está no aplicativo.';
+}
+function falaAviso(a, i) {
+  const de = a.autorNome ? `, de ${ssml(a.autorNome)}` : '';
+  const tit = ssml(a.titulo || '');
+  return `${ORD[i] || 'Próximo'} aviso${de}: ${tit}${/[.!?]$/.test(tit) ? '' : '.'} ${textoCurto(a.texto)}`;
+}
+
+// ---- Escala por turnos (escalas/{evento}-turnos)
+function turnosDe(ESC, EV) {
+  const evs = new Map(EV.filter(e => e.id).map(e => [e.id, e])), out = [];
+  for (const d of ESC) {
+    if (!d || !Array.isArray(d.turnos)) continue;
+    const e = evs.get(d.ev || String(d.id).replace(/-turnos$/, ''));
+    if (!e) continue;
+    for (const t of d.turnos) if (t && t.d) out.push({ esc: d.id, e, u: t });
+  }
+  return out.sort((a, b) => a.u.d.localeCompare(b.u.d) || (a.u.h || '').localeCompare(b.u.h || ''));
+}
+function turnoTxt(x, hoje) {
+  const t = C.parse(x.u.d), h = faixaTxt(x.u.h, x.u.hf);
+  return [ssml(x.e.title), diaTxt(t, hoje), h, x.u.t ? ssml(x.u.t) : ''].filter(Boolean).join(', ');
+}
+const futuro = (x, now) => x.u.d > C.iso(now.dia) || (x.u.d === C.iso(now.dia) && (!x.u.h || (x.u.hf || x.u.h) >= now.hm));
+function falaMeusTurnos(ESC, EV, me, now) {
+  const L = turnosDe(ESC, EV).filter(x => futuro(x, now) && (x.u.p || []).some(p => p.uid === me) && !C.evCanc(x.e, x.u.d));
+  if (!L.length) return { fala: 'Você não está em nenhuma escala daqui para a frente. Para saber onde precisa de gente, pergunte: tem turno vago?', resto: [] };
+  const pg = pagina(L.map(x => ({ d: '', x: turnoTxt(x, now.dia) })));
+  return { fala: `Você está ${L.length === 1 ? 'neste turno' : 'nestes ' + L.length + ' turnos'}: ${pg.fala}${maisTxt(pg.resto, 'turno')}`, resto: pg.resto };
+}
+function turnosVagos(ESC, EV, me, now) {
+  const lim = C.iso(now.dia + DIAS_VAGO * C.DAY);
+  return turnosDe(ESC, EV).filter(x => futuro(x, now) && x.u.d <= lim && !C.evCanc(x.e, x.u.d) &&
+    (x.u.p || []).length < (+x.u.min || 0) && !(x.u.p || []).some(p => p.uid === me));
+}
+function opcoesTxt(n) { return n > 2 ? 'Diga o primeiro, o segundo ou o terceiro.' : 'Diga o primeiro ou o segundo.'; }
+function faltam(x) { const n = (+x.u.min || 0) - (x.u.p || []).length; return n === 1 ? 'falta 1 pessoa' : `faltam ${n} pessoas`; }
+
+// ---- Lembrete na Alexa: 1 hora antes do início (dia inteiro: 8h do dia). Devolve {quando, texto} ou null se já passou.
+function lembreteDe(titulo, dIso, hm, all, now, onde) {
+  let quando, texto;
+  if (all || !hm) { quando = `${dIso}T08:00:00`; texto = `Agenda Pastoral: hoje tem ${titulo}.`; }
+  else {
+    const [h, m] = hm.split(':').map(Number), base = Date.UTC(+dIso.slice(0, 4), +dIso.slice(5, 7) - 1, +dIso.slice(8, 10), h, m) - MIN_LEMBRETE * 60000;
+    const x = new Date(base);
+    quando = `${x.toISOString().slice(0, 16)}:00`;
+    texto = `Agenda Pastoral: ${titulo} começa daqui a uma hora, ${horaTxt(hm)}${onde ? ', ' + onde : ''}.`;
+  }
+  const agoraTxt = `${C.iso(now.dia)}T${now.hm}`;
+  if (quando.slice(0, 16) <= agoraTxt) return null;
+  return { quando, texto: ssml(texto).slice(0, 240) };
+}
+function lembreteEvento(e, t, now) {
+  const h = C.hDia(e, t);
+  return lembreteDe(ssml(e.title), C.iso(t), h.s, e.all, now, ssml(ondeTxt(e)));
+}
+
+module.exports = {
+  agora, preparar, ocorrencias, falaDia, falaPeriodo, continuar, proximo, falaProximo, periodo, responder, ssml, horaTxt, diaTxt, quandoTxt,
+  buscar, porEvento, assuntoDe, falaBusca, falaLiturgia, falaAniversarios, avisosNovos, falaAviso, turnosDe, turnoTxt, falaMeusTurnos,
+  turnosVagos, faltam, opcoesTxt, lembreteDe, lembreteEvento, maiusc, lista, ORD, MAXFALA, DIAS_AVISO, DIAS_VAGO, MIN_LEMBRETE,
+};
+
+});
+__def('./lembrete',function(module,exports,require){
+// Lembretes na própria Alexa (API de Lembretes da Amazon). O lembrete fica no aparelho da pessoa;
+// a agenda não guarda nada. Precisa da permissão "Lembretes", pedida por voz na primeira vez.
+'use strict';
+const { busca } = require('./firebase');
+
+const ESCOPO = 'alexa::alerts:reminders:skill:readwrite';
+
+function sistema(env) { return (env && env.context && env.context.System) || {}; }
+
+// A pessoa já deu a permissão?
+function temPermissao(env) {
+  const u = sistema(env).user || {}, p = u.permissions || {};
+  const sc = p.scopes && p.scopes[ESCOPO];
+  return !!(sc && sc.status === 'GRANTED');
+}
+
+// Cria o lembrete. quando = "AAAA-MM-DDTHH:MM:00" no horário de Brasília. Devolve 'ok', 'permissao' ou 'erro'.
+async function criar(env, quando, texto) {
+  const S = sistema(env);
+  if (!S.apiEndpoint || !S.apiAccessToken) return 'erro';
+  const corpo = {
+    requestTime: new Date().toISOString(),
+    trigger: { type: 'SCHEDULED_ABSOLUTE', scheduledTime: quando, timeZoneId: 'America/Sao_Paulo' },
+    alertInfo: { spokenInfo: { content: [{ locale: 'pt-BR', text: texto }] } },
+    pushNotification: { status: 'ENABLED' },
+  };
+  try {
+    const r = await busca(S.apiEndpoint.replace(/\/$/, '') + '/v1/alerts/reminders', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + S.apiAccessToken, 'Content-Type': 'application/json' },
+      body: JSON.stringify(corpo),
+    });
+    if (r.ok) return 'ok';
+    const t = await r.text();
+    console.log('lembrete: HTTP', r.status, t.slice(0, 300));
+    return r.status === 401 || r.status === 403 ? 'permissao' : 'erro';
+  } catch (e) {
+    console.log('lembrete: falha', e && e.message);
+    return 'erro';
+  }
+}
+
+// Pedido de permissão por voz. O "token" volta no Connections.Response com o lembrete a criar.
+function pedirPermissao(pendente) {
+  return {
+    type: 'Connections.SendRequest',
+    name: 'AskFor',
+    payload: { '@type': 'AskForPermissionsConsentRequest', '@version': '2', permissionScopes: [{ permissionScope: ESCOPO, consentLevel: 'ACCOUNT' }] },
+    token: JSON.stringify(pendente).slice(0, 1000),
+  };
+}
+
+module.exports = { ESCOPO, temPermissao, criar, pedirPermissao };
 
 });
 __def('./skill',function(module,exports,require){
 // Skill "Agenda Pastoral" — recebe o pedido da Alexa (JSON) e devolve a resposta (JSON).
 // Não depende de nenhum SDK: roda igual no AWS Lambda (index.js) e na Supabase (supabase/alexa-agenda.ts).
+//
+// Conversa (v2, dez/2026):
+// - "Alexa, abrir agenda pastoral" abre uma conversa: depois de cada resposta ela pergunta "quer saber mais alguma coisa?".
+// - "Alexa, pergunte para a agenda pastoral ..." responde e encerra (assim uma rotina da Alexa não fica presa),
+//   a não ser que precise de uma resposta (ouvir os outros, confirmar presença, lembrete).
+// - O que está esperando "sim" ou "não" fica em sessionAttributes.pend.
 'use strict';
 const FB = require('./firebase');
 const A = require('./agenda');
+const C = require('./core');
+const LB = require('./lembrete');
 
-const AJUDA = 'Você pode perguntar: o que tem hoje, o que tem amanhã, o que tem nesta semana, ou qual é o próximo evento.';
+const AJUDA = 'Você pode perguntar: o que tem hoje, ou nesta semana; quando é a próxima reunião; tem aviso novo; quem faz aniversário esta semana; que santo é hoje; qual é o meu turno; ou tem turno vago. Também pode dizer: eu vou na reunião de sábado.';
+const EXEMPLOS = 'Por exemplo: o que tem hoje, tem aviso novo, ou quando é a próxima reunião.';
 const VINCULAR = 'Para eu ler a sua agenda, abra o aplicativo Alexa, vá em Skills, Agenda Pastoral, e toque em Vincular conta. Entre com a mesma conta Google que você usa na agenda.';
+const MAIS = ' Quer saber mais alguma coisa?';
+const ERRO_GRAVAR = 'Não consegui gravar agora. Tente de novo daqui a pouco, ou faça pelo aplicativo.';
 
+// ---------- respostas
 function resp(fala, o = {}) {
-  const r = { outputSpeech: { type: 'SSML', ssml: '<speak>' + fala + '</speak>' }, shouldEndSession: o.fim !== false };
-  if (o.reprompt) r.reprompt = { outputSpeech: { type: 'SSML', ssml: '<speak>' + o.reprompt + '</speak>' } };
+  const r = { shouldEndSession: !o.aberta };
+  if (fala) r.outputSpeech = { type: 'SSML', ssml: '<speak>' + fala + '</speak>' };
+  if (o.aberta) r.reprompt = { outputSpeech: { type: 'SSML', ssml: '<speak>' + (o.reprompt || 'Quer saber mais alguma coisa?') + '</speak>' } };
   if (o.vincular) r.card = { type: 'LinkAccount' };
-  if (o.vazio) { delete r.outputSpeech; }
-  return { version: '1.0', response: r };
+  if (o.card) r.card = o.card;
+  if (o.diretiva) { r.directives = [o.diretiva]; r.shouldEndSession = true; delete r.reprompt; }
+  const out = { version: '1.0', response: r };
+  if (o.aberta) out.sessionAttributes = o.attrs || {};
+  return out;
 }
+const vazio = () => ({ version: '1.0', response: { shouldEndSession: true } });
 const pedeVinculo = () => resp(VINCULAR, { vincular: true });
 
+// Resposta final de um assunto: na conversa, pergunta se quer mais; senão encerra
+function fim(ctx, fala) {
+  if (ctx.conv) return resp(fala + MAIS, { aberta: true, attrs: { ...ctx.base, pend: { a: 'mais' }, ult: fala + MAIS } });
+  return resp(fala);
+}
+// Pergunta que espera resposta (sim, não, qual)
+function pergunta(ctx, fala, pend, reprompt) {
+  return resp(fala, { aberta: true, attrs: { ...ctx.base, pend: pend || null, ult: fala }, reprompt: reprompt || fala });
+}
+// Lista com "quer ouvir os outros?"
+function comPagina(ctx, r, oque) {
+  if (r.resto && r.resto.length) return pergunta(ctx, r.fala, { a: 'pagina', resto: r.resto.slice(0, 60), oque }, `Quer ouvir os outros ${oque}s?`);
+  return fim(ctx, r.fala);
+}
+// Oferece lembrete 1 hora antes (ou às 8h, se for o dia inteiro)
+function comLembrete(ctx, fala, lb) {
+  if (!lb) return fim(ctx, fala);
+  const q = /T08:00:00$/.test(lb.quando) && /hoje tem/.test(lb.texto) ? ' Quer que eu te lembre no dia, às 8 horas?' : ' Quer que eu te lembre uma hora antes?';
+  return pergunta(ctx, fala + q, { a: 'lembrete', q: lb.quando, x: lb.texto }, q.trim());
+}
+
+// ---------- pedido
 function tokenDe(env) {
   const s = env && env.context && env.context.System;
   return (s && s.user && s.user.accessToken) || (env && env.session && env.session.user && env.session.user.accessToken) || '';
 }
+function slotObj(env, n) { const sl = env.request && env.request.intent && env.request.intent.slots; return sl && sl[n]; }
+function slot(env, n) { const s = slotObj(env, n); return s && s.value ? s.value : ''; }
+// valor do slot já resolvido para o "id" do tipo (ex.: ORDEM: "a segunda" -> "2")
+function slotId(env, n) {
+  const s = slotObj(env, n), R = s && s.resolutions && s.resolutions.resolutionsPerAuthority;
+  if (R) for (const a of R) if (a.status && a.status.code === 'ER_SUCCESS_MATCH' && a.values && a.values[0]) return a.values[0].value.id;
+  return s && s.value ? s.value : '';
+}
+function ordemDe(v) {
+  const n = String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (/^(1|um|uma|primeir)/.test(n.replace(/^(o|a) /, ''))) return 0;
+  if (/^(2|dois|duas|segund)/.test(n.replace(/^(o|a) /, ''))) return 1;
+  if (/^(3|tres|terceir)/.test(n.replace(/^(o|a) /, ''))) return 2;
+  return -1;
+}
 
-// Carrega a agenda da pessoa; devolve {EV, now} ou {r: resposta pronta}
-async function abrir(env) {
+// Carrega a agenda da pessoa; devolve {EV, now, D} ou {r: resposta pronta}
+async function abrir(env, ctx) {
+  if (ctx.dados) return ctx.dados;
   const tk = tokenDe(env);
   if (!tk) return { r: pedeVinculo() };
   let D;
@@ -417,35 +865,280 @@ async function abrir(env) {
     return { r: resp('Não consegui abrir a agenda agora. Tente de novo daqui a pouco.') };
   }
   if (!D.ME) return { r: resp(`A conta ${A.ssml(D.s.email).replace(/@/, ' arroba ')} ainda não está cadastrada na Agenda Pastoral. Peça acesso pelo aplicativo da agenda e, depois de aprovado, é só perguntar de novo.`) };
-  const now = A.agora();
-  return { EV: A.preparar(D, now.dia), now, D };
+  ctx.dados = { EV: A.preparar(D, ctx.now.dia), now: ctx.now, D };
+  return ctx.dados;
+}
+const nomeDe = D => (D.ME && D.ME.nome) || D.s.nome || D.s.email;
+
+// ---------- assuntos
+async function agenda(env, ctx) {
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  const x = A.responder(r.EV, slot(env, 'data'), ctx.now);
+  if (x.unico) ctx.base.ultimo = x.unico;
+  return comPagina(ctx, x, 'evento');
 }
 
-function slot(env, n) {
-  const s = env.request && env.request.intent && env.request.intent.slots && env.request.intent.slots[n];
-  return s && s.value ? s.value : '';
+async function proximoEv(env, ctx) {
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  const p = A.proximo(r.EV, ctx.now);
+  if (!p) return fim(ctx, 'Não achei nenhum evento marcado daqui para a frente.');
+  ctx.base.ultimo = { ev: p.e.id, t: p.t };
+  return comLembrete(ctx, A.falaProximo(r.EV, ctx.now), A.lembreteEvento(p.e, p.t, ctx.now));
 }
 
+async function busca(env, ctx) {
+  const nome = slot(env, 'nome'), data = slot(env, 'data');
+  const assunto = A.assuntoDe(nome);
+  if (!nome || assunto === 'agenda') return data ? agenda(env, ctx) : proximoEv(env, ctx);
+  if (assunto === 'avisos') return avisos(env, ctx);
+  if (assunto === 'aniversario') return aniversarios(env, ctx);
+  if (assunto === 'turno') return vagos(env, ctx);
+  if (assunto === 'liturgia') return liturgia(env, ctx);
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  const x = A.falaBusca(r.EV, nome, data, ctx.now);
+  if (x.ultimo) ctx.base.ultimo = x.ultimo;
+  if (x.ultimo && !data) {
+    const e = r.EV.find(y => y.id === x.ultimo.ev);
+    return comLembrete(ctx, x.fala, e ? A.lembreteEvento(e, x.ultimo.t, ctx.now) : null);
+  }
+  return fim(ctx, x.fala);
+}
+
+function liturgia(env, ctx) {
+  const p = A.periodo(slot(env, 'data'), ctx.now.dia);
+  return fim(ctx, A.falaLiturgia(p ? p.de : ctx.now.dia, ctx.now.dia));
+}
+
+async function aniversarios(env, ctx) {
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  let L;
+  try { L = await FB.lerAniversarios(r.D.s); } catch (e) { console.log('aniversários', e.status); return fim(ctx, 'Não consegui ler os aniversários agora.'); }
+  return comPagina(ctx, A.falaAniversarios(L, slot(env, 'data'), ctx.now), 'aniversário');
+}
+
+// ---- avisos e "ciente"
+async function avisos(env, ctx) {
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  let AV, CI;
+  try { [AV, CI] = await Promise.all([FB.lerAvisos(r.D.s, r.D.ME), FB.meusCientes(r.D.s).catch(() => [])]); }
+  catch (e) { console.log('avisos', e.status); return fim(ctx, 'Não consegui ler os avisos agora.'); }
+  const L = A.avisosNovos(AV, CI, r.D.s.email, ctx.now).slice(0, 6);
+  if (!L.length) return fim(ctx, `Não há aviso novo nos últimos ${A.DIAS_AVISO} dias.`);
+  const lista = L.map((a, i) => ({ id: a.id, x: A.falaAviso(a, i) }));
+  const ab = L.length === 1 ? 'Você tem 1 aviso novo. ' : `Você tem ${L.length} avisos novos. `;
+  return pergunta(ctx, ab + lista[0].x + ' Quer marcar que está ciente?', { a: 'aviso', L: lista, i: 0 }, 'Quer marcar que está ciente deste aviso?');
+}
+async function proximoAviso(env, ctx, pend, antes) {
+  const i = pend.i + 1;
+  if (i >= pend.L.length) return fim(ctx, (antes ? antes + ' ' : '') + 'Eram esses os avisos novos.');
+  return pergunta(ctx, (antes ? antes + ' ' : '') + pend.L[i].x + ' Quer marcar que está ciente?', { ...pend, i }, 'Quer marcar que está ciente deste aviso?');
+}
+async function marcarCiente(env, ctx, pend) {
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  const id = pend.L[pend.i].id, me = r.D.s.email;
+  try { await FB.gravar(r.D.s, 'cientes', C.safeSeg(id + '~' + me), { aviso: id, uid: me, quando: new Date().toISOString(), nome: nomeDe(r.D) }); }
+  catch (e) { console.log('ciente', e.status, e.message); return fim(ctx, ERRO_GRAVAR); }
+  return proximoAviso(env, ctx, pend, 'Pronto, marquei.');
+}
+
+// ---- presença ("eu vou", "talvez", "não vou")
+const RESP = { VouIntent: 'sim', TalvezIntent: 'talvez', NaoVouIntent: 'nao' };
+function confirmaTxt(resp, e, t, hoje) {
+  const q = `${A.ssml(e.title)}, ${A.quandoTxt(e, t, hoje)}`;
+  return resp === 'sim' ? `Vou marcar que você vai: ${q}. Confirma?` : resp === 'talvez' ? `Vou marcar talvez para: ${q}. Confirma?` : `Vou marcar que você não vai: ${q}. Confirma?`;
+}
+async function presenca(env, ctx, resp) {
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  const nome = slot(env, 'nome'), data = slot(env, 'data'), now = ctx.now;
+  const p = data ? A.periodo(data, now.dia) : null;
+  if (data && !p) return fim(ctx, 'Não entendi a data. Diga, por exemplo: eu vou na reunião de sábado.');
+  let L = [];
+  if (nome && A.assuntoDe(nome) !== 'agenda') L = A.buscar(r.EV, nome, now, p ? p.de : null, p ? p.ate : null);
+  else if (p) L = A.ocorrencias(r.EV, p.de, p.ate).flatMap(o => o.L.map(e => ({ e, t: o.t })));
+  else if (ctx.base.ultimo) { const e = r.EV.find(x => x.id === ctx.base.ultimo.ev); if (e) L = [{ e, t: ctx.base.ultimo.t }]; }
+  else return pergunta(ctx, 'Em qual evento? Diga, por exemplo: eu vou na reunião de sábado.', null, 'Em qual evento?');
+  L = L.filter(x => x.e && x.e.id && x.e.ag !== 'particular' && x.t >= now.dia && !C.evCanc(x.e, C.iso(x.t)));
+  const ev = A.porEvento(L);
+  if (!ev.length) return fim(ctx, nome ? `Não achei ${A.ssml(nome)} na sua agenda${p ? ' nessa data' : ' daqui para a frente'}.` : 'Não achei esse evento na sua agenda.');
+  if (ev.length > 1) {
+    const op = ev.slice(0, 3);
+    const fala = 'Achei mais de um. ' + op.map((x, i) => `${A.ORD[i]}: ${A.ssml(x.e.title)}, ${A.diaTxt(x.t, now.dia)}.`).join(' ') + ' Qual deles? ' + A.opcoesTxt(op.length);
+    return pergunta(ctx, fala, { a: 'escolha', resp, op: op.map(x => ({ ev: x.e.id, t: x.t })) }, 'Qual deles? Diga o primeiro ou o segundo.');
+  }
+  return confirmar(ctx, resp, ev[0].e, ev[0].t);
+}
+function confirmar(ctx, resp, e, t) {
+  ctx.base.ultimo = { ev: e.id, t };
+  return pergunta(ctx, confirmaTxt(resp, e, t, ctx.now.dia), { a: 'presenca', ev: e.id, t, resp }, 'Confirma? Diga sim ou não.');
+}
+async function gravarPresenca(env, ctx, pend) {
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  const e = r.EV.find(x => x.id === pend.ev);
+  if (!e) return fim(ctx, 'Não achei mais esse evento na sua agenda.');
+  if (C.evCanc(e, C.iso(pend.t))) return fim(ctx, 'Esse evento foi cancelado. Não marquei nada.');
+  const s = r.D.s, me = s.email, { a, z } = C.rsDia(e.id, C.iso(pend.t)), id = C.safeSeg(C.rsKey(e.id, a) + '~' + me);
+  const meus = (await FB.minhasRespostas(s).catch(() => [])).filter(x => x.ev === e.id && x.date >= a && x.date <= z);
+  const atual = meus.find(x => x.date === a) || meus[0];
+  let fala;
+  if (atual && atual.resp === pend.resp) fala = 'Isso já estava marcado.';
+  else {
+    try {
+      await FB.gravar(s, 'rsvp', id, { ev: e.id, date: a, uid: me, resp: pend.resp, nome: nomeDe(r.D) });
+      for (const x of meus) if (x.id !== id && x.date > a) await FB.apagar(s, 'rsvp', x.id).catch(() => {});
+    } catch (er) {
+      console.log('presença', er.status, er.message);
+      return fim(ctx, er.status === 403 ? 'A agenda não deixou gravar essa resposta. Confira pelo aplicativo.' : ERRO_GRAVAR);
+    }
+    fala = pend.resp === 'sim' ? 'Pronto, presença marcada.' : pend.resp === 'talvez' ? 'Pronto, marquei talvez.' : 'Pronto, marquei que você não vai.';
+  }
+  if (pend.resp !== 'sim') return fim(ctx, fala);
+  // como no app: evento com escala de trabalho -> avisa das vagas
+  try {
+    const V = A.turnosVagos(await FB.lerEscalas(s, r.D.ME), r.EV, me, ctx.now).filter(x => x.e.id === e.id);
+    if (V.length) fala += ` Este evento tem escala de trabalho, e ${V.length === 1 ? 'um turno precisa' : V.length + ' turnos precisam'} de gente. Para ouvir, diga: tem turno vago.`;
+  } catch (er) { /* sem escala: segue */ }
+  return comLembrete(ctx, fala, A.lembreteEvento(e, pend.t, ctx.now));
+}
+
+// ---- escala
+async function lerEsc(r) { return FB.lerEscalas(r.D.s, r.D.ME); }
+async function meusTurnos(env, ctx) {
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  let ESC; try { ESC = await lerEsc(r); } catch (e) { console.log('escalas', e.status); return fim(ctx, 'Não consegui ler as escalas agora.'); }
+  return comPagina(ctx, A.falaMeusTurnos(ESC, r.EV, r.D.s.email, ctx.now), 'turno');
+}
+async function vagos(env, ctx) {
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  let ESC; try { ESC = await lerEsc(r); } catch (e) { console.log('escalas', e.status); return fim(ctx, 'Não consegui ler as escalas agora.'); }
+  const V = A.turnosVagos(ESC, r.EV, r.D.s.email, ctx.now);
+  if (!V.length) return fim(ctx, `Não há turno precisando de gente nos próximos ${A.DIAS_VAGO} dias.`);
+  const op = V.slice(0, 3), hoje = ctx.now.dia;
+  const ab = V.length === 1 ? 'Achei 1 turno precisando de gente. ' : `Achei ${V.length} turnos precisando de gente${V.length > 3 ? '; vou dizer os 3 primeiros' : ''}. `;
+  const corpo = op.length === 1 ? `${A.turnoTxt(op[0], hoje)}: ${A.faltam(op[0])}. Quer assumir?`
+    : op.map((x, i) => `${A.ORD[i]}: ${A.turnoTxt(x, hoje)}, ${A.faltam(x)}.`).join(' ') + ' Quer assumir algum? ' + A.opcoesTxt(op.length);
+  return pergunta(ctx, ab + corpo, { a: 'turno', op: op.map(x => ({ esc: x.esc, tid: x.u.id, ev: x.e.id })) }, op.length === 1 ? 'Quer assumir esse turno?' : 'Qual turno você quer assumir?');
+}
+async function assumir(env, ctx, o) {
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  const s = r.D.s, me = s.email;
+  let u = null, titulo = '';
+  for (let k = 0; k < 2; k++) {
+    const d = await FB.lerDoc(s, 'escalas/' + encodeURIComponent(o.esc)).catch(() => null);
+    if (!d || !Array.isArray(d.turnos)) return fim(ctx, 'Não achei mais essa escala.');
+    const T = d.turnos.map(x => ({ ...x, p: [...(x.p || [])] }));
+    u = T.find(x => x.id === o.tid);
+    if (!u) return fim(ctx, 'Esse turno não existe mais.');
+    if (u.p.some(p => p.uid === me)) return fim(ctx, 'Você já estava nesse turno.');
+    u.p.push({ uid: me, nome: nomeDe(r.D) });
+    titulo = d.titulo || '';
+    try { await FB.trocarCampos(s, 'escalas', o.esc, { turnos: T }, d._ut); break; }
+    catch (e) {
+      if (k === 0 && (e.status === 409 || e.status === 400 || /precondition/i.test(e.message))) continue; // alguém gravou junto: lê de novo
+      console.log('turno', e.status, e.message);
+      return fim(ctx, e.status === 403 ? 'A agenda não deixou gravar. Confira pelo aplicativo.' : ERRO_GRAVAR);
+    }
+  }
+  const e = r.EV.find(x => x.id === o.ev) || { title: titulo };
+  const x = { e, u };
+  const lb = A.lembreteDe(A.ssml(e.title) + (u.t ? ', ' + A.ssml(u.t) : ''), u.d, u.h, !u.h, ctx.now, '');
+  return comLembrete(ctx, `Pronto, você está na escala: ${A.turnoTxt(x, ctx.now.dia)}.`, lb);
+}
+
+// ---- lembrete
+async function fazerLembrete(env, ctx, pend) {
+  // tenta criar; se a Amazon recusar por falta de permissão, pede a permissão por voz
+  const r = await LB.criar(env, pend.q, pend.x);
+  if (r === 'ok') return fim(ctx, 'Pronto, lembrete criado.');
+  if (r === 'permissao') return resp('', { diretiva: LB.pedirPermissao({ q: pend.q, x: pend.x }) });
+  return fim(ctx, 'Não consegui criar o lembrete agora.');
+}
+async function respostaPermissao(env) {
+  const q = env.request || {}, st = q.payload && q.payload.status;
+  let p = null; try { p = JSON.parse(q.token || ''); } catch { p = null; }
+  if (st === 'ACCEPTED' && p && p.q) {
+    const r = await LB.criar(env, p.q, p.x);
+    return resp(r === 'ok' ? 'Obrigado. Pronto, lembrete criado.' : 'Não consegui criar o lembrete agora.');
+  }
+  if (st === 'DENIED') return resp('Tudo bem, sem lembrete.');
+  return resp('Para eu criar lembretes, dê a permissão no aplicativo Alexa. Mandei um aviso para lá.', { card: { type: 'AskForPermissionsConsent', permissions: [LB.ESCOPO] } });
+}
+
+// ---------- sim, não, qual
+async function sim(env, ctx) {
+  const p = ctx.pend;
+  if (!p || p.a === 'mais') return pergunta(ctx, 'Pode perguntar.', null, 'O que você quer saber? ' + EXEMPLOS);
+  if (p.a === 'pagina') return comPagina(ctx, A.continuar(p.resto, p.oque), p.oque);
+  if (p.a === 'presenca') return gravarPresenca(env, ctx, p);
+  if (p.a === 'aviso') return marcarCiente(env, ctx, p);
+  if (p.a === 'lembrete') return fazerLembrete(env, ctx, p);
+  if (p.a === 'turno') return p.op.length === 1 ? assumir(env, ctx, p.op[0]) : pergunta(ctx, 'Qual deles? ' + A.opcoesTxt(p.op.length), p, 'Qual turno?');
+  if (p.a === 'escolha') return pergunta(ctx, 'Qual deles? ' + A.opcoesTxt(p.op.length), p, 'Qual deles?');
+  return pergunta(ctx, 'Pode perguntar.', null, 'O que você quer saber?');
+}
+async function nao(env, ctx) {
+  const p = ctx.pend;
+  if (p && p.a === 'aviso') return proximoAviso(env, ctx, p, 'Tudo bem.');
+  if (!p || p.a === 'mais') return resp('Até logo!');
+  return fim(ctx, p.a === 'presenca' ? 'Tudo bem, não marquei nada.' : 'Tudo bem.');
+}
+async function escolha(env, ctx) {
+  const p = ctx.pend, i = ordemDe(slotId(env, 'ordem'));
+  if (!p || (p.a !== 'escolha' && p.a !== 'turno')) return fim(ctx, 'Não entendi. ' + EXEMPLOS);
+  if (i < 0 || i >= p.op.length) return pergunta(ctx, 'Não entendi qual. ' + A.opcoesTxt(p.op.length), p, 'Qual deles?');
+  if (p.a === 'turno') return assumir(env, ctx, p.op[i]);
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  const e = r.EV.find(x => x.id === p.op[i].ev);
+  if (!e) return fim(ctx, 'Não achei mais esse evento.');
+  return confirmar(ctx, p.resp, e, p.op[i].t);
+}
+
+// ---------- entrada
 async function responder(env) {
   try {
     const q = env.request || {}, tipo = q.type, nome = q.intent && q.intent.name;
+    const at = (env.session && env.session.attributes) || {};
+    const ctx = { conv: !!at.conv, base: { conv: !!at.conv, ultimo: at.ultimo || null }, pend: at.pend || null, now: A.agora(), ult: at.ult || '' };
     if (tipo === 'LaunchRequest') {
       if (!tokenDe(env)) return pedeVinculo();
-      return resp('Agenda Pastoral. ' + AJUDA, { fim: false, reprompt: 'O que você quer saber? ' + AJUDA });
+      ctx.conv = true; ctx.base.conv = true;
+      return pergunta(ctx, 'Agenda Pastoral. O que você quer saber? ' + EXEMPLOS + ' Para ouvir tudo o que eu sei fazer, diga: ajuda.', null, 'O que você quer saber? ' + EXEMPLOS);
     }
-    if (tipo === 'SessionEndedRequest') return resp('', { vazio: true });
-    if (tipo !== 'IntentRequest') return resp('', { vazio: true });
-    if (nome === 'AgendaIntent') {
-      const r = await abrir(env); if (r.r) return r.r;
-      return resp(A.responder(r.EV, slot(env, 'data'), r.now));
+    if (tipo === 'Connections.Response') return respostaPermissao(env);
+    if (tipo === 'SessionEndedRequest' || tipo !== 'IntentRequest') return vazio();
+    switch (nome) {
+      case 'AgendaIntent': return agenda(env, ctx);
+      case 'ProximoIntent': return proximoEv(env, ctx);
+      case 'BuscaIntent': return busca(env, ctx);
+      case 'AvisosIntent': return avisos(env, ctx);
+      case 'CienteIntent':
+        if (ctx.pend && ctx.pend.a === 'aviso') return marcarCiente(env, ctx, ctx.pend);
+        return fim(ctx, 'Para marcar um aviso, primeiro pergunte: tem aviso novo?');
+      case 'AniversarioIntent': return aniversarios(env, ctx);
+      case 'LiturgiaIntent': return liturgia(env, ctx);
+      case 'MeuTurnoIntent': return meusTurnos(env, ctx);
+      case 'TurnoVagoIntent': return vagos(env, ctx);
+      case 'VouIntent': case 'TalvezIntent': case 'NaoVouIntent': return presenca(env, ctx, RESP[nome]);
+      case 'LembreteIntent': {
+        const u = ctx.base.ultimo;
+        if (ctx.pend && ctx.pend.a === 'lembrete') return fazerLembrete(env, ctx, ctx.pend);
+        if (!u) return fim(ctx, 'Primeiro me pergunte por um evento, por exemplo: qual é o próximo evento. Depois eu ofereço o lembrete.');
+        const r = await abrir(env, ctx); if (r.r) return r.r;
+        const e = r.EV.find(x => x.id === u.ev), lb = e && A.lembreteEvento(e, u.t, ctx.now);
+        if (!lb) return fim(ctx, 'Esse evento já está perto demais ou já passou; não dá para criar o lembrete.');
+        return fazerLembrete(env, ctx, { q: lb.quando, x: lb.texto });
+      }
+      case 'EscolhaIntent': return escolha(env, ctx);
+      case 'AMAZON.YesIntent': return sim(env, ctx);
+      case 'AMAZON.NoIntent': return nao(env, ctx);
+      case 'AMAZON.RepeatIntent':
+        if (!ctx.ult) return fim(ctx, 'Não tenho nada para repetir.');
+        return resp(ctx.ult, { aberta: true, attrs: { ...ctx.base, pend: ctx.pend, ult: ctx.ult }, reprompt: ctx.ult });
+      case 'AMAZON.HelpIntent': return pergunta(ctx, AJUDA, null, 'O que você quer saber?');
+      case 'AMAZON.CancelIntent': case 'AMAZON.StopIntent': case 'AMAZON.NavigateHomeIntent': return resp('Até logo!');
+      default:
+        if (ctx.conv || ctx.pend) return pergunta(ctx, 'Não entendi. ' + EXEMPLOS, ctx.pend, 'O que você quer saber?');
+        return resp('Isso eu ainda não sei fazer. ' + AJUDA);
     }
-    if (nome === 'ProximoIntent') {
-      const r = await abrir(env); if (r.r) return r.r;
-      return resp(A.falaProximo(r.EV, r.now));
-    }
-    if (nome === 'AMAZON.HelpIntent') return resp(AJUDA, { fim: false, reprompt: AJUDA });
-    if (nome === 'AMAZON.CancelIntent' || nome === 'AMAZON.StopIntent' || nome === 'AMAZON.NavigateHomeIntent') return resp('Até logo!');
-    return resp('Isso eu ainda não sei fazer. ' + AJUDA, { fim: false, reprompt: AJUDA });
   } catch (e) {
     console.log('erro', e && e.stack || e);
     return resp('Desculpe, algo deu errado. Tente de novo.');

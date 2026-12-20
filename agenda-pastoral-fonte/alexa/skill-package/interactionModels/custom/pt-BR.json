@@ -3,14 +3,46 @@
     "languageModel": {
       "invocationName": "agenda pastoral",
       "intents": [
-        { "name": "AMAZON.CancelIntent", "samples": [] },
-        { "name": "AMAZON.HelpIntent", "samples": [] },
-        { "name": "AMAZON.StopIntent", "samples": [] },
-        { "name": "AMAZON.NavigateHomeIntent", "samples": [] },
-        { "name": "AMAZON.FallbackIntent", "samples": [] },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.YesIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NoIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.RepeatIntent",
+          "samples": []
+        },
         {
           "name": "AgendaIntent",
-          "slots": [{ "name": "data", "type": "AMAZON.DATE" }],
+          "slots": [
+            {
+              "name": "data",
+              "type": "AMAZON.DATE"
+            }
+          ],
           "samples": [
             "o que tem {data}",
             "o que tem para {data}",
@@ -29,14 +61,34 @@
             "minha agenda de {data}",
             "tem alguma coisa {data}",
             "tem algum evento {data}",
-            "tem reunião {data}",
             "o que tem",
             "o que tem na agenda",
             "o que eu tenho",
             "quais são os eventos",
             "ler a agenda",
             "ler minha agenda",
-            "minha agenda"
+            "minha agenda",
+            "o que tem pra {data}",
+            "o que vai ter pra {data}",
+            "o que vai ter na agenda {data}",
+            "qual a agenda de {data}",
+            "qual a agenda {data}",
+            "como está a agenda {data}",
+            "como está minha agenda {data}",
+            "o que eu tenho pra {data}",
+            "tem algo {data}",
+            "o que acontece {data}",
+            "o que vai acontecer {data}",
+            "qual a programação de {data}",
+            "qual a programação {data}",
+            "programação de {data}",
+            "agenda {data}",
+            "o que tem de evento {data}",
+            "qual a agenda da semana",
+            "o que tem essa semana",
+            "o que tem no fim de semana",
+            "o que tem hoje",
+            "o que tem amanhã"
           ]
         },
         {
@@ -53,12 +105,708 @@
             "quando é o próximo evento",
             "o que vem por aí",
             "o que vem a seguir",
-            "qual a próxima reunião",
-            "quando é a próxima reunião"
+            "quando é meu próximo compromisso",
+            "o que vem pela frente",
+            "qual a próxima atividade",
+            "qual é a próxima atividade",
+            "próxima atividade",
+            "qual é o próximo",
+            "o que é o próximo"
+          ]
+        },
+        {
+          "name": "BuscaIntent",
+          "slots": [
+            {
+              "name": "nome",
+              "type": "NOME_EVENTO"
+            },
+            {
+              "name": "data",
+              "type": "AMAZON.DATE"
+            }
+          ],
+          "samples": [
+            "quando é a {nome}",
+            "quando é o {nome}",
+            "quando é {nome}",
+            "quando vai ser a {nome}",
+            "quando vai ser o {nome}",
+            "quando vai ser {nome}",
+            "que dia é a {nome}",
+            "que dia é o {nome}",
+            "que dia é {nome}",
+            "que dia vai ser a {nome}",
+            "que dia vai ser o {nome}",
+            "que dia vai ser {nome}",
+            "a que horas é a {nome}",
+            "a que horas é o {nome}",
+            "a que horas é {nome}",
+            "que horas é a {nome}",
+            "que horas é o {nome}",
+            "que horas é {nome}",
+            "onde vai ser a {nome}",
+            "onde vai ser o {nome}",
+            "onde vai ser {nome}",
+            "onde é a {nome}",
+            "onde é o {nome}",
+            "onde é {nome}",
+            "quando é a próxima {nome}",
+            "quando é o próximo {nome}",
+            "quando vai ser a próxima {nome}",
+            "quando vai ser o próximo {nome}",
+            "quando tem a próxima {nome}",
+            "quando tem o próximo {nome}",
+            "qual a próxima {nome}",
+            "qual o próximo {nome}",
+            "qual é a próxima {nome}",
+            "qual é o próximo {nome}",
+            "tem {nome} {data}",
+            "tem {nome} no {data}",
+            "tem {nome} na {data}",
+            "vai ter {nome} {data}",
+            "vai ter {nome} no {data}",
+            "vai ter {nome} na {data}",
+            "procurar {nome}",
+            "buscar {nome}",
+            "procure {nome}"
+          ]
+        },
+        {
+          "name": "VouIntent",
+          "slots": [
+            {
+              "name": "nome",
+              "type": "NOME_EVENTO"
+            },
+            {
+              "name": "data",
+              "type": "AMAZON.DATE"
+            }
+          ],
+          "samples": [
+            "eu vou na {nome}",
+            "eu vou na {nome} de {data}",
+            "eu vou no {nome}",
+            "eu vou no {nome} de {data}",
+            "eu vou na {nome} {data}",
+            "eu vou no {nome} {data}",
+            "vou na {nome}",
+            "vou na {nome} de {data}",
+            "vou no {nome}",
+            "vou no {nome} de {data}",
+            "vou na {nome} {data}",
+            "vou no {nome} {data}",
+            "marque que eu vou na {nome}",
+            "marque que eu vou na {nome} de {data}",
+            "marque que eu vou no {nome}",
+            "marque que eu vou no {nome} de {data}",
+            "marque que eu vou na {nome} {data}",
+            "marque que eu vou no {nome} {data}",
+            "marca que eu vou na {nome}",
+            "marca que eu vou na {nome} de {data}",
+            "marca que eu vou no {nome}",
+            "marca que eu vou no {nome} de {data}",
+            "marca que eu vou na {nome} {data}",
+            "marca que eu vou no {nome} {data}",
+            "marcar que eu vou na {nome}",
+            "marcar que eu vou na {nome} de {data}",
+            "marcar que eu vou no {nome}",
+            "marcar que eu vou no {nome} de {data}",
+            "marcar que eu vou na {nome} {data}",
+            "marcar que eu vou no {nome} {data}",
+            "diga que eu vou na {nome}",
+            "diga que eu vou na {nome} de {data}",
+            "diga que eu vou no {nome}",
+            "diga que eu vou no {nome} de {data}",
+            "diga que eu vou na {nome} {data}",
+            "diga que eu vou no {nome} {data}",
+            "que eu vou na {nome}",
+            "que eu vou na {nome} de {data}",
+            "que eu vou no {nome}",
+            "que eu vou no {nome} de {data}",
+            "que eu vou na {nome} {data}",
+            "que eu vou no {nome} {data}",
+            "confirme minha presença na {nome}",
+            "confirme minha presença na {nome} de {data}",
+            "confirme minha presença no {nome}",
+            "confirme minha presença no {nome} de {data}",
+            "confirme minha presença na {nome} {data}",
+            "confirme minha presença no {nome} {data}",
+            "confirmar presença na {nome}",
+            "confirmar presença na {nome} de {data}",
+            "confirmar presença no {nome}",
+            "confirmar presença no {nome} de {data}",
+            "confirmar presença na {nome} {data}",
+            "confirmar presença no {nome} {data}",
+            "confirma minha presença na {nome}",
+            "confirma minha presença na {nome} de {data}",
+            "confirma minha presença no {nome}",
+            "confirma minha presença no {nome} de {data}",
+            "confirma minha presença na {nome} {data}",
+            "confirma minha presença no {nome} {data}",
+            "eu vou",
+            "eu vou nesse",
+            "eu vou nesse evento",
+            "vou nesse",
+            "marque presença",
+            "marcar presença",
+            "confirmar presença",
+            "confirme minha presença",
+            "eu vou no evento de {data}",
+            "eu vou {data}",
+            "vou {data}"
+          ]
+        },
+        {
+          "name": "TalvezIntent",
+          "slots": [
+            {
+              "name": "nome",
+              "type": "NOME_EVENTO"
+            },
+            {
+              "name": "data",
+              "type": "AMAZON.DATE"
+            }
+          ],
+          "samples": [
+            "talvez eu vá na {nome}",
+            "talvez eu vá na {nome} de {data}",
+            "talvez eu vá no {nome}",
+            "talvez eu vá no {nome} de {data}",
+            "marque talvez na {nome}",
+            "marque talvez na {nome} de {data}",
+            "marque talvez no {nome}",
+            "marque talvez no {nome} de {data}",
+            "marcar talvez na {nome}",
+            "marcar talvez na {nome} de {data}",
+            "marcar talvez no {nome}",
+            "marcar talvez no {nome} de {data}",
+            "que talvez eu vá na {nome}",
+            "que talvez eu vá na {nome} de {data}",
+            "que talvez eu vá no {nome}",
+            "que talvez eu vá no {nome} de {data}",
+            "talvez eu vá",
+            "marque talvez",
+            "talvez",
+            "pode ser que eu vá",
+            "não sei se vou",
+            "talvez eu vá {data}"
+          ]
+        },
+        {
+          "name": "NaoVouIntent",
+          "slots": [
+            {
+              "name": "nome",
+              "type": "NOME_EVENTO"
+            },
+            {
+              "name": "data",
+              "type": "AMAZON.DATE"
+            }
+          ],
+          "samples": [
+            "eu não vou na {nome}",
+            "eu não vou na {nome} de {data}",
+            "eu não vou no {nome}",
+            "eu não vou no {nome} de {data}",
+            "não vou na {nome}",
+            "não vou na {nome} de {data}",
+            "não vou no {nome}",
+            "não vou no {nome} de {data}",
+            "marque que eu não vou na {nome}",
+            "marque que eu não vou na {nome} de {data}",
+            "marque que eu não vou no {nome}",
+            "marque que eu não vou no {nome} de {data}",
+            "marcar que eu não vou na {nome}",
+            "marcar que eu não vou na {nome} de {data}",
+            "marcar que eu não vou no {nome}",
+            "marcar que eu não vou no {nome} de {data}",
+            "diga que eu não vou na {nome}",
+            "diga que eu não vou na {nome} de {data}",
+            "diga que eu não vou no {nome}",
+            "diga que eu não vou no {nome} de {data}",
+            "que eu não vou na {nome}",
+            "que eu não vou na {nome} de {data}",
+            "que eu não vou no {nome}",
+            "que eu não vou no {nome} de {data}",
+            "eu não vou",
+            "não vou poder ir",
+            "eu não vou poder ir",
+            "não vou nesse",
+            "eu não vou nesse evento",
+            "não vou poder",
+            "eu não vou {data}"
+          ]
+        },
+        {
+          "name": "AvisosIntent",
+          "slots": [],
+          "samples": [
+            "tem aviso novo",
+            "tem algum aviso",
+            "tem aviso",
+            "tem avisos novos",
+            "tem algum aviso novo",
+            "quais são os avisos",
+            "quais os avisos",
+            "ler os avisos",
+            "leia os avisos",
+            "ler avisos",
+            "avisos",
+            "avisos novos",
+            "o que tem no mural",
+            "o que tem de novo no mural",
+            "mural de avisos",
+            "tem recado",
+            "tem alguma novidade",
+            "quais as novidades",
+            "novidades",
+            "tem novidade"
+          ]
+        },
+        {
+          "name": "CienteIntent",
+          "slots": [],
+          "samples": [
+            "estou ciente",
+            "eu estou ciente",
+            "marque que eu li",
+            "marque como lido",
+            "marcar como lido",
+            "marcar ciente",
+            "marque ciente",
+            "eu li",
+            "já li",
+            "ciente",
+            "li o aviso",
+            "marque que eu li o aviso",
+            "pode marcar"
+          ]
+        },
+        {
+          "name": "AniversarioIntent",
+          "slots": [
+            {
+              "name": "data",
+              "type": "AMAZON.DATE"
+            }
+          ],
+          "samples": [
+            "quem faz aniversário {data}",
+            "quem faz aniversário",
+            "quem está de aniversário {data}",
+            "quem está de aniversário",
+            "quem está fazendo aniversário {data}",
+            "aniversariantes {data}",
+            "aniversariantes da semana",
+            "aniversariantes",
+            "aniversários {data}",
+            "quais os aniversários {data}",
+            "quais são os aniversariantes {data}",
+            "quais são os aniversariantes",
+            "tem aniversário {data}",
+            "tem aniversariante {data}",
+            "quem faz aniversário de casamento {data}",
+            "tem bodas {data}",
+            "quem faz bodas {data}",
+            "aniversários da semana"
+          ]
+        },
+        {
+          "name": "LiturgiaIntent",
+          "slots": [
+            {
+              "name": "data",
+              "type": "AMAZON.DATE"
+            }
+          ],
+          "samples": [
+            "que santo é hoje",
+            "qual o santo de hoje",
+            "qual é o santo do dia",
+            "qual o santo do dia",
+            "santo do dia",
+            "qual o santo {data}",
+            "que santo é {data}",
+            "qual a liturgia de hoje",
+            "qual a liturgia {data}",
+            "qual o tempo litúrgico",
+            "que tempo litúrgico é hoje",
+            "qual a cor litúrgica",
+            "qual a cor litúrgica {data}",
+            "qual é a cor de hoje na liturgia",
+            "o que a igreja celebra hoje",
+            "o que a igreja celebra {data}",
+            "que dia é hoje na liturgia",
+            "que festa é hoje",
+            "que festa é {data}",
+            "liturgia de hoje",
+            "qual o santo de amanhã"
+          ]
+        },
+        {
+          "name": "MeuTurnoIntent",
+          "slots": [],
+          "samples": [
+            "qual é o meu turno",
+            "qual o meu turno",
+            "quais são os meus turnos",
+            "meu turno",
+            "meus turnos",
+            "minha escala",
+            "qual a minha escala",
+            "quando eu estou na escala",
+            "quando é o meu turno",
+            "em que escala eu estou",
+            "estou em alguma escala",
+            "quando eu trabalho na escala",
+            "em que turno eu estou"
+          ]
+        },
+        {
+          "name": "TurnoVagoIntent",
+          "slots": [],
+          "samples": [
+            "tem turno vago",
+            "tem algum turno vago",
+            "tem vaga na escala",
+            "tem vaga em alguma escala",
+            "turnos vagos",
+            "quais turnos estão vagos",
+            "onde precisa de gente",
+            "onde estão precisando de gente",
+            "precisa de gente na escala",
+            "quero ajudar na escala",
+            "quero assumir um turno",
+            "quero pegar um turno",
+            "tem escala precisando de gente",
+            "turno vago"
+          ]
+        },
+        {
+          "name": "EscolhaIntent",
+          "slots": [
+            {
+              "name": "ordem",
+              "type": "ORDEM"
+            }
+          ],
+          "samples": [
+            "{ordem}",
+            "o {ordem}",
+            "a {ordem}",
+            "quero o {ordem}",
+            "quero a {ordem}",
+            "pode ser o {ordem}",
+            "pode ser a {ordem}",
+            "o {ordem} evento",
+            "o {ordem} turno",
+            "a {ordem} opção",
+            "opção {ordem}",
+            "número {ordem}",
+            "é o {ordem}",
+            "é a {ordem}"
+          ]
+        },
+        {
+          "name": "LembreteIntent",
+          "slots": [],
+          "samples": [
+            "me lembre",
+            "me lembra",
+            "crie um lembrete",
+            "criar lembrete",
+            "quero um lembrete",
+            "me avise antes",
+            "me avisa antes",
+            "pode me lembrar",
+            "põe um lembrete",
+            "coloca um lembrete",
+            "crie um lembrete desse evento",
+            "me lembre desse evento"
           ]
         }
       ],
-      "types": []
+      "types": [
+        {
+          "name": "NOME_EVENTO",
+          "values": [
+            {
+              "name": {
+                "value": "reunião"
+              }
+            },
+            {
+              "name": {
+                "value": "reunião da pastoral familiar"
+              }
+            },
+            {
+              "name": {
+                "value": "reunião de coordenação"
+              }
+            },
+            {
+              "name": {
+                "value": "reunião do decanato"
+              }
+            },
+            {
+              "name": {
+                "value": "reunião da diocese"
+              }
+            },
+            {
+              "name": {
+                "value": "reunião do conselho"
+              }
+            },
+            {
+              "name": {
+                "value": "encontro"
+              }
+            },
+            {
+              "name": {
+                "value": "encontro de casais"
+              }
+            },
+            {
+              "name": {
+                "value": "encontro de noivos"
+              }
+            },
+            {
+              "name": {
+                "value": "curso de noivos"
+              }
+            },
+            {
+              "name": {
+                "value": "preparação para o casamento"
+              }
+            },
+            {
+              "name": {
+                "value": "formação"
+              }
+            },
+            {
+              "name": {
+                "value": "retiro"
+              }
+            },
+            {
+              "name": {
+                "value": "missa"
+              }
+            },
+            {
+              "name": {
+                "value": "missa das famílias"
+              }
+            },
+            {
+              "name": {
+                "value": "terço"
+              }
+            },
+            {
+              "name": {
+                "value": "terço das famílias"
+              }
+            },
+            {
+              "name": {
+                "value": "adoração"
+              }
+            },
+            {
+              "name": {
+                "value": "celebração"
+              }
+            },
+            {
+              "name": {
+                "value": "cantina"
+              }
+            },
+            {
+              "name": {
+                "value": "festa"
+              }
+            },
+            {
+              "name": {
+                "value": "festa junina"
+              }
+            },
+            {
+              "name": {
+                "value": "quermesse"
+              }
+            },
+            {
+              "name": {
+                "value": "confraternização"
+              }
+            },
+            {
+              "name": {
+                "value": "INAPAF"
+              }
+            },
+            {
+              "name": {
+                "value": "assembleia"
+              }
+            },
+            {
+              "name": {
+                "value": "palestra"
+              }
+            },
+            {
+              "name": {
+                "value": "seminário"
+              }
+            },
+            {
+              "name": {
+                "value": "congresso"
+              }
+            },
+            {
+              "name": {
+                "value": "visita"
+              }
+            },
+            {
+              "name": {
+                "value": "novena"
+              }
+            },
+            {
+              "name": {
+                "value": "procissão"
+              }
+            },
+            {
+              "name": {
+                "value": "semana da família"
+              }
+            },
+            {
+              "name": {
+                "value": "jantar"
+              }
+            },
+            {
+              "name": {
+                "value": "almoço"
+              }
+            },
+            {
+              "name": {
+                "value": "bazar"
+              }
+            },
+            {
+              "name": {
+                "value": "ensaio"
+              }
+            },
+            {
+              "name": {
+                "value": "escola de pais"
+              }
+            },
+            {
+              "name": {
+                "value": "planejamento"
+              }
+            },
+            {
+              "name": {
+                "value": "pastoral familiar"
+              }
+            },
+            {
+              "name": {
+                "value": "encontro diocesano"
+              }
+            },
+            {
+              "name": {
+                "value": "encontro do decanato"
+              }
+            },
+            {
+              "name": {
+                "value": "reunião online"
+              }
+            },
+            {
+              "name": {
+                "value": "vigília"
+              }
+            },
+            {
+              "name": {
+                "value": "caminhada"
+              }
+            },
+            {
+              "name": {
+                "value": "peregrinação"
+              }
+            }
+          ]
+        },
+        {
+          "name": "ORDEM",
+          "values": [
+            {
+              "id": "1",
+              "name": {
+                "value": "primeiro",
+                "synonyms": [
+                  "primeira",
+                  "um",
+                  "uma",
+                  "1"
+                ]
+              }
+            },
+            {
+              "id": "2",
+              "name": {
+                "value": "segundo",
+                "synonyms": [
+                  "segunda",
+                  "dois",
+                  "duas",
+                  "2"
+                ]
+              }
+            },
+            {
+              "id": "3",
+              "name": {
+                "value": "terceiro",
+                "synonyms": [
+                  "terceira",
+                  "três",
+                  "3"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   }
 }

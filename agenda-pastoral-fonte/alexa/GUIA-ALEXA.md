@@ -3,8 +3,9 @@
 ## Como está organizado
 
 - `lambda/` — código da skill (JavaScript, sem dependências). Roda na Supabase (via `supabase/alexa-agenda.ts`) ou no AWS Lambda.
-  - `index.js` — o que a Alexa pergunta e responde.
-  - `agenda.js` — monta as frases (hoje, amanhã, semana, mês, próximo evento).
+  - `skill.js` — a conversa: o que a Alexa entende, o que fica esperando "sim" ou "não" e o que grava. `index.js` é só a entrada do Lambda.
+  - `agenda.js` — monta as frases: agenda (dia, semana, mês, próximo, busca pelo nome), avisos, aniversários, liturgia, escala e o horário do lembrete.
+  - `lembrete.js` — cria lembretes na Alexa da pessoa (API de Lembretes da Amazon) e pede a permissão por voz.
   - `firebase.js` — entra no Firebase **como a própria pessoa** (token Google da vinculação → `signInWithIdp` → API REST do Firestore). As regras do Firestore continuam valendo.
   - `core.js` e `config.js` — **gerados** por `gerar-core.js` a partir do `index.html` do app e de `agenda-pastoral/firebase-config.js`. Não editar à mão.
 - `skill-package/` — modelo de voz (`interactionModels/custom/pt-BR.json`) e dados de publicação (`skill.json`).
@@ -14,9 +15,21 @@
 
 ## Fases
 
-1. **Ouvir a agenda** (pronta): hoje, amanhã, um dia, semana, fim de semana, mês, próximo evento.
-2. **Criar evento por voz** (coordenadores) — a fazer.
-3. **Lembretes automáticos** — a fazer; vai precisar de um pequeno acréscimo nas regras do Firebase.
+1. **Ouvir a agenda** (18/12/2026): hoje, amanhã, um dia, semana, fim de semana, mês, próximo evento.
+2. **Versão 2** (20/12/2026), sem mudar as regras do Firebase:
+   - conversa: "abrir agenda pastoral" continua perguntando "quer saber mais alguma coisa?"; a pergunta direta ("pergunte para a agenda pastoral…") responde e encerra; listas longas: "quer ouvir os outros?"; "repita";
+   - busca pelo nome: "quando é a próxima reunião?", "tem reunião amanhã?";
+   - avisos novos (últimos 7 dias, ainda não lidos) e "ciente";
+   - aniversários (como no app: nome, paróquia, aniversário/bodas/ordenação, nunca a idade);
+   - liturgia do dia (tempo, cor e santo do dia, do próprio app);
+   - escala: "qual é o meu turno?", "tem turno vago?" (próximos 30 dias) e assumir um turno;
+   - presença: "eu vou / talvez / não vou na reunião de sábado", sempre com confirmação;
+   - lembrete na Alexa 1 hora antes (dia inteiro: 8h do dia).
+3. **Criar evento por voz** (coordenadores) — a fazer.
+
+Gravações da versão 2 (como a própria pessoa; as regras atuais já permitem): `rsvp/{evento}~{1º dia}~{email}`, `cientes/{aviso}~{email}` e o campo `turnos` de `escalas/{evento}-turnos` (só esse campo, e só se ninguém gravou a escala depois da leitura; se gravou, lê de novo e tenta mais uma vez).
+
+Teste sem Alexa: `node agenda-pastoral-fonte/testes/teste-alexa.js` (simula a Alexa e o Firestore).
 
 ## Onde o código roda
 
@@ -55,10 +68,17 @@ Usa o cliente Web que o Firebase já criou (assim o Firebase aceita o login sem 
 3. **Google Cloud** (console.cloud.google.com) › projeto agenda-pastoral-familiar › **APIs e serviços** › **Credenciais** › **Web client (auto created by Google Service)** › **URIs de redirecionamento autorizados**: adicionar as 3 URLs › **Salvar**.
 4. Conferir em **Google Auth Platform › Público-alvo** (ou "Tela de consentimento OAuth") que o app está **Em produção** (se estiver "Em teste", só entram os e-mails da lista de teste).
 
+## Atualizar para a versão 2
+
+1. Supabase › Edge Functions › `alexa-agenda` › **Code** › apagar tudo e colar o novo `supabase/alexa-agenda.ts` › **Deploy**.
+2. Alexa › **Build › Interaction Model › JSON Editor** › arrastar `skill-package/interactionModels/custom/pt-BR.json` › **Save** › **Build skill** (leva 1 ou 2 minutos).
+3. Alexa › **Build › Tools › Permissions** › ligar **Reminders** (Lembretes).
+4. Alexa › **Distribution**: atualizar a descrição e as frases de exemplo (textos em `LOJA-ALEXA.md`).
+
 ## Testar
 
 1. No celular, app Alexa › Mais › Skills e jogos › Suas skills › **Dev** › Agenda Pastoral › **Ativar** › entrar com a conta Google da agenda.
-2. Na Alexa: "Alexa, abrir agenda pastoral", "Alexa, pergunte para a agenda pastoral o que tem amanhã", "…qual o próximo evento".
+2. Na Alexa: "Alexa, abrir agenda pastoral", "Alexa, pergunte para a agenda pastoral o que tem amanhã", "…qual o próximo evento", "…quando é a próxima reunião", "…tem aviso novo", "…tem turno vago", "…que santo é hoje". Para marcar presença, abra a skill e diga "eu vou na reunião de sábado".
 3. Também dá para testar no console: aba **Test** › "Development" › digitar a frase.
 4. Erros aparecem na Supabase: Edge Functions › alexa-agenda › **Logs**.
 
