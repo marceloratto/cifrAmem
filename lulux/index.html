@@ -64,7 +64,7 @@ button{cursor:pointer}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .logo{width:30px;height:30px;border-radius:24%;flex:none}
 .logo-ig{display:flex;flex:none;border-radius:50%;-webkit-tap-highlight-color:transparent}.logo-ig:active{transform:scale(.94)}
-.wm{height:30px;aspect-ratio:732/200;background:var(--ink);-webkit-mask:url(lulux-escrita.png) center/contain no-repeat;mask:url(lulux-escrita.png) center/contain no-repeat}
+.wm{height:30px;width:110px;flex:0 1 110px;min-width:58px;-webkit-mask-position:left center!important;mask-position:left center!important;background:var(--ink);-webkit-mask:url(lulux-escrita.png) center/contain no-repeat;mask:url(lulux-escrita.png) center/contain no-repeat}
 #splash{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px}
 #splash img{width:min(72vw,340px);height:auto;aspect-ratio:1;border-radius:13%}
 #splash.out{opacity:0;pointer-events:none}
@@ -125,6 +125,12 @@ textarea{min-height:84px;resize:vertical}
 .chk input{width:20px;height:20px;flex:none;margin-top:1px}
 .sec{display:flex;flex-direction:column;gap:8px}
 .slot{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px}
+.slot.fase>.col{gap:8px;width:100%}
+.fase-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fthumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fth{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fth .th{width:100%;height:auto;aspect-ratio:1}
+.fth .btn{width:100%;padding-inline:4px}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .big figure{margin:0;display:flex;flex-direction:column;gap:4px}
@@ -222,8 +228,9 @@ main{padding-bottom:130px}
 .av.lg{width:52px;height:52px}
 .av.ini{display:inline-grid;place-items:center;background:var(--soft);color:var(--accent);font-family:var(--display);font-weight:700;font-size:13px}
 .av.lg.ini{font-size:22px}.av.sm.ini{font-size:11px}
-#who{display:inline-flex;align-items:center;gap:8px}
+#who{display:inline-flex;align-items:center;gap:8px;max-width:38vw;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #who.hasav::before{display:none}
+#who>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 #av-box{width:260px;height:260px;max-width:100%;border-radius:50%;overflow:hidden;position:relative;touch-action:none;margin:0 auto;background:var(--soft);cursor:grab;box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--rim)}
 #av-img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
 #av-zoom{width:100%;accent-color:var(--accent)}
@@ -427,7 +434,7 @@ details.aj[open]>summary{border-bottom:1px dashed var(--line)}
 .aj-seta{color:var(--muted)}
 .aj-ok{font-weight:600}
 .aj-fim{margin:14px 0 0}
-@media (max-width:430px){.topin{gap:8px}.topact{gap:6px}#ajuda{width:34px;height:34px;font-size:17px}#versao{height:34px;padding:0 8px 0 7px;font-size:12px}#who{gap:6px;padding-inline:11px}#who::before{display:none}}
+@media (max-width:430px){.topin{gap:8px}.topact{gap:5px}#ajuda{width:34px;height:34px;font-size:17px}#versao{height:34px;padding:0 7px 0 6px;font-size:11.5px;gap:3px}#versao::before{width:13px;height:13px}.brand{gap:7px}.logo{width:26px;height:26px}.wm{height:26px}#who{gap:6px;padding-inline:11px}#who::before{display:none}}
 </style>
 <script>
 /* Escolhe o ateliê pelo endereço (?atelie=juliana). Sem parâmetro, é o Lulux. */
@@ -594,9 +601,15 @@ function visBloco(v){var o=eProf()?[['prof','Só você','Os alunos não veem.'],
   return '<div class="fld"><span>Quem pode ver esta peça</span><div class="vis">'+o.map(function(x){return '<label class="chk"><input type="radio" name="p-vis" value="'+x[0]+'"'+(v===x[0]?' checked':'')+'><span><strong>'+esc(x[1])+'</strong><br><span class="mut">'+esc(x[2])+'</span></span></label>'}).join('')+'</div></div>'}
 function visLida(){var r=$('#sbody input[name="p-vis"]:checked');return r?r.value:''}
 function visPadrao(d){if(!ESCOLA)return;if(d.vis==='privada')d.vis='prof';if(!d.vis)d.vis=eProf()?'todos':'prof';if(!d.por){d.por=userEmail;d.autor=me}}
-/* só no Lulux: até 3 fotos em cada fase (crua, crua2, crua3...). Mostra as que já tem e um espaço vazio para a próxima. */
-function fotosFase(rot,k){if(ESCOLA)return slot(rot,'fotos.'+k);var f=(F.d&&F.d.fotos)||{},h='',vazio=false;
-  [k,k+'2',k+'3'].forEach(function(c,i){var tem=okId(f[c]);if(!tem&&vazio)return;if(!tem)vazio=true;h+=slot(rot+(i?' ('+(i+1)+')':''),'fotos.'+c)});return h}
+/* só no Lulux: até 3 fotos em cada fase (crua, crua2, crua3...). Câmera e Galeria sempre ACRESCENTAM uma foto (nunca trocam);
+   para trocar, remove-se a foto e põe-se outra. Na Galeria dá para escolher várias de uma vez. */
+function fotosFase(rot,k){if(ESCOLA)return slot(rot,'fotos.'+k);var f=(F.d&&F.d.fotos)||{},tem=[k,k+'2',k+'3'].filter(function(c){return okId(f[c])}),h;
+  h='<div class="slot fase"><div class="col"><div class="fase-t"><strong>'+esc(rot)+'</strong><span class="mut tn">'+tem.length+' de 3</span></div>';
+  if(tem.length)h+='<div class="fthumbs">'+tem.map(function(c){return '<span class="fth"><span class="th">'+img(f[c])+'</span>'+(assets?'<button type="button" class="btn sm" data-act="rmFoto" data-id="fotos.'+c+'">Remover</button>':'')+'</span>'}).join('')+'</div>';
+  if(!assets)h+='<span class="mut">Fotos ficam disponíveis para quem tem permissão de edição neste caderno.</span>';
+  else if(tem.length<3)h+='<div class="acts"><label class="btn sm ic-cam">Câmera<input type="file" accept="image/*" capture="environment" data-up="fotos.'+k+'+" id="up-fotos-'+k+'-cam" hidden></label><label class="btn sm ic-gal">Galeria<input type="file" accept="image/*" multiple data-up="fotos.'+k+'+" id="up-fotos-'+k+'-gal" hidden></label></div>'+(tem.length?'<span class="mut">A foto nova entra junto com '+(tem.length===1?'a outra':'as outras')+'.</span>':'');
+  else h+='<span class="mut">Já tem 3 fotos. Para trocar, remova uma.</span>';
+  return h+'</div></div>'}
 /* fotos "Mais uma foto" da versão anterior: só aparecem se já existirem */
 function fotosMais(){if(ESCOLA)return '';var f=(F.d&&F.d.fotos)||{};return (okId(f.mais1)?slot('Mais uma foto','fotos.mais1'):'')+(okId(f.mais2)?slot('Mais uma foto','fotos.mais2'):'')}
 function fotosVis(d){if(!ESCOLA||!fs)return;var f=d.fotos||{};['crua','biscoito','final'].forEach(function(k){if(okId(f[k]))fs.collection('fotos').doc(f[k]).update({vis:d.vis}).catch(function(){})})}
@@ -622,8 +635,13 @@ document.addEventListener('change',function(e){var t=e.target;
   if(t.matches&&t.matches('#sbody input[data-dia]')&&F&&F.redraw){F.collect();F.draw();return}
   if(t.matches&&t.matches('#sbody [data-redraw]')&&F&&F.draw){F.collect();if(F.onChange)F.onChange(t.id||t.name);F.draw();return}
   if(t.matches&&t.matches('input[data-av]')){var fa=t.files&&t.files[0];if(fa)avAbre(fa,t.dataset.av);return}
-  if(t.matches&&t.matches('input[data-up]')){var f=t.files&&t.files[0],path=t.dataset.up;if(!f||!F||!assets)return;F.collect();toast('Enviando a foto…');
-    shrink(f).then(function(b){return assets.upload(b,{type:'image/jpeg'})}).then(function(r){setPath(F.d,path,r.id);F.draw();toast('Foto adicionada.')},function(er){var c=er&&er.code;toast(c==='too_large'?'A foto é grande demais.':c==='quota_or_state'?'O espaço de fotos está cheio.':'Não foi possível enviar a foto.')});return}
+  if(t.matches&&t.matches('input[data-up]')){var fl=Array.prototype.slice.call(t.files||[]),path=t.dataset.up,mais=/\+$/.test(path);if(!fl.length||!F||!assets)return;F.collect();if(!mais)fl=fl.slice(0,1);
+    var dono=F,feitas=0,cheio=false,livre=function(){var base=path.slice(0,-1),k=base.split('.').pop(),fo=F.d.fotos||(F.d.fotos={}),c=[k,k+'2',k+'3'].filter(function(x){return !okId(fo[x])});return c.length?'fotos.'+c[0]:null};
+    toast(fl.length>1?'Enviando '+fl.length+' fotos…':'Enviando a foto…');t.value='';
+    fl.reduce(function(pr,f){return pr.then(function(){if(F!==dono||cheio)return;if(mais&&!livre()){cheio=true;return}
+      return shrink(f).then(function(b){return assets.upload(b,{type:'image/jpeg'})}).then(function(r){if(F!==dono)return;var p2=mais?livre():path;if(!p2){cheio=true;return}setPath(F.d,p2,r.id);feitas++;F.draw()})})},Promise.resolve())
+    .then(function(){if(feitas)toast(feitas>1?feitas+' fotos adicionadas.':'Foto adicionada.'+(cheio?' As outras não couberam: são até 3.':''));else if(cheio)toast('Já tem 3 fotos. Para trocar, remova uma.')},
+      function(er){if(feitas&&F===dono)F.draw();var c=er&&er.code;toast(c==='too_large'?'A foto é grande demais.':c==='quota_or_state'?'O espaço de fotos está cheio.':'Não foi possível enviar a foto.')});return}
   if(F&&F.draw&&t.id&&(t.id==='p-arg'||/^pe-id-/.test(t.id))){F.collect();F.draw();return}
   if(t.dataset&&t.dataset.f&&$('#main').contains(t)){filt[t.dataset.f]=t.value;render(true)}
 });
@@ -2004,8 +2022,8 @@ auth.onAuthStateChanged(function(u){
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 /* versão do app: é o número do cache em sw.js (lulux-vNN). Mude os dois juntos. A bolinha mostra a versão aberta e fica colorida quando há uma mais nova publicada. */
-var VERSAO=30;
-function versaoMostra(nova){var b=document.getElementById('versao');if(!b)return;b.textContent=nova?'nova v'+nova:'v'+VERSAO;b.classList.toggle('nova',!!nova);b.title=nova?'Versão nova publicada. Toque para atualizar':'Toque para procurar atualização'}
+var VERSAO=31;
+function versaoMostra(nova){var b=document.getElementById('versao');if(!b)return;b.textContent=nova?'v'+nova+'!':'v'+VERSAO;b.classList.toggle('nova',!!nova);b.title=nova?'Versão nova publicada. Toque para atualizar':'Toque para procurar atualização'}
 function versaoChecar(){return fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lulux-v(\d+)/.exec(t),n=m?+m[1]:0;versaoMostra(n>VERSAO?n:0);return n}).catch(function(){return 0})}
 A.atualizar=function(){var b=document.getElementById('versao');if(b)b.classList.add('gira');toast('Procurando a versão mais nova…');
   versaoChecar().then(function(n){if(n&&n<=VERSAO){if(b)b.classList.remove('gira');toast('Você já está na versão mais nova (v'+VERSAO+').');return}
