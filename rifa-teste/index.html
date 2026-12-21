@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rifa Solidária da Pastoral Familiar</title>
+<meta name="claude:search" content="Rascunho da página de uma rifa beneficente com 200 números. O comprador toca nos números livres de uma cartela, reserva com nome e WhatsApp e recebe o código PIX copia e cola com QR code; o tesoureiro confirma pagamentos, registra vendas feitas pessoalmente e apura o sorteio pela Loteria Federal. Visual de bilhete de rifa com canhoto, em azul-marinho, azul-claro e dourado. Também conhecida como rifa on-line, ação entre amigos ou cartela de números.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kaushan+Script&display=swap">
+<style>
+:root{
+  /* Talão de rifa: coluna única de até 35rem; cabeçalho em forma de bilhete com canhoto; cartela 5 x 10 por faixa; barra de ação presa ao pé da cartela */
+  --tinta:#0F2D5C; --ceu:#E4F1FB; --papel:#FFFFFF; --azul:#1D6FC4; --ouro:#D7A531; --ouro-claro:#FBF1D6;
+  --cinza:#4E5F78; --linha:#BFD3E8; --ok:#1B7A4B; --alerta:#8F4505; --erro:#B3261E;
+  --display:"Kaushan Script","Brush Script MT",cursive;
+  --corpo:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ceu);color:var(--tinta);font:400 1.0625rem/1.5 var(--corpo)}
+main{max-width:35rem;margin:0 auto;padding:1rem 1rem 2.5rem;display:flex;flex-direction:column;gap:1.5rem}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h2{font-size:1.375rem;line-height:1.2;text-wrap:balance}
+h3{font-size:1.125rem;line-height:1.25;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.vista,.secao{display:flex;flex-direction:column}
+.vista{gap:1.5rem}
+.secao{gap:.75rem;border-top:2px solid var(--ouro);padding-top:1rem}
+.folha{display:flex;flex-direction:column;gap:.9rem;background:var(--papel);border:1px solid var(--linha);border-radius:1rem;padding:1.1rem}
+.nota{color:var(--cinza);font-size:.9375rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#FFF2C9;color:#4A3704;border-radius:.35rem;padding:.05rem .4rem;vertical-align:middle}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.6rem 1.1rem;border:2px solid transparent;border-radius:.8rem;font-weight:700;font-size:1.0625rem;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--azul);color:#fff}
+.btn.sec{background:var(--papel);border-color:var(--tinta);color:var(--tinta)}
+.btn.ouro{background:var(--ouro);color:var(--tinta)}
+.btn.verde{background:var(--ok);color:#fff}
+.btn.mini{min-height:2.75rem;padding:.4rem .8rem;font-size:1rem}
+.acoes{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.acoes .btn{flex:1 1 8.5rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.rascunho{background:#FFF2C9;border-bottom:2px solid var(--ouro);color:#4A3704;font-size:.9375rem}
+.rascunho>div{max-width:35rem;margin:0 auto;padding:.6rem 1rem;display:flex;flex-direction:column;gap:.4rem}
+.papeis{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.papeis a{display:inline-flex;align-items:center;min-height:2.75rem;padding:.3rem .75rem;border:2px solid #4A3704;border-radius:2rem;color:#4A3704;font-weight:700;text-decoration:none}
+.papeis a[aria-current="page"]{background:#4A3704;color:#FFF2C9}
+.papeis button{margin-left:auto;background:none;border:0;padding:.3rem 0;min-height:2.75rem;color:#4A3704;text-decoration:underline;cursor:pointer}
+</style>
+<aside class="rascunho" aria-label="Aviso de rascunho">
+  <div>
+    <p><strong>Rascunho.</strong> Nomes e vendas são de exemplo e nada é gravado de verdade. Veja a página como:</p>
+    <div class="papeis" role="group" aria-label="Ver a página como">
+      <a href="#comprar" id="papel-comprar">Comprador</a>
+      <a href="#tesoureiro" id="papel-tesoureiro">Tesoureiro</a>
+      <button type="button" id="recomecar">Recomeçar</button>
+    </div>
+  </div>
+</aside>
+
+<main>
+
+<style>
+.bilhete{position:relative;display:grid;grid-template-columns:6.5rem 1fr;background:var(--tinta);color:#fff;border-radius:1rem}
+.bilhete::before,.bilhete::after{content:"";position:absolute;left:5.9rem;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--ceu)}
+.bilhete::before{top:-.6rem}
+.bilhete::after{bottom:-.6rem}
+.canhoto{display:grid;place-items:center;padding:1.1rem .5rem;border-right:2px dashed rgba(255,255,255,.5)}
+.canhoto img{display:block;width:4.75rem;height:4.75rem}
+.bilhete-corpo{display:flex;flex-direction:column;gap:.2rem;min-width:0;padding:1rem 1rem 1.1rem}
+.bilhete .org{font-size:.8125rem;letter-spacing:.05em;text-transform:uppercase;color:#CFE3F7;line-height:1.3}
+.bilhete h1{font:400 clamp(1.9rem,8.6vw,2.5rem)/1.1 var(--display);color:#fff}
+.bilhete .risco{display:block;width:11rem;max-width:100%;height:.6rem;color:var(--ouro);margin-top:-.1rem}
+.bilhete .prol{font-size:.9375rem;line-height:1.35;color:#E6F0FA}
+@media (max-width:26rem){.bilhete{grid-template-columns:5.75rem 1fr}.bilhete::before,.bilhete::after{left:5.15rem}.canhoto img{width:4.25rem;height:4.25rem}}
+</style>
+<header class="bilhete">
+  <div class="canhoto"><img src="logo.webp" alt="Logo da Pastoral Familiar Brasil" width="76" height="76"></div>
+  <div class="bilhete-corpo">
+    <p class="org">Pastoral Familiar · Diocese de Petrópolis</p>
+    <h1>Rifa Solidária</h1>
+    <svg class="risco" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C55 2 125 1 197 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    <p class="prol">Em prol da Pastoral Familiar da Diocese de Petrópolis</p>
+  </div>
+</header>
+
+<style>
+.resumo{display:flex;flex-direction:column;gap:1rem}
+.fatos{display:grid;grid-template-columns:auto 1fr;gap:.75rem 1.5rem}
+.fatos>div:first-child{grid-column:1/-1}
+.fatos dt{font-size:.8125rem;letter-spacing:.05em;text-transform:uppercase;color:var(--cinza)}
+.fatos dd{font-weight:700;font-size:1.125rem;line-height:1.3}
+.fatos dd small{display:block;font-weight:400;font-size:.9375rem;color:var(--cinza)}
+.andamento{display:flex;flex-direction:column;gap:.4rem}
+.medidor{display:flex;height:.9rem;border:2px solid var(--tinta);border-radius:1rem;background:var(--papel);overflow:hidden}
+.medidor span{display:block;height:100%}
+.m-pago{background:var(--tinta)}
+.m-res{background:repeating-linear-gradient(135deg,var(--ouro) 0 4px,var(--ouro-claro) 4px 7px)}
+</style>
+<section class="resumo" aria-label="Resumo da rifa">
+  <dl class="fatos">
+    <div><dt>Prêmio</dt><dd>Imagem da Sagrada Família em resina</dd></div>
+    <div><dt>Cada número</dt><dd>R$ 10,00</dd></div>
+    <div><dt>Sorteio</dt><dd>Domingo, 14/02/2027<small>pela Loteria Federal · resultado divulgado em 15/02</small></dd></div>
+  </dl>
+  <div class="andamento">
+    <div class="medidor" id="medidor" role="img" aria-label="Andamento das vendas"><span class="m-pago" id="m-pago"></span><span class="m-res" id="m-res"></span></div>
+    <p class="nota" id="andamento-texto"></p>
+  </div>
+</section>
+
+<div class="vista" id="vista-comprar">
+
+<style>
+.resultado{border:2px solid var(--ouro);background:var(--ouro-claro)}
+.resultado strong{font-size:1.25rem}
+.meus{display:flex;flex-direction:column;gap:.75rem}
+.meu{position:relative;display:grid;grid-template-columns:5.5rem 1fr;background:var(--papel);border:2px solid var(--tinta);border-radius:.9rem}
+.meu::before,.meu::after{content:"";position:absolute;left:4.85rem;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--ceu);border:2px solid var(--tinta)}
+.meu::before{top:-.7rem;clip-path:inset(50% 0 0 0)}
+.meu::after{bottom:-.7rem;clip-path:inset(0 0 50% 0)}
+.toco{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.75rem .25rem;border-right:2px dashed var(--tinta);font-weight:700;font-size:1.375rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.meu-dados{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;min-width:0;padding:.8rem .9rem}
+.meu-nome{font-weight:700;padding-right:5rem;overflow-wrap:anywhere}
+.situacao{font-weight:700}
+.situacao.ok{color:var(--ok)}
+.situacao.espera{color:var(--alerta)}
+.carimbo{position:absolute;right:.7rem;top:.55rem;transform:rotate(-9deg);border:3px solid var(--ok);border-radius:.35rem;padding:0 .5rem;color:var(--ok);font-weight:700;font-size:1.0625rem;letter-spacing:.14em;opacity:.92}
+.carimbo.bate{animation:carimbar .3s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes carimbar{from{transform:rotate(-9deg) scale(1.8);opacity:0}to{transform:rotate(-9deg) scale(1);opacity:.92}}
+</style>
+<section class="folha resultado" id="resultado" hidden>
+  <h2>Resultado do sorteio</h2>
+  <p id="resultado-texto"></p>
+</section>
+<section class="meus" id="meus" hidden>
+  <h2>Seus bilhetes neste aparelho</h2>
+  <div class="meus" id="meus-lista"></div>
+</section>
+
+<style>
+.passos{list-style:none;padding:0;display:flex;gap:.4rem;font-size:.9375rem;color:var(--cinza)}
+.passos li{display:flex;align-items:center;gap:.4rem;white-space:nowrap}
+.passos li+li{flex:1 1 auto}
+.passos li+li::before{content:"";flex:1;min-width:.5rem;height:2px;background:var(--linha)}
+.passos b{display:grid;place-items:center;flex:none;width:1.75rem;height:1.75rem;border:2px solid var(--cinza);border-radius:50%}
+.passos li[aria-current="step"]{color:var(--tinta);font-weight:700}
+.passos li[aria-current="step"] b{background:var(--tinta);border-color:var(--tinta);color:#fff}
+</style>
+<ol class="passos" id="passos" aria-label="Etapas da compra">
+  <li data-p="escolher"><b>1</b> Escolher</li>
+  <li data-p="dados"><b>2</b> Seus dados</li>
+  <li data-p="pagar"><b>3</b> Pagar</li>
+</ol>
+
+<style>
+.cartela{display:flex;flex-direction:column;gap:.9rem}
+.faixas{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.faixas button{display:flex;flex-direction:column;align-items:center;min-height:3.25rem;padding:.35rem .2rem;border:2px solid var(--tinta);border-radius:.7rem;background:var(--papel);font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer}
+.faixas button small{font-weight:400;font-size:.8125rem;color:var(--cinza)}
+.faixas button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.faixas button[aria-pressed="true"] small{color:#CFE3F7}
+.legenda{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1rem;font-size:.9375rem}
+.legenda li{display:flex;align-items:center;gap:.4rem}
+.legenda i{flex:none;width:1.15rem;height:1.15rem;border:2px solid var(--tinta);border-radius:.3rem;background:var(--papel)}
+.legenda .l-res{border-color:var(--ouro);background:repeating-linear-gradient(135deg,var(--ouro-claro) 0 4px,#EFD58D 4px 6px)}
+.legenda .l-pago{background:var(--tinta)}
+.legenda .l-sel{border-color:var(--azul);background:var(--azul)}
+.grade{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.num{position:relative;aspect-ratio:1;min-width:0;padding:0;border:2px solid var(--tinta);border-radius:.7rem;background:var(--papel);color:var(--tinta);font-weight:700;font-size:1.3125rem;font-variant-numeric:tabular-nums;cursor:pointer;transition:transform .08s}
+.num:active{transform:scale(.95)}
+.num[data-s="sel"]{background:var(--azul);border-color:var(--azul);color:#fff}
+.num[data-s="sel"]::after{content:"";position:absolute;top:-.4rem;right:-.4rem;width:1.3rem;height:1.3rem;border:2px solid var(--papel);border-radius:50%;background:var(--ouro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.4l2.6 2.6L11.8 5.6' fill='none' stroke='%230F2D5C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.num[data-s="res"]{border-color:var(--ouro);background:repeating-linear-gradient(135deg,var(--ouro-claro) 0 6px,#EFD58D 6px 8px);color:#6B4E08;cursor:default}
+.num[data-s="pago"]{background:var(--tinta);color:#C9DBF0;cursor:default}
+.aviso{color:var(--alerta);font-weight:700}
+.aviso:empty{display:none}
+.barra-acao{position:sticky;bottom:.5rem;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:.75rem;background:var(--tinta);color:#fff;border-radius:.9rem;padding:.6rem .6rem .6rem 1rem;box-shadow:0 .4rem 1.1rem rgba(15,45,92,.35)}
+.barra-acao p{min-width:0;line-height:1.3}
+.barra-acao strong{font-size:1.25rem}
+.barra-acao span{display:block;font-size:.9375rem;color:#CFE3F7;overflow-wrap:anywhere}
+.barra-acao .btn{flex:none}
+</style>
+<section class="cartela" id="passo-escolher">
+  <h2>Escolha seus números</h2>
+  <p class="nota">Toque nos números livres. Pode levar mais de um.</p>
+  <div class="faixas" id="faixas" role="group" aria-label="Faixa de números"></div>
+  <ul class="legenda" aria-label="Legenda">
+    <li><i></i>Livre</li>
+    <li><i class="l-res"></i>Reservado</li>
+    <li><i class="l-pago"></i>Pago</li>
+    <li><i class="l-sel"></i>Escolhido por você</li>
+  </ul>
+  <div class="grade" id="grade" role="group"></div>
+  <p class="aviso" id="aviso-grade" role="status"></p>
+  <div class="barra-acao" id="barra-acao" hidden>
+    <p><strong id="ba-total"></strong><span id="ba-numeros"></span></p>
+    <button type="button" class="btn ouro" id="continuar">Continuar</button>
+  </div>
+</section>
+
+<style>
+.campo{display:flex;flex-direction:column;gap:.3rem}
+.campo label{font-weight:700}
+.campo input,.campo textarea{width:100%;min-height:3.25rem;padding:.6rem .8rem;border:2px solid var(--tinta);border-radius:.7rem;background:var(--papel);font-size:1.125rem}
+.campo textarea{min-height:0;resize:none;font:.875rem/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.erro{color:var(--erro);font-weight:700;font-size:.9375rem}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.3rem}
+.chips li{min-width:2.5rem;padding:.1rem .45rem;border:2px solid var(--tinta);border-radius:.45rem;background:var(--papel);font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+form{display:flex;flex-direction:column;gap:.9rem}
+</style>
+<section class="folha" id="passo-dados" hidden>
+  <h2 tabindex="-1" id="titulo-dados">Seus dados</h2>
+  <ul class="chips" id="dados-numeros" aria-label="Números escolhidos"></ul>
+  <p><strong id="dados-total"></strong></p>
+  <form id="form-dados" novalidate>
+    <div class="campo">
+      <label for="f-nome">Nome completo</label>
+      <input id="f-nome" name="nome" type="text" autocomplete="name" autocapitalize="words" maxlength="60" aria-describedby="e-nome">
+      <p class="erro" id="e-nome" hidden></p>
+    </div>
+    <div class="campo">
+      <label for="f-whats">WhatsApp com DDD</label>
+      <input id="f-whats" name="whats" type="text" inputmode="tel" autocomplete="tel-national" placeholder="(24) 99999-0000" maxlength="16" aria-describedby="e-whats">
+      <p class="erro" id="e-whats" hidden></p>
+    </div>
+    <p class="nota">Seus dados servem só para o contato sobre esta rifa. Na lista pública aparece apenas o primeiro nome.</p>
+    <div class="acoes">
+      <button type="button" class="btn sec" id="voltar-escolher">Voltar</button>
+      <button type="submit" class="btn pri">Reservar números</button>
+    </div>
+  </form>
+</section>
+
+<style>
+.pix{display:grid;grid-template-columns:8.75rem 1fr;gap:1rem;align-items:center}
+.pix.sem-qr{grid-template-columns:1fr}
+.qr{aspect-ratio:1;border:2px solid var(--tinta);border-radius:.7rem;overflow:hidden;background:#fff}
+.qr svg{display:block;width:100%;height:100%}
+.pix-lado{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.valor{font-size:1.875rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.conferir{display:flex;flex-direction:column;gap:.5rem;border-top:1px solid var(--linha);padding-top:.8rem}
+.conferir dt{font-size:.8125rem;letter-spacing:.05em;text-transform:uppercase;color:var(--cinza)}
+.conferir dd{font-weight:700;overflow-wrap:anywhere}
+.copia-ok{color:var(--ok);font-weight:700}
+.copia-ok:empty{display:none}
+.pago-aviso{border:2px solid var(--ok);border-radius:.8rem;padding:.8rem .9rem;color:var(--ok);font-weight:700}
+</style>
+<section class="folha" id="passo-pagar" hidden>
+  <h2 tabindex="-1" id="titulo-pagar">Pague com PIX</h2>
+  <p id="pagar-resumo"></p>
+  <p class="pago-aviso" id="pagar-confirmado" hidden>Pagamento confirmado pelo tesoureiro. Seus números estão garantidos.</p>
+  <div id="pagar-pix" class="vista" style="gap:.9rem">
+    <div class="pix" id="pix">
+      <div class="qr" id="qr"></div>
+      <div class="pix-lado">
+        <p class="valor" id="pagar-valor"></p>
+        <p class="nota" id="pagar-prazo"></p>
+      </div>
+    </div>
+    <button type="button" class="btn pri" id="copiar-pix">Copiar código PIX</button>
+    <p class="copia-ok" id="copia-ok" role="status"></p>
+    <div class="campo">
+      <label for="pix-codigo">Código PIX copia e cola</label>
+      <textarea id="pix-codigo" rows="6" readonly></textarea>
+    </div>
+    <dl class="conferir">
+      <div><dt>Chave PIX</dt><dd id="pagar-chave"></dd></div>
+      <div><dt>Nome que aparece no banco</dt><dd id="pagar-favorecido"></dd></div>
+    </dl>
+    <p class="nota">Confira esse nome no aplicativo do banco antes de confirmar. Se aparecer outro, não pague e avise a coordenação.</p>
+    <h3>Depois de pagar</h3>
+    <p>Envie o comprovante ao tesoureiro. O número é seu quando ele confirmar o PIX no extrato.</p>
+    <a class="btn verde" id="enviar-comprovante" href="https://wa.me/" target="_blank" rel="noopener">Enviar comprovante pelo WhatsApp</a>
+  </div>
+  <button type="button" class="btn sec" id="voltar-numeros">Voltar para os números</button>
+</section>
+
+<style>
+.vendidos{list-style:none;padding:0;columns:2;column-gap:1.5rem}
+.vendidos li{display:flex;gap:.6rem;padding:.3rem 0;border-bottom:1px solid var(--linha);break-inside:avoid}
+.vendidos b{flex:none;min-width:2.1rem;text-align:right;font-variant-numeric:tabular-nums}
+.vendidos span{min-width:0;overflow-wrap:anywhere}
+.regulamento ol{padding-left:1.4rem;display:flex;flex-direction:column;gap:.55rem;max-width:65ch}
+</style>
+<section class="secao">
+  <h2>Números já pagos <span class="tag">nomes de exemplo</span></h2>
+  <p class="nota" id="vendidos-texto"></p>
+  <ul class="vendidos" id="lista-vendidos"></ul>
+</section>
+
+<section class="secao regulamento">
+  <h2>Regulamento</h2>
+  <ol>
+    <li>São 200 números, de 1 a 200. Cada número custa R$ 10,00.</li>
+    <li>O número é seu quando o tesoureiro confirma o PIX no extrato. Reserva sem pagamento em 24 horas volta a ficar livre.</li>
+    <li>As vendas terminam no sábado, 13/02/2027, às 18h. A lista final dos números pagos é publicada no grupo nesse mesmo dia.</li>
+    <li>Vale a extração da Loteria Federal de domingo, 14/02/2027. Pegam-se os três últimos algarismos do 1º prêmio. Se passar de 200, tira-se 200 até ficar entre 1 e 200. Final 000 vale 200. Exemplo: bilhete 54.267, final 267, número 67.</li>
+    <li>Se o número sorteado não tiver sido pago, vale o 2º prêmio, e assim até o 5º. Se nenhum servir, repete-se a regra na extração seguinte.</li>
+    <li>O prêmio é uma imagem da Sagrada Família em resina. A coordenação combina a entrega com o ganhador.</li>
+    <li>Tudo o que for arrecadado vai para a Pastoral Familiar da Diocese de Petrópolis. O total é divulgado junto com o resultado, em 15/02/2027.</li>
+    <li>Nome e WhatsApp servem só para esta rifa. Na lista pública aparece apenas o primeiro nome.</li>
+  </ol>
+  <p class="nota">Certificado de autorização do Ministério da Fazenda: a preencher. <span class="tag">pendente</span></p>
+</section>
+
+</div>
+
+<div class="vista" id="vista-tesoureiro" hidden>
+
+<style>
+.caixa{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.caixa div{min-width:0;background:var(--papel);border:1px solid var(--linha);border-radius:.8rem;padding:.7rem .75rem}
+.caixa dt{font-size:.8125rem;color:var(--cinza);line-height:1.3}
+.caixa dd{font-weight:700;font-size:1.3125rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.caixa dd small{display:block;font-weight:400;font-size:.8125rem;color:var(--cinza)}
+.lista{display:flex;flex-direction:column;gap:.75rem}
+.pend{display:flex;flex-direction:column;gap:.5rem;background:var(--papel);border:1px solid var(--linha);border-left:.4rem solid var(--ouro);border-radius:.8rem;padding:.8rem .9rem}
+.pend.urgente{border-left-color:var(--alerta)}
+.pend .pergunta{flex:1 1 100%;font-weight:700}
+.pend a,.pago-linha a{color:var(--azul);font-weight:700}
+.pago-linha{display:grid;grid-template-columns:1fr auto;gap:.1rem .75rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--linha)}
+.pago-linha p{min-width:0;overflow-wrap:anywhere}
+.pago-linha .btn{grid-row:1/span 2;grid-column:2}
+.marcar{display:flex;align-items:flex-start;gap:.6rem;font-weight:700}
+.marcar input{flex:none;width:1.5rem;height:1.5rem;margin:.1rem 0 0;accent-color:var(--azul)}
+.premios{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+.premios .campo:first-child{grid-column:1/-1}
+.apurado{list-style:none;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.apurado li{border-left:.4rem solid var(--linha);padding:.2rem 0 .2rem .7rem}
+.apurado li.ganhou{border-left-color:var(--ok)}
+.apurado li.ganhou strong{color:var(--ok)}
+</style>
+<section class="secao">
+  <h2>Área do tesoureiro</h2>
+  <p class="nota">Na versão final, esta área só abre com a senha do tesoureiro.</p>
+  <dl class="caixa">
+    <div><dt>Confirmado</dt><dd><span id="cx-pago"></span><small id="cx-pago-n"></small></dd></div>
+    <div><dt>Aguardando</dt><dd><span id="cx-res"></span><small id="cx-res-n"></small></dd></div>
+    <div><dt>Livres</dt><dd><span id="cx-livres"></span><small>de 200</small></dd></div>
+  </dl>
+</section>
+
+<section class="secao">
+  <h2>Aguardando pagamento</h2>
+  <p class="nota">Confirme só depois de ver o PIX no extrato do banco. Print de comprovante não vale.</p>
+  <div class="lista" id="t-aguardando"></div>
+</section>
+
+<section class="secao">
+  <h2>Registrar venda feita pessoalmente</h2>
+  <form class="folha" id="form-assistida" novalidate>
+    <div class="campo">
+      <label for="a-numeros">Números, separados por vírgula</label>
+      <input id="a-numeros" type="text" inputmode="text" placeholder="12, 45, 101" aria-describedby="e-assistida">
+    </div>
+    <div class="campo">
+      <label for="a-nome">Nome de quem comprou</label>
+      <input id="a-nome" type="text" autocapitalize="words" maxlength="60">
+    </div>
+    <div class="campo">
+      <label for="a-whats">WhatsApp com DDD (se tiver)</label>
+      <input id="a-whats" type="text" inputmode="tel" placeholder="(24) 99999-0000" maxlength="16">
+    </div>
+    <label class="marcar" for="a-pago"><input id="a-pago" type="checkbox" checked><span>Já recebi o pagamento (dinheiro ou PIX conferido)</span></label>
+    <p class="erro" id="e-assistida" role="alert" hidden></p>
+    <p class="copia-ok" id="ok-assistida" role="status"></p>
+    <button type="submit" class="btn pri">Registrar venda</button>
+  </form>
+</section>
+
+<section class="secao">
+  <h2>Pagos</h2>
+  <div id="t-pagos"></div>
+</section>
+
+<section class="secao">
+  <h2>Lista final para o grupo</h2>
+  <p class="nota">Publique no sábado, 13/02, depois de fechar as vendas e antes da extração.</p>
+  <div class="campo">
+    <label for="t-lista">Texto pronto para colar no WhatsApp</label>
+    <textarea id="t-lista" rows="8" readonly></textarea>
+  </div>
+  <button type="button" class="btn sec" id="copiar-lista">Copiar lista</button>
+  <p class="copia-ok" id="ok-lista" role="status"></p>
+</section>
+
+<section class="secao">
+  <h2>Apuração do sorteio</h2>
+  <p class="nota">Digite os bilhetes premiados da extração de domingo, 14/02/2027, como aparecem no site da Caixa. A página aplica a regra do regulamento.</p>
+  <form id="form-federal" novalidate>
+    <div class="premios">
+      <div class="campo"><label for="fed-1">1º prêmio</label><input id="fed-1" type="text" inputmode="numeric" maxlength="7" placeholder="00000"></div>
+      <div class="campo"><label for="fed-2">2º prêmio</label><input id="fed-2" type="text" inputmode="numeric" maxlength="7" placeholder="00000"></div>
+      <div class="campo"><label for="fed-3">3º prêmio</label><input id="fed-3" type="text" inputmode="numeric" maxlength="7" placeholder="00000"></div>
+      <div class="campo"><label for="fed-4">4º prêmio</label><input id="fed-4" type="text" inputmode="numeric" maxlength="7" placeholder="00000"></div>
+      <div class="campo"><label for="fed-5">5º prêmio</label><input id="fed-5" type="text" inputmode="numeric" maxlength="7" placeholder="00000"></div>
+    </div>
+  </form>
+  <ol class="apurado" id="apurado" aria-live="polite"></ol>
+</section>
+
+</div>
+
+<style>
+.rodape{display:flex;flex-direction:column;gap:.4rem;border-top:2px solid var(--ouro);padding-top:1rem;font-size:.9375rem;color:var(--cinza)}
+.rodape strong{color:var(--tinta);overflow-wrap:anywhere}
+</style>
+<footer class="rodape">
+  <p>Chave PIX oficial desta rifa: <strong>pastoralfamiliarpetropolis@gmail.com</strong>. Desconfie de qualquer outra chave e de pedido de pagamento por mensagem.</p>
+  <p>Pastoral Familiar · Diocese de Petrópolis</p>
+</footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+(function () {
+'use strict';
+
+/* ===== Dados fixos da rifa. É aqui que se trocam preço, prazo, chave e contatos. ===== */
+const CONFIG = {
+  total: 200,
+  preco: 10,
+  porFaixa: 50,
+  maxPorReserva: 10,
+  prazoHoras: 24,
+  chavePix: 'pastoralfamiliarpetropolis@gmail.com',
+  nomePix: 'PASTORAL FAMILIAR',  // recebedor dentro do código: até 25 letras, sem acento
+  cidadePix: 'PETROPOLIS',       // até 15 letras, sem acento
+  favorecido: '',                // nome que o banco mostra ao pagar (falta informar)
+  whatsTesoureiro: ''            // 55 + DDD + número, só algarismos (falta informar)
+};
+const HORA = 36e5;
+const CHAVE_LOCAL = 'rifa-pf-rascunho-v1';
+const PRENOMES = ['Maria', 'José', 'Ana', 'João', 'Teresa', 'Antônio', 'Luzia', 'Pedro', 'Rita', 'Paulo', 'Helena', 'Carlos', 'Cecília', 'Marcos', 'Clara', 'Luiz', 'Marta', 'Miguel', 'Regina', 'Rafael', 'Lúcia', 'André', 'Vera', 'Tiago', 'Sônia', 'Bento', 'Inês', 'Mateus', 'Rosa', 'Daniel', 'Glória', 'Vicente', 'Irene', 'Samuel'];
+const SOBRENOMES = ['Souza', 'Oliveira', 'Pereira', 'Lima', 'Ferreira', 'Costa', 'Almeida', 'Ribeiro', 'Carvalho', 'Gomes', 'Martins', 'Rocha'];
+
+let state;
+const carimbados = new Set();
+
+/* ===== Utilidades ===== */
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const pl = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
+const reais = v => 'R$\u00A0' + v.toFixed(2).replace('.', ',');
+const reaisCurto = v => 'R$\u00A0' + v.toLocaleString('pt-BR');
+const soDigitos = t => String(t).replace(/\D/g, '');
+const primeiroNome = nome => nome.trim().split(/\s+/)[0];
+const vencimento = r => r.criadoEm + CONFIG.prazoHoras * HORA;
+const quantos = lista => lista.reduce((s, r) => s + r.numeros.length, 0);
+
+function listaNumeros(ns) {
+  const a = ns.map(String);
+  return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
+}
+function mascaraFone(v) {
+  const d = soDigitos(v).slice(0, 11);
+  if (d.length < 3) return d;
+  if (d.length < 7) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+  if (d.length < 11) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+  return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+}
+const fmtDia = new Intl.DateTimeFormat('pt-BR', {weekday: 'long', day: '2-digit', month: '2-digit'});
+const fmtHora = new Intl.DateTimeFormat('pt-BR', {hour: '2-digit', minute: '2-digit'});
+const ate = ms => fmtDia.format(ms) + ', às ' + fmtHora.format(ms);
+function falta(ms) {
+  const min = Math.max(0, Math.round((ms - Date.now()) / 6e4));
+  const h = Math.floor(min / 60), m = min % 60;
+  return h ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min';
+}
+function ha(ms) {
+  const min = Math.max(0, Math.round((Date.now() - ms) / 6e4));
+  if (min < 1) return 'agora';
+  if (min < 60) return 'há ' + min + ' min';
+  const h = Math.round(min / 60);
+  return h < 48 ? 'há ' + h + ' h' : 'há ' + Math.round(h / 24) + ' dias';
+}
+
+/* ===== PIX copia e cola (BR Code estático, padrão do Banco Central) ===== */
+const campo = (id, valor) => id + String(valor.length).padStart(2, '0') + valor;
+function crc16(texto) {
+  let crc = 0xFFFF;
+  for (let i = 0; i < texto.length; i++) {
+    crc ^= texto.charCodeAt(i) << 8;
+    for (let b = 0; b < 8; b++) { crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1); crc &= 0xFFFF; }
+  }
+  return crc.toString(16).toUpperCase().padStart(4, '0');
+}
+function codigoPix(r) {
+  const valor = (r.numeros.length * CONFIG.preco).toFixed(2);
+  let conta = campo('00', 'br.gov.bcb.pix') + campo('01', CONFIG.chavePix);
+  const descricao = ('Rifa n ' + r.numeros.join(' ')).slice(0, 99 - conta.length - 4);
+  if (descricao) conta += campo('02', descricao);
+  const corpo = campo('00', '01') + campo('26', conta) + campo('52', '0000') + campo('53', '986') +
+    campo('54', valor) + campo('58', 'BR') + campo('59', CONFIG.nomePix.slice(0, 25)) +
+    campo('60', CONFIG.cidadePix.slice(0, 15)) + campo('62', campo('05', 'RIFA' + r.id)) + '6304';
+  return corpo + crc16(corpo);
+}
+function svgQR(texto) {
+  if (typeof window.qrcode !== 'function') return '';
+  const qr = window.qrcode(0, 'M');
+  qr.addData(texto);
+  qr.make();
+  const n = qr.getModuleCount(), m = 3;
+  let d = '';
+  for (let l = 0; l < n; l++) for (let c = 0; c < n; c++) if (qr.isDark(l, c)) d += 'M' + (c + m) + ' ' + (l + m) + 'h1v1h-1z';
+  const lado = n + 2 * m;
+  return '<svg viewBox="0 0 ' + lado + ' ' + lado + '" role="img" aria-label="QR code do PIX" shape-rendering="crispEdges"><rect width="' + lado + '" height="' + lado + '" fill="#fff"/><path d="' + d + '" fill="#0F2D5C"/></svg>';
+}
+
+/* ===== Regra do sorteio: três últimos algarismos, tirando 200 até ficar entre 1 e 200 ===== */
+function numeroDoPremio(bilhete) {
+  const d = soDigitos(bilhete);
+  if (d.length < 3) return null;
+  let n = parseInt(d.slice(-3), 10);
+  if (n === 0) return 200;
+  while (n > 200) n -= 200;
+  return n;
+}
+
+/* ===== Estado ===== */
+function estadoInicial() {
+  return {
+    v: 1, vista: 'comprar', passo: 'escolher', faixa: 0, selecao: [],
+    form: {nome: '', whats: ''}, reservaAtual: null, confirma: null, reservas: {},
+    federal: ['', '', '', '', ''], assistida: {numeros: '', nome: '', whats: '', pago: true}
+  };
+}
+function exemplos() {
+  let a = 20270214;
+  const rnd = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const livres = Array.from({length: CONFIG.total}, (_, i) => i + 1);
+  const tira = () => livres.splice(Math.floor(rnd() * livres.length), 1)[0];
+  const agora = Date.now(), r = {};
+  for (let i = 0; i < 34; i++) {
+    const sorte = rnd(), qtd = sorte < 0.6 ? 1 : sorte < 0.88 ? 2 : 3, pago = i < 28;
+    const id = 'EX' + String(i + 1).padStart(2, '0');
+    r[id] = {
+      id, nome: PRENOMES[i % PRENOMES.length] + ' ' + SOBRENOMES[(i * 5) % SOBRENOMES.length],
+      whats: '249000000' + String(i + 1).padStart(2, '0'),
+      numeros: Array.from({length: qtd}, tira).sort((x, y) => x - y),
+      status: pago ? 'pago' : 'reservado', forma: 'pix',
+      criadoEm: agora - (pago ? (30 + i * 9) * HORA : (1 + (i - 28) * 4.3) * HORA),
+      pagoEm: pago ? agora - (28 + i * 9) * HORA : null, exemplo: true, meu: false
+    };
+  }
+  return r;
+}
+function salvar() {
+  try { localStorage.setItem(CHAVE_LOCAL, JSON.stringify({v: 1, reservas: state.reservas})); } catch (e) { /* sem armazenamento: segue só na memória */ }
+}
+function carregar() {
+  try {
+    const d = JSON.parse(localStorage.getItem(CHAVE_LOCAL) || 'null');
+    return d && d.v === 1 && d.reservas ? d.reservas : null;
+  } catch (e) { return null; }
+}
+function mapa() {
+  const m = new Map();
+  for (const r of Object.values(state.reservas)) for (const n of r.numeros) m.set(n, r);
+  return m;
+}
+function limparVencidas() {
+  let mudou = false;
+  for (const r of Object.values(state.reservas)) {
+    if (r.status === 'reservado' && vencimento(r) < Date.now()) { delete state.reservas[r.id]; mudou = true; }
+  }
+  if (mudou) salvar();
+  return mudou;
+}
+function novoId() {
+  const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let id;
+  do { id = 'R'; for (let i = 0; i < 4; i++) id += abc[Math.floor(Math.random() * abc.length)]; } while (state.reservas[id]);
+  return id;
+}
+function apurar() {
+  const m = mapa(), linhas = [];
+  let ganhador = null;
+  state.federal.forEach((bilhete, i) => {
+    const n = numeroDoPremio(bilhete);
+    if (n === null) return;
+    const r = m.get(n), pago = !!r && r.status === 'pago';
+    linhas.push({ordem: i + 1, bilhete: soDigitos(bilhete), final: soDigitos(bilhete).slice(-3), n, r, pago, vale: pago && !ganhador});
+    if (pago && !ganhador) ganhador = {n, r, ordem: i + 1};
+  });
+  return {linhas, ganhador};
+}
+
+/* ===== Desenho da página ===== */
+function renderVista() {
+  const tes = state.vista === 'tesoureiro';
+  $('vista-comprar').hidden = tes;
+  $('vista-tesoureiro').hidden = !tes;
+  tes ? $('papel-tesoureiro').setAttribute('aria-current', 'page') : $('papel-tesoureiro').removeAttribute('aria-current');
+  tes ? $('papel-comprar').removeAttribute('aria-current') : $('papel-comprar').setAttribute('aria-current', 'page');
+}
+function renderAndamento() {
+  const rs = Object.values(state.reservas);
+  const pagos = quantos(rs.filter(r => r.status === 'pago')), res = quantos(rs.filter(r => r.status === 'reservado'));
+  const livres = CONFIG.total - pagos - res;
+  $('m-pago').style.width = (pagos / CONFIG.total * 100) + '%';
+  $('m-res').style.width = (res / CONFIG.total * 100) + '%';
+  const texto = pl(pagos, 'pago', 'pagos') + ' · ' + pl(res, 'reservado', 'reservados') + ' · ' + pl(livres, 'livre', 'livres');
+  $('andamento-texto').textContent = texto;
+  $('medidor').setAttribute('aria-label', 'Andamento das vendas: ' + texto);
+}
+function renderResultado() {
+  const g = apurar().ganhador;
+  $('resultado').hidden = !g;
+  if (g) $('resultado-texto').innerHTML = 'Número sorteado: <strong>' + g.n + '</strong>, de ' + esc(primeiroNome(g.r.nome)) + '. Valeu o ' + g.ordem + 'º prêmio da Loteria Federal.';
+}
+function renderMeus() {
+  const meus = Object.values(state.reservas).filter(r => r.meu).sort((x, y) => y.criadoEm - x.criadoEm);
+  $('meus').hidden = !meus.length;
+  $('meus-lista').innerHTML = meus.map(r => {
+    const pago = r.status === 'pago';
+    let bate = '';
+    if (pago && state.vista === 'comprar' && !carimbados.has(r.id)) { carimbados.add(r.id); bate = ' bate'; }
+    return '<article class="meu"><div class="toco" aria-hidden="true">' + r.numeros.map(n => '<span>' + n + '</span>').join('') + '</div>' +
+      '<div class="meu-dados"><p class="meu-nome">' + esc(r.nome) + '</p>' +
+      '<p>' + pl(r.numeros.length, 'número', 'números') + ': ' + listaNumeros(r.numeros) + ' · ' + reais(r.numeros.length * CONFIG.preco) + '</p>' +
+      (pago
+        ? '<p class="situacao ok">Pagamento confirmado</p><span class="carimbo' + bate + '" aria-hidden="true">PAGO</span>'
+        : '<p class="situacao espera">Aguardando PIX · vence em <span data-vence="' + vencimento(r) + '">' + falta(vencimento(r)) + '</span></p>' +
+          '<button type="button" class="btn pri mini" data-pagar="' + r.id + '">Pagar agora</button>') +
+      '</div></article>';
+  }).join('');
+}
+function renderPassos() {
+  for (const li of $('passos').children) {
+    li.dataset.p === state.passo ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current');
+  }
+  $('passo-escolher').hidden = state.passo !== 'escolher';
+  $('passo-dados').hidden = state.passo !== 'dados';
+  $('passo-pagar').hidden = state.passo !== 'pagar';
+}
+function renderFaixas() {
+  const m = mapa();
+  let html = '';
+  for (let f = 0; f < CONFIG.total / CONFIG.porFaixa; f++) {
+    const ini = f * CONFIG.porFaixa + 1, fim = ini + CONFIG.porFaixa - 1;
+    let livres = 0;
+    for (let n = ini; n <= fim; n++) if (!m.has(n)) livres++;
+    html += '<button type="button" data-f="' + f + '" aria-pressed="' + (f === state.faixa) + '" aria-label="Números de ' + ini + ' a ' + fim + ', ' + pl(livres, 'livre', 'livres') + '">' + ini + '–' + fim +
+      '<small>' + pl(livres, 'livre', 'livres') + '</small></button>';
+  }
+  $('faixas').innerHTML = html;
+}
+function rotuloNumero(n, s) {
+  return 'Número ' + n + ', ' + ({pago: 'pago', res: 'reservado', sel: 'escolhido por você', livre: 'livre'}[s]);
+}
+function renderGrade() {
+  const m = mapa(), ini = state.faixa * CONFIG.porFaixa + 1, fim = ini + CONFIG.porFaixa - 1;
+  $('grade').setAttribute('aria-label', 'Números de ' + ini + ' a ' + fim);
+  let html = '';
+  for (let n = ini; n <= fim; n++) {
+    const r = m.get(n), sel = state.selecao.includes(n);
+    const s = r ? (r.status === 'pago' ? 'pago' : 'res') : (sel ? 'sel' : 'livre');
+    html += '<button type="button" class="num" data-n="' + n + '" data-s="' + s + '" aria-label="' + rotuloNumero(n, s) + '"' +
+      (r ? ' disabled' : ' aria-pressed="' + sel + '"') + '>' + n + '</button>';
+  }
+  $('grade').innerHTML = html;
+}
+function renderBarraAcao() {
+  const q = state.selecao.length;
+  $('barra-acao').hidden = !q;
+  if (!q) return;
+  $('ba-total').textContent = reais(q * CONFIG.preco);
+  $('ba-numeros').textContent = pl(q, 'número', 'números') + ': ' + listaNumeros(state.selecao);
+}
+function renderDados() {
+  $('dados-numeros').innerHTML = state.selecao.map(n => '<li>' + n + '</li>').join('');
+  $('dados-total').textContent = pl(state.selecao.length, 'número', 'números') + ' · total ' + reais(state.selecao.length * CONFIG.preco);
+}
+function renderPagar() {
+  const r = state.reservas[state.reservaAtual];
+  if (state.passo !== 'pagar') return;
+  if (!r) { state.passo = 'escolher'; state.reservaAtual = null; renderPassos(); return; }
+  const total = r.numeros.length * CONFIG.preco, pago = r.status === 'pago';
+  $('pagar-resumo').textContent = 'Reserva ' + r.id + ': ' + (r.numeros.length === 1 ? 'número ' : 'números ') + listaNumeros(r.numeros) + ', em nome de ' + r.nome + '.';
+  $('pagar-confirmado').hidden = !pago;
+  $('pagar-pix').hidden = pago;
+  if (pago) return;
+  const codigo = codigoPix(r), qr = svgQR(codigo);
+  $('qr').innerHTML = qr;
+  $('qr').hidden = !qr;
+  $('pix').classList.toggle('sem-qr', !qr);
+  $('pagar-valor').textContent = reais(total);
+  $('pagar-prazo').textContent = 'Pague até ' + ate(vencimento(r)) + '. Depois disso os números voltam a ficar livres.';
+  $('pix-codigo').value = codigo;
+  $('pagar-chave').textContent = CONFIG.chavePix;
+  $('pagar-favorecido').innerHTML = CONFIG.favorecido ? esc(CONFIG.favorecido) : 'A coordenação ainda vai informar <span class="tag">pendente</span>';
+  const msg = 'Olá! Reservei na Rifa Solidária ' + (r.numeros.length === 1 ? 'o número ' : 'os números ') + listaNumeros(r.numeros) +
+    ' (reserva ' + r.id + '), em nome de ' + r.nome + '. Total: ' + reais(total) + '. Segue o comprovante do PIX.';
+  $('enviar-comprovante').href = 'https://wa.me/' + CONFIG.whatsTesoureiro + '?text=' + encodeURIComponent(msg);
+}
+function renderVendidos() {
+  const linhas = [];
+  for (const r of Object.values(state.reservas)) if (r.status === 'pago') for (const n of r.numeros) linhas.push([n, primeiroNome(r.nome)]);
+  linhas.sort((x, y) => x[0] - y[0]);
+  $('vendidos-texto').textContent = linhas.length ? 'Só aparece o primeiro nome de quem comprou.' : 'Ainda não há números pagos.';
+  $('lista-vendidos').innerHTML = linhas.map(l => '<li><b>' + l[0] + '</b><span>' + esc(l[1]) + '</span></li>').join('');
+}
+function contato(r) {
+  if (!r.whats) return 'Sem WhatsApp informado';
+  const fone = mascaraFone(r.whats);
+  return r.exemplo ? 'WhatsApp ' + fone : 'WhatsApp <a href="https://wa.me/55' + r.whats + '" target="_blank" rel="noopener">' + fone + '</a>';
+}
+function renderTesoureiro() {
+  const rs = Object.values(state.reservas);
+  const pagos = rs.filter(r => r.status === 'pago').sort((x, y) => y.pagoEm - x.pagoEm);
+  const espera = rs.filter(r => r.status === 'reservado').sort((x, y) => x.criadoEm - y.criadoEm);
+  const nPagos = quantos(pagos), nEspera = quantos(espera);
+  $('cx-pago').textContent = reaisCurto(nPagos * CONFIG.preco);
+  $('cx-pago-n').textContent = pl(nPagos, 'número', 'números');
+  $('cx-res').textContent = reaisCurto(nEspera * CONFIG.preco);
+  $('cx-res-n').textContent = pl(nEspera, 'número', 'números');
+  $('cx-livres').textContent = CONFIG.total - nPagos - nEspera;
+
+  $('t-aguardando').innerHTML = espera.length ? espera.map(r => {
+    const vence = vencimento(r), urgente = vence - Date.now() < 3 * HORA;
+    const botoes = state.confirma === r.id
+      ? '<p class="pergunta">Liberar ' + listaNumeros(r.numeros) + ' para venda?</p>' +
+        '<button type="button" class="btn sec mini" data-acao="liberar-sim" data-id="' + r.id + '">Sim, liberar</button>' +
+        '<button type="button" class="btn sec mini" data-acao="liberar-nao">Não</button>'
+      : '<button type="button" class="btn pri mini" data-acao="confirmar" data-id="' + r.id + '">Confirmar pagamento</button>' +
+        '<button type="button" class="btn sec mini" data-acao="liberar" data-id="' + r.id + '">Liberar</button>';
+    return '<article class="pend' + (urgente ? ' urgente' : '') + '"><h3>' + esc(r.nome) + (r.exemplo ? ' <span class="tag">exemplo</span>' : '') + '</h3>' +
+      '<ul class="chips" aria-label="Números">' + r.numeros.map(n => '<li>' + n + '</li>').join('') + '</ul>' +
+      '<p><strong>' + reais(r.numeros.length * CONFIG.preco) + '</strong> · reserva ' + r.id + ' · feita ' + ha(r.criadoEm) +
+      ' · vence em <span data-vence="' + vence + '">' + falta(vence) + '</span></p>' +
+      '<p>' + contato(r) + '</p><div class="acoes">' + botoes + '</div></article>';
+  }).join('') : '<p class="nota">Nenhuma reserva esperando pagamento.</p>';
+
+  $('t-pagos').innerHTML = pagos.length ? pagos.map(r => {
+    const aviso = 'Olá! Confirmamos o seu PIX da Rifa Solidária. ' + (r.numeros.length === 1 ? 'Seu número ' + r.numeros[0] + ' está garantido.' : 'Seus números ' + listaNumeros(r.numeros) + ' estão garantidos.') + ' Boa sorte!';
+    const avisar = r.whats && !r.exemplo ? ' · <a href="https://wa.me/55' + r.whats + '?text=' + encodeURIComponent(aviso) + '" target="_blank" rel="noopener">Avisar no WhatsApp</a>' : '';
+    return '<div class="pago-linha"><p><strong>' + listaNumeros(r.numeros) + '</strong> · ' + esc(r.nome) + (r.exemplo ? ' <span class="tag">exemplo</span>' : '') + '</p>' +
+      '<p class="nota">' + reais(r.numeros.length * CONFIG.preco) + ' · ' + (r.forma === 'dinheiro' ? 'recebido em mãos' : 'PIX') + ' · confirmado ' + ha(r.pagoEm) + avisar + '</p>' +
+      '<button type="button" class="btn sec mini" data-acao="desfazer" data-id="' + r.id + '">Desfazer</button></div>';
+  }).join('') : '<p class="nota">Nenhum pagamento confirmado ainda.</p>';
+
+  const linhas = [];
+  for (const r of pagos) for (const n of r.numeros) linhas.push([n, primeiroNome(r.nome)]);
+  linhas.sort((x, y) => x[0] - y[0]);
+  $('t-lista').value = 'RIFA SOLIDÁRIA · Pastoral Familiar da Diocese de Petrópolis\n' +
+    'Lista final: ' + pl(linhas.length, 'número pago', 'números pagos') + ' de ' + CONFIG.total + '\n' +
+    'Sorteio pela Loteria Federal de domingo, 14/02/2027\n\n' +
+    linhas.map(l => String(l[0]).padStart(3, '0') + ' ' + l[1]).join('\n');
+
+  const ap = apurar();
+  $('apurado').innerHTML = ap.linhas.map(l => {
+    const quem = l.pago ? 'pago por ' + esc(l.r.nome) : (l.r ? 'só reservado, sem pagamento' : 'não foi vendido');
+    const fim = l.vale ? ' <strong>Ganhador.</strong>' : (l.pago ? '' : ' Vale o próximo prêmio.');
+    return '<li class="' + (l.vale ? 'ganhou' : '') + '">' + l.ordem + 'º prêmio ' + esc(l.bilhete) + ': final ' + esc(l.final) + ', número <strong>' + l.n + '</strong>, ' + quem + '.' + fim + '</li>';
+  }).join('');
+}
+function atualizarTempos() {
+  document.querySelectorAll('[data-vence]').forEach(el => { el.textContent = falta(+el.dataset.vence); });
+}
+function renderTudo() {
+  renderVista(); renderAndamento(); renderResultado(); renderMeus(); renderPassos();
+  renderFaixas(); renderGrade(); renderBarraAcao(); renderDados(); renderPagar(); renderVendidos(); renderTesoureiro();
+}
+function mudou() { salvar(); renderTudo(); }
+function irPara(passo, foco) {
+  state.passo = passo;
+  renderTudo();
+  $('passos').scrollIntoView({block: 'start'});
+  if (foco) $(foco).focus({preventScroll: true});
+}
+function mostrarErro(id, texto) {
+  $(id).textContent = texto;
+  $(id).hidden = !texto;
+}
+
+/* ===== Ações do comprador ===== */
+$('faixas').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  state.faixa = +b.dataset.f;
+  renderFaixas(); renderGrade();
+  $('aviso-grade').textContent = '';
+});
+$('grade').addEventListener('click', e => {
+  const b = e.target.closest('.num');
+  if (!b || b.disabled) return;
+  const n = +b.dataset.n, i = state.selecao.indexOf(n);
+  $('aviso-grade').textContent = '';
+  if (i >= 0) state.selecao.splice(i, 1);
+  else {
+    if (state.selecao.length >= CONFIG.maxPorReserva) {
+      $('aviso-grade').textContent = 'Cada reserva leva até ' + CONFIG.maxPorReserva + ' números. Conclua esta e faça outra em seguida.';
+      return;
+    }
+    state.selecao.push(n);
+    state.selecao.sort((x, y) => x - y);
+  }
+  const s = i < 0 ? 'sel' : 'livre';
+  b.dataset.s = s;
+  b.setAttribute('aria-pressed', i < 0);
+  b.setAttribute('aria-label', rotuloNumero(n, s));
+  renderBarraAcao();
+});
+$('continuar').addEventListener('click', () => irPara('dados', 'f-nome'));
+$('voltar-escolher').addEventListener('click', () => irPara('escolher'));
+$('voltar-numeros').addEventListener('click', () => { state.reservaAtual = null; irPara('escolher'); });
+$('f-nome').addEventListener('input', e => { state.form.nome = e.target.value; });
+$('f-whats').addEventListener('input', e => { e.target.value = mascaraFone(e.target.value); state.form.whats = e.target.value; });
+$('form-dados').addEventListener('submit', e => {
+  e.preventDefault();
+  const nome = state.form.nome.trim().replace(/\s+/g, ' '), fone = soDigitos(state.form.whats);
+  const erroNome = nome.length < 3 ? 'Escreva seu nome completo.' : '';
+  const erroFone = fone.length < 10 ? 'Escreva o WhatsApp com DDD. Exemplo: (24) 99999-0000.' : '';
+  mostrarErro('e-nome', erroNome);
+  mostrarErro('e-whats', erroFone);
+  if (erroNome) { $('f-nome').focus(); return; }
+  if (erroFone) { $('f-whats').focus(); return; }
+  limparVencidas();
+  const m = mapa(), ocupados = state.selecao.filter(n => m.has(n));
+  if (ocupados.length || !state.selecao.length) {
+    state.selecao = state.selecao.filter(n => !m.has(n));
+    irPara('escolher');
+    $('aviso-grade').textContent = ocupados.length
+      ? 'Alguém reservou ' + listaNumeros(ocupados) + ' antes. Escolha outro número.'
+      : 'Escolha pelo menos um número.';
+    return;
+  }
+  const id = novoId();
+  state.reservas[id] = {id, nome, whats: fone, numeros: state.selecao.slice(), status: 'reservado', forma: 'pix', criadoEm: Date.now(), pagoEm: null, exemplo: false, meu: true};
+  state.selecao = [];
+  state.reservaAtual = id;
+  salvar();
+  irPara('pagar', 'titulo-pagar');
+});
+$('copiar-pix').addEventListener('click', () => {
+  const codigo = $('pix-codigo').value;
+  const ok = () => { $('copia-ok').textContent = 'Código copiado. Abra o aplicativo do banco e escolha PIX copia e cola.'; };
+  const falhou = () => {
+    $('pix-codigo').focus();
+    $('pix-codigo').select();
+    $('copia-ok').textContent = 'Não deu para copiar sozinho. O código abaixo já está marcado: segure o dedo nele e escolha Copiar.';
+  };
+  try { navigator.clipboard.writeText(codigo).then(ok, falhou); } catch (err) { falhou(); }
+});
+$('meus-lista').addEventListener('click', e => {
+  const b = e.target.closest('[data-pagar]');
+  if (!b) return;
+  state.reservaAtual = b.dataset.pagar;
+  $('copia-ok').textContent = '';
+  irPara('pagar', 'titulo-pagar');
+});
+
+/* ===== Ações do tesoureiro ===== */
+$('t-aguardando').addEventListener('click', e => {
+  const b = e.target.closest('[data-acao]');
+  if (!b) return;
+  const r = state.reservas[b.dataset.id];
+  if (b.dataset.acao === 'confirmar' && r) { r.status = 'pago'; r.pagoEm = Date.now(); }
+  if (b.dataset.acao === 'liberar' && r) state.confirma = r.id;
+  if (b.dataset.acao === 'liberar-sim' && r) { delete state.reservas[r.id]; state.confirma = null; }
+  if (b.dataset.acao === 'liberar-nao') state.confirma = null;
+  mudou();
+});
+$('t-pagos').addEventListener('click', e => {
+  const b = e.target.closest('[data-acao="desfazer"]');
+  const r = b && state.reservas[b.dataset.id];
+  if (!r) return;
+  r.status = 'reservado'; r.pagoEm = null; r.criadoEm = Date.now();
+  carimbados.delete(r.id);
+  mudou();
+});
+$('a-numeros').addEventListener('input', e => { state.assistida.numeros = e.target.value; });
+$('a-nome').addEventListener('input', e => { state.assistida.nome = e.target.value; });
+$('a-whats').addEventListener('input', e => { e.target.value = mascaraFone(e.target.value); state.assistida.whats = e.target.value; });
+$('a-pago').addEventListener('change', e => { state.assistida.pago = e.target.checked; });
+$('form-assistida').addEventListener('submit', e => {
+  e.preventDefault();
+  $('ok-assistida').textContent = '';
+  const numeros = Array.from(new Set((state.assistida.numeros.match(/\d+/g) || []).map(Number))).sort((x, y) => x - y);
+  const nome = state.assistida.nome.trim().replace(/\s+/g, ' '), fone = soDigitos(state.assistida.whats);
+  limparVencidas();
+  const m = mapa(), fora = numeros.filter(n => n < 1 || n > CONFIG.total), ocupados = numeros.filter(n => m.has(n));
+  let erro = '';
+  if (!numeros.length) erro = 'Escreva os números separados por vírgula. Exemplo: 12, 45, 101.';
+  else if (fora.length) erro = 'Só existem números de 1 a ' + CONFIG.total + '. Tire ' + listaNumeros(fora) + ' da lista.';
+  else if (ocupados.length) erro = (ocupados.length === 1 ? 'O número ' + ocupados[0] + ' já está com outra pessoa.' : 'Os números ' + listaNumeros(ocupados) + ' já estão com outras pessoas.') + ' Tire da lista e registre de novo.';
+  else if (nome.length < 3) erro = 'Escreva o nome de quem comprou.';
+  else if (fone && fone.length < 10) erro = 'O WhatsApp precisa do DDD. Exemplo: (24) 99999-0000. Ou deixe em branco.';
+  mostrarErro('e-assistida', erro);
+  if (erro) return;
+  const id = novoId(), pago = state.assistida.pago, agora = Date.now();
+  state.reservas[id] = {id, nome, whats: fone, numeros, status: pago ? 'pago' : 'reservado', forma: pago ? 'dinheiro' : 'pix', criadoEm: agora, pagoEm: pago ? agora : null, exemplo: false, meu: false};
+  state.assistida = {numeros: '', nome: '', whats: '', pago: true};
+  $('form-assistida').reset();
+  mudou();
+  $('ok-assistida').textContent = 'Venda registrada: ' + listaNumeros(numeros) + ' para ' + nome + (pago ? ', já pago.' : ', aguardando pagamento.');
+});
+$('copiar-lista').addEventListener('click', () => {
+  const ok = () => { $('ok-lista').textContent = 'Lista copiada. Cole no grupo do WhatsApp.'; };
+  const falhou = () => {
+    $('t-lista').focus();
+    $('t-lista').select();
+    $('ok-lista').textContent = 'Não deu para copiar sozinho. O texto acima já está marcado: segure o dedo nele e escolha Copiar.';
+  };
+  try { navigator.clipboard.writeText($('t-lista').value).then(ok, falhou); } catch (err) { falhou(); }
+});
+for (let i = 0; i < 5; i++) {
+  $('fed-' + (i + 1)).addEventListener('input', e => {
+    e.target.value = soDigitos(e.target.value).slice(0, 6);
+    state.federal[i] = e.target.value;
+    renderTesoureiro(); renderResultado();
+  });
+}
+
+/* ===== Rascunho: papéis, recomeço, relógio, exportação ===== */
+$('recomecar').addEventListener('click', () => {
+  const vista = state.vista;
+  state = estadoInicial();
+  state.vista = vista;
+  state.reservas = exemplos();
+  carimbados.clear();
+  reporCampos();
+  mudou();
+});
+addEventListener('hashchange', () => {
+  state.vista = location.hash === '#tesoureiro' ? 'tesoureiro' : 'comprar';
+  renderTudo();
+  scrollTo(0, 0);
+});
+setInterval(() => { limparVencidas() ? renderTudo() : atualizarTempos(); }, 60000);
+addEventListener('claude:export', e => {
+  try {
+    const m = mapa();
+    e.detail.setRows('#grade', Array.from({length: CONFIG.total}, (_, i) => {
+      const r = m.get(i + 1);
+      return {'Número': String(i + 1), 'Situação': r ? (r.status === 'pago' ? 'Pago' : 'Reservado') : 'Livre', 'Primeiro nome': r ? primeiroNome(r.nome) : ''};
+    }));
+  } catch (err) { /* exportação indisponível */ }
+});
+
+function reporCampos() {
+  $('f-nome').value = state.form.nome;
+  $('f-whats').value = state.form.whats;
+  $('a-numeros').value = state.assistida.numeros;
+  $('a-nome').value = state.assistida.nome;
+  $('a-whats').value = state.assistida.whats;
+  $('a-pago').checked = state.assistida.pago;
+  state.federal.forEach((v, i) => { $('fed-' + (i + 1)).value = v; });
+}
+function iniciar(dados) {
+  state = estadoInicial();
+  if (dados && dados.v === 1 && dados.reservas) Object.assign(state, dados);
+  else state.reservas = carregar() || exemplos();
+  state.vista = location.hash === '#tesoureiro' ? 'tesoureiro' : 'comprar';
+  limparVencidas();
+  reporCampos();
+  renderTudo();
+}
+
+/* Uma versão nova recarrega a página: o estado inteiro é guardado e reposto. */
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => state);
+if (hot && hot.ready) hot.ready(iniciar); else iniciar((hot && hot.data) || {});
+})();
+</script>
+</body>
+</html>
