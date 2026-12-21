@@ -330,6 +330,49 @@ function falaAniversarios(ANIV, slotData, now) {
   return { fala: `${maiusc(qd)}${p.dia ? ':' : '.'} ${p.dia ? pg.fala : maiusc(pg.fala)}${maisTxt(pg.resto, 'aniversário')}`, resto: pg.resto, ref: p.ate };
 }
 
+// ---- Boas-vindas (como a janela de entrada do app): saudação, felicitação do dia, salmo e presenças
+function saudacao(hm) { const h = +String(hm || '12').slice(0, 2); return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; }
+// Refrão do salmo do dia -> {txt, ref} ou null
+function salmoDe(json) {
+  if (!json) return null;
+  let x = null; try { x = C.bvSalmo(C.litNorm(json)); } catch { x = null; }
+  if (!x) return null;
+  const m = /Sl\s*(\d+)/.exec(x[1] || '');
+  return { txt: ssml(x[0]), ref: m ? 'Salmo ' + m[1] : '' };
+}
+// Reserva sem internet ou sem salmo: orações tradicionais (as mesmas do app)
+function oracaoReserva(now) { const d = new Date(now.dia), doy = Math.floor((now.dia - Date.UTC(d.getUTCFullYear(), 0, 1)) / C.DAY); const r = C.BVRES[doy % C.BVRES.length]; return { txt: ssml(r[0]), nome: r[1] }; }
+// Presenças registradas nas atas (semana começa no domingo, como no app)
+function presencas(ATAS, me, now) {
+  const hoje = C.iso(now.dia), w0 = C.iso(now.dia - new Date(now.dia).getUTCDay() * C.DAY), m0 = hoje.slice(0, 8) + '01';
+  let sem = 0, mes = 0;
+  for (const a of ATAS || []) {
+    if (!a || !(a.presentes || []).some(p => p && p.id === me)) continue;
+    const m = /-(\d{4})(\d{2})(\d{2})$/.exec(String(a.id || ''));
+    const d = m ? `${m[1]}-${m[2]}-${m[3]}` : String(a.date || '');
+    if (!d || d > hoje) continue;
+    if (d >= m0) mes++; if (d >= w0) sem++;
+  }
+  return { sem, mes };
+}
+function parabensTxt(c) {
+  if (!c.mes) return '';
+  const pl = n => n === 1 ? '1 evento' : n + ' eventos';
+  return `Parabéns! Você participou de ${c.sem ? pl(c.sem) + ' nesta semana e ' : ''}${pl(c.mes)} neste mês.`;
+}
+// Aniversário, bodas ou ordenação da própria pessoa hoje
+function festaTxt(ME, now, nome) {
+  const m = ME || {}, d = new Date(now.dia), k = C.p2(d.getUTCDate()) + '/' + C.p2(d.getUTCMonth() + 1), Y = d.getUTCFullYear(), L = [];
+  if (C.anivK(m.nasc) === k) L.push(`Feliz aniversário${nome ? ', ' + nome : ''}! Hoje é o seu dia. Agradecemos a Deus pela sua vida e por você fazer parte desta família da Pastoral Familiar. Receba um abraço carinhoso de todos nós!`);
+  if (C.anivK(m.casamento) === k) { const a = C.anivAno(m.casamento), n = a ? Y - a : 0, b = n > 0 ? C.BODAS[n] : ''; L.push(`Feliz aniversário de casamento! ${n > 0 ? `Hoje vocês completam ${n} ${n === 1 ? 'ano' : 'anos'} de casados${b ? ', Bodas de ' + b : ''}. ` : ''}Obrigado pelo testemunho de amor e de fidelidade. Recebam o nosso abraço carinhoso!`); }
+  if (C.anivK(m.ordenacao) === k) { const rel = m.vocacao === 'religioso', a = C.anivAno(m.ordenacao), n = a ? Y - a : 0; L.push(`Feliz aniversário de ${rel ? 'profissão religiosa' : 'ordenação'}! ${n > 0 ? `Hoje você completa ${n} ${n === 1 ? 'ano' : 'anos'}${C.JUBILEU[n] ? ', ' + C.JUBILEU[n] : ''}. ` : ''}Obrigado pelo seu sim generoso. Receba um abraço carinhoso de toda a Pastoral Familiar!`); }
+  return ssml(L.join(' '));
+}
+function boasVindas(o) {
+  const sal = o.salmo ? `O salmo de hoje diz: ${o.salmo.txt}${/[.!?…]$/.test(o.salmo.txt) ? '' : '.'}` : `Uma oração para hoje: ${o.reserva.txt}`;
+  return [`${saudacao(o.now.hm)}${o.nome ? ', ' + ssml(o.nome) : ''}!`, festaTxt(o.ME, o.now, ''), sal, parabensTxt(o.cont)].filter(Boolean).join(' ');
+}
+
 // ---- Avisos do mural
 function avisosNovos(AV, cientes, me, now) {
   const hoje = C.iso(now.dia), lim = new Date(Date.now() - DIAS_AVISO * 864e5).toISOString();
@@ -404,5 +447,5 @@ function lembreteEvento(e, t, now) {
 module.exports = {
   agora, preparar, ocorrencias, falaDia, falaPeriodo, continuar, proximo, falaProximo, periodo, responder, ssml, horaTxt, diaTxt, quandoTxt,
   buscar, porEvento, assuntoDe, falaBusca, falaLiturgia, falaSanto, falaAniversarios, falaProxAniv, seguinte, avisosNovos, falaAviso, turnosDe, turnoTxt, falaMeusTurnos,
-  turnosVagos, faltam, opcoesTxt, lembreteDe, lembreteEvento, maiusc, lista, ORD, MAXFALA, DIAS_AVISO, DIAS_VAGO, MIN_LEMBRETE,
+  turnosVagos, faltam, opcoesTxt, saudacao, salmoDe, oracaoReserva, presencas, parabensTxt, festaTxt, boasVindas, lembreteDe, lembreteEvento, maiusc, lista, ORD, MAXFALA, DIAS_AVISO, DIAS_VAGO, MIN_LEMBRETE,
 };

@@ -157,6 +157,9 @@ var anivK=s=>{const x=anivDM(s);return x?p2(x[0])+'/'+p2(x[1]):''};
 function anivFonte(){const m=new Map(ANIV.map(a=>[a.id,a]));if(MEMB.length)MEMB.forEach(x=>{if(x.nasc||x.casamento||x.ordenacao)m.set(x.id,{...(m.get(x.id)||{}),id:x.id,nome:x.nome||'',nasc:x.nasc||'',casamento:x.casamento||'',ordenacao:x.ordenacao||'',vocacao:x.vocacao||'',conjuge:x.conjuge||'',conjugeNome:x.conjugeNome||'',paroquia:x.paroquia||''})});return[...m.values()]}
 function casal(a,byId){const sp=a.conjuge&&byId.get(a.conjuge),nm=x=>String(x||'').trim();if(sp)return{...a,id:[a.id,sp.id].sort().join('+'),nome:`${nm(a.nome)} e ${nm(sp.nome)}`,sp};if(a.conjugeNome)return{...a,nome:`${nm(a.nome)} e ${nm(a.conjugeNome)}`};return a}
 function anivDia(t){if(mode!=='fb'||!ME)return[];const d=new Date(t),k=p2(d.getUTCDate())+'/'+p2(d.getUTCMonth()+1),o=[],F=anivFonte(),byId=new Map(F.map(a=>[a.id,a]));for(const a of F){if(anivK(a.nasc)===k)o.push({a,k:'n',t:'Aniversário'});if(anivK(a.casamento)===k){const sp=a.conjuge&&byId.get(a.conjuge);if(!(sp&&anivK(sp.casamento)===k&&sp.id<a.id)){const y=anivAno(a.casamento),n=y?new Date(t).getUTCFullYear()-y:0;o.push({a:casal(a,byId),k:'c',t:n>0?`${n} ${n===1?'ano':'anos'} de casados${BODAS[n]?' · '+bodasTxt(n):''}`:'Bodas de casamento'})}}if(anivK(a.ordenacao)===k){const y=anivAno(a.ordenacao),n=y?new Date(t).getUTCFullYear()-y:0,b=a.vocacao==='religioso'?'profissão religiosa':'ordenação';o.push({a,k:'o',t:n>0?`${n} ${n===1?'ano':'anos'} de ${b}${JUBILEU[n]?' · '+JUBILEU[n]:''}`:'Aniversário de '+b})}}return o}
+function litNorm(j){const L=j.leituras||j,arr=x=>x==null?[]:Array.isArray(x)?x:[x],it=x=>typeof x==='string'?null:x;
+ const sec=(k,nome)=>arr(L[k]).map(it).filter(x=>x&&(x.texto||x.text)).map(x=>({nome,ref:x.referencia||'',tit:x.titulo||'',refrao:x.refrao||'',texto:x.texto||x.text||''}));
+ return{data:j.data||'',titulo:j.liturgia||'',cor:j.cor||'',secs:[...sec('primeiraLeitura','Primeira leitura'),...sec('salmo','Salmo responsorial'),...sec('segundaLeitura','Segunda leitura'),...sec('evangelho','Evangelho')]}}
 function evMeu(e){if(mode!=='fb'||!ME||e.ag==='particular'||(e.autor&&e.autor===myId())||(!e.pub&&!e.vis))return true;try{return visOkFor(ME,e,true)||acompVe(e)}catch{return true}}
 function evCanc(e,d){if(!e)return null;if(e.canc)return e.canc;if(!e.cancD||d==null)return null;return e.cancD[typeof d==='number'?iso(d):d]||null}
 var SANTOS={"01-01":"Santa Maria, Mãe de Deus","01-02":"São Basílio Magno e São Gregório Nazianzeno","01-03":"Santíssimo Nome de Jesus","01-07":"São Raimundo de Penyafort","01-13":"Santo Hilário","01-17":"Santo Antão","01-20":"São Sebastião e São Fabiano","01-21":"Santa Inês","01-22":"São Vicente, diácono e mártir","01-24":"São Francisco de Sales","01-25":"Conversão de São Paulo","01-26":"São Timóteo e São Tito","01-27":"Santa Ângela Mérici","01-28":"Santo Tomás de Aquino","01-31":"São João Bosco","02-02":"Apresentação do Senhor","02-03":"São Brás","02-05":"Santa Águeda","02-06":"São Paulo Miki e companheiros","02-08":"Santa Josefina Bakhita","02-10":"Santa Escolástica","02-11":"Nossa Senhora de Lourdes","02-14":"São Cirilo e São Metódio","02-17":"Sete Santos Fundadores dos Servitas","02-21":"São Pedro Damião","02-22":"Cátedra de São Pedro","02-23":"São Policarpo","03-04":"São Casimiro","03-07":"Santas Perpétua e Felicidade","03-08":"São João de Deus","03-09":"Santa Francisca Romana","03-17":"São Patrício","03-18":"São Cirilo de Jerusalém","03-19":"São José, esposo da Virgem Maria","03-23":"São Turíbio de Mogrovejo","03-25":"Anunciação do Senhor","04-02":"São Francisco de Paula","04-04":"Santo Isidoro","04-05":"São Vicente Ferrer","04-07":"São João Batista de La Salle","04-11":"Santo Estanislau","04-13":"São Martinho I","04-21":"Santo Anselmo","04-23":"São Jorge","04-24":"São Fidélis de Sigmaringa","04-25":"São Marcos, evangelista","04-28":"São Pedro Chanel e São Luís Maria Grignion de Montfort","04-29":"Santa Catarina de Sena","04-30":"São Pio V","05-01":"São José Operário","05-02":"Santo Atanásio","05-03":"São Filipe e São Tiago, apóstolos","05-12":"São Nereu, Santo Aquiles e São Pancrácio","05-13":"Nossa Senhora de Fátima","05-14":"São Matias, apóstolo","05-18":"São João I","05-20":"São Bernardino de Sena","05-21":"São Cristóvão Magallanes e companheiros","05-22":"Santa Rita de Cássia","05-25":"São Beda, o Venerável","05-26":"São Filipe Néri","05-27":"Santo Agostinho de Cantuária","05-29":"São Paulo VI","05-31":"Visitação de Nossa Senhora","06-01":"São Justino","06-02":"São Marcelino e São Pedro","06-03":"São Carlos Lwanga e companheiros","06-05":"São Bonifácio","06-06":"São Norberto","06-09":"São José de Anchieta","06-11":"São Barnabé, apóstolo","06-13":"Santo Antônio de Pádua","06-19":"São Romualdo","06-21":"São Luís Gonzaga","06-22":"São João Fisher e São Tomás More","06-24":"Natividade de São João Batista","06-27":"São Cirilo de Alexandria","06-28":"Santo Irineu","06-29":"São Pedro e São Paulo, apóstolos","06-30":"Primeiros Mártires da Igreja de Roma","07-03":"São Tomé, apóstolo","07-04":"Santa Isabel de Portugal","07-05":"Santo Antônio Maria Zaccaria","07-06":"Santa Maria Goretti","07-09":"Santa Paulina do Coração Agonizante de Jesus","07-11":"São Bento","07-13":"Santo Henrique","07-14":"São Camilo de Lellis","07-15":"São Boaventura","07-16":"Nossa Senhora do Carmo","07-17":"Bem-aventurado Inácio de Azevedo e companheiros","07-20":"Santo Apolinário","07-21":"São Lourenço de Bríndisi","07-22":"Santa Maria Madalena","07-23":"Santa Brígida","07-24":"São Charbel Makhluf","07-25":"São Tiago Maior, apóstolo","07-26":"São Joaquim e Santa Ana","07-29":"Santos Marta, Maria e Lázaro","07-30":"São Pedro Crisólogo","07-31":"Santo Inácio de Loyola","08-01":"Santo Afonso Maria de Ligório","08-02":"Santo Eusébio de Vercelli e São Pedro Julião Eymard","08-04":"São João Maria Vianney","08-05":"Dedicação da Basílica de Santa Maria Maior","08-06":"Transfiguração do Senhor","08-07":"São Sisto II e São Caetano","08-08":"São Domingos","08-09":"Santa Teresa Benedita da Cruz (Edith Stein)","08-10":"São Lourenço","08-11":"Santa Clara","08-12":"Santa Joana Francisca de Chantal","08-13":"Santa Dulce dos Pobres","08-14":"São Maximiliano Maria Kolbe","08-15":"Assunção de Nossa Senhora","08-16":"Santo Estêvão da Hungria","08-19":"São João Eudes","08-20":"São Bernardo","08-21":"São Pio X","08-22":"Nossa Senhora Rainha","08-23":"Santa Rosa de Lima","08-24":"São Bartolomeu, apóstolo","08-25":"São Luís de França e São José de Calasanz","08-27":"Santa Mônica","08-28":"Santo Agostinho","08-29":"Martírio de São João Batista","09-03":"São Gregório Magno","09-05":"Santa Teresa de Calcutá","09-08":"Natividade de Nossa Senhora","09-09":"São Pedro Claver","09-12":"Santíssimo Nome de Maria","09-13":"São João Crisóstomo","09-14":"Exaltação da Santa Cruz","09-15":"Nossa Senhora das Dores","09-16":"São Cornélio e São Cipriano","09-17":"São Roberto Belarmino","09-19":"São Januário","09-20":"Santo André Kim, São Paulo Chong e companheiros","09-21":"São Mateus, apóstolo e evangelista","09-23":"São Pio de Pietrelcina","09-26":"São Cosme e São Damião","09-27":"São Vicente de Paulo","09-28":"São Venceslau","09-29":"São Miguel, São Gabriel e São Rafael, arcanjos","09-30":"São Jerônimo","10-01":"Santa Teresinha do Menino Jesus","10-02":"Santos Anjos da Guarda","10-04":"São Francisco de Assis","10-05":"São Benedito, o Negro, e Santa Faustina","10-06":"São Bruno","10-07":"Nossa Senhora do Rosário","10-09":"São Dionísio e São João Leonardi","10-11":"São João XXIII","10-12":"Nossa Senhora da Conceição Aparecida","10-14":"São Calisto I","10-15":"Santa Teresa de Jesus (de Ávila)","10-16":"Santa Edviges e Santa Margarida Maria Alacoque","10-17":"Santo Inácio de Antioquia","10-18":"São Lucas, evangelista","10-19":"São Paulo da Cruz","10-22":"São João Paulo II","10-23":"São João de Capistrano","10-24":"Santo Antônio Maria Claret","10-25":"Santo Antônio de Sant'Ana Galvão (Frei Galvão)","10-28":"São Simão e São Judas Tadeu, apóstolos","11-01":"Todos os Santos","11-02":"Comemoração dos Fiéis Defuntos","11-03":"São Martinho de Lima","11-04":"São Carlos Borromeu","11-09":"Dedicação da Basílica do Latrão","11-10":"São Leão Magno","11-11":"São Martinho de Tours","11-12":"São Josafá","11-15":"Santo Alberto Magno","11-16":"Santa Margarida da Escócia e Santa Gertrudes","11-17":"Santa Isabel da Hungria","11-18":"Dedicação das Basílicas de São Pedro e São Paulo","11-19":"São Roque González e companheiros","11-21":"Apresentação de Nossa Senhora","11-22":"Santa Cecília","11-23":"São Clemente I e São Columbano","11-24":"Santo André Dung-Lac e companheiros","11-25":"Santa Catarina de Alexandria","11-27":"Nossa Senhora das Graças (da Medalha Milagrosa)","11-30":"Santo André, apóstolo","12-03":"São Francisco Xavier","12-04":"São João Damasceno","12-06":"São Nicolau","12-07":"Santo Ambrósio","12-08":"Imaculada Conceição de Nossa Senhora","12-09":"São João Diego","12-10":"Nossa Senhora de Loreto","12-11":"São Dâmaso I","12-12":"Nossa Senhora de Guadalupe","12-13":"Santa Luzia","12-14":"São João da Cruz","12-21":"São Pedro Canísio","12-23":"São João Câncio","12-26":"Santo Estêvão, primeiro mártir","12-27":"São João, apóstolo e evangelista","12-28":"Santos Inocentes","12-29":"São Tomás Becket","12-31":"São Silvestre I"};
@@ -168,11 +171,14 @@ function admOculta(e){if(e.ag==='particular'||(e.autor&&e.autor===myId())||(!e.v
 function acompK(){if(!ME)return'';const lv=Math.max(1,coordNv(ME));return lv>=4?'':NVK[lv]}
 function acompM(v){const k=acompK(),L=memLoc(ME),b={...ME,papel:ME.papel==='admin'?'editor':ME.papel};return k==='paroquia'?{...b,paroquia:v,decanato:L.decanato,diocese:L.diocese}:k==='decanato'?{...b,paroquia:'',decanato:v,diocese:L.diocese}:{...b,paroquia:'',decanato:'',diocese:v}}
 function acompVe(e){if(!ACOMP.length||mode!=='fb'||!ME||e.ag==='particular'||(!e.pub&&!e.vis))return false;try{return ACOMP.some(v=>visOkFor(acompM(v),e,true))}catch{return false}}
+var BVRES=[['Vinde, Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do vosso amor.','Vinde, Espírito Santo'],['Senhor, fazei de mim um instrumento de vossa paz. Onde houver ódio, que eu leve o amor.','Oração pela paz'],['A minha alma engrandece o Senhor, e o meu espírito exulta em Deus, meu Salvador.','Magnificat'],['Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte.','Ave-Maria'],['Seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje.','Pai-Nosso'],['Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve!','Salve-Rainha'],['Eis aqui a serva do Senhor: faça-se em mim segundo a vossa palavra.','Angelus'],['Santo Anjo do Senhor, meu zeloso guardador, sempre me rege, me guarda, me governa e me ilumina.','Santo Anjo'],['Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre.','Glória ao Pai'],['Jesus, Maria e José, minha família vossa é.','Jaculatória da Sagrada Família'],['Sagrado Coração de Jesus, eu confio em vós.','Jaculatória'],['À vossa proteção recorremos, Santa Mãe de Deus; não desprezeis as nossas súplicas em nossas necessidades.','À vossa proteção']];
+function bvSalmo(L){const sl=L&&(L.secs||[]).find(x=>/^Salmo/.test(x.nome));if(!sl)return null;let t=String(sl.refrao||'').replace(/^\s*(R\.|R\/|℟\.?|—|-)\s*/,'').trim();
+ if(!t){t=String(sl.texto||'').split(/\n+/).map(x=>x.replace(/^[—\-–\s\d.]+/,'').trim()).filter(Boolean).slice(0,2).join(' ')}if(!t)return null;if(t.length>220)t=t.slice(0,217).replace(/\s+\S*$/,'')+'…';return[t,'Salmo de hoje'+(sl.ref?' · '+sl.ref:'')]}
 function evRefs(e){const R=Array.isArray(e.refs)?e.refs.filter(r=>r&&r.k&&r.v):[];return[e,...R.map(r=>({...e,paroquia:'',decanato:'',diocese:'',[r.k]:r.v}))]}
 function usar(o){ME=o.ME;FBU={email:o.email};AGD=o.AGD||[];EV=o.EV||[];ACOMP=o.ACOMP||[];AGUSOC=null;TODAY=o.TODAY||0}
 function anivs(L){ANIV=L||[]}
 module.exports={usar,AGS,ag,evVisOk,admSo,admOculta,occE,occStart,evSpan,hDia,temHc,evCanc,byTime,iso,parse,DAY,isCoordM,canSee,myId,
- lit,SANTOS,p2,anivs,anivDia,avTarget,rsKey,safeSeg,rsDia};
+ lit,SANTOS,p2,anivs,anivDia,avTarget,rsKey,safeSeg,rsDia,litNorm,bvSalmo,BVRES,anivK,anivAno,BODAS,JUBILEU};
 
 });
 __def('./config',function(module,exports,require){
@@ -308,6 +314,17 @@ const lerEscalas = (s, ME) => porAgenda(s, ME, 'escalas');
 const meusCientes = s => consulta(s, 'cientes', 'uid', 'EQUAL', s.email);
 const minhasRespostas = s => consulta(s, 'rsvp', 'uid', 'EQUAL', s.email);
 const lerAniversarios = s => lerTudo(s, 'aniversarios');
+const lerAtas = (s, ME) => porAgenda(s, ME, 'atas');
+// Liturgia do dia (o mesmo serviço público que o app usa nas Leituras e nas boas-vindas). Devolve o JSON ou null.
+const LITAPI = 'https://liturgia.up.railway.app';
+async function lerLiturgia(dIso, ms = 3500) {
+  const [y, m, d] = dIso.split('-');
+  const ac = typeof AbortController === 'function' ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), ms) : null;
+  try {
+    const r = await busca(`${LITAPI}/v2/?dia=${+d}&mes=${+m}&ano=${y}`, ac ? { signal: ac.signal } : {});
+    return r.ok ? await r.json() : null;
+  } catch { return null; } finally { if (tm) clearTimeout(tm); }
+}
 
 // ---- Gravações. Sempre como a própria pessoa: as regras do Firestore decidem se pode.
 function seg(id) { return encodeURIComponent(id); }
@@ -341,11 +358,11 @@ async function carregar(googleToken) {
     lerTudo(s, 'agendas').catch(() => []),
     lerDoc(s, 'prefs/' + encodeURIComponent(s.email)).catch(() => null),
   ]);
-  return { s, ME, EVS, meus: meus.map(e => ({ ...e, ag: 'particular' })), AGD, ACOMP: prefs && Array.isArray(prefs.acomp) ? prefs.acomp : [] };
+  return { s, ME, EVS, meus: meus.map(e => ({ ...e, ag: 'particular' })), AGD, prefs: prefs || {}, ACOMP: prefs && Array.isArray(prefs.acomp) ? prefs.acomp : [] };
 }
 
 module.exports = { entrar, carregar, lerDoc, consulta, paraFs, pede, FS, cab, busca,
-  lerAvisos, lerEscalas, meusCientes, minhasRespostas, lerAniversarios, gravar, apagar, trocarCampos };
+  lerAvisos, lerEscalas, meusCientes, minhasRespostas, lerAniversarios, lerAtas, lerLiturgia, gravar, apagar, trocarCampos };
 
 });
 __def('./agenda',function(module,exports,require){
@@ -681,6 +698,49 @@ function falaAniversarios(ANIV, slotData, now) {
   return { fala: `${maiusc(qd)}${p.dia ? ':' : '.'} ${p.dia ? pg.fala : maiusc(pg.fala)}${maisTxt(pg.resto, 'aniversário')}`, resto: pg.resto, ref: p.ate };
 }
 
+// ---- Boas-vindas (como a janela de entrada do app): saudação, felicitação do dia, salmo e presenças
+function saudacao(hm) { const h = +String(hm || '12').slice(0, 2); return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; }
+// Refrão do salmo do dia -> {txt, ref} ou null
+function salmoDe(json) {
+  if (!json) return null;
+  let x = null; try { x = C.bvSalmo(C.litNorm(json)); } catch { x = null; }
+  if (!x) return null;
+  const m = /Sl\s*(\d+)/.exec(x[1] || '');
+  return { txt: ssml(x[0]), ref: m ? 'Salmo ' + m[1] : '' };
+}
+// Reserva sem internet ou sem salmo: orações tradicionais (as mesmas do app)
+function oracaoReserva(now) { const d = new Date(now.dia), doy = Math.floor((now.dia - Date.UTC(d.getUTCFullYear(), 0, 1)) / C.DAY); const r = C.BVRES[doy % C.BVRES.length]; return { txt: ssml(r[0]), nome: r[1] }; }
+// Presenças registradas nas atas (semana começa no domingo, como no app)
+function presencas(ATAS, me, now) {
+  const hoje = C.iso(now.dia), w0 = C.iso(now.dia - new Date(now.dia).getUTCDay() * C.DAY), m0 = hoje.slice(0, 8) + '01';
+  let sem = 0, mes = 0;
+  for (const a of ATAS || []) {
+    if (!a || !(a.presentes || []).some(p => p && p.id === me)) continue;
+    const m = /-(\d{4})(\d{2})(\d{2})$/.exec(String(a.id || ''));
+    const d = m ? `${m[1]}-${m[2]}-${m[3]}` : String(a.date || '');
+    if (!d || d > hoje) continue;
+    if (d >= m0) mes++; if (d >= w0) sem++;
+  }
+  return { sem, mes };
+}
+function parabensTxt(c) {
+  if (!c.mes) return '';
+  const pl = n => n === 1 ? '1 evento' : n + ' eventos';
+  return `Parabéns! Você participou de ${c.sem ? pl(c.sem) + ' nesta semana e ' : ''}${pl(c.mes)} neste mês.`;
+}
+// Aniversário, bodas ou ordenação da própria pessoa hoje
+function festaTxt(ME, now, nome) {
+  const m = ME || {}, d = new Date(now.dia), k = C.p2(d.getUTCDate()) + '/' + C.p2(d.getUTCMonth() + 1), Y = d.getUTCFullYear(), L = [];
+  if (C.anivK(m.nasc) === k) L.push(`Feliz aniversário${nome ? ', ' + nome : ''}! Hoje é o seu dia. Agradecemos a Deus pela sua vida e por você fazer parte desta família da Pastoral Familiar. Receba um abraço carinhoso de todos nós!`);
+  if (C.anivK(m.casamento) === k) { const a = C.anivAno(m.casamento), n = a ? Y - a : 0, b = n > 0 ? C.BODAS[n] : ''; L.push(`Feliz aniversário de casamento! ${n > 0 ? `Hoje vocês completam ${n} ${n === 1 ? 'ano' : 'anos'} de casados${b ? ', Bodas de ' + b : ''}. ` : ''}Obrigado pelo testemunho de amor e de fidelidade. Recebam o nosso abraço carinhoso!`); }
+  if (C.anivK(m.ordenacao) === k) { const rel = m.vocacao === 'religioso', a = C.anivAno(m.ordenacao), n = a ? Y - a : 0; L.push(`Feliz aniversário de ${rel ? 'profissão religiosa' : 'ordenação'}! ${n > 0 ? `Hoje você completa ${n} ${n === 1 ? 'ano' : 'anos'}${C.JUBILEU[n] ? ', ' + C.JUBILEU[n] : ''}. ` : ''}Obrigado pelo seu sim generoso. Receba um abraço carinhoso de toda a Pastoral Familiar!`); }
+  return ssml(L.join(' '));
+}
+function boasVindas(o) {
+  const sal = o.salmo ? `O salmo de hoje diz: ${o.salmo.txt}${/[.!?…]$/.test(o.salmo.txt) ? '' : '.'}` : `Uma oração para hoje: ${o.reserva.txt}`;
+  return [`${saudacao(o.now.hm)}${o.nome ? ', ' + ssml(o.nome) : ''}!`, festaTxt(o.ME, o.now, ''), sal, parabensTxt(o.cont)].filter(Boolean).join(' ');
+}
+
 // ---- Avisos do mural
 function avisosNovos(AV, cientes, me, now) {
   const hoje = C.iso(now.dia), lim = new Date(Date.now() - DIAS_AVISO * 864e5).toISOString();
@@ -755,7 +815,7 @@ function lembreteEvento(e, t, now) {
 module.exports = {
   agora, preparar, ocorrencias, falaDia, falaPeriodo, continuar, proximo, falaProximo, periodo, responder, ssml, horaTxt, diaTxt, quandoTxt,
   buscar, porEvento, assuntoDe, falaBusca, falaLiturgia, falaSanto, falaAniversarios, falaProxAniv, seguinte, avisosNovos, falaAviso, turnosDe, turnoTxt, falaMeusTurnos,
-  turnosVagos, faltam, opcoesTxt, lembreteDe, lembreteEvento, maiusc, lista, ORD, MAXFALA, DIAS_AVISO, DIAS_VAGO, MIN_LEMBRETE,
+  turnosVagos, faltam, opcoesTxt, saudacao, salmoDe, oracaoReserva, presencas, parabensTxt, festaTxt, boasVindas, lembreteDe, lembreteEvento, maiusc, lista, ORD, MAXFALA, DIAS_AVISO, DIAS_VAGO, MIN_LEMBRETE,
 };
 
 });
@@ -911,6 +971,35 @@ async function abrir(env, ctx) {
 }
 const nomeDe = D => (D.ME && D.ME.nome) || D.s.nome || D.s.email;
 
+// ---------- abertura: na primeira vez do dia, as boas-vindas como no app (salmo do dia e presenças); depois, só a saudação
+const primeiroNome = D => String((D.ME && D.ME.nome) || D.s.nome || '').trim().split(/\s+/)[0] || '';
+async function abertura(env, ctx) {
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  const s = r.D.s, hoje = C.iso(ctx.now.dia), nome = primeiroNome(r.D);
+  const repr = 'O que você quer saber? ' + EXEMPLOS;
+  if (r.D.prefs && r.D.prefs.alexaBv === hoje)
+    return pergunta(ctx, `${A.saudacao(ctx.now.hm)}${nome ? ', ' + A.ssml(nome) : ''}! O que você quer saber? ${EXEMPLOS}`, null, repr);
+  const [lit, ATAS] = await Promise.all([FB.lerLiturgia(hoje).catch(() => null), FB.lerAtas(s, r.D.ME).catch(() => [])]);
+  const fala = A.boasVindas({ now: ctx.now, nome, ME: r.D.ME, salmo: A.salmoDe(lit), reserva: A.oracaoReserva(ctx.now), cont: A.presencas(ATAS, s.email, ctx.now) });
+  await FB.trocarCampos(s, 'prefs', s.email, { alexaBv: hoje }).catch(e => console.log('prefs', e.status));
+  return pergunta(ctx, fala + ' O que você quer saber?', null, repr);
+}
+async function salmo(env, ctx) {
+  const p = A.periodo(slot(env, 'data'), ctx.now.dia), t = p ? p.de : ctx.now.dia;
+  const x = A.salmoDe(await FB.lerLiturgia(C.iso(t), 5000).catch(() => null));
+  ctx.base.assunto = 'salmo';
+  if (!x) return fim(ctx, 'Não consegui buscar o salmo agora. Tente de novo daqui a pouco.');
+  const D = t === ctx.now.dia ? 'O salmo de hoje' : 'O salmo de ' + A.diaTxt(t, ctx.now.dia);
+  return fim(ctx, `${D}${x.ref ? ', ' + x.ref + ',' : ''} diz: ${x.txt}${/[.!?…]$/.test(x.txt) ? '' : '.'}`);
+}
+async function minhasPresencas(env, ctx) {
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  let ATAS; try { ATAS = await FB.lerAtas(r.D.s, r.D.ME); } catch (e) { console.log('atas', e.status); return fim(ctx, 'Não consegui ler as presenças agora.'); }
+  const c = A.presencas(ATAS, r.D.s.email, ctx.now);
+  if (!c.mes) return fim(ctx, 'Neste mês ainda não há presença sua registrada. As presenças são marcadas pela coordenação, na ata de cada evento.');
+  return fim(ctx, A.parabensTxt(c));
+}
+
 // ---------- assuntos
 async function agenda(env, ctx) {
   const r = await abrir(env, ctx); if (r.r) return r.r;
@@ -993,6 +1082,7 @@ function outraData(env, ctx) {
   const as = ctx.base.assunto;
   if (as === 'aniversario') return aniversarios(env, ctx);
   if (as === 'santo') return santo(env, ctx);
+  if (as === 'salmo') return salmo(env, ctx);
   if (as === 'liturgia') return liturgia(env, ctx);
   return agenda(env, ctx);
 }
@@ -1183,7 +1273,7 @@ async function responder(env) {
     if (tipo === 'LaunchRequest') {
       if (!tokenDe(env)) return pedeVinculo();
       ctx.conv = true; ctx.base.conv = true;
-      return pergunta(ctx, 'Agenda Pastoral. O que você quer saber? ' + EXEMPLOS + ' Para ouvir tudo o que eu sei fazer, diga: ajuda.', null, 'O que você quer saber? ' + EXEMPLOS);
+      return abertura(env, ctx);
     }
     if (tipo === 'Connections.Response') return respostaPermissao(env);
     if (tipo === 'SessionEndedRequest' || tipo !== 'IntentRequest') return vazio();
@@ -1201,6 +1291,8 @@ async function responder(env) {
       case 'OutraDataIntent': return outraData(env, ctx);
       case 'LiturgiaIntent': return liturgia(env, ctx);
       case 'SantoIntent': return santo(env, ctx);
+      case 'SalmoIntent': return salmo(env, ctx);
+      case 'PresencasIntent': return minhasPresencas(env, ctx);
       case 'MeuTurnoIntent': return meusTurnos(env, ctx);
       case 'TurnoVagoIntent': return vagos(env, ctx);
       case 'VouIntent': case 'TalvezIntent': case 'NaoVouIntent': return presenca(env, ctx, RESP[nome]);

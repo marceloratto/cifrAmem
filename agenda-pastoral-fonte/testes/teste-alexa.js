@@ -13,7 +13,7 @@ const FS = `https://firestore.googleapis.com/v1/projects/${CFG.projectId}/databa
 const now = A.agora(), hoje = now.dia, D = n => C.iso(hoje + n * C.DAY);
 const dow = new Date(hoje).getUTCDay(), sab = (6 - dow + 7) % 7 || 7; // próximo sábado (nunca hoje)
 
-let DB, ESCRITAS, LEMBRETES, PERMISSAO;
+let DB, ESCRITAS, LEMBRETES, PERMISSAO, LITOK = true;
 function reset() {
   const agora = Date.now();
   DB = {
@@ -49,6 +49,11 @@ function reset() {
       ] },
     },
     meus: {}, prefs: {},
+    atas: {
+      ['e1-' + D(-1).replace(/-/g, '')]: { ag: 'pf-paroquia', ev: 'e1', presentes: [{ id: ME, nome: 'Ana' }] },
+      ['e4-' + C.iso(hoje - 40 * C.DAY).replace(/-/g, '')]: { ag: 'pf-paroquia', ev: 'e4', presentes: [{ id: ME, nome: 'Ana' }] },
+      ['e2-' + D(-2).replace(/-/g, '')]: { ag: 'pf-decanato', ev: 'e2', presentes: [{ id: 'outra@x.com' }] },
+    },
   };
   ESCRITAS = []; LEMBRETES = []; PERMISSAO = true;
 }
@@ -60,10 +65,11 @@ function valRest(v) { // REST -> comum (cópia do firebase.js)
   if ('nullValue' in v) return null; if ('mapValue' in v) { const o = {}; for (const k in v.mapValue.fields || {}) o[k] = valRest(v.mapValue.fields[k]); return o; }
   if ('arrayValue' in v) return (v.arrayValue.values || []).map(valRest); return null;
 }
-const res = (status, j) => ({ ok: status >= 200 && status < 300, status, text: async () => JSON.stringify(j) });
+const res = (status, j) => ({ ok: status >= 200 && status < 300, status, text: async () => JSON.stringify(j), json: async () => j });
 FETCH = async (url, op = {}) => {
   const m = op.method || 'GET';
   if (url.includes('signInWithIdp')) return res(200, { idToken: 'tk', email: ME, displayName: 'Ana' });
+  if (url.startsWith('https://liturgia.up.railway.app')) return LITOK ? res(200, { data: '', liturgia: 'Segunda-feira da 4ª Semana do Advento', cor: 'Roxo', leituras: { salmo: [{ referencia: 'Sl 32(33), 2-3. 11-12. 20-21 (R. 1a.3a)', refrao: 'R. Ó justos, alegrai-vos no Senhor, cantai para ele um canto novo!', texto: '— Dai graças ao Senhor...' }] } }) : res(500, {});
   if (url.includes('/v1/alerts/reminders')) { if (!PERMISSAO) return res(401, { message: 'sem permissão' }); LEMBRETES.push(JSON.parse(op.body)); return res(201, { alertToken: 'x' }); }
   if (url.startsWith(FS + ':runQuery')) {
     const q = JSON.parse(op.body).structuredQuery, c = q.from[0].collectionId, f = q.where.fieldFilter, v = valRest(f.value);
@@ -109,6 +115,27 @@ async function conversa(titulo, passos) {
 
 (async () => {
   reset();
+  const dd = new Date(hoje), mesmoMes = D(-1).slice(0, 7) === C.iso(hoje).slice(0, 7);
+  await conversa('0. Boas-vindas na primeira abertura do dia', [
+    ['Launch', {}, r => {
+      ok('saudação com o nome', /^(Bom dia|Boa tarde|Boa noite), Ana!/.test(fala(r)), fala(r));
+      ok('refrão do salmo, sem o R.', /O salmo de hoje diz: Ó justos, alegrai-vos no Senhor, cantai para ele um canto novo!/.test(fala(r)), fala(r));
+      ok('parabéns pelas presenças (só as dela, do mês)', mesmoMes ? /Parabéns! Você participou de 1 evento( nesta semana e 1 evento)? neste mês\./.test(fala(r)) : !/Parabéns/.test(fala(r)), fala(r));
+      ok('termina perguntando', /O que você quer saber\?$/.test(fala(r)) && !r.response.shouldEndSession);
+      const w = ESCRITAS.find(x => x.c === 'prefs'); ok('marca alexaBv só nesse campo', w && w.mask.join() === 'alexaBv' && w.dados.alexaBv === C.iso(hoje), w);
+    }],
+  ]);
+  await conversa('0b. Segunda abertura do dia: curta', [['Launch', {}, r => ok('só saudação', /^(Bom dia|Boa tarde|Boa noite), Ana! O que você quer saber\?/.test(fala(r)) && !/salmo/.test(fala(r)), fala(r))]]);
+  DB.prefs[ME] = {}; LITOK = false; DB.membros[ME].nasc = '1975-' + C.iso(hoje).slice(5);
+  await conversa('0c. Sem o serviço de liturgia: oração de reserva; aniversário dela', [['Launch', {}, r => {
+    ok('oração de reserva', /Uma oração para hoje: /.test(fala(r)), fala(r));
+    ok('feliz aniversário', /Feliz aniversário, Ana! Hoje é o seu dia\./.test(fala(r)), fala(r));
+  }]]);
+  LITOK = true; delete DB.membros[ME].nasc;
+  await conversa('0d. Salmo e presenças a qualquer hora', [
+    ['SalmoIntent', {}, r => ok('salmo com referência', /^O salmo de hoje, Salmo 32, diz: Ó justos/.test(fala(r)), fala(r))],
+  ]);
+  await conversa('0e', [['PresencasIntent', {}, r => ok('presenças', mesmoMes ? /^Parabéns! Você participou/.test(fala(r)) : /ainda não há presença/.test(fala(r)), fala(r))]]);
   await conversa('1. Pergunta direta encerra; conversa continua', [
     ['AgendaIntent', { data: D(sab) }, r => { ok('pergunta direta encerra', r.response.shouldEndSession === true); ok('lê a reunião', /Reunião da Pastoral Familiar/.test(fala(r))); }],
   ]);
@@ -146,7 +173,7 @@ async function conversa(titulo, passos) {
   await conversa('3c. Próximo aniversário e "e o próximo?"', [
     ['Launch', {}],
     ['ProxAniversarioIntent', {}, r => ok('próximo aniversário', /^O próximo é amanhã: aniversário de Beatriz/.test(fala(r)), fala(r))],
-    ['SeguinteIntent', {}, r => ok('e o próximo -> o seguinte aniversário', /^O seguinte é quarta-feira, 23 de dezembro: Carlos e Clara/.test(fala(r)), fala(r))],
+    ['SeguinteIntent', {}, r => ok('e o próximo -> o seguinte aniversário', fala(r).startsWith(`O seguinte é ${A.diaTxt(hoje + 3 * C.DAY, hoje)}: Carlos e Clara`), fala(r))],
     ['SeguinteIntent', {}, r => ok('depois dá a volta no ano', /^O seguinte é amanhã|^O seguinte é .*Beatriz/.test(fala(r)), fala(r))],
   ]);
   await conversa('3d. Semana sem aniversário diz o próximo; "e o próximo?" continua aniversário', [

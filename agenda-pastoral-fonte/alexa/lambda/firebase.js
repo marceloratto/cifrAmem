@@ -125,6 +125,17 @@ const lerEscalas = (s, ME) => porAgenda(s, ME, 'escalas');
 const meusCientes = s => consulta(s, 'cientes', 'uid', 'EQUAL', s.email);
 const minhasRespostas = s => consulta(s, 'rsvp', 'uid', 'EQUAL', s.email);
 const lerAniversarios = s => lerTudo(s, 'aniversarios');
+const lerAtas = (s, ME) => porAgenda(s, ME, 'atas');
+// Liturgia do dia (o mesmo serviço público que o app usa nas Leituras e nas boas-vindas). Devolve o JSON ou null.
+const LITAPI = 'https://liturgia.up.railway.app';
+async function lerLiturgia(dIso, ms = 3500) {
+  const [y, m, d] = dIso.split('-');
+  const ac = typeof AbortController === 'function' ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), ms) : null;
+  try {
+    const r = await busca(`${LITAPI}/v2/?dia=${+d}&mes=${+m}&ano=${y}`, ac ? { signal: ac.signal } : {});
+    return r.ok ? await r.json() : null;
+  } catch { return null; } finally { if (tm) clearTimeout(tm); }
+}
 
 // ---- Gravações. Sempre como a própria pessoa: as regras do Firestore decidem se pode.
 function seg(id) { return encodeURIComponent(id); }
@@ -158,8 +169,8 @@ async function carregar(googleToken) {
     lerTudo(s, 'agendas').catch(() => []),
     lerDoc(s, 'prefs/' + encodeURIComponent(s.email)).catch(() => null),
   ]);
-  return { s, ME, EVS, meus: meus.map(e => ({ ...e, ag: 'particular' })), AGD, ACOMP: prefs && Array.isArray(prefs.acomp) ? prefs.acomp : [] };
+  return { s, ME, EVS, meus: meus.map(e => ({ ...e, ag: 'particular' })), AGD, prefs: prefs || {}, ACOMP: prefs && Array.isArray(prefs.acomp) ? prefs.acomp : [] };
 }
 
 module.exports = { entrar, carregar, lerDoc, consulta, paraFs, pede, FS, cab, busca,
-  lerAvisos, lerEscalas, meusCientes, minhasRespostas, lerAniversarios, gravar, apagar, trocarCampos };
+  lerAvisos, lerEscalas, meusCientes, minhasRespostas, lerAniversarios, lerAtas, lerLiturgia, gravar, apagar, trocarCampos };

@@ -12,7 +12,9 @@ const QUER=['DAY','U','iso','parse','LOC','REGIONAL','AG0','NVR','NVK','NIVOLD',
  'acompK','acompM','acompVe','admSo','admOculta','evMeu','isAdm',
  // v2 da skill: liturgia, aniversários, avisos, presença
  'p2','dow','nextSun','easter','YC','ly','lit','SANTOS','BODAS','JUBILEU','bodasTxt','anivDM','anivK','anivAno','anivFonte','casal','anivDia',
- 'alvoVazio','avTarget','rsKey','safeSeg','rsDia'];
+ 'alvoVazio','avTarget','rsKey','safeSeg','rsDia',
+ // boas-vindas (salmo do dia e reserva de orações)
+ 'litNorm','bvSalmo','BVRES'];
 const ach={},out=[];
 for(const st of body){
  if(st.type==='FunctionDeclaration'&&QUER.includes(st.id.name)){out.push([st.start,src.slice(st.start,st.end)]);ach[st.id.name]=1}
@@ -27,7 +29,7 @@ ${out.map(x=>x[1]).join('\n')}
 function usar(o){ME=o.ME;FBU={email:o.email};AGD=o.AGD||[];EV=o.EV||[];ACOMP=o.ACOMP||[];AGUSOC=null;TODAY=o.TODAY||0}
 function anivs(L){ANIV=L||[]}
 module.exports={usar,AGS,ag,evVisOk,admSo,admOculta,occE,occStart,evSpan,hDia,temHc,evCanc,byTime,iso,parse,DAY,isCoordM,canSee,myId,
- lit,SANTOS,p2,anivs,anivDia,avTarget,rsKey,safeSeg,rsDia};
+ lit,SANTOS,p2,anivs,anivDia,avTarget,rsKey,safeSeg,rsDia,litNorm,bvSalmo,BVRES,anivK,anivAno,BODAS,JUBILEU};
 `;
 fs.writeFileSync(path.join(__dirname,'lambda','core.js'),txt);
 // config.js: projeto e chave pública do Firebase, tirados de agenda-pastoral/firebase-config.js (não são senhas)

@@ -612,6 +612,48 @@
             "e para a {data}",
             "e para o {data}"
           ]
+        },
+        {
+          "name": "SalmoIntent",
+          "slots": [
+            {
+              "name": "data",
+              "type": "AMAZON.DATE"
+            }
+          ],
+          "samples": [
+            "qual o salmo de hoje",
+            "qual é o salmo de hoje",
+            "salmo do dia",
+            "salmo de hoje",
+            "o salmo de hoje",
+            "leia o salmo",
+            "ler o salmo",
+            "leia o salmo de hoje",
+            "qual o salmo do dia",
+            "qual o salmo {data}",
+            "qual o salmo de {data}",
+            "qual é o salmo de {data}",
+            "qual é o salmo",
+            "me diga o salmo de hoje"
+          ]
+        },
+        {
+          "name": "PresencasIntent",
+          "slots": [],
+          "samples": [
+            "em quantos eventos eu participei",
+            "em quantos eventos eu fui",
+            "em quantos eventos eu fui este mês",
+            "quantos eventos eu participei",
+            "quantos eventos eu participei este mês",
+            "minhas presenças",
+            "quantas presenças eu tenho",
+            "quantas vezes eu participei",
+            "em quantos eventos eu estive",
+            "qual a minha participação",
+            "como está a minha participação"
+          ]
         }
       ],
       "types": [

@@ -93,6 +93,35 @@ async function abrir(env, ctx) {
 }
 const nomeDe = D => (D.ME && D.ME.nome) || D.s.nome || D.s.email;
 
+// ---------- abertura: na primeira vez do dia, as boas-vindas como no app (salmo do dia e presenças); depois, só a saudação
+const primeiroNome = D => String((D.ME && D.ME.nome) || D.s.nome || '').trim().split(/\s+/)[0] || '';
+async function abertura(env, ctx) {
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  const s = r.D.s, hoje = C.iso(ctx.now.dia), nome = primeiroNome(r.D);
+  const repr = 'O que você quer saber? ' + EXEMPLOS;
+  if (r.D.prefs && r.D.prefs.alexaBv === hoje)
+    return pergunta(ctx, `${A.saudacao(ctx.now.hm)}${nome ? ', ' + A.ssml(nome) : ''}! O que você quer saber? ${EXEMPLOS}`, null, repr);
+  const [lit, ATAS] = await Promise.all([FB.lerLiturgia(hoje).catch(() => null), FB.lerAtas(s, r.D.ME).catch(() => [])]);
+  const fala = A.boasVindas({ now: ctx.now, nome, ME: r.D.ME, salmo: A.salmoDe(lit), reserva: A.oracaoReserva(ctx.now), cont: A.presencas(ATAS, s.email, ctx.now) });
+  await FB.trocarCampos(s, 'prefs', s.email, { alexaBv: hoje }).catch(e => console.log('prefs', e.status));
+  return pergunta(ctx, fala + ' O que você quer saber?', null, repr);
+}
+async function salmo(env, ctx) {
+  const p = A.periodo(slot(env, 'data'), ctx.now.dia), t = p ? p.de : ctx.now.dia;
+  const x = A.salmoDe(await FB.lerLiturgia(C.iso(t), 5000).catch(() => null));
+  ctx.base.assunto = 'salmo';
+  if (!x) return fim(ctx, 'Não consegui buscar o salmo agora. Tente de novo daqui a pouco.');
+  const D = t === ctx.now.dia ? 'O salmo de hoje' : 'O salmo de ' + A.diaTxt(t, ctx.now.dia);
+  return fim(ctx, `${D}${x.ref ? ', ' + x.ref + ',' : ''} diz: ${x.txt}${/[.!?…]$/.test(x.txt) ? '' : '.'}`);
+}
+async function minhasPresencas(env, ctx) {
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  let ATAS; try { ATAS = await FB.lerAtas(r.D.s, r.D.ME); } catch (e) { console.log('atas', e.status); return fim(ctx, 'Não consegui ler as presenças agora.'); }
+  const c = A.presencas(ATAS, r.D.s.email, ctx.now);
+  if (!c.mes) return fim(ctx, 'Neste mês ainda não há presença sua registrada. As presenças são marcadas pela coordenação, na ata de cada evento.');
+  return fim(ctx, A.parabensTxt(c));
+}
+
 // ---------- assuntos
 async function agenda(env, ctx) {
   const r = await abrir(env, ctx); if (r.r) return r.r;
@@ -175,6 +204,7 @@ function outraData(env, ctx) {
   const as = ctx.base.assunto;
   if (as === 'aniversario') return aniversarios(env, ctx);
   if (as === 'santo') return santo(env, ctx);
+  if (as === 'salmo') return salmo(env, ctx);
   if (as === 'liturgia') return liturgia(env, ctx);
   return agenda(env, ctx);
 }
@@ -365,7 +395,7 @@ async function responder(env) {
     if (tipo === 'LaunchRequest') {
       if (!tokenDe(env)) return pedeVinculo();
       ctx.conv = true; ctx.base.conv = true;
-      return pergunta(ctx, 'Agenda Pastoral. O que você quer saber? ' + EXEMPLOS + ' Para ouvir tudo o que eu sei fazer, diga: ajuda.', null, 'O que você quer saber? ' + EXEMPLOS);
+      return abertura(env, ctx);
     }
     if (tipo === 'Connections.Response') return respostaPermissao(env);
     if (tipo === 'SessionEndedRequest' || tipo !== 'IntentRequest') return vazio();
@@ -383,6 +413,8 @@ async function responder(env) {
       case 'OutraDataIntent': return outraData(env, ctx);
       case 'LiturgiaIntent': return liturgia(env, ctx);
       case 'SantoIntent': return santo(env, ctx);
+      case 'SalmoIntent': return salmo(env, ctx);
+      case 'PresencasIntent': return minhasPresencas(env, ctx);
       case 'MeuTurnoIntent': return meusTurnos(env, ctx);
       case 'TurnoVagoIntent': return vagos(env, ctx);
       case 'VouIntent': case 'TalvezIntent': case 'NaoVouIntent': return presenca(env, ctx, RESP[nome]);

@@ -25,6 +25,7 @@
    - escala: "qual é o meu turno?", "tem turno vago?" (próximos 30 dias) e assumir um turno;
    - presença: "eu vou / talvez / não vou na reunião de sábado", sempre com confirmação;
    - lembrete na Alexa 1 hora antes (dia inteiro: 8h do dia).
+   - (21/12) abertura do dia como a janela de boas-vindas do app: na primeira vez do dia que a pessoa abre a skill, saudação com o nome, felicitação (aniversário, bodas, ordenação), refrão do salmo do dia (liturgia.up.railway.app, igual ao app; sem resposta em 3,5 s usa as orações de reserva do app) e parabéns pelas presenças das atas na semana e no mês. Grava `alexaBv` (data) em `prefs/{email}`; nas outras vezes do dia, só a saudação. Também: "qual o salmo de hoje" e "em quantos eventos eu participei".
 3. **Criar evento por voz** (coordenadores) — a fazer.
 
 Gravações da versão 2 (como a própria pessoa; as regras atuais já permitem): `rsvp/{evento}~{1º dia}~{email}`, `cientes/{aviso}~{email}` e o campo `turnos` de `escalas/{evento}-turnos` (só esse campo, e só se ninguém gravou a escala depois da leitura; se gravou, lê de novo e tenta mais uma vez).
