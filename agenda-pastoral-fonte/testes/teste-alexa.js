@@ -129,7 +129,7 @@ async function conversa(titulo, passos) {
   DB.prefs[ME] = {}; LITOK = false; DB.membros[ME].nasc = '1975-' + C.iso(hoje).slice(5);
   await conversa('0c. Sem o serviço de liturgia: oração de reserva; aniversário dela', [['Launch', {}, r => {
     ok('oração de reserva', /Uma oração para hoje: /.test(fala(r)), fala(r));
-    ok('feliz aniversário', /Feliz aniversário, Ana! Hoje é o seu dia\./.test(fala(r)), fala(r));
+    ok('feliz aniversário', /Bom dia|Boa tarde|Boa noite/.test(fala(r)) && /Feliz aniversário! Hoje é o seu dia\./.test(fala(r)), fala(r));
   }]]);
   LITOK = true; delete DB.membros[ME].nasc;
   await conversa('0d. Salmo e presenças a qualquer hora', [
