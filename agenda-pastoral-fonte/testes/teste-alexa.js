@@ -148,6 +148,9 @@ async function conversa(titulo, passos) {
     const t = C.parse(d), f = A.falaLiturgia(t, hoje); ok('liturgia ' + d, re.test(f), f); console.log('  ' + d + ': ' + f);
   }
 
+  await conversa('4b. Santo do dia', [['SantoIntent', {}, r => ok('santo: começa pelo santo ou diz que não há', /^(Hoje, o santo do dia é|Hoje não há santo do dia no calendário\. Na liturgia: )/.test(fala(r)), fala(r))]]);
+  ok('santo de 26/12', /o santo do dia é Santo Estêvão/.test(A.falaSanto(C.parse('2026-12-26'), hoje)));
+  ok('Natal responde a celebração', /a Igreja celebra: Natal do Senhor/.test(A.falaSanto(C.parse('2026-12-25'), hoje)));
   await conversa('5/8. Escala: vagos e assumir', [
     ['MeuTurnoIntent', {}, r => ok('ainda sem turno', /não está em nenhuma escala/.test(fala(r)))],
   ]);

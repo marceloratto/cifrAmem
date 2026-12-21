@@ -116,7 +116,7 @@ async function busca(env, ctx) {
   if (assunto === 'avisos') return avisos(env, ctx);
   if (assunto === 'aniversario') return aniversarios(env, ctx);
   if (assunto === 'turno') return vagos(env, ctx);
-  if (assunto === 'liturgia') return liturgia(env, ctx);
+  if (assunto === 'liturgia') return santo(env, ctx);
   const r = await abrir(env, ctx); if (r.r) return r.r;
   const x = A.falaBusca(r.EV, nome, data, ctx.now);
   if (x.ultimo) ctx.base.ultimo = x.ultimo;
@@ -130,6 +130,10 @@ async function busca(env, ctx) {
 function liturgia(env, ctx) {
   const p = A.periodo(slot(env, 'data'), ctx.now.dia);
   return fim(ctx, A.falaLiturgia(p ? p.de : ctx.now.dia, ctx.now.dia));
+}
+function santo(env, ctx) {
+  const p = A.periodo(slot(env, 'data'), ctx.now.dia);
+  return fim(ctx, A.falaSanto(p ? p.de : ctx.now.dia, ctx.now.dia));
 }
 
 async function aniversarios(env, ctx) {
@@ -338,6 +342,7 @@ async function responder(env) {
         return fim(ctx, 'Para marcar um aviso, primeiro pergunte: tem aviso novo?');
       case 'AniversarioIntent': return aniversarios(env, ctx);
       case 'LiturgiaIntent': return liturgia(env, ctx);
+      case 'SantoIntent': return santo(env, ctx);
       case 'MeuTurnoIntent': return meusTurnos(env, ctx);
       case 'TurnoVagoIntent': return vagos(env, ctx);
       case 'VouIntent': case 'TalvezIntent': case 'NaoVouIntent': return presenca(env, ctx, RESP[nome]);

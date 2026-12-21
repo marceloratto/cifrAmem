@@ -424,13 +424,6 @@
             }
           ],
           "samples": [
-            "que santo é hoje",
-            "qual o santo de hoje",
-            "qual é o santo do dia",
-            "qual o santo do dia",
-            "santo do dia",
-            "qual o santo {data}",
-            "que santo é {data}",
             "qual a liturgia de hoje",
             "qual a liturgia {data}",
             "qual o tempo litúrgico",
@@ -443,8 +436,37 @@
             "que dia é hoje na liturgia",
             "que festa é hoje",
             "que festa é {data}",
-            "liturgia de hoje",
-            "qual o santo de amanhã"
+            "liturgia de hoje"
+          ]
+        },
+        {
+          "name": "SantoIntent",
+          "slots": [
+            {
+              "name": "data",
+              "type": "AMAZON.DATE"
+            }
+          ],
+          "samples": [
+            "que santo é hoje",
+            "qual o santo de hoje",
+            "qual é o santo do dia",
+            "qual o santo do dia",
+            "santo do dia",
+            "qual o santo {data}",
+            "que santo é {data}",
+            "qual o santo de amanhã",
+            "quem é o santo de hoje",
+            "quem é o santo do dia",
+            "de que santo é hoje",
+            "qual santo a igreja celebra hoje",
+            "que santo a igreja celebra {data}",
+            "qual santo comemoramos hoje",
+            "qual o santo do dia de hoje",
+            "tem santo hoje",
+            "qual é o santo de hoje",
+            "que santo é amanhã",
+            "quem é o santo {data}"
           ]
         },
         {

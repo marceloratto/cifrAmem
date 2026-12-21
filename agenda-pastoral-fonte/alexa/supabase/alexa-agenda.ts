@@ -604,7 +604,7 @@ function ordinal(n, fem) {
   return s || String(n);
 }
 const noTempo = s => (s === 'Quaresma' ? 'na ' : 'no ') + s;
-function falaLiturgia(t, hoje) {
+function falaLiturgia(t, hoje, semSanto) {
   const L = C.lit(t), d = new Date(t), dow = d.getUTCDay();
   const santo = C.SANTOS[C.p2(d.getUTCMonth() + 1) + '-' + C.p2(d.getUTCDate())] || '';
   const D = maiusc(diaTxt(t, hoje)), es = t < hoje ? 'foi' : 'é', hojeQ = t === hoje;
@@ -618,8 +618,20 @@ function falaLiturgia(t, hoje) {
   } else fala = hojeQ ? `Hoje estamos ${noTempo(L.s)}` : `${D}: ${L.s}`;
   fala += CORES[L.c] ? `, cor ${CORES[L.c]}.` : '.';
   const nz = x => norm(x).split(' ').slice(0, 3).join(' ');
-  if (santo && !(L.cel && nz(L.cel.n) === nz(santo))) fala += ` Santo do dia: ${ssml(santo)}.`;
+  if (!semSanto && santo && !(L.cel && nz(L.cel.n) === nz(santo))) fala += ` Santo do dia: ${ssml(santo)}.`;
   return fala;
+}
+// "Que santo é hoje?": começa pelo santo; se o dia não tem santo no calendário, diz isso e dá a liturgia
+function santoDe(t) { const d = new Date(t); return C.SANTOS[C.p2(d.getUTCMonth() + 1) + '-' + C.p2(d.getUTCDate())] || ''; }
+function falaSanto(t, hoje) {
+  const santo = santoDe(t), L = C.lit(t), D = maiusc(diaTxt(t, hoje));
+  // dia de solenidade ou festa: a própria celebração responde
+  if (L.cel && L.cel.n) return falaLiturgia(t, hoje);
+  // a liturgia do dia, sem repetir a data
+  const m1 = /^(\d+)º Domingo (.+)$/.exec(L.w || ''), m2 = /^(\d+)ª Semana (.+)$/.exec(L.w || '');
+  const curta = (m1 ? `${ordinal(+m1[1])} domingo ${m1[2]}` : m2 ? `${ordinal(+m2[1], true)} semana ${m2[2]}` : (L.w ? ssml(L.w) : L.s)) + (CORES[L.c] ? `, cor ${CORES[L.c]}.` : '.');
+  if (santo) return `${D}, o santo do dia é ${ssml(santo)}. Na liturgia: ${curta}`;
+  return `${t === hoje ? 'Hoje não há' : maiusc(diaTxt(t, hoje)) + ' não tem'} santo do dia no calendário. Na liturgia: ${curta}`;
 }
 
 // ---- Aniversários (mesmas regras do app: aniversário, bodas e ordenação; nunca a idade)
@@ -713,7 +725,7 @@ function lembreteEvento(e, t, now) {
 
 module.exports = {
   agora, preparar, ocorrencias, falaDia, falaPeriodo, continuar, proximo, falaProximo, periodo, responder, ssml, horaTxt, diaTxt, quandoTxt,
-  buscar, porEvento, assuntoDe, falaBusca, falaLiturgia, falaAniversarios, avisosNovos, falaAviso, turnosDe, turnoTxt, falaMeusTurnos,
+  buscar, porEvento, assuntoDe, falaBusca, falaLiturgia, falaSanto, falaAniversarios, avisosNovos, falaAviso, turnosDe, turnoTxt, falaMeusTurnos,
   turnosVagos, faltam, opcoesTxt, lembreteDe, lembreteEvento, maiusc, lista, ORD, MAXFALA, DIAS_AVISO, DIAS_VAGO, MIN_LEMBRETE,
 };
 
@@ -893,7 +905,7 @@ async function busca(env, ctx) {
   if (assunto === 'avisos') return avisos(env, ctx);
   if (assunto === 'aniversario') return aniversarios(env, ctx);
   if (assunto === 'turno') return vagos(env, ctx);
-  if (assunto === 'liturgia') return liturgia(env, ctx);
+  if (assunto === 'liturgia') return santo(env, ctx);
   const r = await abrir(env, ctx); if (r.r) return r.r;
   const x = A.falaBusca(r.EV, nome, data, ctx.now);
   if (x.ultimo) ctx.base.ultimo = x.ultimo;
@@ -907,6 +919,10 @@ async function busca(env, ctx) {
 function liturgia(env, ctx) {
   const p = A.periodo(slot(env, 'data'), ctx.now.dia);
   return fim(ctx, A.falaLiturgia(p ? p.de : ctx.now.dia, ctx.now.dia));
+}
+function santo(env, ctx) {
+  const p = A.periodo(slot(env, 'data'), ctx.now.dia);
+  return fim(ctx, A.falaSanto(p ? p.de : ctx.now.dia, ctx.now.dia));
 }
 
 async function aniversarios(env, ctx) {
@@ -1115,6 +1131,7 @@ async function responder(env) {
         return fim(ctx, 'Para marcar um aviso, primeiro pergunte: tem aviso novo?');
       case 'AniversarioIntent': return aniversarios(env, ctx);
       case 'LiturgiaIntent': return liturgia(env, ctx);
+      case 'SantoIntent': return santo(env, ctx);
       case 'MeuTurnoIntent': return meusTurnos(env, ctx);
       case 'TurnoVagoIntent': return vagos(env, ctx);
       case 'VouIntent': case 'TalvezIntent': case 'NaoVouIntent': return presenca(env, ctx, RESP[nome]);
