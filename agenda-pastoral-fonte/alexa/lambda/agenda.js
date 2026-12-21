@@ -42,7 +42,9 @@ function diaTxt(t, hoje, curto) {
   if (t === hoje + C.DAY) return 'amanhã';
   if (t === hoje - C.DAY) return 'ontem';
   const d = new Date(t), s = SEM[d.getUTCDay()];
-  return curto && t > hoje && t < hoje + 7 * C.DAY ? s : `${s}, ${d.getUTCDate() === 1 ? 'primeiro' : d.getUTCDate()} de ${MES[d.getUTCMonth()]}`;
+  if (curto && t > hoje && t < hoje + 7 * C.DAY) return s;
+  const ano = t > hoje + 300 * C.DAY || t < hoje - 60 * C.DAY ? ` de ${d.getUTCFullYear()}` : '';
+  return `${s}, ${d.getUTCDate() === 1 ? 'primeiro' : d.getUTCDate()} de ${MES[d.getUTCMonth()]}${ano}`;
 }
 function horaTxt(hm) {
   const m = /^(\d{1,2}):(\d{2})/.exec(hm || '');
@@ -135,6 +137,18 @@ function proximo(EV, now) {
     return { e, t: o.t };
   }
   return null;
+}
+// O evento seguinte a um já dito ({ev, t}), para "e o próximo?"
+function seguinte(EV, now, ult) {
+  const O = ocorrencias(EV, now.dia, now.dia + 366 * C.DAY), L = [];
+  for (const o of O) for (const e of o.L) {
+    if (C.evCanc(e, C.iso(o.t))) continue;
+    if (o.t === now.dia && !e.all) { const h = C.hDia(e, o.t); if (h.s && (h.e || h.s) < now.hm) continue; }
+    L.push({ e, t: o.t });
+  }
+  if (!ult) return L[0] || null;
+  const i = L.findIndex(x => x.e.id === ult.ev && x.t === ult.t);
+  return i >= 0 ? L[i + 1] || null : L.find(x => x.t > ult.t) || null;
 }
 function falaProximo(EV, now) {
   const p = proximo(EV, now);
@@ -284,21 +298,36 @@ function falaSanto(t, hoje) {
 }
 
 // ---- Aniversários (mesmas regras do app: aniversário, bodas e ordenação; nunca a idade)
+function anivTxt(x) {
+  const par = x.a.paroquia ? `, da ${ssml(String(x.a.paroquia).replace(/^Paróquia /, 'paróquia '))}` : '';
+  const nome = ssml(x.a.nome || '');
+  return x.k === 'n' ? `aniversário de ${nome}${par}` : `${nome}, ${ssml(String(x.t).replace(' · ', ', '))}${par}`;
+}
+// Primeiro dia, a partir de "de", que tem aniversário
+function proxAniv(ANIV, de) {
+  C.anivs(ANIV);
+  for (let t = de; t <= de + 366 * C.DAY; t += C.DAY) { const L = C.anivDia(t); if (L.length) return { t, L }; }
+  return null;
+}
+// "Qual o próximo aniversário?" (depois = dia do último já dito, para "e o próximo?")
+function falaProxAniv(ANIV, now, depois) {
+  const p = proxAniv(ANIV, depois != null ? depois + C.DAY : now.dia);
+  if (!p) return { fala: 'Não achei aniversários cadastrados na agenda.', ref: null };
+  return { fala: `${depois != null ? 'O seguinte' : 'O próximo'} é ${diaTxt(p.t, now.dia)}: ${lista(p.L.map(anivTxt))}.`, ref: p.t };
+}
 function falaAniversarios(ANIV, slotData, now) {
   const p = slotData ? periodo(slotData, now.dia) : { de: now.dia, ate: now.dia + 6 * C.DAY, nome: 'nesta semana' };
   if (!p) return { fala: NAO_ENTENDI_DATA, resto: [] };
   C.anivs(ANIV);
   const itens = [];
-  for (let t = p.de; t <= p.ate; t += C.DAY) for (const x of C.anivDia(t)) {
-    const par = x.a.paroquia ? `, da ${ssml(String(x.a.paroquia).replace(/^Paróquia /, 'paróquia '))}` : '';
-    const nome = ssml(x.a.nome || '');
-    const txt = x.k === 'n' ? `aniversário de ${nome}${par}` : `${nome}, ${ssml(String(x.t).replace(' · ', ', '))}${par}`;
-    itens.push({ d: p.dia ? '' : diaTxt(t, now.dia, true), x: txt });
-  }
+  for (let t = p.de; t <= p.ate; t += C.DAY) for (const x of C.anivDia(t)) itens.push({ d: p.dia ? '' : diaTxt(t, now.dia, true), x: anivTxt(x) });
   const qd = p.dia ? diaTxt(p.de, now.dia) : p.nome;
-  if (!itens.length) return { fala: `${maiusc(qd)} não há aniversários na agenda.`, resto: [] };
+  if (!itens.length) {
+    const nx = proxAniv(ANIV, p.ate + C.DAY);
+    return { fala: `${maiusc(qd)} não há aniversários na agenda.` + (nx ? ` O próximo é ${diaTxt(nx.t, now.dia)}: ${lista(nx.L.map(anivTxt))}.` : ''), resto: [], ref: nx ? nx.t : p.ate };
+  }
   const pg = pagina(itens);
-  return { fala: `${maiusc(qd)}${p.dia ? ':' : '.'} ${p.dia ? pg.fala : maiusc(pg.fala)}${maisTxt(pg.resto, 'aniversário')}`, resto: pg.resto };
+  return { fala: `${maiusc(qd)}${p.dia ? ':' : '.'} ${p.dia ? pg.fala : maiusc(pg.fala)}${maisTxt(pg.resto, 'aniversário')}`, resto: pg.resto, ref: p.ate };
 }
 
 // ---- Avisos do mural
@@ -374,6 +403,6 @@ function lembreteEvento(e, t, now) {
 
 module.exports = {
   agora, preparar, ocorrencias, falaDia, falaPeriodo, continuar, proximo, falaProximo, periodo, responder, ssml, horaTxt, diaTxt, quandoTxt,
-  buscar, porEvento, assuntoDe, falaBusca, falaLiturgia, falaSanto, falaAniversarios, avisosNovos, falaAviso, turnosDe, turnoTxt, falaMeusTurnos,
+  buscar, porEvento, assuntoDe, falaBusca, falaLiturgia, falaSanto, falaAniversarios, falaProxAniv, seguinte, avisosNovos, falaAviso, turnosDe, turnoTxt, falaMeusTurnos,
   turnosVagos, faltam, opcoesTxt, lembreteDe, lembreteEvento, maiusc, lista, ORD, MAXFALA, DIAS_AVISO, DIAS_VAGO, MIN_LEMBRETE,
 };

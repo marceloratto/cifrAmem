@@ -104,14 +104,11 @@
             "qual o próximo compromisso",
             "quando é o próximo evento",
             "o que vem por aí",
-            "o que vem a seguir",
             "quando é meu próximo compromisso",
             "o que vem pela frente",
             "qual a próxima atividade",
             "qual é a próxima atividade",
-            "próxima atividade",
-            "qual é o próximo",
-            "o que é o próximo"
+            "próxima atividade"
           ]
         },
         {
@@ -412,7 +409,31 @@
             "quem faz aniversário de casamento {data}",
             "tem bodas {data}",
             "quem faz bodas {data}",
-            "aniversários da semana"
+            "aniversários da semana",
+            "tem aniversário",
+            "tem algum aniversário",
+            "tem aniversariante",
+            "tem aniversário essa semana",
+            "alguém faz aniversário {data}",
+            "alguém faz aniversário"
+          ]
+        },
+        {
+          "name": "ProxAniversarioIntent",
+          "slots": [],
+          "samples": [
+            "qual o próximo aniversário",
+            "qual é o próximo aniversário",
+            "quem é o próximo aniversariante",
+            "qual o próximo aniversariante",
+            "quando é o próximo aniversário",
+            "próximo aniversário",
+            "próximo aniversariante",
+            "quem faz aniversário primeiro",
+            "quem é o próximo a fazer aniversário",
+            "quem vai fazer aniversário",
+            "quem faz o próximo aniversário",
+            "de quem é o próximo aniversário"
           ]
         },
         {
@@ -549,6 +570,47 @@
             "coloca um lembrete",
             "crie um lembrete desse evento",
             "me lembre desse evento"
+          ]
+        },
+        {
+          "name": "SeguinteIntent",
+          "slots": [],
+          "samples": [
+            "e o próximo",
+            "qual é o próximo",
+            "qual o próximo",
+            "o que é o próximo",
+            "o que vem a seguir",
+            "e depois",
+            "e depois disso",
+            "e o seguinte",
+            "qual o seguinte",
+            "e o outro",
+            "e o próximo depois desse",
+            "tem mais algum",
+            "e a próxima",
+            "qual a próxima",
+            "e o seguinte depois"
+          ]
+        },
+        {
+          "name": "OutraDataIntent",
+          "slots": [
+            {
+              "name": "data",
+              "type": "AMAZON.DATE"
+            }
+          ],
+          "samples": [
+            "e {data}",
+            "e para {data}",
+            "e pra {data}",
+            "e na {data}",
+            "e no {data}",
+            "e de {data}",
+            "e em {data}",
+            "e para a {data}",
+            "e para o {data}"
           ]
         }
       ],

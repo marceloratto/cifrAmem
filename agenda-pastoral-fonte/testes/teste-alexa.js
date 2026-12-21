@@ -143,6 +143,25 @@ async function conversa(titulo, passos) {
   ]);
   await conversa('3b. Aniversários', [['AniversarioIntent', {}, r => ok('aniversário e bodas, sem idade', /aniversário de Beatriz/.test(fala(r)) && /Carlos e Clara, 25 anos de casados, Bodas de Prata/.test(fala(r)) && !/56|anos de idade/.test(fala(r)), fala(r))]]);
 
+  await conversa('3c. Próximo aniversário e "e o próximo?"', [
+    ['Launch', {}],
+    ['ProxAniversarioIntent', {}, r => ok('próximo aniversário', /^O próximo é amanhã: aniversário de Beatriz/.test(fala(r)), fala(r))],
+    ['SeguinteIntent', {}, r => ok('e o próximo -> o seguinte aniversário', /^O seguinte é quarta-feira, 23 de dezembro: Carlos e Clara/.test(fala(r)), fala(r))],
+    ['SeguinteIntent', {}, r => ok('depois dá a volta no ano', /^O seguinte é amanhã|^O seguinte é .*Beatriz/.test(fala(r)), fala(r))],
+  ]);
+  await conversa('3d. Semana sem aniversário diz o próximo; "e o próximo?" continua aniversário', [
+    ['Launch', {}],
+    ['AniversarioIntent', { data: '2027-W03' }, r => ok('sem aniversário: diz o próximo', /não há aniversários na agenda\. O próximo é/.test(fala(r)), fala(r))],
+    ['SeguinteIntent', {}, r => ok('continua aniversário (não evento)', /^O seguinte é/.test(fala(r)) && !/evento/.test(fala(r)), fala(r))],
+    ['OutraDataIntent', { data: D(1) }, r => ok('"e amanhã?" continua aniversário', /aniversário de Beatriz/.test(fala(r)), fala(r))],
+  ]);
+  await conversa('3e. "e o próximo?" depois de um evento', [
+    ['Launch', {}],
+    ['ProximoIntent', {}],
+    ['SeguinteIntent', {}, r => ok('evento seguinte', /^Depois vem /.test(fala(r)) && !/Terço das famílias, terça/.test(fala(r)), fala(r))],
+    ['OutraDataIntent', { data: D(sab) }, r => ok('"e no sábado?" -> agenda', /Reunião da Pastoral Familiar/.test(fala(r)), fala(r))],
+  ]);
+  await conversa('3f. Busca "quando é o aniversário" -> próximo aniversário', [['BuscaIntent', { nome: 'aniversário' }, r => ok('busca de aniversário', /^O próximo é amanhã: aniversário de Beatriz/.test(fala(r)), fala(r))]]);
   await conversa('4. Liturgia', [['LiturgiaIntent', {}, r => ok('fala a liturgia e a cor', /^Hoje é .*cor (branca|verde|roxa|vermelha|rosa)\./.test(fala(r)), fala(r))]]);
   for (const [d, re] of [['2026-12-25', /Natal do Senhor/], ['2026-12-26', /Santo Estêvão/], ['2027-02-10', /Cinzas, abertura/], ['2027-03-28', /Páscoa/], ['2027-07-14', /semana do Tempo Comum/], ['2027-07-11', /domingo do Tempo Comum/], ['2027-03-03', /semana da Quaresma/]]) {
     const t = C.parse(d), f = A.falaLiturgia(t, hoje); ok('liturgia ' + d, re.test(f), f); console.log('  ' + d + ': ' + f);

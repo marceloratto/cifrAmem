@@ -96,6 +96,7 @@ const nomeDe = D => (D.ME && D.ME.nome) || D.s.nome || D.s.email;
 // ---------- assuntos
 async function agenda(env, ctx) {
   const r = await abrir(env, ctx); if (r.r) return r.r;
+  ctx.base.assunto = 'evento';
   const x = A.responder(r.EV, slot(env, 'data'), ctx.now);
   if (x.unico) ctx.base.ultimo = x.unico;
   return comPagina(ctx, x, 'evento');
@@ -104,6 +105,7 @@ async function agenda(env, ctx) {
 async function proximoEv(env, ctx) {
   const r = await abrir(env, ctx); if (r.r) return r.r;
   const p = A.proximo(r.EV, ctx.now);
+  ctx.base.assunto = 'evento';
   if (!p) return fim(ctx, 'Não achei nenhum evento marcado daqui para a frente.');
   ctx.base.ultimo = { ev: p.e.id, t: p.t };
   return comLembrete(ctx, A.falaProximo(r.EV, ctx.now), A.lembreteEvento(p.e, p.t, ctx.now));
@@ -114,10 +116,11 @@ async function busca(env, ctx) {
   const assunto = A.assuntoDe(nome);
   if (!nome || assunto === 'agenda') return data ? agenda(env, ctx) : proximoEv(env, ctx);
   if (assunto === 'avisos') return avisos(env, ctx);
-  if (assunto === 'aniversario') return aniversarios(env, ctx);
+  if (assunto === 'aniversario') return data ? aniversarios(env, ctx) : proxAniversario(env, ctx, null);
   if (assunto === 'turno') return vagos(env, ctx);
   if (assunto === 'liturgia') return santo(env, ctx);
   const r = await abrir(env, ctx); if (r.r) return r.r;
+  ctx.base.assunto = 'evento';
   const x = A.falaBusca(r.EV, nome, data, ctx.now);
   if (x.ultimo) ctx.base.ultimo = x.ultimo;
   if (x.ultimo && !data) {
@@ -128,10 +131,12 @@ async function busca(env, ctx) {
 }
 
 function liturgia(env, ctx) {
+  ctx.base.assunto = 'liturgia';
   const p = A.periodo(slot(env, 'data'), ctx.now.dia);
   return fim(ctx, A.falaLiturgia(p ? p.de : ctx.now.dia, ctx.now.dia));
 }
 function santo(env, ctx) {
+  ctx.base.assunto = 'santo';
   const p = A.periodo(slot(env, 'data'), ctx.now.dia);
   return fim(ctx, A.falaSanto(p ? p.de : ctx.now.dia, ctx.now.dia));
 }
@@ -140,12 +145,44 @@ async function aniversarios(env, ctx) {
   const r = await abrir(env, ctx); if (r.r) return r.r;
   let L;
   try { L = await FB.lerAniversarios(r.D.s); } catch (e) { console.log('aniversários', e.status); return fim(ctx, 'Não consegui ler os aniversários agora.'); }
-  return comPagina(ctx, A.falaAniversarios(L, slot(env, 'data'), ctx.now), 'aniversário');
+  const x = A.falaAniversarios(L, slot(env, 'data'), ctx.now);
+  ctx.base.assunto = 'aniversario'; ctx.base.anivT = x.ref == null ? null : x.ref;
+  return comPagina(ctx, x, 'aniversário');
+}
+async function proxAniversario(env, ctx, depois) {
+  const r = await abrir(env, ctx); if (r.r) return r.r;
+  let L;
+  try { L = await FB.lerAniversarios(r.D.s); } catch (e) { console.log('aniversários', e.status); return fim(ctx, 'Não consegui ler os aniversários agora.'); }
+  const x = A.falaProxAniv(L, ctx.now, depois);
+  ctx.base.assunto = 'aniversario'; ctx.base.anivT = x.ref;
+  return fim(ctx, x.fala);
+}
+// "E o próximo?" / "e depois?": continua o assunto da resposta anterior
+async function seguinte(env, ctx) {
+  const as = ctx.base.assunto;
+  if (as === 'aniversario') return proxAniversario(env, ctx, ctx.base.anivT);
+  if (as === 'evento' && ctx.base.ultimo) {
+    const r = await abrir(env, ctx); if (r.r) return r.r;
+    const p = A.seguinte(r.EV, ctx.now, ctx.base.ultimo);
+    if (!p) return fim(ctx, 'Depois desse, não achei mais eventos na sua agenda.');
+    ctx.base.ultimo = { ev: p.e.id, t: p.t };
+    return comLembrete(ctx, `Depois vem ${A.ssml(p.e.title)}, ${A.quandoTxt(p.e, p.t, ctx.now.dia)}.`, A.lembreteEvento(p.e, p.t, ctx.now));
+  }
+  return proximoEv(env, ctx);
+}
+// "E amanhã?" / "e na próxima semana?": mesma pergunta anterior, outra data
+function outraData(env, ctx) {
+  const as = ctx.base.assunto;
+  if (as === 'aniversario') return aniversarios(env, ctx);
+  if (as === 'santo') return santo(env, ctx);
+  if (as === 'liturgia') return liturgia(env, ctx);
+  return agenda(env, ctx);
 }
 
 // ---- avisos e "ciente"
 async function avisos(env, ctx) {
   const r = await abrir(env, ctx); if (r.r) return r.r;
+  ctx.base.assunto = 'aviso';
   let AV, CI;
   try { [AV, CI] = await Promise.all([FB.lerAvisos(r.D.s, r.D.ME), FB.meusCientes(r.D.s).catch(() => [])]); }
   catch (e) { console.log('avisos', e.status); return fim(ctx, 'Não consegui ler os avisos agora.'); }
@@ -324,7 +361,7 @@ async function responder(env) {
   try {
     const q = env.request || {}, tipo = q.type, nome = q.intent && q.intent.name;
     const at = (env.session && env.session.attributes) || {};
-    const ctx = { conv: !!at.conv, base: { conv: !!at.conv, ultimo: at.ultimo || null }, pend: at.pend || null, now: A.agora(), ult: at.ult || '' };
+    const ctx = { conv: !!at.conv, base: { conv: !!at.conv, ultimo: at.ultimo || null, assunto: at.assunto || '', anivT: at.anivT == null ? null : at.anivT }, pend: at.pend || null, now: A.agora(), ult: at.ult || '' };
     if (tipo === 'LaunchRequest') {
       if (!tokenDe(env)) return pedeVinculo();
       ctx.conv = true; ctx.base.conv = true;
@@ -341,6 +378,9 @@ async function responder(env) {
         if (ctx.pend && ctx.pend.a === 'aviso') return marcarCiente(env, ctx, ctx.pend);
         return fim(ctx, 'Para marcar um aviso, primeiro pergunte: tem aviso novo?');
       case 'AniversarioIntent': return aniversarios(env, ctx);
+      case 'ProxAniversarioIntent': return proxAniversario(env, ctx, null);
+      case 'SeguinteIntent': return seguinte(env, ctx);
+      case 'OutraDataIntent': return outraData(env, ctx);
       case 'LiturgiaIntent': return liturgia(env, ctx);
       case 'SantoIntent': return santo(env, ctx);
       case 'MeuTurnoIntent': return meusTurnos(env, ctx);
