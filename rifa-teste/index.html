@@ -59,7 +59,8 @@ button,input,textarea{font:inherit;color:inherit}
 </style>
 <aside class="rascunho" aria-label="Aviso de rascunho">
   <div>
-    <p><strong>Teste. Não pague nenhum PIX.</strong> As vendas são de exemplo e o que você mudar fica só neste aparelho.</p>
+    <p><strong>Teste. Não pague nenhum PIX.</strong> <span id="aviso-modo"></span></p>
+    <p id="sem-rede" role="status" hidden><strong>Sem conexão.</strong> A cartela pode estar desatualizada.</p>
     <div class="papeis" role="group" aria-label="Ver a página como">
       <a href="#comprar" id="papel-comprar">Comprador</a>
       <a href="#tesoureiro" id="papel-tesoureiro">Tesoureiro</a>
@@ -243,10 +244,11 @@ form{display:flex;flex-direction:column;gap:.9rem}
       <input id="f-whats" name="whats" type="text" inputmode="tel" autocomplete="tel-national" placeholder="(24) 99999-0000" maxlength="16" aria-describedby="e-whats">
       <p class="erro" id="e-whats" hidden></p>
     </div>
+    <p class="erro" id="e-reserva" role="alert" hidden></p>
     <p class="nota">Seus dados servem só para o contato sobre esta rifa. Na lista pública aparece apenas o primeiro nome.</p>
     <div class="acoes">
       <button type="button" class="btn sec" id="voltar-escolher">Voltar</button>
-      <button type="submit" class="btn pri">Reservar números</button>
+      <button type="submit" class="btn pri" id="reservar">Reservar números</button>
     </div>
   </form>
 </section>
@@ -317,9 +319,24 @@ form{display:flex;flex-direction:column;gap:.9rem}
 
 </div>
 
+<div class="vista" id="vista-entrar" hidden>
+  <section class="folha">
+    <h2>Área de quem organiza</h2>
+    <p id="entrar-texto"></p>
+    <button type="button" class="btn pri" id="entrar">Entrar com o Google</button>
+    <button type="button" class="btn sec" id="entrar-sair" hidden>Usar outra conta</button>
+    <p class="erro" id="e-entrar" role="alert" hidden></p>
+  </section>
+</div>
+
+<p class="nota conta" id="conta" hidden><span id="conta-email"></span> <button type="button" id="sair">Sair</button></p>
+
 <div class="vista" id="vista-tesoureiro" hidden>
 
 <style>
+.conta{overflow-wrap:anywhere}
+.conta button{background:none;border:0;padding:.6rem .3rem;color:var(--azul);font-weight:700;text-decoration:underline;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:default}
 .caixa{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
 .caixa div{min-width:0;background:var(--papel);border:1px solid var(--linha);border-radius:.8rem;padding:.7rem .75rem}
 .caixa dt{font-size:.8125rem;color:var(--cinza);line-height:1.3}
@@ -344,7 +361,7 @@ form{display:flex;flex-direction:column;gap:.9rem}
 </style>
 <section class="secao">
   <h2>Área do tesoureiro</h2>
-  <p class="nota">Na versão final, esta área só abre com a senha do tesoureiro.</p>
+  <p class="nota" id="t-nota-acesso">Quando o banco de dados for ligado, esta área só abre para quem tem acesso.</p>
   <dl class="caixa">
     <div><dt>Confirmado</dt><dd><span id="cx-pago"></span><small id="cx-pago-n"></small></dd></div>
     <div><dt>Aguardando</dt><dd><span id="cx-res"></span><small id="cx-res-n"></small></dd></div>
@@ -355,7 +372,14 @@ form{display:flex;flex-direction:column;gap:.9rem}
 <section class="secao">
   <h2>Aguardando pagamento</h2>
   <p class="nota">Confirme só depois de ver o PIX no extrato do banco. Print de comprovante não vale.</p>
+  <p class="erro" id="t-erro" role="alert" hidden></p>
   <div class="lista" id="t-aguardando"></div>
+</section>
+
+<section class="secao" id="t-vencidas-secao" hidden>
+  <h2>Reservas vencidas</h2>
+  <p class="nota">Passou o prazo e os números voltaram a ficar livres. Se o PIX entrou, ainda dá para confirmar os que ninguém pegou.</p>
+  <div class="lista" id="t-vencidas"></div>
 </section>
 
 <section class="secao">
@@ -409,6 +433,9 @@ form{display:flex;flex-direction:column;gap:.9rem}
     </div>
   </form>
   <ol class="apurado" id="apurado" aria-live="polite"></ol>
+  <button type="button" class="btn pri" id="publicar-federal" hidden>Mostrar o resultado na página</button>
+  <p class="erro" id="e-federal" role="alert" hidden></p>
+  <p class="copia-ok" id="ok-federal" role="status"></p>
 </section>
 
 </div>
@@ -643,7 +670,28 @@ form{display:flex;flex-direction:column;gap:.9rem}
   </div>
 </section>
 
-<section class="secao">
+<section class="secao" id="acesso-secao" hidden>
+  <h2>Quem pode entrar</h2>
+  <p class="nota">Estas pessoas abrem Tesoureiro e Configurar com a conta Google delas, e veem o nome e o WhatsApp de quem comprou.</p>
+  <div class="lista" id="acesso-lista"></div>
+  <form id="form-acesso" novalidate>
+    <div class="campo">
+      <label for="acesso-email">E-mail Google da pessoa</label>
+      <input id="acesso-email" type="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="100" aria-describedby="e-acesso">
+      <p class="erro" id="e-acesso" role="alert" hidden></p>
+    </div>
+    <button type="submit" class="btn sec">Dar acesso</button>
+  </form>
+</section>
+
+<section class="secao" id="zerar-secao" hidden>
+  <h2>Limpar o teste</h2>
+  <p class="nota">Apaga para todos as reservas, os pagamentos e o resultado desta rifa. A configuração fica.</p>
+  <button type="button" class="btn sec" id="zerar">Apagar as vendas de teste</button>
+  <p class="erro" id="e-zerar" role="alert" hidden></p>
+</section>
+
+<section class="secao" id="recomecar-secao">
   <h2>Voltar ao exemplo</h2>
   <p class="nota">Apaga deste aparelho todas as rifas, configurações e vendas de teste.</p>
   <button type="button" class="btn sec" id="recomecar">Apagar tudo e recomeçar</button>
@@ -663,6 +711,7 @@ form{display:flex;flex-direction:column;gap:.9rem}
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="banco.js"></script>
 <script>
 (function () {
 'use strict';
@@ -686,6 +735,9 @@ const PRENOMES = ['Maria', 'José', 'Ana', 'João', 'Teresa', 'Antônio', 'Luzia
 const SOBRENOMES = ['Souza', 'Oliveira', 'Pereira', 'Lima', 'Ferreira', 'Costa', 'Almeida', 'Ribeiro', 'Carvalho', 'Gomes', 'Martins', 'Rocha'];
 
 let state;
+/* Com firebase-config.json preenchido, modoBanco = true e tudo vem do banco. Sem ele, a página é só demonstração neste aparelho. */
+let modoBanco = false, nuvem = null, falhaBanco = false, gravando = false, publicada = null, ultimaConfig = '', criando = false;
+const agoraMs = () => nuvem ? nuvem.agora() : Date.now();
 const carimbados = new Set();
 
 /* ===== Utilidades ===== */
@@ -730,12 +782,12 @@ const fmtDia = new Intl.DateTimeFormat('pt-BR', {weekday: 'long', day: '2-digit'
 const fmtHora = new Intl.DateTimeFormat('pt-BR', {hour: '2-digit', minute: '2-digit', timeZone: FUSO});
 const ate = ms => fmtDia.format(ms) + ', às ' + fmtHora.format(ms);
 function falta(ms) {
-  const min = Math.max(0, Math.round((ms - Date.now()) / 6e4));
+  const min = Math.max(0, Math.round((ms - agoraMs()) / 6e4));
   const h = Math.floor(min / 60), m = min % 60;
   return h ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min';
 }
 function ha(ms) {
-  const min = Math.max(0, Math.round((Date.now() - ms) / 6e4));
+  const min = Math.max(0, Math.round((agoraMs() - ms) / 6e4));
   if (min < 1) return 'agora';
   if (min < 60) return 'há ' + min + ' min';
   const h = Math.round(min / 60);
@@ -805,7 +857,11 @@ function textoRegra(total) {
   return s;
 }
 function vendas() {
-  const agora = Date.now(), ini = instante(CONFIG.inicio), fim = instante(CONFIG.fim);
+  if (falhaBanco) return {aberta: false, texto: 'Não consegui ligar ao banco de dados. Confira a internet e recarregue a página.'};
+  if (modoBanco && !(nuvem && nuvem.estado.carregou)) return {aberta: false, texto: 'Carregando a cartela...'};
+  if (modoBanco && !nuvem.estado.ativa) return {aberta: false, texto: 'A rifa ainda não foi aberta.'};
+  if (!CONFIG.premio) return {aberta: false, texto: 'Esta rifa ainda está sendo preparada.'};
+  const agora = agoraMs(), ini = instante(CONFIG.inicio), fim = instante(CONFIG.fim);
   if (agora < ini) return {aberta: false, texto: 'As vendas abrem ' + noMomento(CONFIG.inicio) + '.'};
   if (agora > fim) return {aberta: false, texto: 'As vendas terminaram ' + noMomento(CONFIG.fim) + '.'};
   return {aberta: true, texto: ''};
@@ -817,7 +873,7 @@ function estadoInicial() {
     vista: 'comprar', passo: 'escolher', faixa: 0, selecao: [],
     form: {nome: '', whats: ''}, reservaAtual: null, confirma: null,
     assistida: {numeros: '', nome: '', whats: '', pago: true},
-    rifas: {}, ativa: '', origem: '', reservas: {}, federal: ['', '', '', '', '']
+    rifas: {}, ativa: '', origem: '', reservas: {}, vencidas: [], federal: ['', '', '', '', ''], publicado: ['', '', '', '', ''], fedSujo: false
   };
 }
 /* Aceita só campos conhecidos, com o tipo certo. Vale para o rifa.json e para arquivos abertos na tela. */
@@ -841,7 +897,7 @@ function novaRifa(id, config, reservas) {
 function ativar(id) {
   const r = state.rifas[id];
   state.ativa = id;
-  CONFIG = r.config; state.reservas = r.reservas; state.federal = r.federal;
+  CONFIG = r.config; state.reservas = r.reservas; state.federal = r.federal; state.vencidas = []; state.fedSujo = false;
   state.passo = 'escolher'; state.faixa = 0; state.selecao = []; state.reservaAtual = null; state.confirma = null;
 }
 function exemplos() {
@@ -888,6 +944,7 @@ function mapa() {
   return m;
 }
 function limparVencidas() {
+  if (modoBanco) return false;
   let mudou = false;
   for (const r of Object.values(state.reservas)) {
     if (r.status === 'reservado' && vencimento(r) < Date.now()) { delete state.reservas[r.id]; mudou = true; }
@@ -901,10 +958,89 @@ function novoId() {
   do { id = 'R'; for (let i = 0; i < 4; i++) id += abc[Math.floor(Math.random() * abc.length)]; } while (state.reservas[id]);
   return id;
 }
-function apurar() {
+/* ===== Do banco para a tela ===== */
+const cinco = s => { const l = String(s || '').split(','); return [0, 1, 2, 3, 4].map(i => soDigitos(l[i] || '')); };
+const LONGE = Date.UTC(2100, 0, 1);
+/* As regras do banco usam estes dois momentos para abrir e fechar as vendas. Sem prêmio, fica fechada. */
+const paraBanco = c => Object.assign({}, c, {abreEm: instante(c.inicio) || 0, fechaEm: c.premio ? instante(c.fim) || LONGE : 0});
+function montarReservas(id, r, cfg) {
+  const e = nuvem.estado, ms = cfg.prazoHoras * HORA, grupos = {}, reservas = {}, vencidas = [];
+  const dets = Object.assign({}, id === e.ativa ? e.proprias : {}, r.reservas), meus = new Set(nuvem.meus(id));
+  for (const x of Object.values(r.numeros)) {
+    if (!x || !x.n) continue;
+    const g = grupos[x.r] = grupos[x.r] || {valem: [], passou: []};
+    (x.s === 'res' && x.em + ms < agoraMs() ? g.passou : g.valem).push(x);
+  }
+  const ns = l => l.map(x => x.n).sort((a, b) => a - b);
+  for (const [cod, g] of Object.entries(grupos)) {
+    if (!g.valem.length) continue;
+    const d = dets[cod] || {}, pago = g.valem.every(x => x.s === 'pago');
+    reservas[cod] = {id: cod, nome: d.nome || g.valem[0].nome || '', whats: d.whats || '', numeros: ns(g.valem), valor: g.valem.length * (d.preco || cfg.preco),
+      status: pago ? 'pago' : 'reservado', forma: d.forma || 'pix', criadoEm: g.valem[0].em, pagoEm: pago ? d.pagoEm || g.valem[0].em : null, exemplo: false, meu: meus.has(cod)};
+  }
+  for (const [cod, d] of Object.entries(dets)) {
+    if (d.status !== 'reservado' || reservas[cod]) continue;
+    const todos = nuvem.listaItens(d), livres = grupos[cod] ? ns(grupos[cod].passou) : [];
+    vencidas.push({id: cod, nome: d.nome, whats: d.whats || '', numeros: todos, livres, perdidos: todos.filter(n => !livres.includes(n)), valor: todos.length * d.preco, criadoEm: d.criadoEm, meu: meus.has(cod)});
+  }
+  return {reservas, vencidas};
+}
+function sincronizar() {
+  if (!nuvem || !nuvem.estado.carregou) return;
+  const e = nuvem.estado;
+  if (!e.ativa) {
+    state.rifas = {}; state.ativa = ''; state.reservas = {}; state.vencidas = [];
+    if (e.admin && !criando) criarPrimeira();
+    return;
+  }
+  if (!e.rifas[e.ativa] || !e.rifas[e.ativa].config) return;
+  state.rifas = {};
+  for (const [id, r] of Object.entries(e.rifas)) {
+    if (!r.config) continue;
+    const config = limparConfig(r.config);
+    state.rifas[id] = Object.assign({id, config, federal: cinco(r.federal), criadaEm: r.criadaEm}, montarReservas(id, r, config));
+  }
+  const rifa = state.rifas[e.ativa], trocou = state.ativa !== e.ativa, txt = JSON.stringify(rifa.config);
+  if (trocou) { ativar(e.ativa); reporCampos(); }
+  CONFIG = rifa.config; state.reservas = rifa.reservas; state.vencidas = rifa.vencidas; state.publicado = rifa.federal;
+  if (!state.fedSujo && state.federal.join() !== rifa.federal.join()) { state.federal = rifa.federal.slice(); reporCampos(); }
+  if (trocou || (txt !== ultimaConfig && !edicao.suja)) preencher(CONFIG);
+  ultimaConfig = txt;
+  if (!gravando && state.passo === 'escolher') {
+    const m = mapa(), foram = state.selecao.filter(n => m.has(n));
+    if (foram.length) { state.selecao = state.selecao.filter(n => !m.has(n)); $('aviso-grade').textContent = 'Alguém reservou ' + listaNumeros(foram) + ' agora. Escolha outro número.'; }
+  }
+}
+/* Banco vazio: a primeira pessoa com acesso que entra põe a rifa publicada (ou a que configurou neste aparelho). */
+async function criarPrimeira() {
+  criando = true;
+  const g = carregar(), minha = g && g.rifas[g.ativa];
+  const c = minha && minha.editada ? limparConfig(minha.config) : publicada;
+  try { await nuvem.novaRifa('r' + Date.now().toString(36), paraBanco(c)); }
+  catch (x) { mostrarErro('config-erro', x.message); }
+  criando = false;
+}
+/* Toda gravação no banco passa por aqui: uma por vez, com o botão travado e o erro à vista. */
+async function gravarNoBanco(botao, onde, fn) {
+  if (gravando) return false;
+  gravando = true;
+  if (botao) botao.disabled = true;
+  mostrarErro(onde, '');
+  try { await fn(); return true; }
+  catch (x) {
+    if (!x.paraPessoa) console.error(x);
+    mostrarErro(onde, x.ocupados ? 'Já estão com outra pessoa: ' + listaNumeros(x.ocupados) + '. Tire da lista e tente de novo.' : x.paraPessoa ? x.message : 'Algo deu errado. Recarregue a página e tente de novo.');
+    return false;
+  } finally {
+    gravando = false;
+    if (botao) botao.disabled = false;
+    sincronizar(); renderTudo();
+  }
+}
+function apurar(lista) {
   const m = mapa(), linhas = [], k = regraFederal(CONFIG.total).k;
   let ganhador = null;
-  state.federal.forEach((bilhete, i) => {
+  (lista || state.federal).forEach((bilhete, i) => {
     const n = numeroDoPremio(bilhete, CONFIG.total);
     if (n === null) return;
     const r = m.get(n), pago = !!r && r.status === 'pago';
@@ -916,11 +1052,25 @@ function apurar() {
 
 /* ===== Desenho da página ===== */
 function renderVista() {
+  const e = nuvem && nuvem.estado, trancada = modoBanco && state.vista !== 'comprar' && !(e && e.admin);
   for (const v of ['comprar', 'tesoureiro', 'configurar']) {
-    $('vista-' + v).hidden = state.vista !== v;
+    $('vista-' + v).hidden = state.vista !== v || trancada;
     state.vista === v ? $('papel-' + v).setAttribute('aria-current', 'page') : $('papel-' + v).removeAttribute('aria-current');
   }
   $('resumo').hidden = state.vista === 'configurar';
+  $('vista-entrar').hidden = !trancada;
+  $('aviso-modo').textContent = modoBanco ? 'A cartela é a mesma para todos, ao vivo.' : 'As vendas são de exemplo e o que você mudar fica só neste aparelho.';
+  $('sem-rede').hidden = !(e && e.carregou && !e.conectado);
+  $('conta').hidden = !(e && e.admin && state.vista !== 'comprar');
+  $('t-nota-acesso').hidden = modoBanco;
+  $('publicar-federal').hidden = !modoBanco;
+  $('zerar-secao').hidden = !modoBanco; $('recomecar-secao').hidden = modoBanco;
+  $('acesso-secao').hidden = !(e && e.dono && e.admin);
+  if (!e) { if (trancada) { $('entrar').hidden = true; $('entrar-texto').textContent = falhaBanco ? 'Não consegui ligar ao banco de dados. Confira a internet e recarregue a página.' : 'Carregando...'; } return; }
+  $('conta-email').textContent = 'Você entrou como ' + e.email + '.';
+  $('entrar').hidden = !!e.email; $('entrar-sair').hidden = !e.email || e.verificando;
+  $('entrar-texto').textContent = !e.email ? 'Entre com a conta Google que recebeu acesso.' : e.verificando ? 'Conferindo o acesso...' : 'A conta ' + e.email + ' não tem acesso. Peça ao dono da rifa para cadastrar esse e-mail.';
+  $('acesso-lista').innerHTML = Object.entries(e.acesso).map(([k, v]) => '<div class="guardada"><div><strong>' + esc(v.email) + '</strong></div><button type="button" class="btn sec mini" data-tirar="' + esc(k) + '">Tirar acesso</button></div>').join('') || '<p class="nota">Só o dono, por enquanto.</p>';
 }
 function poeImagem(el, src) {
   el.hidden = !src;
@@ -996,13 +1146,14 @@ function renderAndamento() {
   $('medidor').setAttribute('aria-label', 'Andamento das vendas: ' + texto);
 }
 function renderResultado() {
-  const g = apurar().ganhador;
+  const g = apurar(modoBanco ? state.publicado : state.federal).ganhador;
   $('resultado').hidden = !g;
   if (g) $('resultado-texto').innerHTML = 'Número sorteado: <strong>' + g.n + '</strong>, de ' + esc(primeiroNome(g.r.nome)) + '. Valeu o ' + g.ordem + 'º prêmio da Loteria Federal.';
 }
 function renderMeus() {
   const meus = Object.values(state.reservas).filter(r => r.meu).sort((x, y) => y.criadoEm - x.criadoEm);
-  $('meus').hidden = !meus.length;
+  const passadas = state.vencidas.filter(r => r.meu);
+  $('meus').hidden = !meus.length && !passadas.length;
   $('meus-lista').innerHTML = meus.map(r => {
     const pago = r.status === 'pago';
     let bate = '';
@@ -1015,7 +1166,8 @@ function renderMeus() {
         : '<p class="situacao espera">Aguardando PIX · vence em <span data-vence="' + vencimento(r) + '">' + falta(vencimento(r)) + '</span></p>' +
           '<button type="button" class="btn pri mini" data-pagar="' + r.id + '">Pagar agora</button>') +
       '</div></article>';
-  }).join('');
+  }).join('') + passadas.map(r => '<article class="meu"><div class="toco" aria-hidden="true">' + r.numeros.map(n => '<span>' + n + '</span>').join('') + '</div><div class="meu-dados"><p class="meu-nome">' + esc(r.nome) + '</p>' +
+    '<p class="situacao espera">Reserva ' + r.id + ' vencida</p><p>Se você já pagou, avise o tesoureiro. Se não, escolha de novo.</p></div></article>').join('');
 }
 function renderPassos() {
   for (const li of $('passos').children) {
@@ -1114,7 +1266,7 @@ function renderTesoureiro() {
   $('cx-livres').textContent = CONFIG.total - nPagos - nEspera;
 
   $('t-aguardando').innerHTML = espera.length ? espera.map(r => {
-    const vence = vencimento(r), urgente = vence - Date.now() < 3 * HORA;
+    const vence = vencimento(r), urgente = vence - agoraMs() < 3 * HORA;
     const botoes = state.confirma === r.id
       ? '<p class="pergunta">Liberar ' + listaNumeros(r.numeros) + ' para venda?</p>' +
         '<button type="button" class="btn sec mini" data-acao="liberar-sim" data-id="' + r.id + '">Sim, liberar</button>' +
@@ -1127,6 +1279,13 @@ function renderTesoureiro() {
       ' · vence em <span data-vence="' + vence + '">' + falta(vence) + '</span></p>' +
       '<p>' + contato(r) + '</p><div class="acoes">' + botoes + '</div></article>';
   }).join('') : '<p class="nota">Nenhuma reserva esperando pagamento.</p>';
+
+  $('t-vencidas-secao').hidden = !state.vencidas.length;
+  $('t-vencidas').innerHTML = state.vencidas.slice().sort((x, y) => y.criadoEm - x.criadoEm).map(r => '<article class="pend"><h3>' + esc(r.nome) + '</h3>' +
+    '<p><strong>' + reais(r.valor) + '</strong> · reserva ' + r.id + ' · feita ' + ha(r.criadoEm) + '</p>' +
+    '<p>' + (r.livres.length ? 'Ainda livres: ' + listaNumeros(r.livres) + '. ' : '') + (r.perdidos.length ? 'Já com outra pessoa: ' + listaNumeros(r.perdidos) + '.' : '') + '</p>' +
+    '<p>' + contato(r) + '</p><div class="acoes">' + (r.livres.length ? '<button type="button" class="btn pri mini" data-acao="confirmar" data-id="' + r.id + '">O PIX entrou</button>' : '') +
+    '<button type="button" class="btn sec mini" data-acao="liberar-sim" data-id="' + r.id + '">Apagar reserva</button></div></article>').join('');
 
   $('t-pagos').innerHTML = pagos.length ? pagos.map(r => {
     const aviso = 'Olá! Confirmamos o seu pagamento da ' + CONFIG.nome + '. ' + (r.numeros.length === 1 ? 'Seu número ' + r.numeros[0] + ' está garantido.' : 'Seus números ' + listaNumeros(r.numeros) + ' estão garantidos.') + ' Boa sorte!';
@@ -1159,7 +1318,7 @@ function renderTudo() {
   renderVista(); renderIdentidade(); renderRegulamento(); renderConfig(); renderAndamento(); renderResultado(); renderMeus(); renderPassos();
   renderFaixas(); renderGrade(); renderBarraAcao(); renderDados(); renderPagar(); renderVendidos(); renderTesoureiro();
 }
-function mudou() { salvar(); renderTudo(); }
+function mudou() { if (!modoBanco) salvar(); renderTudo(); }
 function irPara(passo, foco) {
   state.passo = passo;
   renderTudo();
@@ -1224,6 +1383,25 @@ $('form-dados').addEventListener('submit', e => {
       : 'Escolha pelo menos um número.';
     return;
   }
+  if (modoBanco) {
+    const numeros = state.selecao.slice();
+    $('reservar').textContent = 'Reservando...';
+    let ocupadosAgora = null;
+    gravarNoBanco($('reservar'), 'e-reserva', async () => {
+      try {
+        const cod = await nuvem.reservar(state.ativa, {nome, whats: fone, numeros, preco: CONFIG.preco});
+        state.selecao = []; state.reservaAtual = cod; state.passo = 'pagar';
+      } catch (x) { if (!x.ocupados) throw x; ocupadosAgora = x.ocupados; }
+    }).then(certo => {
+      $('reservar').textContent = 'Reservar números';
+      if (ocupadosAgora) {
+        state.selecao = numeros.filter(n => !ocupadosAgora.includes(n));
+        irPara('escolher');
+        $('aviso-grade').textContent = 'Alguém reservou ' + listaNumeros(ocupadosAgora) + ' antes. Escolha outro número.';
+      } else if (certo) irPara('pagar', 'titulo-pagar');
+    });
+    return;
+  }
   const id = novoId();
   state.reservas[id] = {id, nome, whats: fone, numeros: state.selecao.slice(), valor: state.selecao.length * CONFIG.preco, status: 'reservado', forma: 'pix', criadoEm: Date.now(), pagoEm: null, exemplo: false, meu: true};
   state.selecao = [];
@@ -1250,20 +1428,28 @@ $('meus-lista').addEventListener('click', e => {
 });
 
 /* ===== Ações do tesoureiro ===== */
-$('t-aguardando').addEventListener('click', e => {
+function acaoReserva(e) {
   const b = e.target.closest('[data-acao]');
   if (!b) return;
+  if (modoBanco && ['confirmar', 'liberar-sim'].includes(b.dataset.acao)) {
+    const cod = b.dataset.id;
+    gravarNoBanco(b, 't-erro', async () => { await (b.dataset.acao === 'confirmar' ? nuvem.confirmar(state.ativa, cod) : nuvem.liberar(state.ativa, cod)); state.confirma = null; });
+    return;
+  }
   const r = state.reservas[b.dataset.id];
   if (b.dataset.acao === 'confirmar' && r) { r.status = 'pago'; r.pagoEm = Date.now(); }
   if (b.dataset.acao === 'liberar' && r) state.confirma = r.id;
   if (b.dataset.acao === 'liberar-sim' && r) { delete state.reservas[r.id]; state.confirma = null; }
   if (b.dataset.acao === 'liberar-nao') state.confirma = null;
   mudou();
-});
+}
+$('t-aguardando').addEventListener('click', acaoReserva);
+$('t-vencidas').addEventListener('click', acaoReserva);
 $('t-pagos').addEventListener('click', e => {
   const b = e.target.closest('[data-acao="desfazer"]');
   const r = b && state.reservas[b.dataset.id];
   if (!r) return;
+  if (modoBanco) { gravarNoBanco(b, 't-erro', () => nuvem.desfazer(state.ativa, r.id)); return; }
   r.status = 'reservado'; r.pagoEm = null; r.criadoEm = Date.now();
   carimbados.delete(r.id);
   mudou();
@@ -1288,12 +1474,20 @@ $('form-assistida').addEventListener('submit', e => {
   else if (fone && fone.length < 10) erro = 'O WhatsApp precisa do DDD. Exemplo: (24) 99999-0000. Ou deixe em branco.';
   mostrarErro('e-assistida', erro);
   if (erro) return;
+  const registrada = pago => {
+    state.assistida = {numeros: '', nome: '', whats: '', pago: true};
+    $('form-assistida').reset();
+    $('ok-assistida').textContent = 'Venda registrada: ' + listaNumeros(numeros) + ' para ' + nome + (pago ? ', já pago.' : ', aguardando pagamento.');
+  };
+  if (modoBanco) {
+    const pago = state.assistida.pago;
+    gravarNoBanco($('form-assistida').querySelector('[type=submit]'), 'e-assistida', async () => { await nuvem.vendaPessoal(state.ativa, {nome, whats: fone, numeros, preco: CONFIG.preco, pago}); registrada(pago); });
+    return;
+  }
   const id = novoId(), pago = state.assistida.pago, agora = Date.now();
   state.reservas[id] = {id, nome, whats: fone, numeros, valor: numeros.length * CONFIG.preco, status: pago ? 'pago' : 'reservado', forma: pago ? 'dinheiro' : 'pix', criadoEm: agora, pagoEm: pago ? agora : null, exemplo: false, meu: false};
-  state.assistida = {numeros: '', nome: '', whats: '', pago: true};
-  $('form-assistida').reset();
   mudou();
-  $('ok-assistida').textContent = 'Venda registrada: ' + listaNumeros(numeros) + ' para ' + nome + (pago ? ', já pago.' : ', aguardando pagamento.');
+  registrada(pago);
 });
 $('copiar-lista').addEventListener('click', () => {
   const ok = () => { $('ok-lista').textContent = 'Lista copiada. Cole no grupo do WhatsApp.'; };
@@ -1308,9 +1502,28 @@ for (let i = 0; i < 5; i++) {
   $('fed-' + (i + 1)).addEventListener('input', e => {
     e.target.value = soDigitos(e.target.value).slice(0, 6);
     state.federal[i] = e.target.value;
+    state.fedSujo = true;
+    $('ok-federal').textContent = '';
     renderTesoureiro(); renderResultado();
   });
 }
+
+$('publicar-federal').addEventListener('click', e => gravarNoBanco(e.target, 'e-federal', async () => {
+  await nuvem.publicarFederal(state.ativa, state.federal);
+  state.fedSujo = false;
+  $('ok-federal').textContent = state.federal.some(Boolean) ? 'Resultado publicado. Confira na tela do Comprador.' : 'Resultado retirado da página.';
+}));
+
+/* ===== Entrada de quem organiza ===== */
+$('entrar').addEventListener('click', e => gravarNoBanco(e.target, 'e-entrar', () => nuvem.entrar()));
+for (const id of ['sair', 'entrar-sair']) $(id).addEventListener('click', () => nuvem.sair());
+$('form-acesso').addEventListener('submit', e => {
+  e.preventDefault();
+  const email = $('acesso-email').value.trim();
+  if (!/^[^\s@#$\/\[\]]+@[^\s@#$\/\[\]]+\.[a-z]{2,}$/i.test(email)) { mostrarErro('e-acesso', 'Confira o e-mail.'); return; }
+  gravarNoBanco(e.target.querySelector('button'), 'e-acesso', async () => { await nuvem.darAcesso(email); $('acesso-email').value = ''; });
+});
+$('acesso-lista').addEventListener('click', e => { const b = e.target.closest('[data-tirar]'); if (b) gravarNoBanco(b, 'e-acesso', () => nuvem.tirarAcesso(b.dataset.tirar)); });
 
 /* ===== Tela Configurar ===== */
 const TEXTOS = ['premio', 'sorteio', 'fim', 'inicio', 'resultado', 'tipoPix', 'chavePix', 'favorecido', 'nomePix', 'cidadePix', 'whats', 'nome', 'organizacao', 'local', 'prol', 'destino', 'autorizacao', 'regras'];
@@ -1426,6 +1639,15 @@ function salvarConfig(confirmado) {
     $('config-confirma').scrollIntoView({block: 'center'});
     return;
   }
+  if (modoBanco) {
+    gravarNoBanco($('form-config').querySelector('[type=submit]'), 'config-erro', async () => {
+      await nuvem.salvarConfig(state.ativa, paraBanco(c));
+      edicao.suja = false; state.faixa = 0; state.selecao = [];
+      preencher(c);
+      $('config-ok').textContent = 'Salvo. Todos já veem a mudança.';
+    });
+    return;
+  }
   const rifa = state.rifas[state.ativa];
   for (const r of Object.values(rifa.reservas)) {
     if (!r.exemplo) { if (!r.valor) r.valor = r.numeros.length * CONFIG.preco; }
@@ -1493,20 +1715,30 @@ $('nova-sim').addEventListener('click', () => {
   while (diaSemana(dia) !== 0) dia = somaDias(dia, 1);
   const c = Object.assign({}, CONFIG, {premio: '', foto: '', autorizacao: '', inicio: '', fim: somaDias(dia, -1) + 'T18:00', sorteio: dia, resultado: somaDias(dia, 1)});
   const id = 'r' + Date.now().toString(36);
-  state.rifas[id] = novaRifa(id, c);
-  state.rifas[id].editada = true;
-  ativar(id); salvar(); reporCampos(); preencher(c); renderTudo();
+  const pronta = () => {
   $('nova-confirma').hidden = true;
   $('config-ok').textContent = '';
   $('rifas-aviso').textContent = 'Rifa nova criada. Preencha o prêmio e confira as datas, que são só uma sugestão.';
   $('titulo-config').scrollIntoView({block: 'start'});
   $('c-premio').focus({preventScroll: true});
+  };
+  if (modoBanco) { gravarNoBanco($('nova-sim'), 'config-erro', () => nuvem.novaRifa(id, paraBanco(c))).then(certo => { if (certo) pronta(); }); return; }
+  state.rifas[id] = novaRifa(id, c);
+  state.rifas[id].editada = true;
+  ativar(id); salvar(); reporCampos(); preencher(c); renderTudo();
+  pronta();
 });
 $('rifas-lista').addEventListener('click', e => {
   const b = e.target.closest('[data-r]');
   if (!b) return;
   const id = b.dataset.id, acao = b.dataset.r;
   state.confirma = acao === 'apagar' ? 'rifa:' + id : null;
+  if (modoBanco && (acao === 'usar' || acao === 'apagar-sim')) {
+    if (acao === 'usar' && !semPendencia()) return;
+    if (acao === 'apagar-sim' && id === state.ativa) return;
+    gravarNoBanco(b, 'config-erro', () => acao === 'usar' ? nuvem.usar(id) : nuvem.apagar(id));
+    return;
+  }
   if (acao === 'usar' && state.rifas[id] && semPendencia()) { ativar(id); reporCampos(); preencher(CONFIG); $('rifas-aviso').textContent = 'Agora a página mostra "' + CONFIG.nome + '".'; }
   if (acao === 'apagar-sim' && id !== state.ativa) delete state.rifas[id];
   mudou();
@@ -1536,6 +1768,16 @@ $('abrir-config').addEventListener('change', async e => {
   } catch (err) { mostrarErro('e-abrir', 'Esse arquivo não é uma configuração de rifa baixada daqui.'); }
   e.target.value = '';
 });
+let toqueZerar = 0;
+$('zerar').addEventListener('click', e => {
+  if (Date.now() - toqueZerar > 5000) {
+    toqueZerar = Date.now();
+    $('zerar').textContent = 'Toque de novo para apagar para todos';
+    setTimeout(() => { toqueZerar = 0; $('zerar').textContent = 'Apagar as vendas de teste'; }, 5000);
+    return;
+  }
+  gravarNoBanco(e.target, 'e-zerar', async () => { state.fedSujo = false; await nuvem.zerar(state.ativa); });
+});
 let toque = 0;
 $('recomecar').addEventListener('click', () => {
   if (Date.now() - toque > 5000) {
@@ -1556,7 +1798,7 @@ addEventListener('hashchange', () => {
   renderTudo();
   scrollTo(0, 0);
 });
-setInterval(() => { limparVencidas() ? renderTudo() : atualizarTempos(); }, 60000);
+setInterval(() => { if (modoBanco) { sincronizar(); renderTudo(); } else limparVencidas() ? renderTudo() : atualizarTempos(); }, 60000);
 addEventListener('claude:export', e => {
   try {
     const m = mapa();
@@ -1577,7 +1819,6 @@ function reporCampos() {
   state.federal.forEach((v, i) => { $('fed-' + (i + 1)).value = v; });
 }
 async function iniciar() {
-  let publicada = null;
   try {
     const resp = await fetch('rifa.json', {cache: 'no-cache'});
     if (resp.ok) publicada = limparConfig(await resp.json());
@@ -1585,6 +1826,19 @@ async function iniciar() {
   publicada = publicada || Object.assign({}, BASE);
   state = estadoInicial();
   state.origem = JSON.stringify(publicada);
+  let cfg = null;
+  try { const resp = await fetch('firebase-config.json', {cache: 'no-cache'}); if (resp.ok) cfg = await resp.json(); } catch (e) { /* sem banco */ }
+  if (cfg && cfg.firebase && cfg.firebase.apiKey && cfg.firebase.databaseURL) {
+    modoBanco = true;
+    CONFIG = publicada;
+    state.vista = vistaDoEndereco();
+    preencher(CONFIG);
+    renderTudo();
+    try { nuvem = await window.ligarBanco(cfg, () => { sincronizar(); renderTudo(); }); }
+    catch (e) { falhaBanco = true; }
+    renderTudo();
+    return;
+  }
   const g = carregar();
   if (g) {
     state.rifas = g.rifas;

@@ -1,0 +1,102 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "ativa": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'coloque-aqui-o-email-do-dono' || root.child('acesso').child(auth.token.email.toLowerCase().replace('.', ',')).exists())",
+      ".validate": "newData.isString() && newData.val().length <= 40"
+    },
+    "acesso": {
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'coloque-aqui-o-email-do-dono' || root.child('acesso').child(auth.token.email.toLowerCase().replace('.', ',')).exists())",
+      ".write": "auth != null && auth.token.email_verified === true && auth.token.email.toLowerCase() === 'coloque-aqui-o-email-do-dono'",
+      "$email": {
+        ".validate": "newData.child('email').isString() && newData.child('email').val().length <= 120"
+      }
+    },
+    "rifas": {
+      ".read": "auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'coloque-aqui-o-email-do-dono' || root.child('acesso').child(auth.token.email.toLowerCase().replace('.', ',')).exists())",
+      "$rifa": {
+        ".write": "auth != null && auth.token.email_verified === true && (auth.token.email.toLowerCase() === 'coloque-aqui-o-email-do-dono' || root.child('acesso').child(auth.token.email.toLowerCase().replace('.', ',')).exists())",
+        "config": {
+          ".read": true,
+          ".validate": "newData.hasChildren(['nome', 'premio', 'chavePix']) && newData.child('total').isNumber() && newData.child('total').val() >= 10 && newData.child('total').val() <= 1000 && newData.child('preco').isNumber() && newData.child('preco').val() >= 0.01 && newData.child('preco').val() <= 9999 && newData.child('maxPorReserva').isNumber() && newData.child('maxPorReserva').val() >= 1 && newData.child('maxPorReserva').val() <= 50 && newData.child('prazoHoras').isNumber() && newData.child('prazoHoras').val() >= 1 && newData.child('prazoHoras').val() <= 168 && newData.child('abreEm').isNumber() && newData.child('fechaEm').isNumber()"
+        },
+        "federal": {
+          ".read": true,
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9,]{0,40}$/)"
+        },
+        "criadaEm": {
+          ".validate": "newData.isNumber()"
+        },
+        "numeros": {
+          ".read": true,
+          "$n": {
+            ".write": "auth != null && newData.exists() && newData.child('s').val() === 'res' && !newData.child('nome').exists() && newData.child('em').val() === now && (!data.exists() || (data.child('s').val() === 'res' && data.child('em').val() + root.child('rifas').child($rifa).child('config').child('prazoHoras').val() * 3600000 < now)) && root.child('ativa').val() === $rifa && now >= root.child('rifas').child($rifa).child('config').child('abreEm').val() && now <= root.child('rifas').child($rifa).child('config').child('fechaEm').val() && newData.child('i').val() <= root.child('rifas').child($rifa).child('config').child('maxPorReserva').val() && newData.parent().parent().child('reservas').child(newData.child('r').val()).child('uid').val() === auth.uid && newData.parent().parent().child('reservas').child(newData.child('r').val()).child('status').val() === 'reservado'",
+            ".validate": "'n' + newData.child('n').val() === $n && newData.child('n').isNumber() && newData.child('n').val() >= 1 && newData.child('n').val() <= 1000 && newData.child('n').val() % 1 === 0 && newData.child('n').val() <= newData.parent().parent().child('config').child('total').val() && newData.child('s').isString() && newData.child('s').val().matches(/^(res|pago)$/) && newData.child('r').isString() && newData.child('em').isNumber() && newData.child('i').isNumber() && newData.child('i').val() >= 1 && newData.child('i').val() <= 1000 && newData.parent().parent().child('reservas').child(newData.child('r').val()).child('itens').child('i' + newData.child('i').val()).val() === newData.child('n').val()",
+            "nome": {
+              ".validate": "newData.isString() && newData.val().length <= 30"
+            },
+            "n": {
+              ".validate": true
+            },
+            "s": {
+              ".validate": true
+            },
+            "r": {
+              ".validate": true
+            },
+            "i": {
+              ".validate": true
+            },
+            "em": {
+              ".validate": true
+            },
+            "$outro": {
+              ".validate": false
+            }
+          }
+        },
+        "reservas": {
+          "$id": {
+            ".read": "auth != null && data.child('uid').val() === auth.uid",
+            ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid && newData.child('status').val() === 'reservado' && newData.child('forma').val() === 'pix' && !newData.child('pagoEm').exists() && newData.child('criadoEm').val() === now && newData.child('preco').val() === root.child('rifas').child($rifa).child('config').child('preco').val() && newData.child('whats').val().matches(/^[0-9]{10,11}$/) && root.child('ativa').val() === $rifa && now >= root.child('rifas').child($rifa).child('config').child('abreEm').val() && now <= root.child('rifas').child($rifa).child('config').child('fechaEm').val() && !newData.child('itens').child('i' + (root.child('rifas').child($rifa).child('config').child('maxPorReserva').val() + 1)).exists() && newData.parent().parent().child('numeros').child('n' + newData.child('itens').child('i1').val()).child('r').val() === $id",
+            ".validate": "$id.matches(/^R[A-Z0-9]{4}$/) && newData.hasChildren(['nome', 'uid', 'itens', 'preco', 'status', 'forma', 'criadoEm'])",
+            "nome": {
+              ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 60"
+            },
+            "whats": {
+              ".validate": "newData.isString() && newData.val().matches(/^[0-9]{0,11}$/)"
+            },
+            "uid": {
+              ".validate": "newData.isString()"
+            },
+            "preco": {
+              ".validate": "newData.isNumber()"
+            },
+            "status": {
+              ".validate": "newData.val() === 'reservado' || newData.val() === 'pago'"
+            },
+            "forma": {
+              ".validate": "newData.val() === 'pix' || newData.val() === 'dinheiro'"
+            },
+            "criadoEm": {
+              ".validate": "newData.isNumber()"
+            },
+            "pagoEm": {
+              ".validate": "newData.isNumber()"
+            },
+            "itens": {
+              "$i": {
+                ".validate": "$i.matches(/^i[0-9]{1,4}$/) && newData.isNumber()"
+              }
+            },
+            "$outro": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    }
+  }
+}
