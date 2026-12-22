@@ -8,6 +8,33 @@
 ],
 "itens": [
 {
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Governança e liderança na Vida Religiosa Consagrada: fundamentos e práticas",
+"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/crb-puc-curso-governanca-lideranca-vida-religiosa-consagrada.html",
+"data": "2026-12-22T08:39:00+00:00",
+"resumo": "Liderar com responsabilidade, discernimento e visão estratégica é também cuidar da missão. Leia tudo",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/afp/2026/11/13/01/1794531322725.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "ONU denuncia mortes de civis e ataques a equipes humanitárias na Ucrânia",
+"link": "https://www.vaticannews.va/pt/mundo/news/2026-12/ucrania-onu-denuncia-mortes-civis-ataques-equipes-humanitarias.html",
+"data": "2026-12-22T08:17:00+00:00",
+"resumo": "Combates nas regiões de Donetsk e Zaporizhzhia provocaram vítimas, danos a residências e infraestruturas essenciais. Apagões ainda atingem áreas de sete regiões do país, enquanto…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/reuters/2026/12/21/18/1797875811095.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Evangelho de 22 de dezembro",
+"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/evangelho-22-dezembro-2026-dom-mario-spaki.html",
+"data": "2026-12-22T07:30:00+00:00",
+"resumo": "Dom Mário Spaki, bispo de Paranavaí, comenta o Evangelho de Lucas 1,46-56 Leia tudo",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2023/12/06/wwww.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
 "fonte": "CNBB",
 "nivel": "nacional",
 "titulo": "Confissão no Advento",
@@ -177,33 +204,6 @@
 "data": "2026-12-21T10:07:00+00:00",
 "resumo": "Nas felicitações de Natal aos funcionários da Santa Sé e do Governatorato do Estado da Cidade do Vaticano, Leão XIV os convidou a refletir sobre a forma como trabalham e como se…",
 "img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/srv/2026/12/21/2026-12-21-auguri-del-dipendenti-scv/1797847921438.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Leão XIV em 2026. Espanha: o desafio de ser humano e testemunhar o amor",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/leao-xiv-viagem-espanha-jovens-dialogo-familias-migracoes.html",
-"data": "2026-12-21T09:10:00+00:00",
-"resumo": "Destacamos encontros do Santo Padre em Madrid e Barcelona na sua viagem a Espanha no mês de junho. Leia tudo",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/srv/2026/06/12/2026-06-12-viaggio-apostolico-in-spagna---incontro-con-i-migrant/1781257568738.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Papa à Cúria Romana: combater os abusos é uma forma indispensável de servir a esperança",
-"link": "https://www.vaticannews.va/pt/papa/news/2026-12/papa-leao-xiv-curia-romana-felicitacao-natal-2026-combater-abuso.html",
-"data": "2026-12-21T08:56:00+00:00",
-"resumo": "No tradicional encontro para as felicitações natalinas, Leão XIV convidou os colaboradores da Cúria Romana e do Governatorato a refletirem sobre a Igreja como organismo vivo, a…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/srv/2026/12/21/2026-12-21-auguri-della-curia-romana/1797843422443.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Campeão paralímpico morre na guerra: mais de 800 atletas e treinadores ucranianos perderam a vida",
-"link": "https://www.vaticannews.va/pt/mundo/news/2026-12/ucrania-mais-800-atletas-treinadores-mortos-guerra.html",
-"data": "2026-12-21T08:18:00+00:00",
-"resumo": "Mykhailo Popov, de 41 anos, conquistou o ouro nos Jogos Paralímpicos do Rio de Janeiro, em 2016, e dedicou mais de três décadas ao esporte. Segundo o ministro ucraniano dos…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/afp/2025/09/07/09/1757229991353.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
 },
 {
 "fonte": "CNBB",
@@ -494,5 +494,5 @@
 "img": ""
 }
 ],
-"atualizado": "2026-12-22T01:40+00:00"
+"atualizado": "2026-12-22T09:14+00:00"
 }
