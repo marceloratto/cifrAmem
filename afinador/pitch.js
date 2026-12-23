@@ -100,13 +100,41 @@
     }
     return best;
   };
+  /* Cordas que já soavam antes do toque: desconta de cada pico o que ele já tinha.
+     Assim a decisão de QUAL nota olha só para o que o toque trouxe de novo. */
+  Detector.prototype.descontaVelhos = function (velhos) {
+    var pk = this.pk, i, k, tot = 0, nov = 0;
+    for (i = 0; i < pk.length; i++) {
+      var p = pk[i], v = 0;
+      if (velhos) for (k = 0; k < velhos.length; k++) if (Math.abs(velhos[k].f - p.f) < 0.015 * p.f + 1.5 && velhos[k].a > v) v = velhos[k].a;
+      p.n = Math.max(0, p.a - 1.15 * v); tot += p.a; nov += p.n;
+    }
+    if (nov < 0.25 * tot) for (i = 0; i < pk.length; i++) pk[i].n = pk[i].a;      // mesma corda tocada mais fraco: vale tudo
+  };
+  // A nota f não é, na verdade, um harmônico de uma mais grave (f/2, f/3, f/5) de fundamental fraca? Procura os harmônicos que só a grave teria.
+  Detector.prototype.maisGrave = function (f, minF) {
+    for (var volta = 0; volta < 4; volta++) {
+      var trocou = false;
+      for (var q = 0; q < 3 && !trocou; q++) {
+        var k = [2, 3, 5][q], g = f / k, c = 0, so = 0, base = 0;
+        if (g < minF * 0.97) continue;
+        for (var h = 1; h <= 12 && h * g < this.fmax; h++) {
+          var p = this.peakNear(h * g, h === 1 ? 45 : 28); if (!p) continue;
+          if (h % k === 0) base += p.n; else if (p.n > 0) { c++; so += p.n; }
+        }
+        if (base > 0 && c >= (k === 2 ? 3 : 4) && so > (k === 2 ? 0.15 : 0.22) * base) { f = g; trocou = true; }
+      }
+      if (!trocou) break;
+    }
+    return f;
+  };
 
   // Harmonic-sum score: how well a harmonic series on f0 explains the spectrum
   Detector.prototype.score = function (f0, fmax) {
     var s = 0, w = 1, used = [], expl = 0;
     for (var hN = 1; hN <= 10 && hN * f0 < fmax; hN++, w *= 0.84) {
       var p = this.peakNear(hN * f0, 22 + 4 * hN);
-      if (p && used.indexOf(p) < 0) { used.push(p); s += w * p.a; expl += p.a; }
+      if (p && used.indexOf(p) < 0) { used.push(p); s += w * (p.n === undefined ? p.a : p.n); expl += p.a; }
     }
     return { s: s, expl: expl };
   };
@@ -133,6 +161,7 @@
     this.fmax = fmax;
     var pk = this.spectrum(sr, fmax);
     if (!pk.length) return none;
+    this.descontaVelhos(opts.velhos);
     var cands = [];
     if (mpm) cands.push(mpm, mpm / 2, mpm * 2, mpm / 3);
     for (i = 0; i < Math.min(8, pk.length); i++) for (var hN = 1; hN <= 4; hN++) cands.push(pk[i].f / hN);
@@ -144,6 +173,7 @@
       if (!bestS || sc.s > bestS.s * 1.0001) { best = f; bestS = sc; }
     }
     if (!bestS || bestS.s <= 0) return none;
+    if (opts.grave) { var bg = this.maisGrave(best, opts.minFreq); if (bg !== best) { best = bg; bestS = this.score(bg, fmax); } }
     var total = 0;
     for (i = 0; i < pk.length; i++) total += pk[i].a;
     var clarity = total > 0 ? bestS.expl / total : 0;
@@ -310,6 +340,7 @@
   // em mais de 3 cents, o ajuste passa a usar só h≥2 (histerese: volta quando a diferença cai abaixo de 2)
   Fine.prototype.robustFit = function (fh) {
     var all = fitSeries(fh), up = [], h1 = null, i;
+    if (this.exato) return all;                              // arco, sopro e voz: harmônicos exatos, sem puxão do corpo
     for (i = 0; i < fh.length; i++) { if (fh[i].h === 1) h1 = fh[i]; else up.push(fh[i]); }
     if (!h1 || up.length < 2) { this.dropH1 = false; all.h1dev = 0; all.h1drop = false; return all; }
     var hi = fitSeries(up), dev = 1200 * Math.log2(h1.f / hi.f1);
@@ -341,6 +372,235 @@
     }
     return { f1: a + b, B: a > 0 ? 2 * b / a : 0, resid: Math.sqrt(r / Sw), n: fh.length, wsum: Sw };
   }
+
+  /* ===================================================================
+     SEGUIDOR — mede a CORDA, não um harmônico
+     Em violões reais o corpo (ressonância do ar perto de 100 Hz e do tampo
+     perto de 200 Hz) "puxa" os harmônicos graves de 1 a 10 cents para cima ou
+     para baixo, cada um de um jeito; os de cima de ~350 Hz quase não são
+     afetados. Se a leitura segue o harmônico mais forte, ela passeia conforme
+     eles se apagam em tempos diferentes. Aqui um filtro de Kalman separa:
+        medida_h(t) = c(t) + κ·E(t) + β·(h²−1) + δ_h + ruído
+     c  altura da corda (o que vai para a tela)      v  velocidade (tarraxa)
+     κ  deslize do ataque: corda tocada forte sobe em proporção à energia E
+     β  rigidez da corda (inarmonicidade)            δ_h puxão do corpo em cada harmônico
+     δ, β e κ são aprendidos e guardados por corda: no toque seguinte a
+     leitura já sai certa.
+     Cada medida: lock-in em h·fRef em duas janelas de Hann (nº inteiro de
+     períodos) separadas por D amostras; a rotação de fase entre elas dá f_h.
+     =================================================================== */
+  var CENT = 1200 / Math.LN2;
+  function puxaoTipico(f) { return f < 260 ? 4 : f < 480 ? 2 : f < 700 ? 1.2 : 0.8; }   // desvio-padrão (cents) por região
+  function Seguidor(sr) {
+    this.sr = sr; this.mem = {}; this.wins = {}; this.nw = 0; this.on = false;
+    this.buf = new Float64Array(32768);
+  }
+  Seguidor.prototype.janela = function (W) {
+    var w = this.wins[W]; if (w) return w;
+    if (++this.nw > 40) { this.wins = {}; this.nw = 1; }
+    w = new Float64Array(W); for (var i = 0; i < W; i++) w[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * (i + 0.5) / W);
+    return (this.wins[W] = w);
+  };
+  /* key: nota/corda; fT: frequência certa; c0: desvio aproximado (cents);
+     o: {beta, sbeta: rigidez típica e incerteza; kappa, skappa: deslize típico do ataque (0 = nota sustentada: arco, sopro, voz);
+         puxao: quanto do puxão do corpo esperar (1 = corda dedilhada; pequeno = arco e sopro, que são harmônicos exatos); livre: instrumento desconhecido} */
+  Seguidor.prototype.start = function (key, fT, c0, o) {
+    this.guarda();
+    o = o || {};
+    var H = Math.max(1, Math.min(12, Math.floor(Math.min(this.sr * 0.42, 8000) / fT))), n = 4 + H, h, i;
+    this.key = key; this.fT = fT; this.H = H; this.n = n; this.on = true; this.cRef = c0;
+    var m = this.mem[key];
+    if (m && (m.H !== H || Math.abs(CENT * Math.log(m.fT / fT)) > 60)) m = null;
+    this.x = m ? m.x.slice() : new Float64Array(n); this.P = m ? m.P.slice() : new Float64Array(n * n);
+    this.s2 = m ? m.s2.slice() : new Float64Array(H); this.Eref = m ? m.Eref : 0;
+    this.pri = new Float64Array(n);                       // variância de partida (e limite) de cada termo lento
+    this.pri[2] = Math.pow(o.sbeta || 0.04, 2); var sk = o.skappa === undefined ? 3 : o.skappa; this.pri[3] = sk * sk; this.mu2 = o.beta || 0.035;
+    var fp = o.puxao === undefined ? 1 : o.puxao; this.livre = this.livre0 = !!o.livre;
+    for (h = 1; h <= H; h++) { var s = Math.max(0.3, puxaoTipico(h * fT) * fp); this.pri[3 + h] = s * s; if (!m) this.s2[h - 1] = Math.pow(s * 0.4, 2); }
+    if (!m) {
+      this.x[2] = this.mu2; this.x[3] = o.kappa === undefined ? 1 : o.kappa;
+      for (i = 2; i < n; i++) this.P[i * n + i] = this.pri[i];
+      if (H < 3) { this.P[2 * n + 2] = 1e-8; this.x[2] = 0; this.pri[2] = 1e-8; for (i = 4; i < n; i++) { this.P[i * n + i] = 0.04; this.pri[i] = 0.04; } }
+    }
+    for (i = 0; i < n; i++) { this.P[i] = this.P[i * n] = 0; this.P[n + i] = this.P[i * n + 1] = 0; }
+    this.x[0] = c0; this.x[1] = 0; this.P[0] = 225; this.P[n + 1] = 100;
+    this.env = new Float64Array(H); this.vira = 0; this.sinal = 0; this.exc = 0; this.nMed = 0; this.ruim = 0; this.last = null; this.tEnd = -1;
+    this.eMax = this.enMax = 0; this.eMin = Infinity; this.talvez = !(sk > 0); this.curto = 0; this.desac = 0;
+    this.relogio = 0; this.voltas = []; this.sentido = 0; this.treme = false;
+  };
+  Seguidor.prototype.guarda = function () {
+    if (!this.on || this.nMed < 8) return;
+    this.mem[this.key] = { H: this.H, fT: this.fT, x: this.x.slice(), P: this.P.slice(), s2: this.s2.slice(), Eref: this.Eref };
+  };
+  Seguidor.prototype.stop = function () { this.guarda(); this.on = false; };
+  Seguidor.prototype.esquece = function (key) { if (key === undefined) this.mem = {}; else { delete this.mem[key]; } this.on = false; };
+  // distância (cents) entre uma leitura independente da fundamental e o que o Seguidor prevê para o 1º (ou o 2º) harmônico
+  Seguidor.prototype.confere = function (c) {
+    var g = this.x[0] + (this.last ? this.last.e * this.x[3] : 0), a = Math.abs(c - g - this.x[4]);
+    return this.H > 1 ? Math.min(a, Math.abs(c - g - 3 * this.x[2] - this.x[5])) : a;
+  };
+  // Mesma corda tocada de novo: mantém tudo o que já sabe, só abre um pouco a incerteza da altura
+  Seguidor.prototype.toque = function () {
+    if (!this.on) return;
+    var n = this.n; this.P[0] += 36; this.x[1] = 0;
+    for (var i = 0; i < n; i++) { this.P[n + i] = this.P[i * n + 1] = 0; } this.P[n + 1] = 25;
+    for (i = 4; i < n; i++) this.P[i * n + i] = Math.min(this.pri[i], this.P[i * n + i] + 0.02);
+    for (i = 0; i < this.H; i++) this.env[i] = 0;
+    this.vira = 0; this.exc = 0; this.ruim = 0; this.eMax = this.enMax = 0; this.eMin = Infinity;
+  };
+  /* ring/mask/end: buffer circular e índice absoluto do fim; onset: índice absoluto do último ataque;
+     ruido: rms do ambiente. Devolve null enquanto não há som limpo suficiente depois do ataque. */
+  Seguidor.prototype.update = function (ring, mask, end, onset, ruido) {
+    var sr = this.sr, H = this.H, n = this.n, x = this.x, P = this.P, i, j, h, k;
+    var fRef = this.fT * Math.pow(2, this.cRef / 1200), per = sr / fRef;
+    var ini = onset + Math.round(0.012 * sr), disp = end - ini;
+    this.curto = Math.max(0, (this.curto || 0) - 0.033);
+    var Kmax = Math.max(8, Math.ceil((this.curto > 0 ? 0.11 : 0.2) * fRef)), Kmin = Math.min(Kmax, Math.max(6, Math.ceil(0.055 * fRef)));
+    var maxAm = Math.min(0.3 * sr, 26000);                                        // cabe no buffer em qualquer taxa de amostragem
+    while (Kmax > 8 && Kmax * per > maxAm) Kmax--;
+    if (Kmax * per > 26000) Kmax = Kmin = Math.floor(26000 / per);
+    var D = Math.round((this.nMed < 10 ? 0.03 : 0.045) * sr), K = Math.min(Kmax, Math.floor((disp - D) / per));
+    if (K < Kmin) { D = Math.round(0.025 * sr); K = Math.min(Kmax, Math.floor((disp - D) / per)); }
+    if (K < Kmin) return null;
+    var W = Math.round(K * per), L = W + D, st = end - L, w = this.janela(W), b = this.buf, en = 0;
+    for (i = 0; i < L; i++) { b[i] = ring[(st + i) & mask]; en += b[i] * b[i]; }
+    en /= L;
+    var A = this.amp || (this.amp = []), F = this.fr || (this.fr = []), maxA = 0, soma = 0, TP = 2 * Math.PI, ws = 0.5 * W;
+    A.length = F.length = H;
+    for (h = 1; h <= H; h++) {
+      var om = TP * h * fRef / sr, cr = 1, ci = 0, dr = Math.cos(om), di = -Math.sin(om), r1 = 0, i1 = 0, r2 = 0, i2 = 0, p, q, t;
+      for (i = 0; i < L; i++) {
+        p = b[i] * cr; q = b[i] * ci;
+        if (i < W) { t = w[i]; r1 += p * t; i1 += q * t; }
+        if (i >= D) { t = w[i - D]; r2 += p * t; i2 += q * t; }
+        t = cr * dr - ci * di; ci = cr * di + ci * dr; cr = t;
+        if ((i & 2047) === 2047) { t = 1 / Math.sqrt(cr * cr + ci * ci); cr *= t; ci *= t; }
+      }
+      var a1 = 2 * Math.sqrt(r1 * r1 + i1 * i1) / ws, a2 = 2 * Math.sqrt(r2 * r2 + i2 * i2) / ws;
+      A[h - 1] = Math.min(a1, a2); F[h - 1] = Math.atan2(i2 * r1 - r2 * i1, r2 * r1 + i2 * i1);   // Δφ
+      soma += a2 * a2 / 2; if (A[h - 1] > maxA) maxA = A[h - 1];
+    }
+    var capt = en > 0 ? Math.min(1, soma / en) : 0;
+    // ---- previsão
+    var tm = end - L / 2, dt = this.tEnd >= 0 ? Math.min(0.5, (tm - this.tEnd) / sr) : 0.033; this.tEnd = Math.max(this.tEnd, tm);
+    if (dt <= 0) dt = 1e-3;
+    if (this.vira > 0 && Math.abs(x[1]) > 5) this.vira = Math.max(this.vira, 0.12);   // continua girando enquanto a velocidade não zera
+    var girando = this.vira > 0; this.vira = Math.max(0, this.vira - dt);
+    var qv = girando ? 6400 : 40, qc = girando ? 4 : (this.qc || 0.02), fv = girando ? 1 : Math.exp(-dt / 0.12);
+    x[0] += x[1] * dt; x[1] *= fv;
+    for (j = 0; j < n; j++) P[j] += dt * P[n + j];
+    for (j = 0; j < n; j++) P[j * n] += dt * P[j * n + 1];
+    for (j = 0; j < n; j++) P[n + j] *= fv;
+    for (j = 0; j < n; j++) P[j * n + 1] *= fv;
+    P[0] += qc * dt; P[n + 1] += qv * dt;
+    /* β e δ voltam bem devagar para o valor típico (memória de ~50 s): a divisão entre "altura da corda" e
+       "puxão de cada harmônico" fica sempre a mais provável para o som recente, e não presa ao que se viu no ataque */
+    var ro = Math.min(0.2, (this.ro || 0.02) * dt), fo = 1 - ro;
+    for (i = 2; i < n; i++) {
+      if (i === 3 || !(this.pri[i] > 0)) continue;
+      x[i] = i === 2 ? this.mu2 + (x[2] - this.mu2) * fo : x[i] * fo;
+      for (j = 0; j < n; j++) { P[i * n + j] *= fo; P[j * n + i] *= fo; }
+      P[i * n + i] += this.pri[i] * (1 - fo * fo);
+    }
+    // ---- energia relativa (deslize do ataque)
+    var E = 0; for (h = 0; h < H; h++) E += A[h] * A[h];
+    if (E > this.Eref) {
+      if (this.Eref > 0) { var rr = E / this.Eref; x[3] = Math.min(20, x[3] * rr); for (j = 0; j < n; j++) { P[3 * n + j] *= rr; P[j * n + 3] *= rr; } if (P[3 * n + 3] > 16) { var qq = Math.sqrt(16 / P[3 * n + 3]); for (j = 0; j < n; j++) { P[3 * n + j] *= qq; P[j * n + 3] *= qq; } } }
+      this.Eref = E;
+    }
+    var e = this.Eref > 0 ? E / this.Eref : 0, passou = (st - onset) / sr;
+    if (this.livre && passou > 0.35 && passou < 0.6 && E > 0.7 * this.eMax) {
+      this.livre = false;
+      for (h = 1; h <= H; h++) { i = 3 + h; x[i] = 0; for (j = 0; j < n; j++) P[i * n + j] = P[j * n + i] = 0; this.pri[i] = Math.min(this.pri[i], 0.25); P[i * n + i] = this.pri[i]; }
+      P[0] += 4;
+    }
+    /* O deslize só existe em corda solta que vai se apagando. Se a energia volta a crescer sem um toque novo
+       (arco, sopro, voz), não há deslize; se a nota "sustentada" se apaga depressa, era uma corda dedilhada. */
+    if (E > this.eMax) this.eMax = E; if (en > this.enMax) this.enMax = en;
+    if (passou > 0.12) { if (E < this.eMin) this.eMin = E; }
+    if (x[3] > 0 || P[3 * n + 3] > 0) { if (E > 3 * this.eMin) { x[3] = 0; for (j = 0; j < n; j++) P[3 * n + j] = P[j * n + 3] = 0; } }
+    else if (this.talvez && passou < 0.8 && E < 0.35 * this.eMax) { this.talvez = false; P[3 * n + 3] = 4; this.pri[3] = 4; }
+    // ---- medidas de cada harmônico
+    var z = [], idade = (st - onset) / sr, ra = 2.45 * (ruido || 2e-4) * 3 / Math.sqrt(W), soW = 0, NC = Math.max(1, W / sr / dt * 0.4), amb = sr / D;
+    for (h = 1; h <= H; h++) {
+      var a = A[h - 1]; if (a > this.env[h - 1]) this.env[h - 1] = a; else this.env[h - 1] = Math.max(a, this.env[h - 1] * Math.exp(-dt / 0.35));
+      if (a < 3 * ra || a < 0.0015 * maxA) continue;
+      var dip = this.env[h - 1] / a, fq = h * this.fT;
+      var sn = 1731 / fq * 0.53 * ra / (1.41 * a) / (TP * D / sr), tr = (fq < 300 ? 8 : 3) * Math.exp(-idade / (fq < 300 ? 0.05 : 0.03));
+      z.push({ h: h, a: a, fq: fq, df: F[h - 1] * sr / (TP * D), R: 0.02 + sn * sn + tr * tr + this.s2[h - 1] * Math.min(200, dip * dip), z: NaN });
+    }
+    if (!z.length) { this.ruim++; return null; }
+    // desvio medido (cents); a rotação de fase é ambígua a cada `amb` Hz: escolhe a volta mais perto do previsto
+    var ler = function (q) {
+      var hb = q.h * q.h - 1; q.pred = x[0] + e * x[3] + x[2] * hb + x[3 + q.h];
+      var fp = q.fq * Math.pow(2, q.pred / 1200), f = q.h * fRef + q.df; f += amb * Math.round((fp - f) / amb);
+      q.z = f > 0 ? CENT * Math.log(f / q.fq) : NaN; return q.z - q.pred;
+    };
+    // ---- todos os harmônicos indo para o mesmo lado = a corda mudou (tarraxa), não o corpo
+    var ord = [], vmin = Infinity;
+    for (i = 0; i < z.length; i++) {
+      if (z[i].fq > 1300 && ord.length) break;
+      h = z[i].h; var hb1 = h * h - 1, inn = ler(z[i]); if (!isFinite(inn)) continue;
+      // incerteza da PREVISÃO deste harmônico (c e o puxão dele são incertos separados, mas a soma é bem conhecida)
+      var q0 = P[0] + e * P[3 * n] + hb1 * P[2 * n] + P[(3 + h) * n], q3 = P[3] + e * P[3 * n + 3] + hb1 * P[2 * n + 3] + P[(3 + h) * n + 3],
+        q2 = P[2] + e * P[3 * n + 2] + hb1 * P[2 * n + 2] + P[(3 + h) * n + 2], qh = P[3 + h] + e * P[3 * n + 3 + h] + hb1 * P[2 * n + 3 + h] + P[(3 + h) * n + 3 + h],
+        vp = Math.max(0, q0 + e * q3 + hb1 * q2 + qh);
+      vmin = Math.min(vmin, vp);
+      ord.push({ inn: inn, wt: 1 / (z[i].R + vp) }); soW += ord[ord.length - 1].wt;
+    }
+    if (!ord.length) { this.ruim++; return null; }
+    ord.sort(function (u, v) { return u.inn - v.inn; });
+    var ac = 0, med = ord[0].inn, sc = Math.sqrt(1 / soW + vmin);            // mediana ponderada: um harmônico só não engana
+    for (i = 0; i < ord.length; i++) { ac += ord[i].wt; if (ac >= soW / 2) { med = ord[i].inn; break; } }
+    var lim = Math.max(this.lim || 0.7, 2.2 * sc), sg = med > lim ? 1 : med < -lim ? -1 : 0;
+    if (sg && ord.length >= 3) { var juntos = 0; for (i = 0; i < ord.length; i++) if (ord[i].inn * sg > 0.6 * lim) juntos++; if (juntos < 0.6 * ord.length) sg = 0; }
+    if (sg && sg === this.sinal) this.exc++; else this.exc = sg ? 1 : 0; this.sinal = sg;
+    // vai e volta depressa (vibrato, arco): não é tarraxa
+    this.relogio += dt;
+    var sv = Math.abs(x[1]) > 12 ? (x[1] > 0 ? 1 : -1) : 0;
+    if (sv && sv === -this.sentido) this.voltas.push(this.relogio); if (sv) this.sentido = sv;
+    while (this.voltas.length && this.voltas[0] < this.relogio - 0.9) this.voltas.shift();
+    this.treme = this.voltas.length >= 2;
+    if (this.treme) { this.exc = 0; if (Math.abs(med) < 15) sg = 0; }
+    if (this.exc >= 2 || (sg && Math.abs(med) > 6 * Math.max(0.5, sc))) {
+      if (!(this.vira > 0)) { P[0] += med * med; P[n + 1] += 400; }
+      this.vira = 0.3; this.curto = 0.5; this.exc = 0;
+    }
+    for (i = 0; i < z.length; i++) { ler(z[i]); z[i].pred0 = z[i].pred; }
+    // ---- atualização, um harmônico de cada vez, do grave para o agudo (cada um deixa a previsão do próximo mais certa)
+    var g = this.g || (this.g = new Float64Array(64));
+    for (k = 0; k < z.length; k++) {
+      h = z[k].h; var hb = h * h - 1, y = ler(z[k]); z[k].uso = 0;
+      if (!isFinite(y)) continue;
+      for (i = 0; i < n; i++) g[i] = P[i * n] + e * P[i * n + 3] + hb * P[i * n + 2] + P[i * n + 3 + h];
+      var hph = g[0] + e * g[3] + hb * g[2] + g[3 + h];
+      if (k > 0 && (3 * Math.sqrt(hph) * z[k].fq / 1731 > amb / 2 || Math.abs(y) * z[k].fq / 1731 > 0.3 * amb)) continue;   // previsão ainda incerta: não dá para saber em que volta a fase está
+      var S = z[k].R * NC, lm = 2.5 * Math.sqrt(hph + z[k].R);
+      if (Math.abs(y) > lm) S *= Math.pow(Math.abs(y) / lm, this.livre0 ? 2 : 4);                    // medida fora do padrão pesa pouco
+      var iS = 1 / (S + hph); z[k].uso = 1;
+      for (i = 0; i < n; i++) x[i] += g[i] * iS * y;
+      for (i = 0; i < n; i++) for (j = i; j < n; j++) { P[i * n + j] -= g[i] * iS * g[j]; P[j * n + i] = P[i * n + j]; }
+    }
+    // ---- quanto cada harmônico oscila em volta do que se espera dele
+    for (k = 0; k < z.length; k++) {
+      if (!z[k].uso) continue;
+      h = z[k].h; var rs = ler(z[k]);
+      this.s2[h - 1] += Math.min(0.5, dt * 2.5) * (Math.min(400, rs * rs) - this.s2[h - 1]); if (this.s2[h - 1] < 0.004) this.s2[h - 1] = 0.004;
+      // desvio impossível para o puxão do corpo (volta de fase errada, outra corda): recomeça este harmônico
+      if (Math.abs(x[3 + h]) > 4.5 * Math.sqrt(this.pri[3 + h])) { x[3 + h] = 0; for (j = 0; j < n; j++) P[(3 + h) * n + j] = P[j * n + 3 + h] = 0; P[(3 + h) * n + 3 + h] = this.pri[3 + h]; }
+    }
+    if (x[2] < 0) x[2] = 0; if (x[3] < 0) x[3] = 0; if (x[3] > 20) x[3] = 20;
+    // desacordo entre os harmônicos: numa corda solta é de décimos de cent; com vibrato (arco, voz, sopro) passa de vários cents
+    if (z.length > 1) {
+      var ds = []; for (i = 0; i < z.length; i++) if (isFinite(z[i].z)) ds.push(Math.abs(z[i].z - z[i].pred0 - med));
+      ds.sort(function (u, v) { return u - v; }); if (ds.length) this.desac += Math.min(1, dt * 6) * (ds[ds.length >> 1] - this.desac);
+    }
+    this.nMed++; this.ruim = capt < 0.1 ? this.ruim + 1 : 0;
+    var atraso = (end - tm) / sr, ca = x[0] + x[1] * atraso * Math.max(0, Math.min(1, (Math.abs(x[1]) - 2) / 4));   // compensa o atraso da janela quando a altura está andando
+    if (Math.abs(ca + e * x[3] - this.cRef) > 0.7) this.cRef = ca + e * x[3];
+    this.last = { c: x[0], agora: ca, v: x[1], e: e, kappa: x[3], beta: x[2], sig: Math.sqrt(Math.max(0, P[0])), firme: sc, girando: girando, captured: capt, amps: A.slice(), z: z, W: W, K: K, desac: this.desac, treme: this.treme, med: med, lim: lim, som: this.enMax > 0 ? en / this.enMax : 1 };
+    return this.last;
+  };
 
   /* Filtro de Kalman para o valor mostrado (cents): estado = [desvio, velocidade].
      q: quanto o desvio pode mudar (suavização); r: incerteza de cada medida. */
@@ -410,7 +670,7 @@
     return se > 0 ? Math.sqrt(sv / se) : 0;
   };
 
-  var api = { Detector: Detector, FFT: FFT, Fine: Fine, Kalman: Kalman, EnergyAvg: EnergyAvg, fitSeries: fitSeries };
+  var api = { Detector: Detector, FFT: FFT, Fine: Fine, Kalman: Kalman, EnergyAvg: EnergyAvg, fitSeries: fitSeries, Seguidor: Seguidor };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.CifraPitch = api;
 })(this);

@@ -162,8 +162,10 @@ dialog.help::backdrop { background: rgb(20 18 15 / .45); }
 .lab .seg button[aria-pressed="true"] { background: #3d6b4f; color: #fff; }
 .lab .iconbtn { width: 30px; height: 30px; background: #222; color: #fff; border-color: #444; }
 .lab pre { margin: 8px 0; white-space: pre-wrap; max-height: 38vh; overflow: auto; }
-.labbtns { display: flex; gap: 10px; align-items: center; }
-.labbtns .btn { min-height: 34px; padding: 6px 12px; font-size: .8rem; }
+.labbtns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.labbtns .btn[hidden] { display: none; }
+#labRecMsg { flex: 1 1 180px; }
+.labbtns .btn { min-height: 34px; padding: 6px 12px; font-size: .8rem; white-space: nowrap; }
 
 /* Aviso de instalação */
 .instbar { position: fixed; z-index: 55; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: 44px 1fr; gap: 10px 12px; align-items: center; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: var(--shadow); padding: 12px 14px; animation: instIn .4s cubic-bezier(.2,.8,.2,1) both; }
@@ -522,8 +524,8 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
         <span class="hint" data-t="inputHint">Se tiver violão com captador e uma interface de áudio, escolha aqui. Evite fones Bluetooth.</span>
       </div>
       <p class="warnbox" id="procWarn" hidden></p>
-      <label class="switch"><span data-t="classicLbl">Modo clássico (sem o estágio de precisão)</span><input type="checkbox" id="classic"></label>
-      <span class="hint" data-t="classicHint">Use só se notar algum problema no seu aparelho.</span>
+      <label class="switch"><span data-t="classicLbl">Modo clássico (mede só a fundamental)</span><input type="checkbox" id="classic"></label>
+      <span class="hint" data-t="classicHint">É como a maioria dos afinadores mede. Use para comparar, ou se notar algum problema no seu aparelho.</span>
     </details>
     <div class="set" id="instSet" hidden>
       <span class="lbl" data-t="instLbl">Ícone na tela inicial</span>
@@ -556,7 +558,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
         <li>A <b>letra grande</b> é a nota que a corda deve ter. A escala tem <b>zoom no centro</b>: de −10 a +10 cents ocupa metade do arco, para o ajuste fino ficar bem visível. Embaixo aparecem a corda, o nome em Dó Ré Mi e a frequência certa.</li>
         <li>Ponteiro à esquerda, em <span class="c-flat">laranja</span>: a corda está <b>baixa</b>, aperte a tarraxa. À direita, em <span class="c-sharp">vermelho</span>: está <b>alta</b>, afrouxe.</li>
         <li>No centro, em <span class="c-in">verde</span>: <b>afinado</b>. Depois de um instante o botão da corda ganha um ✓.</li>
-        <li>Quando a corda chega perto da nota, aparece <b>Precisão</b> no canto: o afinador passa a medir como um estroboscópio, pela fase do som, com precisão de décimos de cent.</li>
+        <li>Quando a leitura fica firme, aparece <b>Precisão</b> no canto. Enquanto não aparece, a corda ainda está assentando depois do toque ou a tarraxa está girando.</li>
         <li>O número em <b>cents (¢)</b> mostra o quanto falta: 1 cent é a centésima parte de um semitom (de uma nota para a vizinha há 100 cents). Abaixo de 2 ou 3 cents o ouvido já não percebe diferença.</li>
         <li>A <b>faixa listrada</b> (estroboscópio) anda para a esquerda quando está baixo e para a direita quando está alto, e <b>para</b> quando está afinado. É o jeito mais preciso de fazer o ajuste fino.</li>
       </ul>
@@ -576,6 +578,8 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
         <li><b>Microfone (botão à esquerda da nota):</b> a barrinha mostra o som que chega e a marca vermelha mostra o limite. Toque no botão e use <b>Medir o ruído do lugar</b>: fique 2 segundos em silêncio e a sensibilidade se ajusta sozinha. Depois, se quiser, faça o ajuste manual ali mesmo. A barra precisa passar da marca quando você toca a corda.</li>
         <li><b>Sensibilidade:</b> aumente em lugar silencioso; diminua se houver barulho.</li>
       </ul>
+      <h3>Se outro afinador der um pouco diferente</h3>
+      <p>O corpo do violão puxa os sons mais graves de algumas cordas, em geral o Lá e o Sol, alguns cents para cima ou para baixo. Muitos afinadores medem justamente esse som. O Accordatore compara até 12 harmônicos e mostra a altura da corda inteira, que é a que vale para os acordes e para as casas do braço. Diferenças de 2 a 10 cents nessas cordas são normais. Para comparar, ligue o <b>Modo clássico</b> em Ajustes → Avançado.</p>
       <h3>Dicas</h3>
       <ul>
         <li>Afine em lugar silencioso, com o celular perto do instrumento.</li>
@@ -598,7 +602,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
         <li>La <b>lettera grande</b> è la nota che deve avere la corda. La scala ha lo <b>zoom al centro</b>: da −10 a +10 cent occupa metà dell’arco, così la regolazione fine è ben visibile. Sotto compaiono la corda, il nome in Do Re Mi e la frequenza giusta.</li>
         <li>Lancetta a sinistra, in <span class="c-flat">arancione</span>: la corda è <b>calante</b>, tendila con la meccanica. A destra, in <span class="c-sharp">rosso</span>: è <b>crescente</b>, allentala.</li>
         <li>Al centro, in <span class="c-in">verde</span>: <b>accordata</b>. Dopo un istante il pulsante della corda mostra un ✓.</li>
-        <li>Quando la corda si avvicina alla nota, compare <b>Precisione</b> nell’angolo: l’accordatore misura come uno stroboscopio, dalla fase del suono, con precisione di decimi di cent.</li>
+        <li>Quando la lettura diventa stabile, compare <b>Precisione</b> nell’angolo. Finché non compare, la corda si sta ancora assestando dopo il tocco o la meccanica sta girando.</li>
         <li>Il numero in <b>cent (¢)</b> indica quanto manca: 1 cent è la centesima parte di un semitono (da una nota alla vicina ci sono 100 cent). Sotto i 2 o 3 cent l’orecchio non sente più la differenza.</li>
         <li>La <b>fascia a righe</b> (stroboscopio) scorre a sinistra quando la nota è calante e a destra quando è crescente, e si <b>ferma</b> quando è accordata. È il modo più preciso per la regolazione fine.</li>
       </ul>
@@ -618,6 +622,8 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
         <li><b>Microfono (pulsante a sinistra della nota):</b> la barretta mostra il suono che arriva e il segno rosso mostra la soglia. Tocca il pulsante e usa <b>Misura il rumore del luogo</b>: resta 2 secondi in silenzio e la sensibilità si regola da sola. Poi, se vuoi, fai la regolazione manuale lì stesso. La barra deve superare il segno quando suoni la corda.</li>
         <li><b>Sensibilità:</b> aumentala in un luogo silenzioso; diminuiscila se c’è rumore.</li>
       </ul>
+      <h3>Se un altro accordatore segna un valore un po’ diverso</h3>
+      <p>La cassa della chitarra sposta i suoni più gravi di alcune corde, di solito il La e il Sol, di qualche cent in su o in giù. Molti accordatori misurano proprio quel suono. L’Accordatore confronta fino a 12 armonici e mostra l’altezza della corda intera, quella che conta per gli accordi e per i tasti. Differenze da 2 a 10 cent su queste corde sono normali. Per confrontare, attiva la <b>Modalità classica</b> in Impostazioni → Avanzate.</p>
       <h3>Consigli</h3>
       <ul>
         <li>Accorda in un luogo silenzioso, con il telefono vicino allo strumento.</li>
@@ -648,15 +654,16 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
 </div>
 <div class="lab" id="lab" hidden>
   <div class="labh"><b>Laboratório</b>
-    <div class="seg" id="labMode"><button data-v="auto">Automático</button><button data-v="classic">Só aproximação</button><button data-v="fine">Precisão sempre</button></div>
+    <div class="seg" id="labMode"><button data-v="auto">Normal</button><button data-v="classic">Clássico</button></div>
     <button class="iconbtn" id="labClose" aria-label="Fechar">✕</button></div>
   <pre id="labOut"></pre>
-  <div class="labbtns"><button class="btn" id="labRec">Gravar 10 s (CSV)</button><span id="labRecMsg"></span></div>
+  <div class="labbtns"><button class="btn" id="labRec">Gravar 10 s</button><button class="btn" id="labSave" hidden>Salvar ou enviar</button><span id="labRecMsg"></span></div>
 </div>
-<script src="pitch.js?v=9"></script>
+<script src="pitch.js?v=10"></script>
 <script>
 (function () {
 'use strict';
+var VERSAO = 'v19';
 
 /* ---------- Música ---------- */
 var LETTERS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -749,7 +756,7 @@ var T = {
     doneLbl: 'Mensagem “Instrumento afinado”', doneOff: 'Não mostrar', doneHint: 'Tempo de espera depois que a última corda fica afinada.',
     precision: 'Precisão', advanced: 'Avançado', inputLbl: 'Entrada de áudio', inputDefault: 'Padrão do aparelho', inputN: 'Entrada',
     inputHint: 'Se tiver violão com captador e uma interface de áudio, escolha aqui. Evite fones Bluetooth.',
-    classicLbl: 'Modo clássico (sem o estágio de precisão)', classicHint: 'Use só se notar algum problema no seu aparelho.',
+    classicLbl: 'Modo clássico (mede só a fundamental)', classicHint: 'É como a maioria dos afinadores mede. Use para comparar, ou se notar algum problema no seu aparelho.',
     warnProc: 'Este aparelho está aplicando redução de ruído ou controle de volume no microfone, o que pode deixar a leitura instável. No iPhone, desligue o “Isolamento de Voz” na Central de Controle.',
     warnBt: 'Você está usando um fone/headset Bluetooth como microfone. Para afinar, use o microfone do próprio aparelho.',
     instTitle: 'Instale o Accordatore', instSub: 'Abre pelo ícone, em tela cheia, e funciona sem internet.', instGo: 'Instalar', instNo: 'Agora não', instOk: 'Entendi',
@@ -790,7 +797,7 @@ var T = {
     doneLbl: 'Messaggio “Strumento accordato”', doneOff: 'Non mostrare', doneHint: 'Tempo di attesa dopo che l’ultima corda è accordata.',
     precision: 'Precisione', advanced: 'Avanzate', inputLbl: 'Ingresso audio', inputDefault: 'Predefinito del dispositivo', inputN: 'Ingresso',
     inputHint: 'Se hai una chitarra con pickup e un’interfaccia audio, sceglila qui. Evita le cuffie Bluetooth.',
-    classicLbl: 'Modalità classica (senza la fase di precisione)', classicHint: 'Usala solo se noti problemi sul tuo dispositivo.',
+    classicLbl: 'Modalità classica (misura solo la fondamentale)', classicHint: 'È come misura la maggior parte degli accordatori. Usala per confrontare, o se noti problemi sul tuo dispositivo.',
     warnProc: 'Questo dispositivo applica riduzione del rumore o controllo del volume al microfono: la lettura può diventare instabile. Su iPhone, disattiva “Isolamento voce” nel Centro di Controllo.',
     warnBt: 'Stai usando cuffie/auricolari Bluetooth come microfono. Per accordare, usa il microfono del dispositivo.',
     instTitle: 'Installa l’Accordatore', instSub: 'Si apre dall’icona, a schermo intero, e funziona senza internet.', instGo: 'Installa', instNo: 'Non ora', instOk: 'Ho capito',
@@ -830,9 +837,9 @@ var $ = function (id) { return document.getElementById(id); };
 var fmt1 = function (v) { return v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
 var fmt2 = function (v) { return v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
 
-// Suavização: [janela da mediana, peso de cada leitura nova, rigidez da mola do ponteiro, resposta do estroboscópio]
-// [mediana, (antigo), mola do ponteiro, estroboscópio, q do Kalman, janela da média por energia (s)]
-var SMOOTH = [[3, 0.6, 420, 16, 800, 0.25], [5, 0.35, 160, 10, 200, 0.5], [7, 0.18, 70, 6, 60, 1.0], [9, 0.09, 32, 3.5, 20, 1.6]];
+// Suavização: [mediana e q do Kalman (só no modo clássico), mola do ponteiro, estroboscópio,
+//              Seguidor: deriva permitida parado (c²/s), Seguidor: desvio (c) que indica tarraxa girando, média quando oscila (s)]
+var SMOOTH = [[3, 800, 600, 16, 0.3, 0.35, 0.3], [5, 200, 320, 10, 0.08, 0.45, 0.6], [7, 60, 200, 6, 0.02, 0.55, 1.0], [9, 20, 80, 3.5, 0.008, 0.8, 1.6]];
 function sm() { return SMOOTH[prefs.smooth] || SMOOTH[1]; }
 function midiFreq(m) { return prefs.a4 * Math.pow(2, (m - 69) / 12); }
 function stretchCents(m) {
@@ -875,7 +882,9 @@ $('tuning').addEventListener('change', function () {
 });
 
 function selectInstrument(id) {
+  var antes = inst;
   inst = INSTRUMENTS.filter(function (i) { return i.id === id; })[0] || INSTRUMENTS[0];
+  if (antes !== inst && seg) { segStop(); seg.esquece(); }   // outro instrumento: o que aprendeu das cordas não vale mais
   prefs.inst = inst.id; save();
   $('instSel').value = inst.id;
   var sel = $('tuning'); sel.innerHTML = '';
@@ -1107,7 +1116,7 @@ $('calBtn').addEventListener('click', function () {
 });
 $('inputSel').addEventListener('change', function () { prefs.inputId = this.value; save(); if (stream || running) restartMic(); });
 $('classic').checked = !!prefs.classic;
-$('classic').addEventListener('change', function () { prefs.classic = this.checked; save(); fineExit(); });
+$('classic').addEventListener('change', function () { prefs.classic = this.checked; save(); segStop(); });
 
 /* ---------- Modo laboratório (toque longo no "?" ou endereço com #lab) ---------- */
 (function () {
@@ -1117,54 +1126,93 @@ $('classic').addEventListener('change', function () { prefs.classic = this.check
   hb.addEventListener('click', function (e) { if (long) { e.stopImmediatePropagation(); e.preventDefault(); long = false; } }, true);
   $('labClose').addEventListener('click', function () { labOpen(false); });
   [].forEach.call($('labMode').children, function (b) {
-    b.addEventListener('click', function () { lab.mode = b.dataset.v; fineExit(); paintLab(); });
+    b.addEventListener('click', function () { lab.mode = b.dataset.v; segStop(); paintLab(); });
   });
   $('labRec').addEventListener('click', function () {
-    lab.rec = { t0: performance.now(), rows: [] };
-    $('labRecMsg').textContent = 'gravando… toque a corda';
+    if (!running) { $('labRecMsg').textContent = 'ligue o microfone primeiro'; return; }
+    lab.files = null; $('labSave').hidden = true;
+    lab.rec = { t0: performance.now(), rows: [], som: [] };
+    $('labRecMsg').textContent = 'gravando 10 s… toque a corda 3 vezes, sem mexer na tarraxa';
   });
+  $('labSave').addEventListener('click', labSalvar);
   if (/#lab\b/.test(location.hash)) setTimeout(function () { labOpen(true); }, 0);   // depois que o resto do script carregou
 })();
 // leitura do estado para diagnóstico (testes e laboratório)
-window.__accordatore = function () { return { lock: lockIdx, listen: listenM, have: haveReading, c: dispCents, fine: fineOn, precise: precise, worklet: useWorklet, gaps: gapCount, mode: lab.mode, last: lab.last }; };
-window.__accordatoreLab = function (m) { lab.mode = m; fineExit(); };
+window.__accordatore = function () { return { lock: lockIdx, listen: listenM, have: haveReading, c: dispCents, fine: segOn, precise: precise, onset: onsetIdx, worklet: useWorklet, gaps: gapCount, mode: lab.mode, last: lab.last }; };
+window.__accordatoreLab = function (m) { lab.mode = m; segStop(); };
 function paintLab() { [].forEach.call($('labMode').children, function (b) { b.setAttribute('aria-pressed', b.dataset.v === lab.mode); }); }
 function labOpen(v) { $('lab').hidden = !v; paintLab(); }
 var labLastT = 0, labLastA = 0;
+var LABH = 12;
+function labLinha(now) {
+  var L0 = lab.last, co = L0.coarse, fi = L0.fine, k, v = [], num = function (x, d) { return x === undefined || x === null || !isFinite(x) ? '' : x.toFixed(d); };
+  v.push(num((now - lab.rec.t0) / 1000, 3), segM !== null ? segM : '', L0.gate ? 1 : 0, num(20 * Math.log10((L0.rms || 0) + 1e-9), 1), num(now - onsetAt, 0),
+    num(co && co.c, 2), num(fi && fi.c, 3), num(fi && fi.agora, 3), num(fi && fi.sig, 2), fi ? (fi.girando ? 1 : 0) : '', num(fi && fi.kappa, 2), num(fi && fi.e, 3), num(fi && fi.beta, 4), num(fi && fi.captured, 2),
+    haveReading ? num(dispCents, 3) : '', num(needle, 3));
+  var hc = [], hd = [], pu = [];
+  for (k = 0; k < LABH; k++) { hc.push(''); hd.push(fi && fi.amps[k] ? num(20 * Math.log10(fi.amps[k]), 1) : ''); pu.push(fi && k < seg.H ? num(seg.x[4 + k], 2) : ''); }
+  if (fi) fi.z.forEach(function (q) { hc[q.h - 1] = num(q.z, 2); });
+  return v.concat(hc, hd, pu).join(';');
+}
+function labWav(partes, sr) {
+  var n = 0, i, k, o = 44; partes.forEach(function (p) { n += p.length; });
+  var dv = new DataView(new ArrayBuffer(44 + 2 * n)), txt = function (p, t) { for (var q = 0; q < t.length; q++) dv.setUint8(p + q, t.charCodeAt(q)); };
+  txt(0, 'RIFF'); dv.setUint32(4, 36 + 2 * n, true); txt(8, 'WAVEfmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, sr, true); dv.setUint32(28, 2 * sr, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); txt(36, 'data'); dv.setUint32(40, 2 * n, true);
+  for (i = 0; i < partes.length; i++) for (k = 0; k < partes[i].length; k++, o += 2) dv.setInt16(o, Math.max(-1, Math.min(1, partes[i][k])) * 32767, true);
+  return dv.buffer;
+}
+function labFim() {
+  var R = lab.rec, k, cab = ['t_s', 'nota', 'som', 'nivel_db', 'ms_desde_toque', 'aprox_c', 'corda_c', 'agora_c', 'incerteza_c', 'girando', 'deslize_c', 'energia', 'rigidez', 'captura', 'mostrado_c', 'ponteiro_c'];
+  lab.rec = null;
+  ['c', 'db', 'puxao'].forEach(function (t) { for (k = 1; k <= LABH; k++) cab.push('h' + k + '_' + t); });
+  var meta = '# Accordatore ' + VERSAO + ' ' + new Date().toISOString() + ' | ' + inst.id + ' | La ' + prefs.a4 + ' | ponteiro ' + prefs.smooth + ' | sens ' + prefs.sens + ' | sr ' + (ctx ? ctx.sampleRate : '') + ' | worklet ' + useWorklet + ' | falhas ' + gapCount + ' | microfone ' + micIssue.label + ' ' + JSON.stringify(micIssue.settings) + '\n';
+  var nome = 'accordatore-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+  lab.files = [
+    { nome: nome + '.csv', tipo: 'text/csv', dado: meta + cab.join(';') + '\n' + R.rows.join('\n').replace(/\./g, ',') },
+    { nome: nome + '.wav', tipo: 'audio/wav', dado: labWav(R.som, ctx ? ctx.sampleRate : 48000) }
+  ];
+  $('labRecMsg').textContent = 'pronto: medidas (.csv) e áudio (.wav). Ficam só neste aparelho até você salvar ou enviar.';
+  $('labSave').hidden = false;
+}
+function labSalvar() {
+  if (!lab.files) return;
+  var baixar = function () {
+    lab.files.forEach(function (f, i) {
+      setTimeout(function () {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([f.dado], { type: f.tipo })); a.download = f.nome;
+        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+      }, i * 700);
+    });
+    $('labRecMsg').textContent = 'arquivos salvos';
+  };
+  try {
+    var fs = lab.files.map(function (f) { return new File([f.dado], f.nome, { type: f.tipo }); });
+    if (window.matchMedia && matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: fs })) {
+      navigator.share({ files: fs }).then(function () { $('labRecMsg').textContent = 'enviado'; }, function (e) { if (!e || e.name !== 'AbortError') baixar(); });
+      return;
+    }
+  } catch (e) {}
+  baixar();
+}
 function labTick(now) {
   if ($('lab').hidden && !lab.rec) return;
-  var L0 = lab.last, co = L0.coarse, fi = fineOn ? L0.fine : null;
+  var L0 = lab.last, co = L0.coarse, fi = L0.fine;
   if (lab.rec && lastAnalysis !== labLastA) {
-    labLastA = lastAnalysis;
-    var a = fi && fi.amps ? fi.amps : [];
-    lab.rec.rows.push([((now - lab.rec.t0) / 1000).toFixed(3), fineOn ? 'precisao' : 'aproximacao',
-      co ? co.f.toFixed(4) : '', co ? co.c.toFixed(3) : '', fi ? fi.f1.toFixed(5) : '', fi ? fi.c.toFixed(3) : '',
-      fi ? (fi.B * 1e4).toFixed(3) : '', fi ? fi.captured.toFixed(3) : '', fi ? fi.vavg.toFixed(3) : '',
-      a[0] || '', a[1] || '', a[2] || '', a[3] || '', a[4] || '', haveReading ? dispCents.toFixed(3) : '',
-      (L0.rms || 0).toExponential(3), L0.gate ? 1 : 0,
-      fi && fi.h1dev != null ? fi.h1dev.toFixed(2) : '', fi ? (fi.h1drop ? 1 : 0) : ''].join(';'));
-    if (now - lab.rec.t0 > 10000) {
-      var csv = 't_s;estagio;aprox_hz;aprox_cents;precisao_hz;precisao_cents;B_e-4;captura;variancia;a1;a2;a3;a4;a5;mostrado_cents;rms;gate;h1_desvio_cents;h1_descartada\n' + lab.rec.rows.join('\n');
-      var meta = '# Accordatore ' + new Date().toISOString() + ' | ' + inst.id + ' | sr ' + (ctx ? ctx.sampleRate : '') + ' | worklet ' + useWorklet + ' | falhas ' + gapCount + ' | microfone ' + micIssue.label + ' ' + JSON.stringify(micIssue.settings) + '\n';
-      try {
-        var blob = new Blob([meta + csv.replace(/\./g, ',')], { type: 'text/csv' }), a2 = document.createElement('a');
-        a2.href = URL.createObjectURL(blob); a2.download = 'accordatore-diagnostico-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.csv';
-        document.body.appendChild(a2); a2.click(); setTimeout(function () { URL.revokeObjectURL(a2.href); a2.remove(); }, 1000);
-        $('labRecMsg').textContent = 'arquivo salvo (' + lab.rec.rows.length + ' linhas)';
-      } catch (e) { $('labRecMsg').textContent = 'não consegui salvar: ' + e.message; }
-      lab.rec = null;
-    }
+    labLastA = lastAnalysis; lab.rec.rows.push(labLinha(now));
+    if (now - lab.rec.t0 > 10000) labFim();
   }
   if ($('lab').hidden || now - labLastT < 150) return;
   labLastT = now;
   var db = function (x) { return x > 0 ? (20 * Math.log10(x)).toFixed(0) : '–'; };
   var lines = [
-    'estágio   ' + (fineOn ? 'PRECISÃO' : 'aproximação') + (prefs.classic ? ' (modo clássico)' : '') + '   modo lab: ' + lab.mode,
-    'captura   ' + (useWorklet ? 'AudioWorklet' : 'reserva (AnalyserNode)') + '  sr ' + (ctx ? ctx.sampleRate : '-') + '  falhas ' + gapCount + '  gate ' + (L0.gate ? 'aberto' : 'fechado') + '  ' + db(L0.rms) + ' dBFS',
-    'aprox.    ' + (co ? co.f.toFixed(3) + ' Hz  ' + co.c.toFixed(2) + ' ¢' : '–'),
-    'precisão  ' + (fi ? fi.f1.toFixed(4) + ' Hz  ' + fi.c.toFixed(2) + ' ¢  B ' + (fi.B * 1e4).toFixed(2) + 'e-4  captura ' + (fi.captured * 100).toFixed(0) + '%  var ' + fi.vavg.toFixed(2) : '–'),
-    'harmôn.   ' + (fi ? fi.amps.map(function (x, k) { return (k + 1) + ':' + db(x); }).join('  ') + ' dB' : '–'),
-    'mostrado  ' + (haveReading ? dispCents.toFixed(2) + ' ¢' : '–') + '   janela ' + (fine && fineOn ? fine.W + ' am. (' + fine.periods + ' per.)' : '–'),
+    'versão    ' + VERSAO + (prefs.classic ? ' (modo clássico)' : '') + '   modo lab: ' + lab.mode,
+    'captura   ' + (useWorklet ? 'AudioWorklet' : 'reserva (AnalyserNode)') + '  sr ' + (ctx ? ctx.sampleRate : '-') + '  falhas ' + gapCount + '  som ' + (L0.gate ? 'sim' : 'não') + '  ' + db(L0.rms) + ' dBFS',
+    'detecção  ' + (co ? co.f.toFixed(2) + ' Hz  ' + co.c.toFixed(1) + ' ¢' : '–'),
+    'corda     ' + (fi ? fi.c.toFixed(2) + ' ¢ ±' + fi.sig.toFixed(2) + (fi.girando ? '  girando ' + fi.v.toFixed(0) + ' ¢/s' : '') + '  janela ' + (fi.W / ctx.sampleRate * 1000).toFixed(0) + ' ms  captura ' + (fi.captured * 100).toFixed(0) + '%' : '–'),
+    'deslize   ' + (fi ? (fi.kappa * fi.e).toFixed(2) + ' ¢   rigidez ' + fi.beta.toFixed(3) : '–'),
+    'puxão ¢   ' + (fi ? [].slice.call(seg.x, 4, 4 + Math.min(8, seg.H)).map(function (x, k) { return (k + 1) + ':' + x.toFixed(1); }).join(' ') : '–'),
+    'nível dB  ' + (fi ? fi.amps.slice(0, 8).map(function (x, k) { return (k + 1) + ':' + db(x); }).join(' ') : '–'),
     'microfone ' + (micIssue.label || '?') + '  EC ' + micIssue.settings.echoCancellation + ' NS ' + micIssue.settings.noiseSuppression + ' AGC ' + micIssue.settings.autoGainControl
   ];
   $('labOut').textContent = lines.join('\n');
@@ -1276,7 +1324,7 @@ function connectMic(s) {
   analyser = ctx.createAnalyser(); analyser.smoothingTimeConstant = 0;
   hp.connect(analyser);                                // reserva, se o AudioWorklet não estiver disponível
   micNodes = { src: src, hp: hp, node: null, mute: null };
-  detector = null; fine = null;
+  detector = null; segStop(); seg = null;
   analysisConfigChanged();
   analyser.fftSize = cfg.N;
   useWorklet = false; ringEnd = -1;
@@ -1297,20 +1345,28 @@ function disconnectMic() {
   try { if (micNodes) { micNodes.src.disconnect(); micNodes.hp.disconnect(); if (micNodes.node) { micNodes.node.port.onmessage = null; micNodes.node.disconnect(); } if (micNodes.mute) micNodes.mute.disconnect(); } } catch (e) {}
   try { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
   micNodes = null; stream = null; useWorklet = false; ringEnd = -1; analyser = null; running = false;
-  fineExit();
+  segStop();
 }
 function restartMic() { disconnectMic(); start(); }
 
 /* Buffer circular indexado pelo contador ABSOLUTO de amostras do AudioWorklet */
 var RING_SIZE = 1 << 16, RMASK = RING_SIZE - 1, ring = new Float32Array(RING_SIZE), ringEnd = -1, lastGapAt = -1, gapCount = 0, useWorklet = false;
+var BLK = 256, BMASK = 511, bE = new Float64Array(512), bH = new Float64Array(512), bT = new Float64Array(512), bN = 0, bVisto = 0, ultAm = 0, ringIni = 0;   // energia total e de agudos a cada ~5 ms
 function ringWrite(i0, d) {
   var k;
+  if (ringEnd < 0) ringIni = i0;
   if (ringEnd >= 0 && i0 !== ringEnd) {               // falha no áudio (ou recomeço): marca para o estágio de precisão descartar
     if (i0 > ringEnd && i0 - ringEnd < RING_SIZE) for (k = ringEnd; k < i0; k++) ring[k & RMASK] = 0;
     lastGapAt = i0; gapCount++;
   }
   for (k = 0; k < d.length; k++) ring[(i0 + k) & RMASK] = d[k];
   ringEnd = i0 + d.length;
+  if (lab.rec) lab.rec.som.push(new Float32Array(d));
+  for (var p = 0; p + BLK <= d.length; p += BLK) {
+    var e = 0, hf = 0, u = ultAm, v, w;
+    for (k = p; k < p + BLK; k++) { v = d[k]; w = v - u; u = v; e += v * v; hf += w * w; }
+    ultAm = u; bE[bN & BMASK] = e / BLK; bH[bN & BMASK] = hf / BLK; bT[bN & BMASK] = i0 + p; bN++;
+  }
 }
 
 /* Diagnóstico do microfone: processamento ativo e fones Bluetooth */
@@ -1403,75 +1459,51 @@ function playTone(m) {
 function stopTone() { if (tone) { try { tone.osc.stop(); } catch (e) {} tone = null; $('playBtn').classList.remove('playing'); } }
 
 /* ---------- Leitura, suavização e exibição ---------- */
-var envSlow = 0, onsetAt = 0, heldF = 0;
-var EA = new CifraPitch.EnergyAvg(), KAL = new CifraPitch.Kalman(); var kalT = 0;
-var hist = [], pend = [], dispCents = 0, dispFreq = 0, shownMidi = null, lastGood = 0, inTuneSince = 0, haveReading = false;
+var onsetAt = 0, onsetIdx = 0, onsetPico = 0, onsetForca = 0, envSlow = 0;
+var KAL = new CifraPitch.Kalman(), kalT = 0, hist = [], pend = [];
+var dispCents = 0, dispFreq = 0, shownMidi = null, lastGood = 0, inTuneSince = 0, haveReading = false;
 var strobePhase = 0, strobeVel = 0, levelVal = 0;
+/* Dois caminhos:
+   normal   — a detecção (soma harmônica) só diz QUAL é a nota; quem mede é o Seguidor (CifraPitch.Seguidor),
+              que separa a altura da corda do puxão do corpo em cada harmônico e do deslize do ataque;
+   clássico — só a detecção + Kalman (reserva: aparelho sem AudioWorklet, ou escolhido em Avançado). */
+var seg = null, segOn = false, segM = null, segIdx = -1, segId = false, candM = null, candN = 0, ruidoAmb = 0;
+var segLonge = 0, picosAntes = [], velhos = null;                        // picos do espectro de antes do último toque (outras cordas soando)
+var precise = false, gateOpen = false;
+var lab = { mode: 'auto', rec: null, last: {} };
 
-function resetReading() { fineExit(); KAL.reset(0); heldF = 0; hist = []; pend = []; haveReading = false; inTuneSince = 0; }
+function segStop() { if (seg) seg.stop(); segOn = false; segM = null; segIdx = -1; segId = false; candM = null; candN = 0; precise = false; }
+function resetReading() { segStop(); KAL.reset(0); hist = []; pend = []; haveReading = false; inTuneSince = 0; }
 
 function chooseTarget(f) {
   if (inst.chromatic) {
     var m = Math.round(69 + 12 * Math.log2(f / prefs.a4));
     if (lockIdx !== -1) {
-      if (inst.keyboard) return { m: lockIdx, idx: -1 };
+      if (inst.keyboard) return { m: lockIdx, idx: -1, f: f };
       var lp = ((lockIdx % 12) + 12) % 12, mm = m - (((m % 12) + 12) % 12) + lp;
       if (mm - m > 6) mm -= 12; else if (m - mm > 6) mm += 12;
-      return { m: mm, idx: -1 };
+      return { m: mm, idx: -1, f: f };
     }
-    return { m: Math.max(0, Math.min(127, m)), idx: -1 };
+    // na fronteira entre duas notas, fica na que já está na tela
+    if (segOn && Math.abs(1200 * Math.log2(f / targetFreq(segM))) < 60) m = segM;
+    return { m: Math.max(0, Math.min(127, m)), idx: -1, f: f };
   }
-  if (lockIdx !== -1) return { m: targets[lockIdx].m, idx: lockIdx };
-  var best = 0, bd = Infinity;
-  targets.forEach(function (tg, i) {
-    var d = Math.abs(1200 * Math.log2(f / midiFreq(tg.m)));
-    if (d < bd) { bd = d; best = i; }
-  });
-  return { m: targets[best].m, idx: best };
+  if (lockIdx !== -1) return { m: targets[lockIdx].m, idx: lockIdx, f: f };
+  var perto = function (g) {
+    var best = 0, bd = Infinity;
+    targets.forEach(function (tg, i) { var d = Math.abs(1200 * Math.log2(g / midiFreq(tg.m))); if (d < bd) { bd = d; best = i; } });
+    return { m: targets[best].m, idx: best, f: g, d: bd };
+  };
+  var r = perto(f);
+  // muito longe de qualquer corda: provavelmente é um harmônico (ou a oitava de baixo) de uma corda quase afinada
+  if (r.d > 250) for (var k = 0, q = [1 / 2, 1 / 3, 2, 1 / 4]; k < q.length; k++) { var a = perto(f * q[k]); if (a.d < 60) return a; }
+  return r;
 }
 
 function median(a) { var s = a.slice().sort(function (x, y) { return x - y; }); var k = s.length >> 1; return s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2; }
 
-var lastAnalysis = 0;
-/* ===== Estado dos dois estágios =====
-   Aproximação: método atual (soma harmônica) + Kalman.
-   Precisão: lock-in por harmônico com janela sincronizada, rotação de fase,
-   ajuste f1+B e média ponderada pela energia (CifraPitch.Fine / EnergyAvg). */
-var fine = null, fineOn = false, fineTarget = null, fineIdx = -1, fineBadQ = 0, fineMismatch = 0, lowSince = 0;
-var precise = false;
-var gateOpen = false, tgStable = 0, lastTgM = null;
-var lab = { mode: 'auto', rec: null, last: {} };
-function fineExit() { fineOn = false; fineTarget = null; precise = false; if (fine) fine.reset(); if (EA) EA.reset(); }
-function fineEnter(tg, sr) {
-  if (!fine || fine.sr !== sr) fine = new CifraPitch.Fine(sr);
-  fine.setRef(targetFreq(tg.m), 16384);
-  fineOn = true; fineTarget = tg.m; fineIdx = tg.idx; fineBadQ = 0; fineMismatch = 0; lowSince = 0;
-  EA.reset();
-}
-function fineMeasure(now) {
-  if (ringEnd < fine.W + 16) return false;
-  if (lastGapAt > ringEnd - fine.W - 4096) { fine.reset(); return false; }     // falha no áudio dentro da janela: descarta
-  var m = fine.measure(ring, RMASK, ringEnd);
-  if (!m) return false;
-  var cF = 1200 * Math.log2(m.f1 / targetFreq(fineTarget));
-  lab.last.fine = { f1: m.f1, c: cF, B: m.B, captured: m.captured, vavg: m.vavg, amps: m.amps, resid: m.resid, h1dev: m.h1dev, h1drop: m.h1drop };
-  if (!(m.captured >= 0.12) || !isFinite(cF)) { if (++fineBadQ >= 6) fineExit(); return false; }
-  fineBadQ = 0;
-  if (Math.abs(cF) > 35) { fineExit(); return false; }
-  var e = 0; for (var i = 0; i < m.amps.length; i++) e += m.amps[i] * m.amps[i];
-  // ataque: a corda sai mais aguda e vai baixando; essas medidas pesam pouco e saem da média quando a nota assenta
-  var dt = now - onsetAt, w = e / (0.05 + m.vavg);
-  if (dt < 450) w *= 0.2;
-  else if (dt > 600) EA.trimBefore((onsetAt + 450) / 1000);
-  var v = EA.push(now / 1000, cF, w, sm()[5]);
-  dispCents = v; dispFreq = m.f1 * Math.pow(2, (v - cF) / 1200);
-  haveReading = true; precise = true; lastGood = now; heldF = m.f1;
-  showTarget(fineTarget, fineIdx);
-  markTuned(now, fineIdx);
-  return true;
-}
 function markTuned(now, idx) {
-  // não marca durante o ataque (a corda sai mais aguda logo depois de tocada)
+  // não marca durante o ataque
   if (Math.abs(dispCents) <= prefs.tol && now - onsetAt > 450) {
     if (!inTuneSince) inTuneSince = now;
     else if (now - inTuneSince > 700 && idx >= 0 && !tunedSet[idx]) {
@@ -1481,21 +1513,161 @@ function markTuned(now, idx) {
     }
   } else inTuneSince = 0;
 }
-// leitura de aproximação com filtro contra saltos; devolve a frequência (0 = nada novo)
+
+/* Procura, nos blocos de ~5 ms que chegaram, a palhetada mais recente (índice absoluto da amostra, ou −1).
+   Compara com o máximo dos ~65 ms anteriores, para a própria onda da corda grave não parecer um ataque. */
+function blocoMedia(v, j) { return (v[j & BMASK] + v[(j + 1) & BMASK] + v[(j + 2) & BMASK] + v[(j + 3) & BMASK]) / 4; }
+function procuraAtaque(minPot, sr) {
+  var achou = -1, i, j;
+  if (bVisto < bN - 60) bVisto = bN - 60;
+  for (; bVisto + 4 <= bN; bVisto++) {
+    j = bVisto; if (j < 18) continue;
+    var me = blocoMedia(bE, j); if (me < minPot * 1.5) continue;
+    var pe = 0, ph = 0; for (i = 4; i <= 12; i++) { pe = Math.max(pe, blocoMedia(bE, j - i)); ph = Math.max(ph, bH[(j - i + 3) & BMASK]); }
+    if (!(me > 3 * pe || (bH[j & BMASK] > 4 * ph && me > 1.25 * pe))) continue;
+    var ts = bT[j & BMASK];
+    if (ts - onsetIdx < 0.06 * sr && me < 2 * onsetPico) continue;      // mesmo ataque
+    achou = onsetIdx = ts; onsetPico = me; onsetForca = me / (pe + 1e-12);
+  }
+  return achou;
+}
+
+// ---- caminho clássico: filtro contra saltos; devolve a frequência (0 = nada novo)
 function coarseUpdate(r, now) {
-  if (!r.freq) { if (now - lastGood > 300 && !fineOn) { hist = []; pend = []; heldF = 0; } return 0; }
+  if (!r.freq) { if (now - lastGood > 300) { hist = []; pend = []; } return 0; }
   if (hist.length >= 3) {
     var med = median(hist);
     if (Math.abs(1200 * Math.log2(r.freq / med)) > 60) {
       pend.push(r.freq);
       var pm = median(pend), agree = pend.every(function (v) { return Math.abs(1200 * Math.log2(v / pm)) < 60; });
       if (!agree) pend = [r.freq];
-      if (pend.length < 3) { if (!fineOn) lastGood = now; return 0; }
+      if (pend.length < 3) { lastGood = now; return 0; }
       hist = pend.slice(); pend = [];
     } else { pend = []; hist.push(r.freq); if (hist.length > sm()[0]) hist.shift(); }
   } else hist.push(r.freq);
   return median(hist);
 }
+function classico(r, now, minRms) {
+  var onset = r.rms > minRms * 1.5 && r.rms > envSlow * 1.8;
+  envSlow = onset ? r.rms : envSlow * 0.8 + r.rms * 0.2;
+  if (onset) onsetAt = now;
+  if (gateOpen && haveReading && now - onsetAt > 140 && now - lastGood < 400 && lockIdx === -1) {
+    var th = detector.track(dispFreq, 45); if (th && th.s >= 0.25 * (r.score || 0)) r.freq = th.freq;
+  }
+  var f = coarseUpdate(r, now); if (!f) return;
+  var tg = chooseTarget(f); f = tg.f; var c = 1200 * Math.log2(f / targetFreq(tg.m)), rC = now - onsetAt < 300 ? 25 : 2;
+  lab.last.coarse = { f: f, c: c, m: tg.m };
+  if (now - onsetAt < 110) return;
+  if (!haveReading || tg.m !== shownMidi || Math.abs(c - dispCents) > 35) { KAL.reset(c); dispCents = KAL.step(c, rC, 0.03, sm()[1]); inTuneSince = 0; }
+  else {
+    if (now - kalT > 120) { KAL.reset(dispCents); KAL.step(dispCents, 0.5, 0.03, sm()[1]); }
+    dispCents = KAL.step(c, rC, 0.03, sm()[1]);
+  }
+  kalT = now; lastGood = now; dispFreq = f; haveReading = true; precise = false;
+  showTarget(tg.m, tg.idx); markTuned(now, tg.idx);
+}
+
+// ---- caminho normal
+// rigidez típica da corda (cents por h²−1): média e incerteza de partida; o Seguidor aprende o valor real de cada corda
+function rigidez(m) {
+  if (inst.keyboard) { var k = m - 20, B = 3e-4 * Math.exp(0.085 * (k - 40)) + 1.5e-4 * Math.exp(-0.06 * (k - 10)); return { beta: 865.6 * B, sbeta: 0.03 + 0.5 * 865.6 * B, kappa: 0, skappa: 0, livre: true }; }
+  return RIGIDEZ[inst.id] || RIGIDEZ.outros;
+}
+var RIGIDEZ = {
+  violao: { beta: 0.035, sbeta: 0.04 }, viola: { beta: 0.05, sbeta: 0.06 }, cavaquinho: { beta: 0.08, sbeta: 0.08 }, ukulele: { beta: 0.07, sbeta: 0.07 }, bandolim: { beta: 0.1, sbeta: 0.1 },
+  baixo: { beta: 0.1, sbeta: 0.12, kappa: 0, skappa: 2 }, violino: { beta: 0.01, sbeta: 0.04, kappa: 0, skappa: 0, puxao: 0.3, livre: true }, violadearco: { beta: 0.01, sbeta: 0.04, kappa: 0, skappa: 0, puxao: 0.3, livre: true }, violoncelo: { beta: 0.01, sbeta: 0.04, kappa: 0, skappa: 0, puxao: 0.3, livre: true },
+  outros: { beta: 0.04, sbeta: 0.08, kappa: 0, skappa: 0, livre: true }
+};
+/* Nota sustentada com vibrato: lock-in nos 5 primeiros harmônicos, na frequência certa da nota, e média ponderada pela energia */
+var fine = null, fineM = null, EA = new CifraPitch.EnergyAvg(), oscila = false, oscN = 0, RIG_ATUAL = {};
+function sustenta(now, sr) {
+  if (!fine || fine.sr !== sr) { fine = new CifraPitch.Fine(sr); fine.exato = true; fineM = null; }
+  if (fineM !== segM) { fine.setRef(targetFreq(segM), 16384); EA.reset(); fineM = segM; }
+  if (ringEnd - Math.max(onsetIdx, lastGapAt, ringIni) < fine.W + 0.02 * sr) return null;
+  var m = fine.measure(ring, RMASK, ringEnd); if (!m) return null;
+  var c = 1200 * Math.log2(m.f1 / targetFreq(segM)), e = 0; for (var i = 0; i < m.amps.length; i++) e += m.amps[i] * m.amps[i];
+  if (!(m.captured >= 0.12) || !isFinite(c) || Math.abs(c) > 45) return EA.value();
+  return EA.push(now / 1000, c, e / (0.05 + m.vavg), Math.max(1, sm()[6]));
+}
+/* O que vai para a tela: se a altura caminha sempre para o mesmo lado (tarraxa girando), o valor do instante;
+   se vai e volta (vibrato, arco, voz, sopro), a média do último trecho. */
+var trilha = [];
+function alisa(c, now) {
+  var t = now / 1000, T = sm()[6], i, j = 0, anda = 0, so = 0, pe = 0, w;
+  if (!RIG_ATUAL.livre) return c;                             // corda dedilhada: o Seguidor já entrega o valor calmo
+  trilha.push({ t: t, c: c }); while (trilha[0].t < t - T) trilha.shift();
+  while (trilha[j].t < t - 0.4 && j < trilha.length - 1) j++;
+  for (i = j + 1; i < trilha.length; i++) anda += Math.abs(trilha[i].c - trilha[i - 1].c);
+  var rumo = anda > 0.05 ? Math.abs(c - trilha[j].c) / anda : 0, k = Math.max(0, Math.min(1, (rumo - 0.45) / 0.35));
+  for (i = 0; i < trilha.length; i++) { w = 0.5 + 0.5 * Math.cos(Math.PI * (t - trilha[i].t) / T); if (!oscila) w /= 1 + Math.pow((trilha[i].c - c) / 1.5, 2); so += w * trilha[i].c; pe += w; }
+  return k * c + (1 - k) * (pe > 0 ? so / pe : c);
+}
+function segStart(tg, f, sr) {
+  trilha = []; oscila = false; oscN = 0; fineM = null; RIG_ATUAL = rigidez(tg.m);
+  if (!seg || seg.sr !== sr) seg = new CifraPitch.Seguidor(sr);
+  seg.start(tg.m, targetFreq(tg.m), 1200 * Math.log2(f / targetFreq(tg.m)), RIG_ATUAL);
+  segOn = true; segM = tg.m; segIdx = tg.idx; segId = true; candM = null; candN = 0; inTuneSince = 0;
+}
+function multiplo(a, b) { var k = Math.round(a / b); return k >= 2 && k <= 6 && Math.abs(1200 * Math.log2(a / (k * b))) < 45; }   // a é harmônico de b?
+function picosDe(ate) { var v = []; for (var i = 0; i < picosAntes.length; i++) if (picosAntes[i].fim <= ate) v = picosAntes[i].pk; return v; }
+function normal(r, now, minRms, sr) {
+  if (!gateOpen) { ruidoAmb = ruidoAmb ? ruidoAmb * 0.95 + r.rms * 0.05 : r.rms; }
+  var at = procuraAtaque(minRms * minRms, sr);
+  picosAntes.push({ fim: ringEnd, pk: gateOpen && detector.pk ? detector.pk : [] }); if (picosAntes.length > 10) picosAntes.shift();
+  if (at >= 0) { velhos = picosDe(at + 0.01 * sr); onsetAt = now - (ringEnd - at) / sr * 1000; segId = lockIdx !== -1; candM = null; candN = 0;
+    if (!oscila || onsetForca > 10) { trilha = []; oscila = false; oscN = 0; fineM = null; }      // numa nota com vibrato, a arcada ou o sopro não é um toque novo
+    if (segOn) seg.toque();
+  }
+  if (!gateOpen) { inTuneSince = 0; return; }               // sem som: segura o último valor (não mede ruído)
+  var desde = now - onsetAt, lockM = currentTargetMidi(), tg = null, f = r.freq;
+  if (lockM !== null && !inst.chromatic) { var tl = (r.freq || r.score) ? detector.track(targetFreq(lockM), 160) : null; if (tl && (!f || tl.s >= 0.2 * (r.score || 0))) f = tl.freq; }
+  if (f) { tg = chooseTarget(f); f = tg.f; }
+  lab.last.coarse = f ? { f: f, c: 1200 * Math.log2(f / targetFreq(tg.m)), m: tg.m } : null;
+  // ---- qual nota? precisa de leituras seguidas iguais, já com o som do toque novo
+  if (tg && desde > 45) {
+    if (segOn && tg.m === segM) { segId = true; candM = null; candN = 0; segIdx = tg.idx; }
+    else {
+      var fica = false;
+      if (segOn && desde > 300) { var th = detector.track(dispFreq, 45); fica = !!th && th.s >= 0.25 * (r.score || 0) && !multiplo(dispFreq, f); }   // a corda ainda soa: outra corda que ressoa não rouba a nota
+      if (!fica) {
+        if (tg.m === candM) candN++; else { candM = tg.m; candN = 1; }
+        var forte = desde < 400 || !segOn || r.rms * r.rms > 0.01 * onsetPico;                                              // sobra de outra corda, bem fraca, não troca a nota
+        if (forte && candN >= (desde < 400 || !segOn ? 2 : 6)) segStart(tg, f, sr);
+      } else { candM = null; candN = 0; segId = true; }
+    }
+  }
+  if (!segOn) return;
+  if (haveReading && desde < 500) lastGood = now;            // entre o toque e a 1ª medida, a tela fica como estava
+  if (!segId) return;
+  // a corda foi mexida em silêncio, ou o Seguidor se perdeu: recomeça da detecção
+  if (tg && tg.m === segM && desde > 45 && !oscila) {
+    var longe = seg.confere(1200 * Math.log2(f / targetFreq(segM)));
+    var sadio = seg.last && seg.last.captured > 0.45 && seg.last.desac < 2.5;      // harmônicos de acordo entre si: quem está fora é só a fundamental (batimento)
+    segLonge = longe > (seg.last && desde > 250 ? (sadio ? 60 : 12) : 35) ? segLonge + 1 : 0;
+    if (segLonge >= (seg.last && desde > 250 ? 5 : 2)) { segLonge = 0; if (seg.last && desde > 250) seg.esquece(segM); segStart(tg, f, sr); }
+  }
+  seg.qc = sm()[4]; seg.lim = sm()[5];
+  var m = seg.update(ring, RMASK, ringEnd, Math.max(onsetIdx, lastGapAt, ringIni), ruidoAmb);
+  lab.last.fine = m;
+  if (seg.ruim >= 8) { segStop(); return; }
+  if (!m || !isFinite(m.agora) || m.captured < 0.1) return;
+  // nota sustentada com vibrato: os harmônicos agudos se espalham; mede os primeiros e tira a média por energia
+  var cAgora = m.agora;
+  if (RIG_ATUAL.livre && (oscila || m.som > 0.35)) {
+    var cs = sustenta(now, sr);                              // já vai medindo, para a troca ser imediata
+    if (!oscila && desde > 200) {
+      oscN = m.desac > 1.8 || m.captured < 0.6 ? oscN + 1 : Math.max(0, oscN - 1);
+      if (oscN >= 3 || m.treme) { oscila = true; trilha = []; }
+    }
+    if (oscila) cAgora = cs === null ? dispCents : cs;
+  }
+  dispCents = alisa(cAgora, now); dispFreq = targetFreq(segM) * Math.pow(2, dispCents / 1200);
+  haveReading = true; lastGood = now; precise = !m.girando && m.firme < 0.35 && desde > 250;
+  showTarget(segM, segIdx);
+  markTuned(now, segIdx);
+}
+
+var lastAnalysis = 0;
 function analyse(now) {
   if (!running || (!useWorklet && !analyser)) return;
   if (now - lastAnalysis < 30) return;
@@ -1504,64 +1676,16 @@ function analyse(now) {
   if (useWorklet && ringEnd >= cfg.N) { var st0 = ringEnd - cfg.N; for (i = 0; i < cfg.N; i++) buf[i] = ring[(st0 + i) & RMASK]; }
   else if (analyser) { if (analyser.fftSize !== cfg.N) analyser.fftSize = cfg.N; analyser.getFloatTimeDomainData(buf); }
   else return;
-  // sensibilidade 0..100 → limiar −30..−75 dBFS; gate com histerese (fecha 6 dB abaixo de onde abre)
-  var gateDb = -30 - 45 * prefs.sens / 100, minRms = Math.pow(10, gateDb / 20);
-  var gateNow = gateOpen ? minRms * 0.5 : minRms;
-  var r = detector.detect(buf, { sampleRate: sr, minFreq: cfg.minF, maxFreq: cfg.maxF, minClarity: cfg.clarity, threshold: 0.9, minRms: gateNow });
+  // sensibilidade 0..100 → limiar −30..−75 dBFS; com histerese (fecha 6 dB abaixo de onde abre)
+  var gateDb = -30 - 45 * prefs.sens / 100, minRms = Math.pow(10, gateDb / 20), gateNow = gateOpen ? minRms * 0.5 : minRms;
+  var r = detector.detect(buf, { sampleRate: sr, minFreq: cfg.minF, maxFreq: cfg.maxF, minClarity: cfg.clarity, threshold: 0.9, minRms: gateNow, velhos: velhos, grave: true });
   gateOpen = r.rms > gateNow;
   levelVal = Math.max(0, Math.min(1, (20 * Math.log10(r.rms + 1e-9) + 70) / 60));
   if (calibrating) calSamples.push(20 * Math.log10(r.rms + 1e-9));
-  lab.last.rms = r.rms; lab.last.gate = gateOpen;
-  if (now < toneUntil) return;                 // ignorando o próprio som de referência
-  // Ataque: a corda acabou de ser tocada?
-  var onset = r.rms > minRms * 1.5 && r.rms > envSlow * 1.8;
-  envSlow = onset ? r.rms : envSlow * 0.8 + r.rms * 0.2;
-  if (onset) { onsetAt = now; if (fineOn) fineExit(); }
-  var lockM = currentTargetMidi();
-  if (lockM !== null && gateOpen && (r.freq || r.score)) {   // só segue a corda com som acima do limiar
-    var tl = detector.track ? detector.track(targetFreq(lockM), 160) : null;
-    if (tl && (!r.freq || tl.s >= 0.2 * r.score)) r.freq = tl.freq;
-  } else if (heldF && gateOpen && now - onsetAt > 140 && now - lastGood < 400) {
-    var th = detector.track ? detector.track(heldF, 45) : null;
-    if (th && th.s >= 0.25 * (r.score || 0)) r.freq = th.freq;
-  }
-  // 1) aproximação
-  var f = coarseUpdate(r, now), tg = f ? chooseTarget(f) : null;
-  lab.last.coarse = f ? { f: f, c: 1200 * Math.log2(f / targetFreq(tg.m)), m: tg.m } : null;
-  var classic = prefs.classic || lab.mode === 'classic';
-  // 2) precisão
-  if (fineOn) {
-    if (tg) { if (tg.m !== fineTarget) fineMismatch++; else fineMismatch = 0; }
-    if (fineMismatch >= 3 || classic) fineExit();
-  }
-  if (fineOn) {
-    if (!gateOpen) { if (!lowSince) lowSince = now; if (now - lowSince > 350) fineExit(); return; } else lowSince = 0;   // som abaixo do limiar: segura o último valor (não mede ruído)
-    if (fineMeasure(now)) return;
-    if (fineOn) return;                         // ainda juntando a 1ª medida: mantém a tela
-  }
-  if (!f) return;
-  if (now - onsetAt < 110) return;               // primeiros instantes do ataque (ruído da palhetada): não mostra
-  // 3) mostra a aproximação (Kalman: rápido quando a tarraxa gira, calmo quando parado)
-  var c = 1200 * Math.log2(f / targetFreq(tg.m));
-  var rC = now - onsetAt < 300 ? 25 : 2;           // logo após o ataque a leitura é pouco confiável: pesa menos
-  if (!haveReading || tg.m !== shownMidi || Math.abs(c - dispCents) > 35) { KAL.reset(c); dispCents = KAL.step(c, rC, 0.03, sm()[4]); inTuneSince = 0; }
-  else {
-    if (now - kalT > 120) { KAL.reset(dispCents); KAL.step(dispCents, 0.5, 0.03, sm()[4]); }   // filtro parado (ex.: a precisão estava na tela): recomeça do valor mostrado
-    dispCents = KAL.step(c, rC, 0.03, sm()[4]);
-  }
-  kalT = now;
-  precise = false;
-  lastGood = now; heldF = f;
-  dispFreq = f; haveReading = true;
-  showTarget(tg.m, tg.idx);
-  markTuned(now, tg.idx);
-  // 4) entra na precisão quando a corda está perto e estável (e o ataque já passou)
-  if (!classic && useWorklet) {
-    if (tg.m === lastTgM) tgStable++; else tgStable = 0;
-    lastTgM = tg.m;
-    var near = lab.mode === 'fine' ? 60 : 20;
-    if (Math.abs(c) < near && now - onsetAt > 200 && gateOpen && (tgStable >= 3 || lab.mode === 'fine')) fineEnter(tg, sr);
-  }
+  lab.last.rms = r.rms; lab.last.gate = gateOpen; lab.last.fine = null; lab.last.coarse = null;
+  if (now < toneUntil) { if (segOn) segStop(); onsetIdx = ringEnd; return; }       // ignorando o próprio som de referência
+  if (prefs.classic || lab.mode === 'classic' || !useWorklet) { if (segOn) segStop(); velhos = null; classico(r, now, minRms); }
+  else normal(r, now, minRms, sr);
 }
 
 var curIdx = -2;
@@ -1594,6 +1718,7 @@ function renderIdleText() {
   $('status').textContent = s;
 }
 
+var numC = 0, numT = 0;   // último número escrito na tela
 function frame(now) {
   try { analyse(now); } catch (e) { if (!frame.err) { frame.err = 1; console.error(e); } }
   var card = $('card');
@@ -1607,8 +1732,13 @@ function frame(now) {
     else if (inst.tunings) txt = c < 0 ? (ac > 50 ? L().lowFar : L().low) : (ac > 50 ? L().highFar : L().high);
     else txt = c < 0 ? L().below : L().above;
     $('status').textContent = txt;
-    $('cents').textContent = (c > 0 ? '+' : c < 0 ? '−' : '') + fmt1(Math.abs(c)) + ' ¢';
-    $('hz').textContent = fmt2(dispFreq) + ' Hz';
+    var dn = Math.abs(c - numC), dtn = now - numT;
+    if (dtn > 100 && (dn >= 0.15 || dtn > 500 || card.classList.contains('idle'))) {
+      numC = c; numT = now;
+      var v1 = Math.round(Math.abs(c) * 10) / 10;
+      $('cents').textContent = (v1 === 0 ? '' : c > 0 ? '+' : '−') + fmt1(v1) + ' ¢';
+      $('hz').textContent = fmt2(dispFreq) + ' Hz';
+    }
     card.classList.remove('idle');
   } else {
     if (card.dataset.state !== 'none' || !card.classList.contains('idle')) {
@@ -1660,6 +1790,7 @@ function drawMeter(cents, state) {
   var ang = function (c) { return -Math.PI / 2 + zoomPos(c) * half; };
   var px = function (a, r) { return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; };
   var fs = Math.max(11, Math.min(15, R / dpr * 0.055)) * dpr;
+  g.lineCap = 'butt';                                        // a ponta redonda do ponteiro fazia a faixa parecer bem maior que a tolerância
   // faixa do "afinado"
   g.beginPath(); g.arc(cx, cy, R * 0.9, ang(-prefs.tol), ang(prefs.tol));
   g.lineWidth = R * 0.13; g.strokeStyle = colors['--accent-soft']; g.stroke();
@@ -1695,7 +1826,7 @@ function drawMeter(cents, state) {
   // ponteiro com amortecimento (mola crítica), calculado em cents
   var now = performance.now(), dt = Math.min(0.05, lastT ? (now - lastT) / 1000 : 0.016); lastT = now;
   var target = cents === null ? needle * 0.9 : Math.max(-55, Math.min(55, cents));
-  var k = sm()[2], d = 2 * Math.sqrt(k);
+  var k = sm()[2] * (segOn ? 1 : 0.45), d = 2 * Math.sqrt(k);
   needleVel += (k * (target - needle) - d * needleVel) * dt; needle += needleVel * dt;
   var na = ang(needle), tip = px(na, R * 0.95);
   var col = cents === null ? colors['--line-strong'] : state === 'in' ? colors['--accent'] : state === 'flat' ? colors['--flat'] : colors['--sharp'];
