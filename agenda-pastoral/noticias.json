@@ -8,6 +8,69 @@
 ],
 "itens": [
 {
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Português percorreu mais de 5 mil quilômetros para encontrar Leão XIV",
+"link": "https://www.vaticannews.va/pt/papa/news/2026-12/portugal-marcio-almeida-5-mil-quilometros-vaticano-leao-xiv.html",
+"data": "2026-12-23T09:46:00+00:00",
+"resumo": "Márcio Almeida, natural de Alfarim, em Sesimbra, partiu em 27 de setembro do Santuário de Nossa Senhora do Cabo Espichel. Após 85 dias de caminhada por quatro países, chegou ao…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/srv/2026/12/23/2026-12-23-udienza-generale/1798019824858.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Angola. Dioceses da CEAST avançam na implementação da sinodalidade",
+"link": "https://www.vaticannews.va/pt/africa/news/2026-12/igreja-angola-bispos-seminario-sinodalidade-jovens-missao-leigos.html",
+"data": "2026-12-23T09:30:00+00:00",
+"resumo": "As dioceses da Conferência Episcopal de Angola e São Tomé e Príncipe (CEAST) dão novos passos na implementação do Sínodo sobre a Sinodalidade, através de iniciativas de formação e…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/dicembre/23/diocese-de-sumbe-kwanza-sul-2.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Dom Odilo destaca trajetória de seu sucessor e faz balanço de seu ministério em São Paulo",
+"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/dom-odilo-destaca-trajetoria-sucessor-balanco-ministerio.html",
+"data": "2026-12-23T09:01:00+00:00",
+"resumo": "Em entrevista coletiva, o Cardeal Scherer manifestou alegria pela nomeação do Cardeal Sergio da Rocha, apontou desafios para a evangelização na metrópole e falou sobre suas…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/dicembre/15/2263263.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Papa Leão: Natal, Deus vem ao encontro do homem",
+"link": "https://www.vaticannews.va/pt/papa/news/2026-12/papa-leao-catequese-audiencia-natal-deus-vem-encontro-homem.html",
+"data": "2026-12-23T09:00:00+00:00",
+"resumo": "\"O Verbo, que estava junto de Deus e era Deus, sem renunciar à sua soberania, aproxima-se do homem, tornando-se tão íntimo dele a ponto de assumir a sua própria condição. É isso…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/srv/2026/12/23/2026-12-23-udienza-generale/1798018036887.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Província La Salle Brasil-Chile terá nova direção no ano do jubileu dos 120 anos de presença lassalista no Brasil",
+"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/provincia-la-salle-brasil-chile-tera-nova-direcao.html",
+"data": "2026-12-23T07:47:00+00:00",
+"resumo": "Irmão Cledes Antonio Casagrande assumirá a missão de Provincial em janeiro de 2027, para um mandato de quatro anos, dando continuidade ao trabalho educativo, pastoral e social da…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/dicembre/23/irmao-cledes-antonio-casagrande.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "De “Ščedryk” a “Carol of the Bells”, a canção natalina ucraniana que atravessa fronteiras",
+"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/ucrania-carol-bells-canto-natal-scedryk-leontovych-tarasenk.html",
+"data": "2026-12-23T07:33:00+00:00",
+"resumo": "Reelaborada e tornada célebre no início do século XX pelo compositor ucraniano Leontovych, a composição tem origem numa antiga melodia popular que agora se transforma em dança,…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/dicembre/21/prove-balletto-shchedryk-2.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Evangelho de 23 de dezembro",
+"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/evangelho-23-dezembro-2026-dom-mario-spaki.html",
+"data": "2026-12-23T07:30:00+00:00",
+"resumo": "Dom Mário Spaki, bispo de Paranavaí, comenta o Evangelho de Lucas 1,57-66 Leia tudo",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2023/12/06/wwww.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
 "fonte": "Diocese de Petrópolis",
 "nivel": "local",
 "titulo": "Paróquia Nossa Senhora do Bonsucesso celebra 12 anos de criação e 70 anos da Igreja Matriz",
@@ -107,24 +170,6 @@
 "img": ""
 },
 {
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Jovens do Rio de Janeiro vivem experiência de “Igreja em saída”",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/jovens-rio-janeiro-vivem-experiencia-igreja-saida.html",
-"data": "2026-12-22T12:51:00+00:00",
-"resumo": "Entre 17 e 20 de dezembro, a Ilha de Paquetá acolheu missionários de duas arquidioceses e quatro dioceses fluminenses em dias de oração, serviço e anúncio do Evangelho. Leia tudo",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/dicembre/22/pajovens-paqueta.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Leão XIV unifica a Pontifícia Academia das Ciências e a das Ciências Sociais",
-"link": "https://www.vaticannews.va/pt/papa/news/2026-12/leao-xiv-unifica-a-pontificia-academia-das-ciencias-vaticano.html",
-"data": "2026-12-22T12:01:00+00:00",
-"resumo": "Foram publicados hoje, 22 de dezembro, os novos Estatutos das duas Academias, aprovados por Leão XIV e acompanhados de um quirógrafo, no qual o Papa determina que sejam reunidas…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2024/novembre/19/shutterstock_126690455.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
 "fonte": "CNBB",
 "nivel": "nacional",
 "titulo": "Papa aceita renúncia de Dom Odilo Cardeal Scherer; Dom Sergio da Rocha assume a Arquidiocese de São Paulo",
@@ -132,24 +177,6 @@
 "data": "2026-12-22T11:02:58+00:00",
 "resumo": "O Papa Leão XIV aceitou, nesta terça-feira, 22 de dezembro, o pedido de renúncia apresentado por Cardeal Dom Odilo Pedro Scherer e nomeou o Cardeal Dom Sérgio da Rocha ao governo…",
 "img": "http://www.cnbb.org.br/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-21-at-16.35.34.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Papa nomeia cardeal Sérgio da Rocha arcebispo metropolitano de São Paulo",
-"link": "https://www.vaticannews.va/pt/papa/news/2026-12/papa-nomeia-cardeal-sergio-da-rocha-arcebispo-de-sao-paulo-br.html",
-"data": "2026-12-22T11:00:00+00:00",
-"resumo": "Leão XIV nomeou o cardeal Sérgio da Rocha, até então arcebispo de São Salvador da Bahia e primaz do Brasil, como novo arcebispo metropolitano de São Paulo. O purpurado sucede ao…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/dicembre/22/021.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Shevchuk agradece ao Papa: “Sob os escombros, uma centelha de luz”",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/shevchuk-ucrania-russia-paz-papa-leao-criancas-luz-belem.html",
-"data": "2026-12-22T10:45:00+00:00",
-"resumo": "Líder da Igreja Greco-Católica Ucraniana destaca a coragem silenciosa de quem continua sendo portador de esperança em meio à guerra. Em entrevista, agradece a Leão XIV pela…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/reuters/2026/12/22/10/1797932814265.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
 },
 {
 "fonte": "CNBB",
@@ -161,15 +188,6 @@
 "img": "http://www.cnbb.org.br/wp-content/uploads/2026/12/FOTO_CLAUDIA-PEREIRA_-FORUM_CEPAST-BSB_-2026.jpg"
 },
 {
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Universidade Gregoriana, pe. Spadaro criará uma cátedra dedicada ao Papa Francisco",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/padre-spadaro-missao-construir-catedra-francisco-gregoriana.html",
-"data": "2026-12-22T10:27:00+00:00",
-"resumo": "A iniciativa surge de um pedido do pe. Geral à Pontifícia Universidade Gregoriana, que aceitou a incumbência e iniciou os trabalhos preliminares. \"Trabalharei com as autoridades…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2024/ottobre/28/Papa-Francesco-Padre-Spadaro-1.jpeg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
 "fonte": "CNBB",
 "nivel": "nacional",
 "titulo": "Com 19 pareceres, Comissão para a Doutrina da Fé contribui para fidelidade e integridade na transmissão do magistério",
@@ -177,24 +195,6 @@
 "data": "2026-12-22T10:01:28+00:00",
 "resumo": "Entre os materiais que foram revisados em 2026, destacam-se o texto final das Diretrizes Gerais da Ação Evangelizadora da Igreja no Brasil, aprovado na 62ª Assembleia Geral; o…",
 "img": "http://www.cnbb.org.br/wp-content/uploads/2026/05/Dom-Joel-Congresso-Pastoral-Urbana.jpg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Quatro religiosas e 481.215 estrelas: a história esquecida do mapeamento do céu",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/projeto-sister-religiosas-observatorio-astronomico-vaticano.html",
-"data": "2026-12-22T09:53:00+00:00",
-"resumo": "Irmã Emilia Ponzoni, Irmã Regina Colombo, Irmã Concetta Finardi e Irmã Luigia Panceri. São os nomes das religiosas que, entre 1910 e 1921, contribuíram para a elaboração da “Carte…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/novembre/23/20160428t1148-2979-cns-vatican-letter-astronomy-sisters-1.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Governança e liderança na Vida Religiosa Consagrada: fundamentos e práticas",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/crb-puc-curso-governanca-lideranca-vida-religiosa-consagrada.html",
-"data": "2026-12-22T08:39:00+00:00",
-"resumo": "Liderar com responsabilidade, discernimento e visão estratégica é também cuidar da missão. Leia tudo",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/afp/2026/11/13/01/1794531322725.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
 },
 {
 "fonte": "CNBB",
@@ -494,5 +494,5 @@
 "img": ""
 }
 ],
-"atualizado": "2026-12-23T02:38+00:00"
+"atualizado": "2026-12-23T10:30+00:00"
 }
