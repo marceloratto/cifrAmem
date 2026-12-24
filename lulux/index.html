@@ -482,6 +482,7 @@ details.aj[open]>summary{border-bottom:1px dashed var(--line)}
 .rk-svg .rk-pt{fill:var(--accent);stroke:none}
 .rk-svg text.rk-q{font-size:15px}
 .rk-n2{color:var(--accent);font-weight:700;white-space:nowrap}
+.rk-svg .rk-fita{fill:var(--surface);stroke:var(--ink);stroke-width:1.1}
 </style>
 <script>
 /* Escolhe o ateliê pelo endereço (?atelie=juliana). Sem parâmetro, é o Lulux. */
@@ -2182,21 +2183,31 @@ function rkCirc(r,ins){var R=92,cx=180,cy=106,s='<circle class="rk-f" cx="180" c
   if(ins){var ri=Math.max(R*0.6,R*(r-ins)/r);s+='<circle class="rk-a" cx="180" cy="106" r="'+ri.toFixed(1)+'"/>';s+=rkC(cx,cy,cx+ri,cy)+rkPal(cx,cy)+rkT(cx+ri/2-4,cy-10,rkM(r-ins));return rkSvg(212,s)}
   return rkSvg(212,s+rkC(cx,cy,cx+R,cy)+rkPal(cx,cy)+rkT(cx+R/2,cy-10,rkM(r))+rkT(cx-8,cy+24,'palito','rk-s'))}
 /* faixa curva com barbante. fase 1: os dois arcos; fase 2: o comprimento; 3: tudo */
-function rkSetor(g0,fase){var g=g0.Rl>450?{Rl:300,Rs:Math.min(g0.Rs/g0.Rl,0.7)*300,a:Math.max(g0.a,0.95),abre:g0.abre}:g0,m=g.abre?-Math.PI/2:Math.PI/2,a0=m-g.a/2,a1=m+g.a/2,pts=rkArc(0,0,g.Rl,a0,a1).concat(rkArc(0,0,g.Rs,a0,a1),[[0,0]]),b=moBB([pts]),k=Math.min(236/b.w,230/b.h),H=b.h*k+70,ox=180-(b.x+b.w/2)*k,oy=38-b.y*k,
+function rkCorda(R,a){return 2*R*Math.sin(a/2)}
+function rkSetor(g0,fase){var g=g0.Rl>450?{Rl:300,Rs:Math.min(g0.Rs/g0.Rl,0.7)*300,a:Math.max(g0.a,0.95),abre:g0.abre}:g0,m=g.abre?-Math.PI/2:Math.PI/2,a0=m-g.a/2,a1=m+g.a/2,pts=rkArc(0,0,g.Rl,a0,a1).concat(rkArc(0,0,g.Rs,a0,a1),[[0,0]]),b=moBB([pts]),k=Math.min(236/b.w,230/b.h),dc=g.Rl*k*Math.cos(g.a/2),topo=fase===2&&!g.abre&&dc<=50?52+Math.max(0,dc>0?14:14+dc):38,H=b.h*k+32+topo,ox=180-(b.x+b.w/2)*k,oy=topo-b.y*k,
     P=function(r,a){return [ox+r*k*Math.cos(a),oy+r*k*Math.sin(a)]},A=function(r,x,y){return rkArc(ox,oy,r*k,x,y)},c=[ox,oy],s='',L=P(g.Rl,a0),Q=P(g.Rs,a1),d=g.abre?1:-1;
   s+=rkP(A(g.Rl,a0,a1).concat(A(g.Rs,a1,a0)),'rk-f',1);
   if(fase!==2){s+=rkC(c[0],c[1],L[0],L[1])+rkC(c[0],c[1],Q[0],Q[1]);var lado=function(p,t,f){var x=c[0]+(p[0]-c[0])*f,y=c[1]+(p[1]-c[1])*f;if(Math.abs(p[1]-c[1])<Math.abs(p[0]-c[0])*0.45)return rkT(c[0]+(p[0]-c[0])*0.72,y+(g.abre?24:-10),t);return rkT(x+(p[0]<c[0]?-10:10),y+6,t,'',p[0]<c[0]?'end':'start')};s+=lado(L,rkM(g0.Rl),0.62)+lado(Q,rkM(g0.Rs),0.5)}
   else s+=rkP([c,L],'rk-a')+rkP([c,P(g.Rl,a1)],'rk-a');
   if(fase>1){s+=rkP(A(g.Rl,a0,a1),'rk-g');var t=P(g.Rl,m);s+=rkT(t[0],t[1]+(g.abre?-12:24),rkM(g0.Rl*g0.a)+' na curva')}
+  /* distância reta entre as pontas da curva de fora; o número fica do lado do palito, ou depois dele se a reta passa perto */
+  if(fase===2){var e2=P(g.Rl,a1),vao=dc-g.Rs*k,of=dc>50?(vao>-16&&vao<43?Math.max(0,vao)+10:0):Math.max(0,dc+14),yn=L[1]+(g.abre?of+23:-of-25);
+    s+=rkC(L[0],L[1],e2[0],e2[1])+rkT(ox,yn,rkM(rkCorda(g0.Rl,g0.a)))+rkT(ox,yn+15,'em linha reta','rk-s');if(g.abre)H=Math.max(H,yn+26)}
   s+=rkPal(c[0],c[1])+(fase===1?rkT(c[0],c[1]+(g.abre?22:-12),'palito: centro das duas curvas','rk-s'):'');return rkSvg(Math.max(H,150)+(fase===1?4:0),s)}
 /* faixa curva sem raio: duas retas no esquadro e a barriga medida a partir delas */
-function rkPts(g){var h=g.a/2,co=Math.cos(h),f=function(R){var c=2*R*Math.sin(h);return {c:rkPar(c),m:R*(1-co),q:Math.sqrt(R*R-c*c/16)-R*co}};return {G:f(g.Rl),P:f(g.Rs),alt:(g.Rl-g.Rs)*co}}
-function rkCurva(g,fase){var k=rkPts(g),W=226,w=W*Math.min(0.96,Math.max(0.5,k.P.c/k.G.c)),up=g.abre,yG=up?56:166,yP=up?166:56,sg=up?-1:1,bg=26,bp=Math.max(12,bg*w/W),x0=180,H=226,
+function rkPts(g){var h=g.a/2,co=Math.cos(h),f=function(R){var c=2*R*Math.sin(h),cp=rkPar(c),d=Math.round(cp/4),x=c/2-d;return {c:cp,d:d,m:R*(1-co),q:Math.sqrt(R*R-x*x)-R*co}};return {G:f(g.Rl),P:f(g.Rs),alt:(g.Rl-g.Rs)*co}}
+function rkCurva(g,fase){var k=rkPts(g),W=226,w=W*Math.min(0.96,Math.max(0.62,k.P.c/k.G.c)),up=g.abre,yG=up?56:166,yP=up?166:56,sg=up?-1:1,bg=26,bp=Math.max(12,bg*w/W),x0=180,H=226,
     ar=function(y,l,b,rev){var p=[];for(var i=0;i<=30;i++){var t=-1+2*i/30;p.push([x0+t*l/2,y+sg*b*(1-t*t)])}return rev?p.reverse():p},rG=[[x0-W/2,yG],[x0+W/2,yG]],rP=[[x0+w/2,yP],[x0-w/2,yP]],s='';
   if(fase===1){s=rkP(rG.concat(rP),'rk-f',1)+rkP([[x0,yG],[x0,yP]],'rk-a')+rkC(x0,yG,x0,yP)+rkT(x0+10,115,rkM(k.alt),'','start');
     var oG=yG+sg*18,oP=yP-sg*18,ty=function(o,q){return q>0?o+22:o-9};s+=rkC(x0-W/2,oG,x0+W/2,oG)+rkT(x0,ty(oG,sg),rkM(k.G.c))+rkC(x0-w/2,oP,x0+w/2,oP)+rkT(x0,ty(oP,-sg),rkM(k.P.c));return rkSvg(H,s)}
-  return rkBarriga(k,W,w,up)}
-/* fase 2: cada número tem uma linha fina embaixo e uma seta até o trecho que ele mede (da reta tracejada até a curva) */
+  return fase===2?rkFita(k,W,w,up):rkBarriga(k,W,w,up)}
+/* fase 2: onde ficam os pontos em cada linha, como numa fita métrica com o zero na ponta */
+function rkFita(k,W,w,up){var x0=180,H=226,yc=62,yb=164,s=rkP(up?[[x0-W/2,yc],[x0+W/2,yc],[x0+w/2,yb],[x0-w/2,yb]]:[[x0-w/2,yc],[x0+w/2,yc],[x0+W/2,yb],[x0-W/2,yb]],'rk-f',1);
+  [[yc,-1,up?W:w,up?k.G:k.P],[yb,1,up?w:W,up?k.P:k.G]].forEach(function(o){var y=o[0],z=o[1],l=o[2],q=o[3],a=y+z*7,b=y+z*21;s+=rkP([[x0-l/2-7,a],[x0+l/2+7,a],[x0+l/2+7,b],[x0-l/2-7,b]],'rk-fita',1);
+    for(var i=0;i<=16;i++)s+=rkP([[x0-l/2+l*i/16,a],[x0-l/2+l*i/16,a+z*(i%4?4:8)]],'rk-h');
+    [[0,0],[1,q.d],[2,q.c/2],[3,q.c-q.d]].forEach(function(t){var x=x0-l/2+l*t[0]/4;s+=(t[0]?'<circle class="rk-pt" cx="'+x.toFixed(1)+'" cy="'+y+'" r="4.4"/>':'')+rkT(x,b+(z<0?-7:17),t[0]?moCm(t[1]):'0',t[0]?'rk-q':'rk-s')})});
+  return rkSvg(H,s+rkT(x0,(yc+yb)/2-3,'medidas em cm,','rk-s')+rkT(x0,(yc+yb)/2+14,'a partir da ponta','rk-s'))}
+/* fase 3: cada número tem uma linha fina embaixo e uma seta até o trecho que ele mede (da reta tracejada até a curva) */
 function rkBarriga(k,W,w,up){var H=272,x0=180,Y=function(y){return up?H-y:y},yP=66,yG=206,bG=46,bP=Math.max(34,bG*w/W),s='',
     ar=function(y,l,b){var p=[];for(var i=0;i<=30;i++){var t=-1+2*i/30;p.push([x0+t*l/2,Y(y+b*(1-t*t))])}return p};
   s+=rkP(ar(yP,w,bP).concat(ar(yG,W,bG).reverse()),'rk-f',1)+rkP([[x0-w/2,Y(yP)],[x0+w/2,Y(yP)]],'rk-a')+rkP([[x0-W/2,Y(yG)],[x0+W/2,Y(yG)]],'rk-a');
@@ -2239,10 +2250,12 @@ function rkPeca(p){var g=p.g,l=[],barb=function(r){return 'Espete um palito no m
     var soB=g.a>2.6,longe=g.Rl>1500,auto=soB||g.Rl<=450?'barb':'reta',met=soB?'barb':longe?'reta':((MO.met||{})[p.nome]||auto),
       tr=soB?'':longe?'<p class="mut">O centro destas curvas fica a '+(g.Rl/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' m: longe demais para usar o barbante.</p>':'<div class="acts"><button class="btn sm" data-act="rkTroca" data-id="'+esc(p.nome)+'" data-m="'+(met==='barb'?'reta':'barb')+'">'+(met==='barb'?'Prefiro fazer com linhas retas':'Mostrar o centro das curvas')+'</button></div>';
     if(met==='barb'){l.push({tit:'Risque duas curvas',tx:['Espete um palito e não tire mais do lugar: ele é o centro das duas curvas. '+(g.Rl>450?'Ele fica longe da argila, então use uma mesa grande ou o chão.':'Ele pode ficar fora da argila, na mesa ou no papel.'),'Com o barbante em '+rkB(g.Rl)+' risque a curva de fora. Encurte para '+rkB(g.Rs)+' e risque a de dentro.'],svg:rkSetor(g,1)});
-      l.push({tit:'Marque o comprimento',tx:['Deite a fita métrica em cima da curva de fora e marque '+rkB(g.Rl*g.a)+'.','De cada marca, risque uma reta apontando para o palito. Essas são as pontas da faixa.'].concat(g.ov?['Já tem '+rkM(g.ov)+' de sobra para uma ponta ficar por cima da outra.']:[]),dica:'Para conferir: a curva de dentro tem que medir '+rkM(g.Rs*g.a)+'. A curva '+cima+' é a borda de cima da peça.',svg:rkSetor(g,2)});l.res=rkSetor(g,3)}
+      l.push({tit:'Marque o comprimento',tx:['Deite a fita métrica em cima da curva de fora e marque '+rkB(g.Rl*g.a)+'.','Ou use a régua: em linha reta, de uma ponta à outra, são '+rkB(rkCorda(g.Rl,g.a))+'.','De cada marca, risque uma reta apontando para o palito. Essas são as pontas da faixa.'].concat(g.ov?['Já tem '+rkM(g.ov)+' de sobra para uma ponta ficar por cima da outra.']:[]),dica:'Para conferir: a curva de dentro tem que medir '+rkM(g.Rs*g.a)+' na fita, ou '+rkM(rkCorda(g.Rs,g.a))+' em linha reta. A curva '+cima+' é a borda de cima da peça.',svg:rkSetor(g,2)});l.res=rkSetor(g,3)}
     else{var k=rkPts(g),mn=Math.round(k.P.m)<1&&Math.round(k.G.m)<1,pra=g.abre?'para cima':'para baixo';
       l.push({tit:'Risque duas linhas retas',tx:['Risque uma linha de '+rkB(k.G.c)+' e marque o meio dela'+rkMeio(k.G.c)+'.','Do meio, meça '+rkB(k.alt)+' bem reto e risque a outra linha, com '+rkB(k.P.c)+': metade para cada lado'+rkMeio(k.P.c)+'.','Ligue as pontas.'].concat(g.ov?['Já tem '+rkM(g.ov)+' de sobra para uma ponta ficar por cima da outra.']:[]),dica:'A linha '+cima+' é a borda de cima da peça.',svg:rkCurva(g,1)});
-      if(!mn)l.push({tit:'Faça a curva',tx:['As linhas tracejadas são as retas que você riscou. Cada número é a distância <strong>da linha tracejada até a curva</strong>.','No meio da linha maior, meça '+rkB(k.G.m)+' '+pra+' e marque um ponto. No meio da menor, '+rkB(k.P.m)+'.'].concat(k.G.m>=6?['Faça o mesmo na metade do caminho até cada ponta, com os números menores do desenho.']:[],['Ligue os pontos com uma curva suave, de uma ponta à outra.']),dica:'As duas curvas vão para o mesmo lado. Uma régua flexível ou uma tira de papelão dobrada ajuda. Com a fita, a curva maior mede '+rkM(g.Rl*g.a)+' e a menor '+rkM(g.Rs*g.a)+'.',svg:rkCurva(g,2)})}
+      var pts=function(q){return rkB(q.d)+', em '+rkB(q.c/2)+' e em '+rkB(q.c-q.d)},tres=k.G.m>=6;
+      if(!mn&&tres)l.push({tit:'Marque três pontos em cada linha',tx:['Encoste o zero da fita na ponta da linha maior. Marque em '+pts(k.G)+'.','Faça igual na linha menor: marque em '+pts(k.P)+'.'],dica:'O ponto do meio é o mesmo que você já marcou. Os outros dois ficam na metade do caminho até cada ponta.',svg:rkCurva(g,2)});
+      if(!mn)l.push({tit:'Faça a curva',tx:['As linhas tracejadas são as retas que você riscou. Cada número é a distância <strong>da linha tracejada até a curva</strong>.','No meio da linha maior, meça '+rkB(k.G.m)+' '+pra+' e marque um ponto. No meio da menor, '+rkB(k.P.m)+'.'].concat(tres?['Nos outros pontos que você marcou, meça '+rkB(k.G.q)+' na linha maior e '+rkB(k.P.q)+' na menor.']:[],['Ligue os pontos com uma curva suave, de uma ponta à outra.']),dica:'As duas curvas vão para o mesmo lado. Uma régua flexível ou uma tira de papelão dobrada ajuda. Com a fita, a curva maior mede '+rkM(g.Rl*g.a)+' e a menor '+rkM(g.Rs*g.a)+'.',svg:rkCurva(g,3)})}
     l.forEach(function(x){x.troca=tr})}
   else if(g.t==='trap')l.push({tit:'Risque a lateral',tx:['Risque a linha de baixo com '+rkB(rkPar(g.b))+' e marque o meio dela'+rkMeio(g.b)+'.','Do meio, suba '+rkB(g.h)+' e risque a linha de cima com '+rkB(rkPar(g.b+2*g.e))+': metade para cada lado'+rkMeio(g.b+2*g.e)+'.','Ligue as pontas.'],svg:rkTrap(g)});
   else if(g.t==='gomo'){var G=rkGLin(g);l.push({tit:'Risque a linha do meio',tx:['Faça este num papel. Risque uma linha de '+rkB(g.S)+'.','De baixo para cima, marque de '+rkM(G.st)+' em '+rkM(G.st)+', até a ponta.'],svg:rkGomo(g,1)});
@@ -2627,7 +2640,7 @@ auth.onAuthStateChanged(function(u){
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 /* versão do app: é o número do cache em sw.js (lulux-vNN). Mude os dois juntos. A bolinha mostra a versão aberta e fica colorida quando há uma mais nova publicada. */
-var VERSAO=37;
+var VERSAO=38;
 function versaoMostra(nova){var b=document.getElementById('versao');if(!b)return;b.textContent=nova?'v'+nova+'!':'v'+VERSAO;b.classList.toggle('nova',!!nova);b.title=nova?'Versão nova publicada. Toque para atualizar':'Toque para procurar atualização'}
 function versaoChecar(){return fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lulux-v(\d+)/.exec(t),n=m?+m[1]:0;versaoMostra(n>VERSAO?n:0);return n}).catch(function(){return 0})}
 A.atualizar=function(){var b=document.getElementById('versao');if(b)b.classList.add('gira');toast('Procurando a versão mais nova…');
