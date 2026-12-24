@@ -532,7 +532,7 @@ var AT=window.ATELIE,ESCOLA=!!AT.escola,TX=AT.textos,LS=AT.id==='lulux'?'cc-':'c
 if(ESCOLA)ETAPAS=['Modelada','Secando','Na queima de biscoito','Biscoito','Esmaltada','Na queima de esmalte','Pronta'];
 else ETAPAS=['Modelada','Retocada','Secando','Biscoito','Esmaltada','Pronta'];
 var LADOS=['Dentro e fora','Por dentro','Por fora'];
-var COLS=['pecas','argilas','materiais','esmaltes','testes','fornadas','inspiracoes','links','pessoas','avatares'].concat(ESCOLA?['turmas','avulsas','fornos','lancamentos','config']:[]).concat(AT.simulador?['simtestes']:[]);
+var COLS=['pecas','argilas','materiais','esmaltes','testes','fornadas','inspiracoes','links','pessoas','avatares','colecoes'].concat(ESCOLA?['turmas','avulsas','fornos','lancamentos','config']:[]).concat(AT.simulador?['simtestes']:[]);
 var SO_DONO=['fornadas','fornos','lancamentos'];
 var S={pedidos:[],fichas:[],contas:[],pesos:[]},loaded={};COLS.forEach(function(c){S[c]=[]});
 var db=null,assets=null,me=null,tab='pecas',sub={mat:'compras',insp:'album',pecas:'minhas',forn:'fora',contas:'mes',tes:'most',sim:'mix'};
@@ -598,7 +598,7 @@ function put(col,id,data){
 function upd(col,id,patch){if(!db)return Promise.resolve(false);return db.collection(col).doc(id).update(patch).then(function(){return true},function(){toast('Não foi possível salvar. Tente de novo.');return false})}
 function subscribe(){
   var timer=setTimeout(function(){if(!Object.keys(loaded).length){dbState='slow';note()}},10000);
-  COLS.forEach(function(c){if(ESCOLA&&c==='pecas'){subPecas(timer);return}if(ESCOLA&&!isDono&&SO_DONO.indexOf(c)>=0){loaded[c]=true;return}
+  COLS.forEach(function(c){if(ESCOLA&&c==='pecas'){subPecas(timer);return}if(ESCOLA&&c==='colecoes'){subCol();return}if(ESCOLA&&!isDono&&SO_DONO.indexOf(c)>=0){loaded[c]=true;return}
     /* escola: o aluno lê só a própria ficha e foto, e só as turmas e aulas em que está */
     var ref=db.collection(c),um=false;
     if(ESCOLA&&!isDono){if(c==='pessoas'||c==='avatares'){ref=ref.doc(userEmail);um=true}else if(c==='turmas'||c==='avulsas')ref=ref.where('alunos','array-contains',userEmail)}
@@ -608,7 +608,7 @@ function subscribe(){
       if(c==='avatares')setWho();
       if((c==='pessoas'||c==='avatares')&&quemOpen&&!/^u-/.test((document.activeElement||{}).id||''))A.quem();
       render();
-    },function(){if(c==='simtestes'){loaded[c]=true;return}clearTimeout(timer);dbState='err';note()});
+    },function(){if(c==='simtestes'||c==='colecoes'){loaded[c]=true;return}clearTimeout(timer);dbState='err';note()});
   });
 }
 /* escola: a professora lê todas as peças; o aluno lê as dele e as abertas a todo o ateliê */
@@ -618,10 +618,15 @@ function subPecas(timer){var partes={},qs=eProf()?[['eu',db.collection('pecas')]
     var m={};Object.keys(partes).forEach(function(k){partes[k].forEach(function(o){m[o.id]=o})});S.pecas=Object.keys(m).map(function(k){return m[k]});
     if(!snap.metadata.fromCache&&q[0]==='eu'){loaded.pecas=true;clearTimeout(timer);if(dbState!=='ok'){dbState='ok';note()}}render()},
    function(){if(q[0]==='eu'){clearTimeout(timer);dbState='err';note()}})})}
+/* coleções na escola: mesma regra das peças (as próprias e as abertas a todos; a professora lê todas) */
+function subCol(){var partes={},r=db.collection('colecoes'),qs=eProf()?[['eu',r]]:[['eu',r.where('por','==',userEmail)],['todos',r.where('vis','==','todos')]];
+  qs.forEach(function(q){q[1].onSnapshot(function(snap){partes[q[0]]=snap.docs.map(function(d){var o=clone(d.data()||{});o.id=d.id;return o});
+    var m={};Object.keys(partes).forEach(function(k){partes[k].forEach(function(o){m[o.id]=o})});S.colecoes=Object.keys(m).map(function(k){return m[k]});
+    if(partes.eu&&(eProf()||partes.todos)&&!snap.metadata.fromCache)loaded.colecoes=true;render()},function(){})})}
 function minha(p){return !ESCOLA||p.por===userEmail}
 var NIVEL={prof:'Só '+(TX.professora||'a professora'),todos:'Todo o ateliê'};
-function visBloco(v){var o=eProf()?[['prof','Só você','Os alunos não veem.'],['todos','Todo o ateliê','Os alunos veem.']]:[['prof',NIVEL.prof,'Você e '+PR+'. Os colegas não veem.'],['todos','Todo o ateliê','Você, '+PR+' e os colegas.']];if(v==='privada')v='prof';
-  return '<div class="fld"><span>Quem pode ver esta peça</span><div class="vis">'+o.map(function(x){return '<label class="chk"><input type="radio" name="p-vis" value="'+x[0]+'"'+(v===x[0]?' checked':'')+'><span><strong>'+esc(x[1])+'</strong><br><span class="mut">'+esc(x[2])+'</span></span></label>'}).join('')+'</div></div>'}
+function visBloco(v,rot){var o=eProf()?[['prof','Só você','Os alunos não veem.'],['todos','Todo o ateliê','Os alunos veem.']]:[['prof',NIVEL.prof,'Você e '+PR+'. Os colegas não veem.'],['todos','Todo o ateliê','Você, '+PR+' e os colegas.']];if(v==='privada')v='prof';
+  return '<div class="fld"><span>'+esc(rot||'Quem pode ver esta peça')+'</span><div class="vis">'+o.map(function(x){return '<label class="chk"><input type="radio" name="p-vis" value="'+x[0]+'"'+(v===x[0]?' checked':'')+'><span><strong>'+esc(x[1])+'</strong><br><span class="mut">'+esc(x[2])+'</span></span></label>'}).join('')+'</div></div>'}
 function visLida(){var r=$('#sbody input[name="p-vis"]:checked');return r?r.value:''}
 function visPadrao(d){if(!ESCOLA)return;if(d.vis==='privada')d.vis='prof';if(!d.vis)d.vis=eProf()?'todos':'prof';if(!d.por){d.por=userEmail;d.autor=me}}
 /* só no Lulux: até 3 fotos em cada fase (crua, crua2, crua3...). Câmera e Galeria sempre ACRESCENTAM uma foto (nunca trocam);
@@ -741,7 +746,7 @@ V.pecas=function(){var all=vis().slice().sort(function(a,b){return ESCOLA?String
   if(!ESCOLA){all.forEach(function(p){var a=aut(p);if(!a)semA=true;else if(auts.indexOf(a)<0)auts.push(a)});auts.sort(function(a,b){return a.localeCompare(b)})}
   if(auts.length+(semA?1:0)<2||(filt.pa==='-'?!semA:filt.pa&&auts.indexOf(filt.pa)<0))filt.pa='';
   if(filt.pa)l=l.filter(function(p){var a=aut(p);return filt.pa==='-'?!a:a===filt.pa});
-  var h='<div class="vh"><h2>Peças</h2><span class="acts"><button class="btn" data-act="novaAntiga">Peça antiga</button><button class="btn pri" data-act="novaPeca">Nova peça</button></span></div>'
+  var h='<div class="vh"><h2>Peças</h2><span class="acts"><button class="btn" data-act="colecoes">Coleções</button><button class="btn" data-act="novaAntiga">Peça antiga</button><button class="btn pri" data-act="novaPeca">Nova peça</button></span></div>'
    +(ESCOLA?seg('pecas',[['minhas','Minhas peças'],['escola',isDono?'Dos alunos':'Do ateliê']]):'');
   if(esc2&&!all.length)return h+empty('pecas',eProf()?'Aqui aparecem as peças dos alunos.':'Aqui aparecem as peças que os colegas e '+(TX.professora||'a professora')+' abrirem para todo o ateliê.');
   if(!all.length)return h+empty('pecas','Nenhuma peça registrada ainda. Cada peça ganha uma ficha com argila, esmaltes e fotos de cada fase.','novaPeca','Registrar a primeira peça');
@@ -749,14 +754,14 @@ V.pecas=function(){var all=vis().slice().sort(function(a,b){return ESCOLA?String
   if(auts.length+(semA?1:0)>1)h+='<div class="chips" role="group" aria-label="Quem fez"><span class="mut">Quem fez</span>'+[['','Todos']].concat(auts.map(function(a){return [a,a]})).concat(semA?[['-','Sem nome']]:[]).map(function(c){return '<button class="chip'+(filt.pa===c[0]?' on':'')+'" data-act="filtroAutor" data-id="'+esc(c[0])+'"'+(filt.pa===c[0]?' aria-pressed="true"':'')+'>'+(c[0]&&c[0]!=='-'?avNome(c[0]):'')+esc(c[1])+'</button>'}).join('')+'</div>';
   if(!l.length)return h+'<div class="empty">Nenhuma peça neste filtro.</div>';
   return h+'<div class="list">'+l.map(function(p){var f=p.fotos||{};
-    return '<button class="card" data-act="verPeca" data-id="'+esc(p.id)+'"><span class="th">'+img(f.final||f.biscoito||f.crua||p.refFoto)+'</span><span class="col"><span><span class="num">#'+esc(p.num)+'</span> <strong>'+esc(p.nome||'Peça')+'</strong>'+(p.surpresa?' <span class="tag warn">Surpresa</span>':'')+visTag(p)+(!p.argilaId&&minha(p)?' <span class="tag">completar</span>':'')+'</span><span class="mut">'+avNome(p.autor)+esc(p.autor||'')+(ESCOLA&&!minha(p)&&!eProf()?'':' · '+esc(argNome(p))+' · '+esc(etq(p.etapa||'')))+'</span>'+(ESCOLA&&!minha(p)&&!eProf()?'':track(p.etapa))+'</span></button>'}).join('')+'</div>'};
+    return '<button class="card" data-act="verPeca" data-id="'+esc(p.id)+'"><span class="th">'+img(f.final||f.biscoito||f.crua||p.refFoto)+'</span><span class="col"><span><span class="num">#'+esc(p.num)+'</span> <strong>'+esc(p.nome||'Peça')+'</strong>'+(p.surpresa?' <span class="tag warn">Surpresa</span>':'')+visTag(p)+(!p.argilaId&&minha(p)?' <span class="tag">completar</span>':'')+'</span><span class="mut">'+avNome(p.autor)+esc(p.autor||'')+(ESCOLA&&!minha(p)&&!eProf()?'':' · '+esc(argNome(p))+' · '+esc(etq(p.etapa||'')))+(colDe(p)?' · coleção '+esc(colDe(p).nome):'')+'</span>'+(ESCOLA&&!minha(p)&&!eProf()?'':track(p.etapa))+'</span></button>'}).join('')+'</div>'};
 
 function pecaForm(d,title){visPadrao(d);F={d:d,rowT:{esmaltes:function(){return {esmalteId:'',camadas:1,aplicacao:'Pincel'}}},vis:function(){return visLida()||F.d.vis||'todos'}};
-  F.collect=function(){var x=F.d;x.num=num($('#p-num').value);x.nome=$('#p-nome').value.trim();x.data=$('#p-data').value;x.autor=$('#p-autor')?$('#p-autor').value:x.autor;x.tecnica=$('#p-tec').value;x.argilaId=$('#p-arg').value;x.argilaOutra=$('#p-argo')?$('#p-argo').value.trim():(x.argilaOutra||'');x.peso=$('#p-peso')?($('#p-peso').value===''?'':num($('#p-peso').value)):(x.peso==null?'':x.peso);if($('#p-pcru'))F.pcru=kgLe($('#p-pcru').value);x.etapa=$('#p-etapa').value;if(!ESCOLA)fichaExtraLe(x);x.surpresa=$('#p-sur')?$('#p-sur').checked:false;if(ESCOLA&&visLida())x.vis=visLida();if($('#p-rec'))x.receita=$('#p-rec').checked;x.notas=$('#p-notas').value;
+  F.collect=function(){var x=F.d;colLe(x);x.num=num($('#p-num').value);x.nome=$('#p-nome').value.trim();x.data=$('#p-data').value;x.autor=$('#p-autor')?$('#p-autor').value:x.autor;x.tecnica=$('#p-tec').value;x.argilaId=$('#p-arg').value;x.argilaOutra=$('#p-argo')?$('#p-argo').value.trim():(x.argilaOutra||'');x.peso=$('#p-peso')?($('#p-peso').value===''?'':num($('#p-peso').value)):(x.peso==null?'':x.peso);if($('#p-pcru'))F.pcru=kgLe($('#p-pcru').value);x.etapa=$('#p-etapa').value;if(!ESCOLA)fichaExtraLe(x);x.surpresa=$('#p-sur')?$('#p-sur').checked:false;if(ESCOLA&&visLida())x.vis=visLida();if($('#p-rec'))x.receita=$('#p-rec').checked;x.notas=$('#p-notas').value;
     x.esmaltes=$$('#sbody .er').map(function(r,i){var o={esmalteId:$('#pe-id-'+i).value,outro:$('#pe-o-'+i)?$('#pe-o-'+i).value.trim():'',camadas:$('#pe-cam-'+i).value,aplicacao:$('#pe-apl-'+i).value};if($('#pe-l-'+i))o.lado=$('#pe-l-'+i).value;return o})};
   F.draw=function(){var x=F.d,a=by('argilas',x.argilaId);
     var h='<div class="row2">'+fld('Número',inp('p-num','number',x.num,'inputmode="numeric" min="1"'))+fld('Data',inp('p-data','date',x.data))+'</div>'
-    +fld('O que é',inp('p-nome','text',x.nome,'placeholder="Caneca, tigela, vaso…"'))
+    +fld('O que é',inp('p-nome','text',x.nome,'placeholder="Caneca, tigela, vaso…"'))+colBloco(x)
     +(ESCOLA?fld('Técnica','<select id="p-tec">'+opts(TEC,x.tecnica,'Não sei')+'</select>'):'<div class="row2">'+fld('Quem fez','<select id="p-autor">'+opts(nomes(x.autor),x.autor)+'</select>')+fld('Técnica','<select id="p-tec">'+opts(TEC,x.tecnica,'Não sei')+'</select>')+'</div>')
     +'<div class="row2">'+fld('Argila','<select id="p-arg">'+opts(S.argilas.map(function(g){return [g.id,g.nome+(g.temp?' · '+g.temp+' °C':'')+(g.fora?' · de fora':'')]}).concat([['__outra','Outra, de fora do ateliê']]),x.argilaId,'Escolher')+'</select>')+(ESCOLA?fld('Peso cru (kg)',kgInp('p-pcru',F.pcru!==undefined?F.pcru:pz(x).pesoCru)):fld('Argila usada (g)',dec('p-peso',x.peso,'peso cru')))+'</div>'
     +(x.argilaId==='__outra'?fld('Qual argila? (pode detalhar depois)',inp('p-argo','text',x.argilaOutra,'placeholder="'+esc(TX.argilaFora||'')+'"')):'')
@@ -772,26 +777,26 @@ function pecaForm(d,title){visPadrao(d);F={d:d,rowT:{esmaltes:function(){return 
     $('#sbody').innerHTML=h;void a};
   openSheet(title);F.draw()}
 A.novaAntiga=function(){F={d:{num:nextNum(),nome:'',autor:me,data:'',tecnica:'',argilaId:'',peso:'',etapa:'Pronta',surpresa:false,esmaltes:[],fotos:{},notas:'',antiga:true},vis:function(){return visLida()||F.d.vis||'todos'}};visPadrao(F.d);
-  F.collect=function(){var x=F.d;x.nome=$('#g-nome').value.trim();x.autor=$('#g-autor')?$('#g-autor').value:x.autor;if(ESCOLA&&visLida())x.vis=visLida();x.notas=$('#g-notas').value};
+  F.collect=function(){var x=F.d;colLe(x);x.nome=$('#g-nome').value.trim();x.autor=$('#g-autor')?$('#g-autor').value:x.autor;if(ESCOLA&&visLida())x.vis=visLida();x.notas=$('#g-notas').value};
   F.draw=function(){var x=F.d;$('#sbody').innerHTML='<p class="mut">Para peças já prontas. Só o nome é obrigatório; o resto você completa depois em Editar.</p>'
-    +fotosFase('Foto da peça','final')+fotosMais()+fld('O que é',inp('g-nome','text',x.nome,'placeholder="Placa, caneca, vaso…"'))
+    +fotosFase('Foto da peça','final')+fotosMais()+fld('O que é',inp('g-nome','text',x.nome,'placeholder="Placa, caneca, vaso…"'))+colBloco(x)
     +(ESCOLA?'':fld('Quem fez','<select id="g-autor">'+opts(nomes(x.autor),x.autor)+'</select>'))
     +fld('O que você lembra','<textarea id="g-notas" placeholder="Argila clara, esmalte azul escuro…">'+esc(x.notas)+'</textarea>')+(ESCOLA?visBloco(x.vis):'')
     +'<div class="acts"><button class="btn pri" data-act="salvaAntiga">Salvar</button><button class="btn" data-act="salvaAntiga" data-mais="1">Salvar e cadastrar outra</button></div>'};
   openSheet('Peça antiga #'+F.d.num);F.draw()};
-A.salvaAntiga=function(id,b){F.collect();var d=F.d;if(!d.nome){toast('Diga o que é a peça.');return}d.criadoEm=new Date().toISOString();var mais=b.dataset.mais;
-  return put('pecas',null,d).then(function(ok){if(!ok)return;fotosVis(d);toast('Peça #'+d.num+' salva.');if(mais)A.novaAntiga();else closeSheet()})};
+A.salvaAntiga=function(id,b){F.collect();var d=F.d;if(!d.nome){toast('Diga o que é a peça.');return}if(!colPronta(d))return;d.criadoEm=new Date().toISOString();var mais=b.dataset.mais;
+  return put('pecas',null,d).then(function(ok){if(!ok)return;fotosVis(d);toast('Peça #'+d.num+' salva.');if(mais){A.novaAntiga();if(d.colecaoId){F.d.colecaoId=d.colecaoId;F.d._cm='col';F.draw()}}else closeSheet()})};
 A.novaPeca=function(){pecaForm({num:nextNum(),nome:'',autor:me,data:today(),tecnica:'Torno',argilaId:'',peso:'',etapa:'Modelada',surpresa:false,esmaltes:[],fotos:{},notas:''},'Nova peça')};
 A.editaPeca=function(id){var p=by('pecas',id);if(p&&minha(p)){var d=clone(p);d.fotos=d.fotos||{};d.esmaltes=d.esmaltes||[];pecaForm(d,'Editar peça')}};
-A.repetePeca=function(id){var p=by('pecas',id);if(!p||(ESCOLA&&!minha(p)&&!eProf()&&!p.receita))return;pecaForm({num:nextNum(),nome:p.nome||'',autor:me,data:today(),tecnica:p.tecnica||'Torno',argilaId:p.argilaId||'',peso:'',etapa:'Modelada',surpresa:false,esmaltes:clone(p.esmaltes||[]),fotos:{},notas:''},'Repetir peça #'+p.num)};
-A.salvaPeca=function(){F.collect();var d=F.d,pc=F.pcru;if(!d.nome){toast('Diga o que é a peça.');return}if(!ESCOLA)dataEtapa(d,d.etapa,d.etapa==='Modelada'?d.data:today());guardaJul(d);['pesoCru','pesoBisc','pesoPronta','biscEm','prontaEm'].forEach(function(k){delete d[k]});d.esmaltes=d.esmaltes.filter(function(e){return e.esmalteId});if(!d.criadoEm)d.criadoEm=new Date().toISOString();
+A.repetePeca=function(id){var p=by('pecas',id);if(!p||(ESCOLA&&!minha(p)&&!eProf()&&!p.receita))return;pecaForm({num:nextNum(),nome:p.nome||'',autor:me,data:today(),tecnica:p.tecnica||'Torno',argilaId:p.argilaId||'',peso:'',etapa:'Modelada',surpresa:false,esmaltes:clone(p.esmaltes||[]),fotos:{},notas:'',colecaoId:colDe(p)&&(minha(colDe(p))||colDe(p).vis==='todos')?p.colecaoId:''},'Repetir peça #'+p.num)};
+A.salvaPeca=function(){F.collect();var d=F.d,pc=F.pcru;if(!d.nome){toast('Diga o que é a peça.');return}if(!colPronta(d))return;if(!ESCOLA)dataEtapa(d,d.etapa,d.etapa==='Modelada'?d.data:today());guardaJul(d);['pesoCru','pesoBisc','pesoPronta','biscEm','prontaEm'].forEach(function(k){delete d[k]});d.esmaltes=d.esmaltes.filter(function(e){return e.esmalteId});if(!d.criadoEm)d.criadoEm=new Date().toISOString();
   return put('pecas',d.id,d).then(function(id){if(id){fotosVis(d);if(ESCOLA&&pc!==undefined){var pp={id:id,por:d.por},w0=pz(pp);if(String(pc)!==String(w0.pesoCru==null?'':w0.pesoCru))pesoSet(pp,{pesoCru:pc})}closeSheet();toast('Peça salva.')}})};
 A.verPeca=function(id){var p=by('pecas',id);if(!p)return;var f=p.fotos||{},a=by('argilas',p.argilaId),outro=ESCOLA&&!minha(p)&&!eProf(),rec=!outro||!!p.receita;
   var fotos=[['Referência',p.refFoto],['Peça crua',f.crua],['Peça crua',f.crua2],['Peça crua',f.crua3],['Biscoito',f.biscoito],['Biscoito',f.biscoito2],['Biscoito',f.biscoito3],['Peça final',f.final],['Peça final',f.final2],['Peça final',f.final3],['Desenho',f.desenho],['Desenho',f.desenho2],['Desenho',f.desenho3],['Mais uma foto',f.mais1],['Mais uma foto',f.mais2]].filter(function(x){return okId(x[1])});
   var forn=S.fornadas.filter(function(x){return (x.pecaIds||[]).indexOf(p.id)>=0});
   var h=(fotos.length?'<div class="big">'+fotos.map(function(x){return '<figure><span class="ph">'+img(x[1])+'</span><figcaption>'+esc(x[0])+'</figcaption></figure>'}).join('')+'</div>':'<p class="mut">Sem fotos ainda.'+(minha(p)?' Toque em Editar para adicionar.':'')+'</p>')
   +(outro?'':'<div class="sec"><h3>Etapa</h3><div class="steps">'+ETAPAS.map(function(e){return podeEtapa(p)?'<button class="chip'+(p.etapa===e?' on':'')+'" data-act="etapa" data-id="'+esc(p.id)+'" data-e="'+esc(e)+'">'+esc(etq(e))+'</button>':'<span class="chip'+(p.etapa===e?' on':'')+'">'+esc(etq(e))+'</span>'}).join('')+'</div></div>')
-  +'<dl><dt>Quem fez</dt><dd>'+avNome(p.autor)+esc(p.autor)+'</dd>'+(ESCOLA&&minha(p)?'<dt>Quem vê</dt><dd>'+esc(nivelTxt(p))+'</dd>':'')+(outro?'':'<dt>Data</dt><dd>'+esc(fdate(p.data))+'</dd><dt>Técnica</dt><dd>'+esc(p.tecnica)+'</dd>')+(rec?'<dt>Argila</dt><dd>'+esc(a?a.nome:argNome(p))+(a&&a.fora?' (de fora)':'')+(a&&a.temp?' · queima a '+esc(a.temp)+' °C':'')+(a&&a.cone?' (cone '+esc(a.cone)+')':'')+'</dd>':'')+(ESCOLA?'':fichaExtraVer(p))
+  +'<dl>'+(colDe(p)?'<dt>Coleção</dt><dd><button class="mo-lnk" data-act="verCol" data-id="'+esc(p.colecaoId)+'">'+esc(colDe(p).nome)+'</button></dd>':'')+'<dt>Quem fez</dt><dd>'+avNome(p.autor)+esc(p.autor)+'</dd>'+(ESCOLA&&minha(p)?'<dt>Quem vê</dt><dd>'+esc(nivelTxt(p))+'</dd>':'')+(outro?'':'<dt>Data</dt><dd>'+esc(fdate(p.data))+'</dd><dt>Técnica</dt><dd>'+esc(p.tecnica)+'</dd>')+(rec?'<dt>Argila</dt><dd>'+esc(a?a.nome:argNome(p))+(a&&a.fora?' (de fora)':'')+(a&&a.temp?' · queima a '+esc(a.temp)+' °C':'')+(a&&a.cone?' (cone '+esc(a.cone)+')':'')+'</dd>':'')+(ESCOLA?'':fichaExtraVer(p))
   +(forn.length?'<dt>Fornadas</dt><dd>'+forn.map(function(x){return esc(x.tipo+' em '+fdate(x.data||x.envio)+(x.temp?' · '+x.temp+' °C':''))}).join('<br>')+'</dd>':'')+queimaDt(p)+'</dl>'+pesosHtml(p)
   +(rec?'<div class="sec"><h3>Esmaltes</h3>'+((p.esmaltes||[]).length?'<ol class="plain">'+p.esmaltes.map(function(e){return '<li>'+esc(esmNome(e))+(e.camadas?' · '+esc(e.camadas)+(num(e.camadas)===1?' camada':' camadas'):'')+(e.aplicacao?' · '+esc((e.aplicacao==='Spray'?'Compressor':e.aplicacao).toLowerCase()):'')+(!ESCOLA&&e.lado&&e.lado!=='Dentro e fora'?' · '+esc(e.lado.toLowerCase()):'')+'</li>'}).join('')+'</ol>':'<span class="mut">Nenhum registrado.</span>')+'</div>':'')
   +(p.notas&&!outro?'<div class="sec"><h3>Anotações</h3><div>'+esc(p.notas).replace(/\n/g,'<br>')+'</div></div>':'')
@@ -821,6 +826,59 @@ function fichaExtraVer(p){var dd=p.datas||{},m=p.medidas||{},w=p.pesos||{},h='',
 A.etapa=function(id,b){var e=b.dataset.e,p=by('pecas',id),pt={etapa:e};if(!ESCOLA&&p){var dd=clone(p.datas||{});if(!dd[e]){dd[e]=today();pt.datas=dd}}
   return upd('pecas',id,pt).then(function(ok){if(ok){if(p){p.etapa=e;if(pt.datas)p.datas=pt.datas}A.verPeca(id)}})};
 A.revela=function(id){return upd('pecas',id,{surpresa:false}).then(function(ok){if(ok){closeSheet();toast('Surpresa revelada.')}})};
+
+/* ---------- COLEÇÕES: a peça é avulsa ou faz parte de uma coleção (nome, foto ou desenho, link, descrição) ----------
+   A peça guarda só colecaoId. Coleção apagada: a peça volta a ser avulsa. Campos _cm e _nc são só do formulário (saem em colPronta). */
+function colDe(p){return p&&p.colecaoId?by('colecoes',p.colecaoId):null}
+function colPecas(id){return vis().filter(function(p){return p.colecaoId===id})}
+/* coleção que só tem peça surpresa de outra pessoa não aparece, para não estragar a surpresa */
+function colVis(){return S.colecoes.filter(function(c){return !S.pecas.some(function(p){return p.colecaoId===c.id})||colPecas(c.id).length>0||c.autor===me}).sort(function(a,b){return String(a.nome||'').localeCompare(String(b.nome||''),'pt')})}
+function colEscolha(cur){return colVis().filter(function(c){return minha(c)||c.vis==='todos'||c.id===cur})}
+function colLink(v){v=String(v||'').trim();if(!v)return '';if(/^http:\/\//i.test(v))v=v.replace(/^http:/i,'https:');else if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v='https://'+v;return v}
+function colLinkOk(v){return !v||/^https:\/\/[^\s]+\.[^\s]+$/i.test(v)}
+function colCampos(n,path){return fld('Nome da coleção',inp('c-nome','text',n.nome,'maxlength="80" placeholder="Folhas, Azul do mar, Natal…"'))+slot('Foto ou desenho',path+'foto')
+  +fld('Link (opcional)',inp('c-link','url',n.link,'placeholder="https://…"'))+fld('Descrição','<textarea id="c-desc" placeholder="A ideia, as cores, quantas peças…">'+esc(n.desc)+'</textarea>')}
+function colCamposLe(n){if(!$('#c-nome'))return;n.nome=$('#c-nome').value.trim();n.link=$('#c-link').value.trim();n.desc=$('#c-desc').value}
+function colInicia(x){if(x._cm)return;if(x.colecaoId&&loaded.colecoes&&!colDe(x))x.colecaoId='';x._cm=x.colecaoId?'col':'av'}
+function colBloco(x){colInicia(x);var l=colEscolha(x.colecaoId),nova=x._cm==='col'&&(x._nova||!l.length);
+  var h='<div class="fld"><span>Esta peça é</span><div class="vis">'+[['av','Avulsa','Não faz parte de um conjunto.'],['col','De uma coleção','Um conjunto de peças com a mesma ideia.']].map(function(o){return '<label class="chk"><input type="radio" name="p-cm" id="p-cm-'+o[0]+'" value="'+o[0]+'" data-redraw'+(x._cm===o[0]?' checked':'')+'><span><strong>'+o[1]+'</strong><br><span class="mut">'+o[2]+'</span></span></label>'}).join('')+'</div></div>';
+  if(x._cm!=='col')return h;
+  if(l.length)h+=fld('Qual coleção?','<select id="p-col" data-redraw>'+opts(l.map(function(c){return [c.id,c.nome+(minha(c)?'':' · de '+(c.autor||'outra pessoa'))]}).concat([['__nova','+ Nova coleção']]),x._nova?'__nova':x.colecaoId,'Escolher')+'</select>');
+  if(nova)h+='<div class="sec col-nova"><h3>Nova coleção</h3>'+colCampos(x._nc||{},'_nc.')+(ESCOLA?'<p class="mut">Quem pode ver a peça vê também a coleção.</p>':'')+'</div>';
+  return h}
+function colLe(x){var r=$('#sbody input[name="p-cm"]:checked');if(!r)return;x._cm=r.value;var s=$('#p-col');if(s){x._nova=s.value==='__nova';if(!x._nova)x.colecaoId=s.value}
+  if($('#c-nome')){x._nc=x._nc||{};colCamposLe(x._nc)}}
+function colErro(n,id){if(!n.nome)return 'Dê um nome para a coleção.';if(!colLinkOk(n.link))return 'Confira o link da coleção.';
+  var k=n.nome.toLowerCase();return S.colecoes.some(function(c){return c.id!==id&&minha(c)&&colVis().indexOf(c)>=0&&String(c.nome||'').trim().toLowerCase()===k})?'Você já tem uma coleção com esse nome. Escolha na lista.':''}
+function colFotoVis(c){if(ESCOLA&&fs&&okId(c.foto))fs.collection('fotos').doc(c.foto).update({vis:c.vis}).catch(function(){})}
+/* antes de gravar a peça: confere, cria a coleção nova (sem esperar a rede) e limpa os campos do formulário */
+function colPronta(d){if(d._cm==='col'){
+    if(d._nova||!colEscolha(d.colecaoId).length){var n=d._nc||{};n.link=colLink(n.link);var er=colErro(n);if(er){toast(er);return false}
+      if(!db){toast('Sem ligação com os dados agora.');return false}
+      var c={nome:n.nome,link:n.link,desc:n.desc||'',foto:n.foto||'',autor:me||'',criadoEm:new Date().toISOString()};if(ESCOLA){c.por=userEmail;c.vis=d.vis||'prof'}
+      var ref=db.collection('colecoes').doc();ref.set(c).catch(function(){toast('Não foi possível salvar a coleção.')});colFotoVis(c);d.colecaoId=ref.id;
+      if(!by('colecoes',ref.id)){c.id=ref.id;S.colecoes=S.colecoes.concat([c])}}
+    else if(!d.colecaoId){toast('Escolha a coleção.');return false}}
+  else if(d._cm)d.colecaoId='';
+  if(!d.colecaoId)delete d.colecaoId;delete d._cm;delete d._nc;delete d._nova;return true}
+function colTh(c){var f=c.foto;if(!okId(f)){colPecas(c.id).some(function(p){var o=p.fotos||{};f=o.final||o.biscoito||o.crua;return okId(f)})}return '<span class="th">'+img(f)+'</span>'}
+A.colecoes=function(){var l=colVis();openSheet('Coleções',(l.length?'<div class="list">'+l.map(function(c){var n=colPecas(c.id).length;
+    return '<button class="card" data-act="verCol" data-id="'+esc(c.id)+'">'+colTh(c)+'<span class="col"><strong>'+esc(c.nome)+'</strong><span class="mut">'+n+(n===1?' peça':' peças')+(c.autor?' · '+esc(c.autor):'')+'</span></span></button>'}).join('')+'</div>'
+    :'<p class="mut">Nenhuma coleção ainda. Crie uma aqui ou na ficha de uma peça nova.</p>')+'<div class="acts"><button class="btn pri" data-act="novaCol">Nova coleção</button></div>')};
+A.verCol=function(id){var c=by('colecoes',id);if(!c){A.colecoes();return}var l=colPecas(id).sort(function(a,b){return num(a.num)-num(b.num)});
+  openSheet(c.nome||'Coleção',(okId(c.foto)?'<div class="big"><figure><span class="ph">'+img(c.foto)+'</span></figure></div>':'')+(c.desc?'<div>'+esc(c.desc).replace(/\n/g,'<br>')+'</div>':'')
+    +'<p class="mut">'+(c.autor?'Criada por '+esc(c.autor):'')+(ESCOLA&&minha(c)?' · '+esc(nivelTxt(c)):'')+'</p>'
+    +'<div class="sec"><h3>Peças</h3>'+(l.length?'<div class="list">'+l.map(function(p){var f=p.fotos||{};return '<button class="card" data-act="verPeca" data-id="'+esc(p.id)+'"><span class="th">'+img(f.final||f.biscoito||f.crua||p.refFoto)+'</span><span class="col"><span><span class="num">#'+esc(p.num)+'</span> <strong>'+esc(p.nome||'Peça')+'</strong></span><span class="mut">'+esc(p.autor||'')+(ESCOLA&&!minha(p)&&!eProf()?'':' · '+esc(etq(p.etapa||'')))+'</span></span></button>'}).join('')+'</div>':'<p class="mut">Nenhuma peça nesta coleção ainda.</p>')+'</div>'
+    +'<div class="acts">'+(minha(c)||c.vis==='todos'?'<button class="btn pri" data-act="pecaNaCol" data-id="'+esc(id)+'">Nova peça nesta coleção</button>':'')+(colLinkOk(c.link)&&c.link?'<a class="btn" href="'+esc(c.link)+'" target="_blank" rel="noopener">Abrir o link</a>':'')+(minha(c)?'<button class="btn" data-act="editaCol" data-id="'+esc(id)+'">Editar coleção</button>':'')+'<button class="btn" data-act="colecoes">Todas as coleções</button></div>')};
+A.pecaNaCol=function(id){A.novaPeca();F.d.colecaoId=id;F.d._cm='col';F.draw()};
+function colForm(d){if(ESCOLA&&!d.vis)d.vis=eProf()?'todos':'prof';F={d:d,vis:function(){return visLida()||F.d.vis||'todos'}};
+  F.collect=function(){colCamposLe(F.d);if(ESCOLA&&visLida())F.d.vis=visLida()};
+  F.draw=function(){$('#sbody').innerHTML=colCampos(F.d,'')+(ESCOLA?visBloco(F.d.vis,'Quem pode ver esta coleção'):'')+saveBar('salvaCol','colecoes',F.d.id)+(F.d.id?'<p class="mut">Se excluir a coleção, as peças continuam guardadas, como avulsas.</p>':'')};
+  openSheet(d.id?'Editar coleção':'Nova coleção');F.draw()}
+A.novaCol=function(){colForm({nome:'',link:'',desc:'',foto:''})};
+A.editaCol=function(id){var c=by('colecoes',id);if(c&&minha(c))colForm(clone(c))};
+A.salvaCol=function(){F.collect();var d=F.d;d.link=colLink(d.link);var er=colErro(d,d.id);if(er){toast(er);return}if(!d.criadoEm)d.criadoEm=new Date().toISOString();if(!d.autor)d.autor=me||'';if(ESCOLA&&!d.por)d.por=userEmail;
+  return put('colecoes',d.id,d).then(function(id){if(!id)return;colFotoVis(d);toast('Coleção salva.');A.colecoes()})};
 
 /* ---------- MATERIAIS ---------- */
 V.mat=function(){var al=ESCOLA&&!isDono;if(al&&sub.mat!=='esmaltes')sub.mat='argilas';var pf=al?0:packFalta(),h='<div class="vh"><h2>Materiais</h2></div>'+(pf?'<div class="msg">Li '+pf+' itens nas fotos das etiquetas: argilas, esmaltes e matérias-primas. <span class="acts" style="margin-top:8px"><button class="btn sm pri" data-act="packImporta">Cadastrar todos</button><button class="btn sm" data-act="packDispensa">Agora não</button></span></div>':'')+seg('mat',al?[['argilas','Argilas'],['esmaltes','Esmaltes']]:[['compras','Compras'],['argilas','Argilas'],['esmaltes','Esmaltes'],['materias','Matérias-primas']]);
@@ -1735,6 +1793,9 @@ A.ajuda=function(){
     'Cada fornada guarda a data, a temperatura e as peças que foram ao forno.',
     ['Toque em '+bt('Fornadas')+' › '+bt('Nova fornada')+'.','Escreva a data e a temperatura.','Marque as peças que entram no forno e toque em '+bt('Salvar')+'.'],
     'Fornada de sábado a 1240 °C com a caneca e o prato: '+bt('Nova fornada')+' › marque as duas › '+bt('Salvar')+'.'):'';
+  T.colecao=ajTop('pecas','Coleções','Peças com a mesma ideia, juntas',
+    'Uma coleção junta peças que combinam. Ela tem nome, foto ou desenho, link e descrição.',
+    ['Na ficha da peça, em “Esta peça é”, marque '+bt('De uma coleção')+'.','Escolha a coleção na lista ou '+bt('+ Nova coleção')+' e dê o nome.','Para ver todas, toque em '+bt('Peças')+' › '+bt('Coleções')+'.'],'');
   T.moldes=ajTop('moldes','Moldes','Molde de papel no tamanho certo',
     'Diga a peça e as medidas dela pronta. O molde sai em tamanho real, já maior para compensar o quanto aquela argila encolhe.',
     ['Toque em '+bt('Moldes')+' e escolha a peça: '+bt('Cilindro')+', '+bt('Tigela e vaso')+', '+bt('Caixa')+' e outras.','Escreva as medidas da peça pronta, a argila e a espessura da placa.','Toque em '+bt('Baixar PDF')+' e imprima em tamanho real (100%). Meça a régua de 10 cm antes de cortar.','Depois da queima, meça a peça e a tira de teste e toque em '+bt('Conferir')+'. A retração daquela argila se ajusta.'],
@@ -1752,9 +1813,9 @@ A.ajuda=function(){
     IOS?['Abra no <strong>Safari</strong>.','Toque em <strong>Compartilhar</strong> (o quadrado com a seta para cima).','Toque em <strong>Adicionar à Tela de Início</strong> › <strong>Adicionar</strong>.']
        :['Toque no menu do navegador: <strong>⋮</strong> no Chrome.','Escolha <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.'],
     '','<div class="acts"><button class="btn sm" data-act="instalar">Como instalar</button></div>');
-  var ordem=prof?['oracao','pedidos','aulasP','queimas','contasP','config','pecas','vis','etapas','peso','mat','testes','moldes','insp','eu','inst']
-    :aluno?['oracao','pecas','etapas','vis','avisos','aulasA','peso','contasA','antiga','repete','testes','moldes','insp','eu','inst']
-    :['oracao','pecas','etapas','antiga','repete','mat','testes','forn','moldes','insp','eu','inst'];
+  var ordem=prof?['oracao','pedidos','aulasP','queimas','contasP','config','pecas','vis','etapas','colecao','peso','mat','testes','moldes','insp','eu','inst']
+    :aluno?['oracao','pecas','etapas','colecao','vis','avisos','aulasA','peso','contasA','antiga','repete','testes','moldes','insp','eu','inst']
+    :['oracao','pecas','etapas','colecao','antiga','repete','mat','testes','forn','moldes','insp','eu','inst'];
   openSheet('Como usar','<p class="aj-intro">Toque num assunto para abrir. As palavras em caixinha, como '+bt(aluno||prof||fam?'Nova peça':'Salvar')+', são os botões que você toca na tela.</p><div class="aj-lista">'+ordem.map(function(k){return T[k]||''}).join('')+'</div>'
     +'<p class="mut aj-fim">Ficou alguma dúvida? '+(ESCOLA&&!prof?'Pergunte para '+esc(PR)+' na aula.':'Mande uma mensagem para quem cuida do app.')+'</p>')};
 /* ---------- MOLDES: moldes de papel em tamanho real (A4 a 100%), já aumentados pela retração de cada argila ----------
@@ -2411,7 +2472,7 @@ auth.onAuthStateChanged(function(u){
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 /* versão do app: é o número do cache em sw.js (lulux-vNN). Mude os dois juntos. A bolinha mostra a versão aberta e fica colorida quando há uma mais nova publicada. */
-var VERSAO=33;
+var VERSAO=34;
 function versaoMostra(nova){var b=document.getElementById('versao');if(!b)return;b.textContent=nova?'v'+nova+'!':'v'+VERSAO;b.classList.toggle('nova',!!nova);b.title=nova?'Versão nova publicada. Toque para atualizar':'Toque para procurar atualização'}
 function versaoChecar(){return fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lulux-v(\d+)/.exec(t),n=m?+m[1]:0;versaoMostra(n>VERSAO?n:0);return n}).catch(function(){return 0})}
 A.atualizar=function(){var b=document.getElementById('versao');if(b)b.classList.add('gira');toast('Procurando a versão mais nova…');

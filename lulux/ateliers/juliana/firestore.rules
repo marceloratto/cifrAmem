@@ -83,6 +83,14 @@ service cloud.firestore {
           || (professora() && mexeu().hasOnly(['etapa', 'queima', 'voltou', 'voltouEm'])));
       allow delete: if membro() && resource.data.por == email();
     }
+    // coleções de peças: cada um cria e altera só as suas; os colegas veem as abertas a todos
+    match /colecoes/{id} {
+      allow read: if logado() && (resource.data.por == email() || professora()
+        || (resource.data.vis == 'todos' && membro()));
+      allow create: if membro() && request.resource.data.por == email() && nivel(request.resource.data.vis);
+      allow update: if membro() && resource.data.por == email() && request.resource.data.por == email() && nivel(request.resource.data.vis);
+      allow delete: if membro() && resource.data.por == email();
+    }
     // pesos de cada peça (o valor sai deles): só o autor e a professora leem.
     // O aluno coloca só o peso cru; os outros pesos quem coloca é a professora.
     match /pesos/{id} {
@@ -125,7 +133,7 @@ service cloud.firestore {
     }
     // testes, inspirações e sites
     match /{colecao}/{id} {
-      allow read, write: if !(colecao in ['pessoas', 'avatares', 'pedidos', 'fichas', 'turmas', 'avulsas', 'argilas', 'esmaltes', 'materiais', 'pecas', 'pesos', 'fotos',
+      allow read, write: if !(colecao in ['pessoas', 'avatares', 'pedidos', 'fichas', 'turmas', 'avulsas', 'argilas', 'esmaltes', 'materiais', 'pecas', 'colecoes', 'pesos', 'fotos',
         'fornos', 'fornadas', 'config', 'lancamentos', 'contas']) && membro();
     }
   }

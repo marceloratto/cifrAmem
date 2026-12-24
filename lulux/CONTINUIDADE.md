@@ -58,7 +58,7 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 | `firestore.rules` | Regras do Firestore do Lulux (coladas à mão no console) |
 | `seed.json` | 6 sites e 14 inspirações iniciais |
 | `estoque-inicial.json` | 4 argilas, 8 matérias-primas, 2 esmaltes e a receita de verniz, lidos das etiquetas |
-| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v33` |
+| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v34` |
 | `manifest.webmanifest` | Nome e ícones do atalho no celular |
 | `lulux.webp` | Imagem da tela de entrada |
 | `lulux-escrita.png` | Escrita "Lulux" do topo (usada como máscara, acompanha o tema) |
@@ -107,6 +107,7 @@ Regras: o dono entra sempre; os outros entram quando o e-mail está em `pessoas`
 - Peça antiga: ficha curta para peças prontas, com "salvar e cadastrar outra". Peças sem argila levam a marca "completar".
 - Fotos da peça: crua, biscoito e final. Só no Lulux, até 3 em cada fase (`fotos.crua`, `crua2`, `crua3`, idem `biscoito` e `final`; `fotosFase`: miniaturas com Remover e um par Câmera/Galeria que sempre ACRESCENTA no próximo espaço livre, nunca troca; a Galeria aceita várias de uma vez. O envio usa `data-up="fotos.crua+"`). `mais1`/`mais2` da versão anterior só aparecem se já existirem (`fotosMais`).
 - Ficha da peça, só no Lulux (como a ficha de papel do diário de ateliê): etapa Retocada (entre Modelada e Secando), datas de cada etapa (`datas`, preenchida sozinha ao mudar de etapa pela ficha, pelo formulário ou pela fornada), medidas (`medidas`: diam, alt em cm; parede em mm), peso em cada fase (`pesos`: seca, biscoito, pronta; o cru é `peso`), lado de cada esmalte (`lado`: Dentro e fora, Por dentro, Por fora) e até 3 fotos de desenho (`fotos.desenho`).
+- **Coleções**, nos dois ateliês: a ficha da peça (nova, antiga, repetida) pergunta se é avulsa ou de uma coleção; dá para escolher ou criar ali mesmo. Dados em `colecoes` (`nome`, `foto`, `link`, `desc`, `autor`; na escola também `por` e `vis`), a peça guarda `colecaoId`. Botão Coleções na aba Peças. No ateliê da Juliana a coleção nova herda quem vê a peça. O app já funciona com as regras antigas, mas a privacidade da coleção de cada aluno só fica garantida no servidor depois de colar as regras novas (`ateliers/juliana/firestore.rules`) no console dela. No Lulux as regras não mudam.
 - Lista de peças: filtro por etapa e, só no Lulux, por quem fez (`filt.pa`, botões "Quem fez"). A linha de autores só aparece quando há mais de um autor à vista; peça surpresa de outra pessoa continua escondida. O ateliê da Juliana não tem esse filtro.
 - Argila e esmalte "de fora do ateliê", direto na peça ou no cadastro.
 - Materiais: compras, argilas, esmaltes, matérias-primas; receitas com versões e misturas.
@@ -174,7 +175,7 @@ Escola (ateliê da Juliana): já existem identidade por ateliê, aulas e turmas,
 ## Como publicar uma mudança
 
 1. Editar os arquivos em `lulux/`.
-2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v33`, e assim por diante).
+2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v35`, e assim por diante).
 3. Commit e push no ramo `main`.
 4. Esperar uns 5 minutos e recarregar o site.
 5. Se mudar `firestore.rules` (ou as regras de um ateliê), o Marcelo precisa colar e publicar as regras no console do Firebase daquele ateliê.
