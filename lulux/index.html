@@ -455,6 +455,28 @@ details.aj[open]>summary{border-bottom:1px dashed var(--line)}
 .mo-rcres{margin:0;font-size:16px;min-height:1.4em}
 .mo-rc{cursor:default}
 @media (max-width:420px){.tabs.aperta button{font-size:10px;letter-spacing:-.02em}.tabs.aperta .tic{width:38px;height:36px}.tabs.aperta .tic svg{width:21px;height:21px}}
+.rk-svg{display:block;width:100%;height:auto;max-width:460px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.rk-svg path,.rk-svg circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rk-svg .rk-f{fill:var(--soft);stroke:var(--ink);stroke-width:2.2}
+.rk-svg .rk-f2{fill:var(--line);stroke:var(--ink);stroke-width:1.6}
+.rk-svg .rk-a{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 5}
+.rk-svg .rk-g{stroke:var(--accent);stroke-width:3.4}
+.rk-svg .rk-m{stroke:var(--rim);stroke-linecap:butt}
+.rk-svg .rk-c{stroke:var(--accent);stroke-width:2}
+.rk-svg .rk-pal{fill:var(--ink)}
+.rk-svg text{font-family:var(--body);font-weight:800;font-size:18px;fill:var(--accent);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
+.rk-svg text.rk-s{font-size:13px;font-weight:600;fill:var(--ink)}
+.rk{display:flex;flex-direction:column;gap:12px;font-size:18px;line-height:1.45}
+.rk p{margin:0}.rk h3{margin:0;font-size:23px}
+.rk .mut{font-size:14px}
+.rk-n{color:var(--accent);font-size:1.18em;white-space:nowrap}
+.rk-dica{font-size:16px;background:var(--soft);border-radius:12px;padding:10px 12px}
+.rk-bar{height:8px;border-radius:6px;background:var(--line);overflow:hidden}.rk-bar i{display:block;height:100%;background:var(--accent)}
+.rk-nav{position:sticky;bottom:0;background:var(--bg);padding:10px 0 12px;flex-wrap:nowrap}
+.rk-nav .btn{flex:1;min-height:56px;font-size:18px;justify-content:center}
+.rk-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.rk-card{display:flex;flex-direction:column;gap:6px;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0}
+.rk-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:12px}
 </style>
 <script>
 /* Escolhe o ateliê pelo endereço (?atelie=juliana). Sem parâmetro, é o Lulux. */
@@ -678,7 +700,7 @@ document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!==
 /* ---------- navegação e folha ---------- */
 document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b||b.disabled)return;var f=A[b.dataset.act];if(!f)return;var r=f(b.dataset.id||'',b);if(r&&r.then){b.disabled=true;r.then(function(){b.disabled=false},function(){b.disabled=false})}});
 function openSheet(title,html){$('#stitle').textContent=title;if(html!=null)$('#sbody').innerHTML=html;$('#sheet').hidden=false;$('#sheet').scrollTop=0;document.body.classList.add('lock')}
-function closeSheet(){quemOpen=false;$('#sheet').hidden=true;document.body.classList.remove('lock');F=null}
+function closeSheet(){rkSolta();quemOpen=false;$('#sheet').hidden=true;document.body.classList.remove('lock');F=null}
 A.fechar=function(){closeSheet()};
 A.entrar=function(){var s=$('#splash');if(s){s.classList.add('out');setTimeout(function(){s.hidden=true},400)}};
 A.tab=function(id){tab=id;lsSet(LS+'tab',id);window.scrollTo(0,0);render(true)};
@@ -1798,7 +1820,7 @@ A.ajuda=function(){
     ['Na ficha da peça, em “Esta peça é”, marque '+bt('De uma coleção')+'.','Escolha a coleção na lista ou '+bt('+ Nova coleção')+' e dê o nome.','Para ver todas, toque em '+bt('Peças')+' › '+bt('Coleções')+'.'],'');
   T.moldes=ajTop('moldes','Moldes','Molde de papel no tamanho certo',
     'Diga a peça e as medidas dela pronta. O molde sai em tamanho real, já maior para compensar o quanto aquela argila encolhe.',
-    ['Toque em '+bt('Moldes')+' e escolha a peça: '+bt('Cilindro')+', '+bt('Tigela e vaso')+', '+bt('Caixa')+' e outras.','Escreva as medidas da peça pronta, a argila e a espessura da placa.','Toque em '+bt('Baixar PDF')+' e imprima em tamanho real (100%). Meça a régua de 10 cm antes de cortar.','Depois da queima, meça a peça e a tira de teste e toque em '+bt('Conferir')+'. A retração daquela argila se ajusta.'],
+    ['Toque em '+bt('Moldes')+' e escolha a peça: '+bt('Cilindro')+', '+bt('Tigela e vaso')+', '+bt('Caixa')+' e outras.','Escreva as medidas da peça pronta, a argila e a espessura da placa.','Com impressora: '+bt('Imprimir molde')+' › '+bt('Baixar PDF')+', em tamanho real (100%). Meça a régua de 10 cm antes de cortar.','Sem impressora: '+bt('Riscar à mão')+' › '+bt('Começar o passo a passo')+'. Só usa régua, fita métrica, barbante e palito.','Depois da queima, meça a peça e a tira de teste e toque em '+bt('Conferir')+'. A retração daquela argila se ajusta.'],
     'Caneca de 9 cm de diâmetro e 10 de altura em argila que encolhe 14%: o molde sai com 10,5 × 11,6 cm.');
   T.insp=ajTop('insp','Inspiração','Fotos e sites para ter ideias',
     bt('Álbum')+' tem fotos de peças para se inspirar. '+bt('Sites')+' tem endereços de cerâmica.',
@@ -1869,11 +1891,11 @@ function moRetR(w,h,r){r=Math.min(Math.max(r,0),w/2,h/2);if(r<0.5)return [[-w/2,
 function moFlor(R,n,dep){var p=[],N=n*64,rv=Math.max(R-dep,R*0.4);for(var i=0;i<N;i++){var s=2*Math.PI*i/N,c=Math.abs(Math.cos(n*s/2)),r=rv+(R-rv)*Math.pow(c,0.55);p.push([r*Math.sin(s),-r*Math.cos(s)])}return p}
 
 /* ---- peças: {nome, qtd, o: contorno fechado, lin: [{p, z, d}], tx: [{x,y,t}], ax/ay: onde vai o nome, med, guia} ---- */
-function moDisco(nome,r,qtd){var o=moArcP(0,0,r,0,2*Math.PI);o.pop();return {nome:nome,qtd:qtd,o:o,lin:[{p:[[-3,0],[3,0]]},{p:[[0,-3],[0,3]]}],tx:[],ax:0,ay:-r*0.25,med:'Ø '+moCm(2*r)+' cm'}}
-function moPlaca(nome,o,qtd,lin,med){return {nome:nome,qtd:qtd,o:o,lin:lin||[],tx:[],ax:0,ay:0,med:med}}
+function moDisco(nome,r,qtd){var o=moArcP(0,0,r,0,2*Math.PI);o.pop();return {nome:nome,qtd:qtd,o:o,lin:[{p:[[-3,0],[3,0]]},{p:[[0,-3],[0,3]]}],tx:[],ax:0,ay:-r*0.25,g:{t:'circ',r:r},med:'Ø '+moCm(2*r)+' cm'}}
+function moPlaca(nome,o,qtd,lin,med,g){if(!g){var gb=moBB([o]);g={t:'ret',w:gb.w,h:gb.h}}return {nome:nome,g:g,qtd:qtd,o:o,lin:lin||[],tx:[],ax:0,ay:0,med:med}}
 function moTira(nome,L,h,n,qtd,ov){var l=L/n,o=[[0,0],[l+ov,0],[l+ov,h],[0,h]],lin=ov>0?[{p:[[l,0],[l,h]],d:1}]:[],tx=[];
   if(h>14)tx.push({x:(l+ov)/2,y:Math.min(6,h/3),t:'borda de cima',s:2.2});if(ov>0)tx.push({x:l+ov/2,y:h-3,t:'sobrepor',s:2});
-  return {nome:nome,qtd:qtd*n,o:o,lin:lin,tx:tx,ax:l/2,ay:h/2,med:moCm(l)+' × '+moCm(h)+' cm',inf:moCm(l)+' × '+moCm(h)+' cm'+(n>1?' · a parede inteira em '+n+' partes iguais':''),lwR:h-3}}
+  return {nome:nome,g:{t:'ret',w:l+ov,h:h,ov:ov},qtd:qtd*n,o:o,lin:lin,tx:tx,ax:l/2,ay:h/2,med:moCm(l)+' × '+moCm(h)+' cm',inf:moCm(l)+' × '+moCm(h)+' cm'+(n>1?' · a parede inteira em '+n+' partes iguais':''),lwR:h-3}}
 /* faixa de cone (setor de coroa): r1 embaixo, r2 em cima (linha média da placa), L = comprimento inclinado da parede */
 function moFaixa(nome,r1,r2,L,n,qtd,ov){var lo=Math.min(r1,r2),hi=Math.max(r1,r2),dr=hi-lo;
   if(dr<0.2)return moTira(nome,Math.PI*(r1+r2),L,n,qtd,ov);
@@ -1882,7 +1904,7 @@ function moFaixa(nome,r1,r2,L,n,qtd,ov){var lo=Math.min(r1,r2),hi=Math.max(r1,r2
   if(thx>0)lin.push({p:[[Rs*Math.cos(ae),Rs*Math.sin(ae)],[Rl*Math.cos(ae),Rl*Math.sin(ae)]],d:1});
   var rt=abre?Rl-5:Rs+6.5;if(L>16)tx.push({x:rt*Math.cos(mid),y:rt*Math.sin(mid),t:'borda de cima',s:2.2});
   var arcC=2*Math.PI*r2/n,arcB=2*Math.PI*r1/n;
-  return {nome:nome,qtd:qtd*n,o:o,lin:lin,tx:tx,ax:rm*Math.cos(mid),ay:rm*Math.sin(mid)+1,med:'altura '+moCm(L)+' cm',inf:'altura '+moCm(L)+' cm · arco de baixo '+moCm(arcB)+' cm, de cima '+moCm(arcC)+' cm'+(n>1?' · a parede inteira em '+n+' partes iguais':''),lw:Math.min(2*rm*Math.sin(Math.min(th,Math.PI)/2),2*rm)*0.8,lwR:L-3}}
+  return {nome:nome,g:{t:'faixa',Rs:Rs,Rl:Rl,a:th+thx,abre:abre,ov:ov},qtd:qtd*n,o:o,lin:lin,tx:tx,ax:rm*Math.cos(mid),ay:rm*Math.sin(mid)+1,med:'altura '+moCm(L)+' cm',inf:'altura '+moCm(L)+' cm · arco de baixo '+moCm(arcB)+' cm, de cima '+moCm(arcC)+' cm'+(n>1?' · a parede inteira em '+n+' partes iguais':''),lw:Math.min(2*rm*Math.sin(Math.min(th,Math.PI)/2),2*rm)*0.8,lwR:L-3}}
 /* paredes por perfil: pts = [[z, Ø de fora]] em mm crus, de baixo para cima; o = {t, enc, base, qtd, ov, nomeBase, nomeFaixa} */
 function moParedes(pts,o){var t=o.t,m=pts.length,R=pts.map(function(p){return p[1]/2}),Z=pts.map(function(p){return p[0]}),P=[],cosA=[],off=[],r=[],zz=[];
   for(var j=0;j<m-1;j++)cosA.push(Math.cos(Math.atan2(R[j+1]-R[j],Z[j+1]-Z[j])));
@@ -1893,22 +1915,24 @@ function moParedes(pts,o){var t=o.t,m=pts.length,R=pts.map(function(p){return p[
   for(j=0;j<m-1;j++){(function(j){var h=zz[j+1]-zz[j],L=Math.hypot(h,r[j+1]-r[j]),nm=m>2?'Faixa '+(j+1)+(j===0?' (de baixo)':j===m-2?' (de cima)':''):(o.nomeFaixa||'Parede');
     P.push(moPartes(function(n){return moFaixa(nm,r[j],r[j+1],L,n,o.qtd,o.ov)}))})(j)}
   return P}
-function moCabe(pc){var b=moBB([pc.o]),A=moArea();return (b.w<=A.w&&b.h<=A.h)||(b.h<=A.w&&b.w<=A.h)}
+/* à mão não há folha A4: o limite é uma placa ou um jornal de uns 40 cm */
+var MO_RISC=false;
+function moCabe(pc){if(MO_RISC){var br=moBB([pc.o]);return Math.max(br.w,br.h)<=400}var b=moBB([pc.o]),A=moArea();return (b.w<=A.w&&b.h<=A.h)||(b.h<=A.w&&b.w<=A.h)}
 function moTiles(b){var A=moArea(),ov=14,best=1e9;[[b.w,b.h],[b.h,b.w]].forEach(function(d){var c=d[0]<=A.w?1:Math.ceil((d[0]-ov)/(A.w-ov)),r=d[1]<=A.h?1:Math.ceil((d[1]-ov)/(A.h-ov));if(c*r<best)best=c*r});return best}
 function moPartes(fn){if(MO.partes!=='auto')return fn(+MO.partes);var melhor=null,mt=1e9;for(var n=1;n<=6;n++){var p=fn(n);if(moCabe(p))return p;var tl=moTiles(moBB([p.o]));if(tl<mt){mt=tl;melhor=p}}return melhor}
 /* gomo de esfera: linha média rc, latitudes lb..lt (rad), n gomos */
 function moGomo(rc,lb,lt,n,qtd){var m=60,S=rc*(lt-lb),dir=[],esq=[];for(var i=0;i<=m;i++){var la=lb+(lt-lb)*i/m,s=rc*(la-lb),w=Math.PI*rc*Math.cos(la)/n;dir.push([w,S-s]);esq.unshift([-w,S-s])}
   var o=dir.concat(esq);o=o.filter(function(q,i){return i===0||Math.hypot(q[0]-o[i-1][0],q[1]-o[i-1][1])>0.01});
-  return {nome:'Gomo',qtd:n*qtd,o:o,lin:[],tx:S>30?[{x:0,y:6,t:'boca',s:2.2}]:[],ax:0,ay:S*0.55,med:'altura '+moCm(S)+' cm',inf:'altura '+moCm(S)+' cm · largura no meio '+moCm(2*Math.PI*rc*Math.cos(Math.max(lb,Math.min(lt,0)))/n)+' cm'}}
+  return {nome:'Gomo',g:{t:'gomo',rc:rc,lb:lb,S:S,n:n},qtd:n*qtd,o:o,lin:[],tx:S>30?[{x:0,y:6,t:'boca',s:2.2}]:[],ax:0,ay:S*0.55,med:'altura '+moCm(S)+' cm',inf:'altura '+moCm(S)+' cm · largura no meio '+moCm(2*Math.PI*rc*Math.cos(Math.max(lb,Math.min(lt,0)))/n)+' cm'}}
 /* trapézio de lateral (prato retangular com borda que abre): base b, topo b+2e, altura h */
-function moTrap(nome,b,e,h,qtd){return {nome:nome,qtd:qtd,o:[[-b/2,h],[b/2,h],[b/2+e,0],[-b/2-e,0]],lin:[],tx:h>14?[{x:0,y:5.5,t:'borda de cima',s:2.2}]:[],ax:0,ay:h/2,med:'altura '+moCm(h)+' cm',inf:moCm(b)+' cm embaixo, '+moCm(b+2*e)+' cm em cima, altura '+moCm(h)+' cm'}}
+function moTrap(nome,b,e,h,qtd){return {nome:nome,g:e>0.2?{t:'trap',b:b,e:e,h:h}:{t:'ret',w:b,h:h},qtd:qtd,o:[[-b/2,h],[b/2,h],[b/2+e,0],[-b/2-e,0]],lin:[],tx:h>14?[{x:0,y:5.5,t:'borda de cima',s:2.2}]:[],ax:0,ay:h/2,med:'altura '+moCm(h)+' cm',inf:moCm(b)+' cm embaixo, '+moCm(b+2*e)+' cm em cima, altura '+moCm(h)+' cm'}}
 /* alça: linha média da curva C ou D, com afastamento p (da parede da caneca) e altura a (entre as pontas) */
 function moAlcaCurva(f,p,a){var pts=[],b=a/2;
   if(f==='D'){var rr=Math.min(p,b)*0.6;pts.push([0,-b],[p-rr,-b]);pts=pts.concat(moArcP(p-rr,-b+rr,rr,-Math.PI/2,0));pts.push([p,b-rr]);pts=pts.concat(moArcP(p-rr,b-rr,rr,0,Math.PI/2));pts.push([0,b])}
   else for(var i=0;i<=80;i++){var s=-Math.PI/2+Math.PI*i/80;pts.push([p*Math.cos(s),b*Math.sin(s)])}
   return pts.filter(function(q,i){return i===0||Math.hypot(q[0]-pts[i-1][0],q[1]-pts[i-1][1])>0.01})}
 function moLen(p){var s=0;for(var i=1;i<p.length;i++)s+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return s}
-function moTiraTeste(){return {nome:'Tira de teste',qtd:1,o:[[0,0],[120,0],[120,22],[0,22]],lin:[{p:[[10,3],[10,19]]},{p:[[110,3],[110,19]]}],
+function moTiraTeste(){return {nome:'Tira de teste',g:{t:'teste'},qtd:1,o:[[0,0],[120,0],[120,22],[0,22]],lin:[{p:[[10,3],[10,19]]},{p:[[110,3],[110,19]]}],
   tx:[{x:60,y:19,t:'risque as duas marcas na argila: 10 cm',s:2.2}],ax:60,ay:9,med:'não aumenta: serve para medir',teste:true}}
 
 /* ---- modelo: lê o formulário e monta as peças ---- */
@@ -1939,11 +1963,11 @@ function moModelo(){var tp=MO.tipo,v=MO.v[tp],ret=moRetAtual(),s=ret.pct/100,k=1
       if(Math.min(C,Lg)<=4*t)er.push('A caixa ficou pequena para a placa.');
       if(!er.length){P.push(moPlaca('Fundo',moRetR(enc==='cima'?C:C-2*t,enc==='cima'?Lg:Lg-2*t,0),qtd,[],moCm(enc==='cima'?C:C-2*t)+' × '+moCm(enc==='cima'?Lg:Lg-2*t)+' cm'));
         P.push(moTira('Lateral comprida',C,h,1,2*qtd,0));P.push(moTira('Lateral curta',ch?Lg:Lg-2*t,h,1,2*qtd,0));
-        if(v.tampa){var f=1,he=10*k,ix=t+f;P.push(moPlaca('Tampa',moRetR(C,Lg,0),qtd,[{p:moRetR(C-2*ix,Lg-2*ix,0),z:1,d:1}],moCm(C)+' × '+moCm(Lg)+' cm'));
+        if(v.tampa){var f=1,he=10*k,ix=t+f;P.push(moPlaca('Tampa',moRetR(C,Lg,0),qtd,[{p:moRetR(C-2*ix,Lg-2*ix,0),z:1,d:1}],moCm(C)+' × '+moCm(Lg)+' cm',{t:'ret',w:C,h:Lg,ins:ix}));
           P.push(moTira('Encaixe comprido',C-2*ix,he,1,2*qtd,0));P.push(moTira('Encaixe curto',Lg-2*ix-2*t,he,1,2*qtd,0));av.push('Tampa: cole o encaixe por dentro da linha tracejada. Ele entra na caixa com folga de 1 mm.')}
         av.push(ch?'Cantos em chanfro: corte as pontas das laterais a 45°, para dentro.':'Cantos de topo: as laterais curtas entram entre as compridas.');
         tit='Caixa '+moN1(v.c)+' × '+moN1(v.l)+' × '+moN1(v.a)+' cm'+(v.tampa?' com tampa':'');fin=moN1(v.c)+' × '+moN1(v.l)+' cm, altura '+moN1(v.a)+' cm (medidas de fora)';cru=moCm(C)+' × '+moCm(Lg)+' × '+moCm(Al)+' cm';chk={oque:'o comprimento de fora',fim:num(v.c)*10,cru:C}}}}
-  else if(tp==='prato'){var F2=v.f,Ab=num(v.ab)*10*k,Ar=M(v.a),he2=10*k,tampaR=null;pos(v.a,'a altura da borda');
+  else if(tp==='prato'){var F2=v.f,Ab=num(v.ab)*10*k,Ar=M(v.a),he2=10*k,tampaR=null,forma=function(d){var a=(M(v.c))/2-d,b=(M(v.l))/2-d,rr=M(v.d)/2;return F2==='red'?{t:'circ',r:rr-d}:F2==='flor'?{t:'flor',R:rr-d,rv:Math.max(rr-num(v.prof)*10*k,rr*0.4)-d,n:Math.round(num(v.pet))}:F2==='oval'?(Math.abs(a-b)<1?{t:'circ',r:a}:{t:'oval',a:Math.max(a,b),b:Math.min(a,b)}):M(v.r)-d>0.5?{t:'retr',w:2*a,h:2*b,r:Math.min(M(v.r)-d,a,b)}:{t:'ret',w:2*a,h:2*b}};pos(v.a,'a altura da borda');
     if(F2==='red'){if(pos(v.d,'o diâmetro')){if(M(v.d)-2*Ab<=4*t)er.push('A abertura da borda ficou grande demais para esse diâmetro.');
         if(!er.length){P=moParedes([[0,M(v.d)-2*Ab],[Ar,M(v.d)]],Object.assign({},o,{nomeBase:'Fundo',nomeFaixa:'Borda'}));tampaR=moElipse(M(v.d)/2,M(v.d)/2);
           tit='Prato Ø '+moN1(v.d)+' cm';fin='Ø '+moN1(v.d)+' cm na boca, borda de '+moN1(v.a)+' cm'+(num(v.ab)>0?' abrindo '+moN1(v.ab)+' cm':' reta');cru='Ø '+moCm(M(v.d))+' cm';chk={oque:'o Ø da boca',fim:num(v.d)*10,cru:M(v.d)}}}}
@@ -1957,21 +1981,21 @@ function moModelo(){var tp=MO.tipo,v=MO.v[tp],ret=moRetAtual(),s=ret.pct/100,k=1
       if(ok&&F2==='flor'){var np=Math.round(num(v.pet));if(!(np>=3&&np<=12))er.push('Use de 3 a 12 pétalas.');else out=moFlor(M(v.d)/2,np,Math.max(0,num(v.prof)*10*k))}
       if(ok&&F2==='oval')out=moElipse(M(v.c)/2,M(v.l)/2);if(ok&&F2==='ret')out=moRetR(M(v.c),M(v.l),M(v.r));
       if(out&&!er.length){var baseO=enc==='cima'?out:moOff(out,-t),mid=moOff(out,-t/2),Lt=moPer(mid),bb=moBB([baseO]);
-        P.push(moPlaca('Fundo',baseO,qtd,[],moCm(bb.w)+' × '+moCm(bb.h)+' cm'));P.push(moPartes(function(nn){return moTira('Borda',Lt,enc==='cima'?Ar-t:Ar,nn,qtd,ov)}));tampaR=out;
+        P.push(moPlaca('Fundo',baseO,qtd,[],moCm(bb.w)+' × '+moCm(bb.h)+' cm',forma(enc==='cima'?0:t)));P.push(moPartes(function(nn){return moTira('Borda',Lt,enc==='cima'?Ar-t:Ar,nn,qtd,ov)}));tampaR=out;
         if(num(v.ab)>0)av.push('Nesse formato a borda sai reta. Para borda que abre, use redondo ou retangular sem raio.');
         var nmF={oval:'Travessa oval',ret:'Travessa',flor:'Prato flor'}[F2];
         tit=nmF+' '+(F2==='flor'?'Ø '+moN1(v.d):moN1(v.c)+' × '+moN1(v.l))+' cm';fin=(F2==='flor'?'Ø '+moN1(v.d)+' cm nas pontas, '+np+' pétalas':moN1(v.c)+' × '+moN1(v.l)+' cm'+(F2==='ret'?', cantos com raio de '+moN1(v.r)+' cm':''))+', borda reta de '+moN1(v.a)+' cm';
         cru=moCm(moBB([out]).w)+' × '+moCm(moBB([out]).h)+' cm';chk={oque:F2==='flor'?'o Ø nas pontas':'o comprimento',fim:(F2==='flor'?num(v.d):num(v.c))*10,cru:moBB([out]).w}}}
-    if(v.tampa&&tampaR&&!er.length){var cfa=F2==='red'||F2==='ret'?Math.cos(Math.atan2(Ab,Ar||1)):1,ins=t/cfa+1,anel=moOff(tampaR,-(ins+t/2)),bt=moBB([tampaR]);
-      P.push(moPlaca('Tampa',tampaR,qtd,[{p:moOff(tampaR,-ins),z:1,d:1}],moCm(bt.w)+' × '+moCm(bt.h)+' cm'));P.push(moPartes(function(nn){return moTira('Encaixe da tampa',moPer(anel),he2,nn,qtd,ov)}));
+    if(v.tampa&&tampaR&&!er.length){var cfa=F2==='red'||(F2==='ret'&&num(v.r)===0)?Math.cos(Math.atan2(Ab,Ar||1)):1,ins=t/cfa+1,anel=moOff(tampaR,-(ins+t/2)),bt=moBB([tampaR]);
+      P.push(moPlaca('Tampa',tampaR,qtd,[{p:moOff(tampaR,-ins),z:1,d:1}],moCm(bt.w)+' × '+moCm(bt.h)+' cm',Object.assign(forma(0),{ins:ins})));P.push(moPartes(function(nn){return moTira('Encaixe da tampa',moPer(anel),he2,nn,qtd,ov)}));
       av.push('Tampa: cole o encaixe em pé, por dentro da linha tracejada. Ele entra na boca com folga de 1 mm.');tit+=' com tampa'}}
   else if(tp==='alca'){if(pos(v.alt,'a altura')&pos(v.proj,'quanto sai da caneca')&pos(v.larg,'a largura')){var Ah=M(v.alt),Pj=M(v.proj)-t/2,W=M(v.larg),pe=8;if(Pj<=t)er.push('A alça precisa sair mais da caneca.');
       if(!er.length){var cv=moAlcaCurva(v.f,Pj,Ah),Lc=moLen(cv),La=Lc+2*pe;
-        P.push({nome:'Tira da alça',qtd:qtd,o:[[0,0],[La,0],[La,W],[0,W]],lin:[{p:[[pe,0],[pe,W]],d:1},{p:[[La-pe,0],[La-pe,W]],d:1}],tx:[],ax:La/2,ay:W/2+1,med:moCm(La)+' × '+moCm(W)+' cm',inf:moCm(La)+' × '+moCm(W)+' cm, com pontas de 0,8 cm para colar'});
+        P.push({nome:'Tira da alça',g:{t:'ret',w:La,h:W,pe:pe},qtd:qtd,o:[[0,0],[La,0],[La,W],[0,W]],lin:[{p:[[pe,0],[pe,W]],d:1},{p:[[La-pe,0],[La-pe,W]],d:1}],tx:[],ax:La/2,ay:W/2+1,med:moCm(La)+' × '+moCm(W)+' cm',inf:moCm(La)+' × '+moCm(W)+' cm, com pontas de 0,8 cm para colar'});
         var gx=[[0,-Ah/2-12],[0,Ah/2+12]],gl=[{p:cv},{p:gx,d:1},{p:[[-3,-Ah/2],[3,-Ah/2]]},{p:[[-3,Ah/2],[3,Ah/2]]}];
         var oe=cv.map(function(q,i){var a=cv[Math.max(0,i-1)],b=cv[Math.min(cv.length-1,i+1)],nn=moNor(a,b);return [q[0]-nn[0]*t/2,q[1]-nn[1]*t/2]}),oi=cv.map(function(q,i){var a=cv[Math.max(0,i-1)],b=cv[Math.min(cv.length-1,i+1)],nn=moNor(a,b);return [q[0]+nn[0]*t/2,q[1]+nn[1]*t/2]});
         gl.push({p:oe,d:1},{p:oi,d:1});
-        P.push({nome:'Gabarito da curva',qtd:1,guia:true,o:[[-6,-Ah/2-14],[Pj+t+6,-Ah/2-14],[Pj+t+6,Ah/2+14],[-6,Ah/2+14]],lin:gl,tx:[{x:13,y:-Ah/2-5,t:'parede da caneca',s:2},{x:Pj/2,y:Ah/2+11,t:'não corte: dobre a tira sobre a curva',s:2}],ax:Pj*0.45,ay:0,med:'tamanho real'});
+        P.push({nome:'Gabarito da curva',g:{t:'alca',f:v.f,p:Pj,a:Ah,th:t},qtd:1,guia:true,o:[[-6,-Ah/2-14],[Pj+t+6,-Ah/2-14],[Pj+t+6,Ah/2+14],[-6,Ah/2+14]],lin:gl,tx:[{x:13,y:-Ah/2-5,t:'parede da caneca',s:2},{x:Pj/2,y:Ah/2+11,t:'não corte: dobre a tira sobre a curva',s:2}],ax:Pj*0.45,ay:0,med:'tamanho real'});
         tit='Alça '+v.f+' '+moN1(v.alt)+' × '+moN1(v.proj)+' cm';fin='alça '+(v.f==='D'?'em D':'em C')+', '+moN1(v.alt)+' cm entre as pontas, sai '+moN1(v.proj)+' cm da caneca, tira de '+moN1(v.larg)+' cm';cru='tira de '+moCm(La)+' × '+moCm(W)+' cm';
         av.push('Faça a alça junto com a caneca, da mesma placa, para secarem juntas.')}}}
   if(!er.length&&!P.length)er.push('Confira as medidas.');
@@ -2094,9 +2118,10 @@ function moMontagem(tp){var h='';
   return h+moChk('tira',MO.tira,'Tira de teste da retração','Uma tira com duas marcas a 10 cm, para queimar junto e conferir quanto a argila encolheu.')}
 function moResHtml(){var md=moModelo();MO_ULT=null;
   if(md.er.length)return '<div class="msg mo-er"><strong>Confira as medidas</strong><br>'+md.er.map(esc).join('<br>')+'</div>';
+  var cab='<div class="sec"><h3>Molde</h3><p class="mo-resumo"><strong>'+esc(md.tit)+'</strong><br><span class="mut">Pronta: '+esc(md.fin)+'<br>No molde: '+esc(md.cru)+'</span></p>'+moModoHtml();
+  if(MO.modo==='risca')return cab+rkResHtml()+'</div>';
   var pgs=moPaginas(md);MO_ULT={md:md,pgs:pgs};
-  return '<div class="sec"><h3>Molde</h3><p class="mo-resumo"><strong>'+esc(md.tit)+'</strong><br><span class="mut">Pronta: '+esc(md.fin)+'<br>No molde: '+esc(md.cru)+'</span></p>'
-    +'<div class="mo-pgs">'+pgs.map(function(p,i){return '<button class="mo-pg" data-act="moVer" data-id="'+i+'" aria-label="Ver a folha '+(i+1)+'">'+moSvg(p)+'<span>Folha '+(i+1)+'</span></button>'}).join('')+'</div>'
+  return cab+'<div class="mo-pgs">'+pgs.map(function(p,i){return '<button class="mo-pg" data-act="moVer" data-id="'+i+'" aria-label="Ver a folha '+(i+1)+'">'+moSvg(p)+'<span>Folha '+(i+1)+'</span></button>'}).join('')+'</div>'
     +'<ul class="mo-lista">'+md.pecas.map(function(p){return '<li><strong>'+esc(p.nome)+'</strong>'+(p.qtd>1?' · corte '+p.qtd:'')+((p.inf||p.med)?' · <span class="mut">'+esc(p.inf||p.med)+'</span>':'')+'</li>'}).join('')+'</ul>'
     +(md.av.length?'<p class="mut">'+md.av.map(esc).join('<br>')+'</p>':'')
     +'<div class="acts"><button class="btn pri" data-act="moPdf">Baixar PDF · '+pgs.length+' folha'+(pgs.length>1?'s':'')+'</button></div>'
@@ -2106,7 +2131,7 @@ function moRetLista(){var l=moArgs();if(!l.length)return '<div class="sec"><h3>R
   return '<div class="sec"><h3>Retração das argilas</h3><p class="mut">Quanto cada argila encolhe do molde até sair do forno. A cada conferência o índice se ajusta: vale a média das medidas.</p><div class="list">'
     +l.map(function(a){var r=moRetArg(a);return '<div class="card mo-rc"><div class="col"><strong>'+esc(a.nome)+' · '+fp(r.pct)+'</strong><span class="mut">'+esc(moFonteTxt(r))+(moTemEst(a)?'':' · sem estoque')+'</span></div><button class="btn sm" data-act="moConf" data-id="'+esc(a.id)+'">Conferir</button></div>'}).join('')+'</div></div>'}
 function moRecentes(){var l=moRec();if(!l.length)return '';
-  return '<div class="sec"><h3>Moldes que você baixou</h3><p class="mut">Depois da queima, meça a peça e toque em Conferir: a retração da argila se ajusta.</p><div class="list">'+l.map(function(r){var a=r.arg&&by('argilas',r.arg);
+  return '<div class="sec"><h3>Moldes que você fez</h3><p class="mut">Depois da queima, meça a peça e toque em Conferir: a retração da argila se ajusta.</p><div class="list">'+l.map(function(r){var a=r.arg&&by('argilas',r.arg);
     return '<div class="card mo-rc"><div class="col"><strong>'+esc(r.tit)+'</strong><span class="mut">'+esc(fdate(r.data))+' · '+esc(a?a.nome:(r.argNome||'outra argila'))+' a '+fp(r.pct)+(r.chk?' · '+esc(r.chk.oque)+': '+moCm(r.chk.cru)+' cm no molde, '+moCm(r.chk.fim)+' cm esperado':'')+'</span></div>'
       +(a?'<button class="btn sm" data-act="moConf" data-id="'+esc(a.id)+'" data-cru="'+(r.chk?(Math.round(r.chk.cru)/10):'')+'" data-oque="'+esc(r.chk?r.tit+': '+r.chk.oque:'')+'">Conferir</button>':'')+'</div>'}).join('')+'</div></div>'}
 V.moldes=function(){var tp=MO.tipo,v=MO.v[tp];
@@ -2127,8 +2152,118 @@ A.moPtRm=function(i){MO.v.perfil.pts.splice(+i,1);moGuarda();render(true)};
 A.moVer=function(i){if(!MO_ULT||!MO_ULT.pgs[+i])return;openSheet('Folha '+(+i+1)+' de '+MO_ULT.pgs.length,'<div class="mo-zoom">'+moSvg(MO_ULT.pgs[+i])+'</div><p class="mut">No papel sai em tamanho real. Abra dois dedos na tela para ver de perto.</p>')};
 A.moPdf=function(){var r=moResHtml(),c=$('#mo-res');if(c)c.innerHTML=r;if(!MO_ULT){toast('Confira as medidas antes.');return}var md=MO_ULT.md,pdf=moPdf(MO_ULT.pgs,'Molde '+md.tit),nome=('Molde '+md.tit).replace(/Ø/g,'').replace(/×/g,'x').replace(/→/g,'a').replace(/[^0-9A-Za-zÀ-ÖØ-öø-ÿ .,_-]+/g,' ').replace(/\s+/g,' ').trim()+'.pdf';
   var b=new Blob([pdf],{type:'application/pdf'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},5000);
-  var rec=moRec().filter(function(x){return x.tit!==md.tit||x.data!==today()});rec.unshift({data:today(),tit:md.tit,arg:md.ret.arg?md.ret.arg.id:'',argNome:md.ret.arg?md.ret.arg.nome:'',pct:md.ret.pct,chk:md.chk});lsSet(LS+'moldes-rec',JSON.stringify(rec.slice(0,10)));
+  moRecGuarda(md);
   toast('PDF pronto. Imprima em tamanho real (100%).');setTimeout(function(){if(tab==='moldes')render(true)},400)};
+/* ---- RISCAR NA ARGILA: passo a passo sem impressora. Só régua, fita métrica, barbante e palito (não há compasso).
+   Cada peça do molde leva em g a sua forma; rkPeca transforma g em passos {tit, tx: [linhas], svg, dica}.
+   Os desenhos são esquemas (fora de escala quando preciso); o que vale são as medidas escritas. ---- */
+function rkM(mm){mm=Math.round(mm);return mm<10?mm+' mm':moCm(mm)+' cm'}
+function rkB(mm){return '<b class="rk-n">'+rkM(mm)+'</b>'}
+function rkSvg(H,h){return '<svg class="rk-svg" viewBox="0 0 360 '+H+'" role="img" aria-label="Desenho com as medidas" xmlns="http://www.w3.org/2000/svg">'+h+'</svg>'}
+function rkP(p,c,z){return '<path class="'+c+'" d="'+p.map(function(q,i){return (i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('')+(z?'Z':'')+'"/>'}
+function rkT(x,y,t,c,a){var s=c==='rk-s'?13:18,w=String(t).length*s*0.56;a=a||'middle';if(a==='middle')x=Math.min(358-w/2,Math.max(2+w/2,x));else if(a==='end')x=Math.max(w+2,x);else x=Math.min(358-w,x);
+  return '<text class="'+(c||'rk-t')+'" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+a+'">'+esc(t)+'</text>'}
+function rkPal(x,y){return '<circle class="rk-pal" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="5"/>'}
+/* linha de medida com setas nas duas pontas */
+function rkC(x1,y1,x2,y2){var l=Math.hypot(x2-x1,y2-y1)||1,u=(x2-x1)/l,v=(y2-y1)/l,k=Math.min(8,l/3),s=function(x,y,d){return 'M'+(x+d*k*u-k*.5*v).toFixed(1)+' '+(y+d*k*v+k*.5*u).toFixed(1)+'L'+x.toFixed(1)+' '+y.toFixed(1)+'L'+(x+d*k*u+k*.5*v).toFixed(1)+' '+(y+d*k*v-k*.5*u).toFixed(1)};
+  return '<path class="rk-c" d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1)+s(x1,y1,1)+s(x2,y2,-1)+'"/>'}
+function rkRet(g,diag){var a=Math.min(4.5,Math.max(0.45,g.w/g.h)),w=a>1.35?230:170*a,h=w/a,x=(360-w)/2+(diag?0:28),y=20,q=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],s=rkP(q,'rk-f',1);
+  if(diag){s+=rkC(x,y+h,x+w,y)+rkC(x,y,x+w,y+h)+rkT(180,y+h+30,'as duas: '+rkM(Math.hypot(g.w,g.h)));return rkSvg(h+66,s)}
+  if(g.ov){var xo=x+w-34;s+=rkP([[xo,y],[xo,y+h]],'rk-a')+rkT(xo-6,y+h/2+5,'sobra '+rkM(g.ov),'rk-s','end')}
+  if(g.pe)[x+18,x+w-18].forEach(function(k){s+=rkP([[k,y],[k,y+h]],'rk-a')});
+  s+=rkC(x,y+h+16,x+w,y+h+16)+rkT(x+w/2,y+h+38,rkM(g.w))+rkC(x-14,y,x-14,y+h)+rkT(x-20,y+h/2+6,rkM(g.h),'','end');return rkSvg(h+72,s)}
+function rkArc(cx,cy,r,a0,a1){var p=[],n=60;for(var i=0;i<=n;i++){var a=a0+(a1-a0)*i/n;p.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}return p}
+function rkCirc(r,ins){var R=92,cx=180,cy=106,s='<circle class="rk-f" cx="180" cy="106" r="92"/>';
+  if(ins){var ri=Math.max(R*0.6,R*(r-ins)/r);s+='<circle class="rk-a" cx="180" cy="106" r="'+ri.toFixed(1)+'"/>';s+=rkC(cx,cy,cx+ri,cy)+rkPal(cx,cy)+rkT(cx+ri/2-4,cy-10,rkM(r-ins));return rkSvg(212,s)}
+  return rkSvg(212,s+rkC(cx,cy,cx+R,cy)+rkPal(cx,cy)+rkT(cx+R/2,cy-10,rkM(r))+rkT(cx-8,cy+24,'palito','rk-s'))}
+/* faixa curva com barbante. fase 1: os dois arcos; fase 2: o comprimento; 3: tudo */
+function rkSetor(g,fase){var m=g.abre?-Math.PI/2:Math.PI/2,a0=m-g.a/2,a1=m+g.a/2,pts=rkArc(0,0,g.Rl,a0,a1).concat(rkArc(0,0,g.Rs,a0,a1),[[0,0]]),b=moBB([pts]),k=Math.min(236/b.w,230/b.h),H=b.h*k+70,ox=180-(b.x+b.w/2)*k,oy=38-b.y*k,
+    P=function(r,a){return [ox+r*k*Math.cos(a),oy+r*k*Math.sin(a)]},A=function(r,x,y){return rkArc(ox,oy,r*k,x,y)},c=[ox,oy],s='',L=P(g.Rl,a0),Q=P(g.Rs,a1),d=g.abre?1:-1;
+  s+=rkP(A(g.Rl,a0,a1).concat(A(g.Rs,a1,a0)),'rk-f',1);
+  if(fase!==2){s+=rkC(c[0],c[1],L[0],L[1])+rkC(c[0],c[1],Q[0],Q[1]);var lado=function(p,t,f){var x=c[0]+(p[0]-c[0])*f,y=c[1]+(p[1]-c[1])*f;if(Math.abs(p[1]-c[1])<Math.abs(p[0]-c[0])*0.45)return rkT(c[0]+(p[0]-c[0])*0.72,y+(g.abre?24:-10),t);return rkT(x+(p[0]<c[0]?-10:10),y+6,t,'',p[0]<c[0]?'end':'start')};s+=lado(L,rkM(g.Rl),0.62)+lado(Q,rkM(g.Rs),0.5)}
+  else s+=rkP([c,L],'rk-a')+rkP([c,P(g.Rl,a1)],'rk-a');
+  if(fase>1){s+=rkP(A(g.Rl,a0,a1),'rk-g');var t=P(g.Rl,m);s+=rkT(t[0],t[1]+(g.abre?-12:24),rkM(g.Rl*g.a)+' na curva')}
+  s+=rkPal(c[0],c[1])+(fase===1?rkT(c[0],c[1]+(g.abre?22:-12),'palito','rk-s'):'');return rkSvg(Math.max(H,150)+(fase===1?4:0),s)}
+/* faixa curva sem raio: duas retas no esquadro e a barriga medida a partir delas */
+function rkPts(g){var h=g.a/2,co=Math.cos(h),f=function(R){var c=2*R*Math.sin(h);return {c:c,m:R*(1-co),q:Math.sqrt(R*R-c*c/16)-R*co}};return {G:f(g.Rl),P:f(g.Rs),alt:(g.Rl-g.Rs)*co}}
+function rkCurva(g,fase){var k=rkPts(g),W=226,w=W*Math.min(0.96,Math.max(0.5,k.P.c/k.G.c)),up=g.abre,yG=up?56:166,yP=up?166:56,sg=up?-1:1,bg=26,bp=Math.max(12,bg*w/W),x0=180,H=226,
+    ar=function(y,l,b,rev){var p=[];for(var i=0;i<=30;i++){var t=-1+2*i/30;p.push([x0+t*l/2,y+sg*b*(1-t*t)])}return rev?p.reverse():p},rG=[[x0-W/2,yG],[x0+W/2,yG]],rP=[[x0+w/2,yP],[x0-w/2,yP]],s='';
+  if(fase===1){s=rkP(rG.concat(rP),'rk-f',1)+rkP([[x0,yG],[x0,yP]],'rk-a')+rkC(x0,yG,x0,yP)+rkT(x0+10,115,rkM(k.alt),'','start');
+    var oG=yG+sg*18,oP=yP-sg*18,ty=function(o,q){return q>0?o+22:o-9};s+=rkC(x0-W/2,oG,x0+W/2,oG)+rkT(x0,ty(oG,sg),rkM(k.G.c))+rkC(x0-w/2,oP,x0+w/2,oP)+rkT(x0,ty(oP,-sg),rkM(k.P.c));return rkSvg(H,s)}
+  s=rkP(ar(yG,W,bg).concat(ar(yP,w,bp,1)),'rk-f',1)+rkP(rG,'rk-a')+rkP(rP,'rk-a');
+  [[yG,W,bg,k.G],[yP,w,bp,k.P]].forEach(function(o){var tr=function(x,v,b,c){return rkP([[x,o[0]],[x,o[0]+sg*b]],'rk-g')+rkT(x,c?o[0]+(sg<0?15:-7):o[0]+sg*b+(sg<0?-8:19),rkM(v),c)};
+    s+=tr(x0,o[3].m,o[2]);if(o[3].m>=6)s+=tr(x0-o[1]/4,o[3].q,o[2]*0.75,'rk-s')+tr(x0+o[1]/4,o[3].q,o[2]*0.75,'rk-s')});return rkSvg(H,s)}
+function rkTrap(g){var W=226,w=W*Math.min(0.94,Math.max(0.55,g.b/(g.b+2*g.e))),x=180;return rkSvg(210,rkP([[x-W/2,48],[x+W/2,48],[x+w/2,150],[x-w/2,150]],'rk-f',1)+rkP([[x,48],[x,150]],'rk-a')+rkC(x,48,x,150)+rkT(x+10,105,rkM(g.h),'','start')+rkC(x-W/2,32,x+W/2,32)+rkT(x,22,rkM(g.b+2*g.e))+rkC(x-w/2,166,x+w/2,166)+rkT(x,190,rkM(g.b)))}
+/* gomo: larguras de cada lado da linha do meio */
+function rkGLin(g){var p=[20,25,30,40,50,60,80,100],st=p[p.length-1],l=[];for(var i=0;i<p.length;i++)if(g.S/p[i]<=8){st=p[i];break}for(var s=0;s<g.S-st*0.6;s+=st)l.push(s);l.push(g.S);return {st:st,l:l.map(function(s){return {s:s,w:Math.PI*g.rc*Math.cos(g.lb+s/g.rc)/g.n}})}}
+function rkGomo(g,fase){var G=rkGLin(g),wm=Math.max.apply(null,G.l.map(function(q){return q.w})),H=330,k=Math.min(290/g.S,75/wm),y0=20+g.S*k,x=165,s='',d=[],e=[];for(var i=0;i<=40;i++){var q=g.S*i/40,w=Math.PI*g.rc*Math.cos(g.lb+q/g.rc)/g.n*k;d.push([x+w,y0-q*k]);e.unshift([x-w,y0-q*k])}
+  if(fase>1)s+=rkP(d.concat(e),'rk-f',1);s+=rkP([[x,y0],[x,20]],fase>1?'rk-a':'rk-g');
+  G.l.forEach(function(q){var y=y0-q.s*k,w=q.w*k;if(fase>1){if(q.w>=1){s+=rkC(x,y,x+w,y);s+='<path class="rk-c" d="M'+(x-w).toFixed(1)+' '+y.toFixed(1)+'H'+x+'"/>'}s+=rkT(x+Math.max(w,4)+10,y+6,q.w<1?'ponta':rkM(q.w),'','start')}else{s+=rkP([[x-9,y],[x+9,y]],'rk-g')+rkT(x+18,y+5,q.s?rkM(q.s):'0','rk-s','start')}});
+  if(fase===1)s+=rkC(x-34,y0,x-34,20)+rkT(x-42,20+g.S*k/2,rkM(g.S),'','end');return rkSvg(y0+22,s)}
+function rkOval(g,fase){var A=130,B=A*Math.max(0.35,g.b/g.a),f=Math.sqrt(A*A-B*B),cy=B+24,p=[];for(var i=0;i<72;i++)p.push([180+A*Math.cos(i*Math.PI/36),cy+B*Math.sin(i*Math.PI/36)]);var s='',F=Math.sqrt(g.a*g.a-g.b*g.b);
+  if(fase===1)return rkSvg(110,rkP([[30,50],[330,50]],'rk-a')+rkC(180-f,50,180+f,50)+rkPal(180-f,50)+rkPal(180+f,50)+rkT(180,82,rkM(2*F)));
+  s=rkP(p,'rk-f',1);if(fase===2){var q=[180+A*Math.cos(-1.05),cy+B*Math.sin(-1.05)];return rkSvg(2*B+72,s+rkP([[180-f,cy],q,[180+f,cy]],'rk-g')+rkPal(180-f,cy)+rkPal(180+f,cy)+rkPal(q[0],q[1])+rkT(180,cy+24,'barbante '+rkM(2*g.a))+rkT(180,2*B+52,'dê a volta riscando','rk-s'))}
+  return rkSvg(2*B+72,s+rkC(180-A,cy,180+A,cy)+rkC(180,cy-B,180,cy+B)+rkT(180+A/2,cy-8,rkM(2*g.a))+rkT(172,cy+B*0.62,rkM(2*g.b),'','end'))}
+function rkCanto(r){return rkSvg(200,'<path class="rk-f" d="M300 180H70V100A70 70 0 0 1 140 30H300Z"/><path class="rk-a" d="M70 100V30H140"/>'+rkC(70,14,140,14)+rkT(152,20,rkM(r),'','start')+rkC(54,30,54,100)+rkT(48,72,rkM(r),'','end')+rkC(140,100,90.5,50.5)+rkPal(140,100)+rkT(150,106,'palito','rk-s','start'))}
+function rkFlor(g,fase){var R=100,rv=R*Math.max(0.45,g.rv/g.R),cx=180,cy=122,n=g.n,p=[],s='',at=function(r,i){var a=2*Math.PI*i/n-Math.PI/2;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]};for(var i=0;i<n*32;i++){var c=Math.abs(Math.cos(i*Math.PI/32));p.push(at(rv+(R-rv)*Math.pow(c,0.55),i/32))}
+  if(fase===2){s='<circle class="rk-f" cx="180" cy="122" r="100"/>'+rkP(rkArc(cx,cy,R,-Math.PI/2,-Math.PI/2+2*Math.PI/n),'rk-g');for(i=0;i<n;i++){var q=at(R,i);s+=rkPal(q[0],q[1])}var t=at(R+14,0.5);return rkSvg(246,s+rkT(t[0],t[1],rkM(2*Math.PI*g.R/n),'','start'))}
+  s='<circle class="rk-a" cx="180" cy="122" r="100"/>'+rkP(p,'rk-f',1);for(i=0;i<n;i++){q=at(rv,i+0.5);s+=rkPal(q[0],q[1])}var v=at(rv,0.5);return rkSvg(246,s+rkC(cx,cy,v[0],v[1])+rkPal(cx,cy)+rkT(cx,cy+26,rkM(g.rv)))}
+function rkAlca(g){var c=moAlcaCurva(g.f,g.p,g.a),k=Math.min(170/g.a,150/(g.p+g.th)),x=130,y=24+g.a*k/2,s='<path class="rk-m" d="'+c.map(function(q,i){return (i?'L':'M')+(x+q[0]*k).toFixed(1)+' '+(y+q[1]*k).toFixed(1)}).join('')+'" style="stroke-width:'+Math.max(8,g.th*k).toFixed(1)+'"/>';
+  var yb=y+g.a*k/2;return rkSvg(yb+56,rkP([[x,6],[x,yb+16]],'rk-g')+s+rkC(x-16,y-g.a*k/2,x-16,yb)+rkT(x-24,y+6,rkM(g.a),'','end')+rkC(x,yb+26,x+(g.p+g.th/2)*k,yb+26)+rkT(x+(g.p+g.th/2)*k/2,yb+48,rkM(g.p+g.th/2)))}
+function rkMont(){var ci=MO.enc==='cima',f=ci?[80,280]:[100,260],b=ci?130:150;return rkSvg(176,rkP([[80,30],[100,30],[100,b],[80,b]],'rk-f',1)+rkP([[260,30],[280,30],[280,b],[260,b]],'rk-f',1)+rkP([[f[0],130],[f[1],130],[f[1],150],[f[0],150]],'rk-f2',1)+rkT(180,120,'fundo','rk-s')+rkT(72,80,'parede','rk-s','end')+rkT(180,170,ci?'a parede fica em cima do fundo':'a parede fica em volta do fundo','rk-s'))}
+function rkPlaca(t){return rkSvg(130,rkP([[60,80],[300,80],[300,100],[60,100]],'rk-f',1)+rkP([[34,80],[56,80],[56,100],[34,100]],'rk-f2',1)+rkP([[304,80],[326,80],[326,100],[304,100]],'rk-f2',1)+'<circle class="rk-f2" cx="180" cy="50" r="29"/>'+rkT(180,55,'rolo','rk-s')+rkT(180,122,'argila com '+rkM(t)+' de altura','rk-s')+rkT(45,122,'ripa','rk-s')+rkT(315,122,'ripa','rk-s'))}
+
+/* passos de uma peça */
+function rkPeca(p){var g=p.g,l=[],barb=function(r){return 'Espete um palito no meio e amarre nele o barbante. Prenda outro palito a '+rkB(r)+' de distância e dê a volta riscando, com o barbante sempre esticado.'},
+    ret=function(g){l.push({tit:'Risque um retângulo',tx:[rkB(g.w)+' de comprimento por '+rkB(g.h)+' de altura.'].concat(g.ov?['A linha tracejada marca a sobra de '+rkM(g.ov)+', onde uma ponta fica por cima da outra. O comprimento já conta com ela.']:[]).concat(g.pe?['Marque '+rkM(g.pe)+' em cada ponta: é a parte que cola na caneca.']:[]),svg:rkRet(g)});
+      if(Math.min(g.w,g.h)>=30)l.push({tit:'Confira se está reto',tx:['Meça de canto a canto, em cruz. As duas medidas têm que dar '+rkB(Math.hypot(g.w,g.h))+'.','Se uma deu maior, o retângulo está torto: acerte os lados até ficarem iguais.'],svg:rkRet(g,1)})};
+  if(g.t==='ret'){ret(g);if(g.ins)l.push({tit:'Marque a linha do encaixe',tx:['Por dentro da tampa, risque de leve uma linha a '+rkB(g.ins)+' da beirada, nos quatro lados. O encaixe cola por dentro dela.'],svg:rkSvg(190,rkP([[70,20],[290,20],[290,150],[70,150]],'rk-f',1)+rkP([[100,50],[260,50],[260,120],[100,120],[100,50]],'rk-a')+rkC(70,85,100,85)+rkT(108,91,rkM(g.ins),'','start'))})}
+  else if(g.t==='circ'){l.push({tit:'Risque um círculo',tx:[barb(g.r)],dica:'Tem um prato, pote ou tampa com '+rkM(2*g.r)+' de um lado ao outro? Use como molde.',svg:rkCirc(g.r)});
+    if(g.ins)l.push({tit:'Marque a linha do encaixe',tx:['No mesmo palito do meio, encurte o barbante para '+rkB(g.r-g.ins)+' e risque de leve. O encaixe da tampa cola por dentro dessa linha.'],svg:rkCirc(g.r,g.ins)})}
+  else if(g.t==='faixa'){var cima=g.abre?'maior':'menor';
+    if(g.Rl<=450||g.a>2.6){l.push({tit:'Risque duas curvas',tx:['Espete um palito e não tire mais do lugar. Ele pode ficar fora da argila, na mesa ou no papel.','Com o barbante em '+rkB(g.Rl)+' risque a curva de fora. Encurte para '+rkB(g.Rs)+' e risque a de dentro.'],svg:rkSetor(g,1)});
+      l.push({tit:'Marque o comprimento',tx:['Deite a fita métrica em cima da curva de fora e marque '+rkB(g.Rl*g.a)+'.','De cada marca, risque uma reta apontando para o palito. Essas são as pontas da faixa.'].concat(g.ov?['Já tem '+rkM(g.ov)+' de sobra para uma ponta ficar por cima da outra.']:[]),dica:'Para conferir: a curva de dentro tem que medir '+rkM(g.Rs*g.a)+'. A curva '+cima+' é a borda de cima da peça.',svg:rkSetor(g,2)});l.res=rkSetor(g,3)}
+    else{var k=rkPts(g),mn=Math.round(k.P.m)<1&&Math.round(k.G.m)<1,pra=g.abre?'para cima':'para baixo';
+      l.push({tit:'Risque duas linhas retas',tx:['Risque uma linha de '+rkB(k.G.c)+' e marque o meio dela.','Do meio, meça '+rkB(k.alt)+' bem reto e risque a outra linha, com '+rkB(k.P.c)+': metade para cada lado.','Ligue as pontas.'].concat(g.ov?['Já tem '+rkM(g.ov)+' de sobra para uma ponta ficar por cima da outra.']:[]),dica:'A linha '+cima+' é a borda de cima da peça.',svg:rkCurva(g,1)});
+      if(!mn)l.push({tit:'Faça a curva',tx:['As pontas ficam onde estão. No meio de cada linha, marque um ponto mais '+pra+', como no desenho: '+rkB(k.G.m)+' na linha maior e '+rkB(k.P.m)+' na menor.'].concat(k.G.m>=6?['Os números pequenos são os pontos na metade do caminho até a ponta.']:[],['Ligue os pontos com uma curva suave.']),dica:'As duas curvas vão para o mesmo lado. Uma régua flexível ou uma tira de papelão dobrada ajuda. Com a fita, a curva maior mede '+rkM(g.Rl*g.a)+' e a menor '+rkM(g.Rs*g.a)+'.',svg:rkCurva(g,2)})}}
+  else if(g.t==='trap')l.push({tit:'Risque a lateral',tx:['Embaixo: '+rkB(g.b)+'. Marque o meio.','Do meio, suba '+rkB(g.h)+' e risque a linha de cima com '+rkB(g.b+2*g.e)+': metade para cada lado.','Ligue as pontas.'],svg:rkTrap(g)});
+  else if(g.t==='gomo'){var G=rkGLin(g);l.push({tit:'Risque a linha do meio',tx:['Faça este num papel. Risque uma linha de '+rkB(g.S)+'.','De baixo para cima, marque de '+rkM(G.st)+' em '+rkM(G.st)+', até a ponta.'],svg:rkGomo(g,1)});
+    l.push({tit:'Marque as larguras',tx:['Em cada marca, meça a largura do desenho <strong>para os dois lados</strong> da linha.','Ligue os pontos com uma curva suave e corte o papel.'],dica:'Dobre o papel na linha do meio antes de cortar: os dois lados saem iguais. Use esse papel de molde para todos os gomos.',svg:rkGomo(g,2)});l.res=l[1].svg}
+  else if(g.t==='oval'){var F=Math.sqrt(g.a*g.a-g.b*g.b);l.push({tit:'Espete dois palitos',tx:['Risque uma linha reta e espete dois palitos nela, a '+rkB(2*F)+' um do outro.'],svg:rkOval(g,1)});
+    l.push({tit:'Risque o oval com o barbante',tx:['Amarre uma ponta do barbante em cada palito. Já amarrado, ele tem que ter '+rkB(2*g.a)+' de um palito ao outro, e fica frouxo.','Estique o barbante com um terceiro palito e dê a volta riscando, sempre esticado.'],svg:rkOval(g,2)});
+    l.push({tit:'Confira o oval',tx:['Tem que dar '+rkB(2*g.a)+' de comprimento e '+rkB(2*g.b)+' de largura.'].concat(g.ins?['Por dentro, risque de leve uma linha a '+rkB(g.ins)+' da beirada, em toda a volta. O encaixe da tampa cola por dentro dela.']:[]),dica:'Deu diferente? Aumente ou diminua o barbante um pouquinho.',svg:rkOval(g,3)});l.res=l[2].svg}
+  else if(g.t==='retr'){ret(g);l.push({tit:'Arredonde os cantos',tx:['Em cada canto, meça '+rkB(g.r)+' para dentro, dos dois lados. Espete o palito onde as medidas se cruzam.','Com o barbante em '+rkB(g.r)+', risque a curva do canto.'].concat(g.ins?['Risque de leve uma linha a '+rkB(g.ins)+' da beirada, por dentro. O encaixe da tampa cola por dentro dela.']:[]),dica:'Ou use um copo com '+rkM(2*g.r)+' de um lado ao outro.',svg:rkCanto(g.r)})}
+  else if(g.t==='flor'){l.push({tit:'Risque um círculo',tx:[barb(g.R)],dica:'Este formato sai mais certo com o molde impresso. À mão, faça primeiro num papel.',svg:rkCirc(g.R)});
+    l.push({tit:'Divida em '+g.n+' partes',tx:['Com a fita métrica em cima do círculo, faça uma marca a cada '+rkB(2*Math.PI*g.R/g.n)+'. Cada marca é a ponta de uma pétala.'],svg:rkFlor(g,2)});
+    l.push({tit:'Marque os fundos das pétalas',tx:['No meio, entre uma ponta e outra, marque um ponto a '+rkB(g.rv)+' do palito do centro.','Desenhe as pétalas passando pelos pontos, redondas na ponta.'].concat(g.ins?['Risque de leve uma linha a '+rkB(g.ins)+' da beirada, por dentro. O encaixe da tampa cola por dentro dela.']:[]),dica:'Passe a fita em toda a volta da flor: tem que dar perto de '+rkM(moPer(p.o))+'. Corte a borda um pouco maior e acerte na hora de colar.',svg:rkFlor(g,3)});l.res=l[2].svg}
+  else if(g.t==='alca')l.push({tit:'Dobre a alça',tx:['Deite a tira de lado, com a beirada na mesa, e dobre em '+g.f+'.','Entre as pontas: '+rkB(g.a)+'. Da caneca até o ponto mais longe: '+rkB(g.p+g.th/2)+'.','Deixe firmar um pouco antes de colar.'],svg:rkAlca(g)});
+  else if(g.t==='teste')l.push({tit:'Faça a tira de teste',tx:['Corte uma tira qualquer da mesma argila, com uns 12 cm.','Risque duas marcas a exatamente '+rkB(100)+' uma da outra. Queime junto com a peça.'],svg:rkSvg(120,rkP([[50,24],[310,24],[310,64],[50,64]],'rk-f',1)+rkP([[72,30],[72,58]],'rk-g')+rkP([[288,30],[288,58]],'rk-g')+rkC(72,82,288,82)+rkT(180,106,'10,0 cm'))});
+  if(l.length&&!p.guia&&!p.teste){var u=l[l.length-1];u.tx=u.tx.concat([p.qtd>1?'<strong>Corte e faça mais '+(p.qtd-1)+' '+(p.qtd>2?'iguais':'igual')+'.</strong>':'<strong>Corte.</strong>'])}
+  l.forEach(function(x){x.peca=p.guia?'Alça':p.nome;x.qtd=p.guia?1:p.qtd});return l}
+function rkModelo(){MO_RISC=true;try{return moModelo()}finally{MO_RISC=false}}
+function rkPassos(md){var l=[{tit:'Separe',tx:['Régua, fita métrica, barbante que não estica, três palitos e uma faca ou estilete.','<strong>Dica:</strong> risque primeiro em jornal ou papelão, corte e use de molde. Se errar, não perde a argila, e ele serve para a próxima.','As medidas já estão maiores, porque a argila encolhe. Não aumente nada.'],peca:'Antes de começar'},
+    {tit:'Abra a placa',tx:['A placa tem que ter '+rkB(md.t)+' de altura.'],dica:'Ponha uma ripa dessa altura de cada lado e passe o rolo por cima das duas: a placa sai toda igual.',svg:rkPlaca(md.t),peca:'Argila'}],tp=MO.tipo;
+  md.pecas.forEach(function(p){l=l.concat(rkPeca(p))});
+  var tx=['Arranhe as beiradas que vão encostar e passe barbotina (argila mole com água). Junte e aperte.'],temF=md.pecas.some(function(p){return p.nome==='Fundo'});
+  if(md.pecas.filter(function(p){return /^Faixa/.test(p.nome)}).length>1)tx.push('Feche cada faixa num anel e cole uma em cima da outra, de baixo para cima.');
+  if(tp!=='alca'&&tp!=='esfera'&&tp!=='caixa'&&!md.pecas.some(function(p){return p.nome==='Lateral comprida'}))tx.push(MO.emenda==='sobre'?'Feche a parede com uma ponta por cima da outra, até a linha da sobra, e alise.':'Corte as pontas da parede inclinadas, como uma rampa, para uma deitar sobre a outra sem fazer degrau.');
+  l.push({tit:'Monte a peça',tx:tx.concat(md.av.filter(function(a){return !/^(Nesse formato|Com só duas)/.test(a)}).map(esc)),svg:temF&&tp!=='esfera'?rkMont():'',peca:'Montagem'});
+  l.push({tit:'Depois da queima',tx:(md.chk?['Meça '+esc(md.chk.oque.replace('Ø','diâmetro'))+'. O esperado é '+rkB(md.chk.fim)+'.']:[]).concat(['Em <strong>Moldes</strong>, toque em <strong>Conferir</strong> e escreva o que mediu. A próxima peça sai mais certa.']),peca:'Pronto'});return l}
+var RK=null,RKWL=null;
+function rkSolta(){if(RKWL){RKWL.release().catch(function(){});RKWL=null}}
+function rkAcorda(){if(RKWL||!navigator.wakeLock)return;navigator.wakeLock.request('screen').then(function(w){if(RKWL||$('#sheet').hidden){w.release().catch(function(){});return}RKWL=w;w.addEventListener('release',function(){if(RKWL===w)RKWL=null})},function(){})}
+function rkMostra(){var n=RK.l.length,i=RK.i,x=RK.l[i];
+  openSheet(x.peca+(x.qtd>1?' · faça '+x.qtd:''),'<div class="rk"><div class="rk-bar" role="progressbar" aria-valuemin="1" aria-valuemax="'+n+'" aria-valuenow="'+(i+1)+'"><i style="width:'+Math.round((i+1)/n*100)+'%"></i></div><p class="mut">Passo '+(i+1)+' de '+n+'</p><h3>'+esc(x.tit)+'</h3>'+(x.svg||'')+x.tx.map(function(t){return '<p>'+t+'</p>'}).join('')+(x.dica?'<p class="rk-dica"><strong>Dica:</strong> '+esc(x.dica)+'</p>':'')
+    +'<div class="acts rk-nav">'+(i?'<button class="btn" data-act="rkVai" data-id="'+(i-1)+'">Voltar</button>':'')+(i<n-1?'<button class="btn pri" data-act="rkVai" data-id="'+(i+1)+'">Próximo</button>':'<button class="btn pri" data-act="fechar">Terminei</button>')+'</div></div>');rkAcorda();
+  if(i===n-1&&!RK.ok){RK.ok=true;moRecGuarda(RK.md);if(tab==='moldes')render(true)}}
+A.rkAbre=function(id){var md=rkModelo();if(md.er.length){toast('Confira as medidas antes.');return}var l=rkPassos(md),k=JSON.stringify([MO.tipo,md.tit,md.cru,md.t,MO.enc,MO.emenda,l.length]);if(!RK||RK.k!==k)RK={k:k,i:0};RK.l=l;RK.md=md;if(id!=='')RK.i=+id;else if(RK.i>=l.length-1){RK.i=0;RK.ok=false}rkMostra()};
+A.rkVai=function(i){if(!RK||!RK.l[+i])return;RK.i=+i;rkMostra()};
+A.moModo=function(id){MO.modo=id==='risca'?'risca':'imp';moGuarda();var r=$('#mo-res');if(r)r.innerHTML=moResHtml()};
+function moModoHtml(){return '<div class="seg" role="group" aria-label="Como fazer o molde">'+[['imp','Imprimir molde'],['risca','Riscar à mão']].map(function(x){var on=(MO.modo==='risca'?'risca':'imp')===x[0];return '<button data-act="moModo" data-id="'+x[0]+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'}
+function rkResHtml(){var md=rkModelo();if(md.er.length)return '';var n=2,h='<p class="mut">Sem impressora: um passo por vez, com desenho e medidas. Só precisa de régua, fita métrica, barbante e palito.</p><div class="acts"><button class="btn pri" data-act="rkAbre">Começar o passo a passo</button></div><p class="mut">Ou veja as peças que vai cortar. Toque numa para ir direto a ela.</p><div class="rk-cards">';
+  md.pecas.forEach(function(p){var l=rkPeca(p);if(!l.length)return;h+='<button class="rk-card" data-act="rkAbre" data-id="'+n+'"><strong>'+esc(p.guia?'Curva da alça':p.nome)+(p.qtd>1?' · faça '+p.qtd:'')+'</strong>'+(l.res||l[0].svg)+'</button>';n+=l.length});
+  return h+'</div>'}
+function moRecGuarda(md){var rec=moRec().filter(function(x){return x.tit!==md.tit||x.data!==today()});rec.unshift({data:today(),tit:md.tit,arg:md.ret.arg?md.ret.arg.id:'',argNome:md.ret.arg?md.ret.arg.nome:'',pct:md.ret.pct,chk:md.chk});lsSet(LS+'moldes-rec',JSON.stringify(rec.slice(0,10)))}
 /* conferência da retração: medida no molde (crua) x medida depois da queima; a argila guarda todas e usa a média */
 function moPodeRet(){return !ESCOLA||isDono}
 A.moConf=function(id,b){var l=moArgs(),ds=(b&&b.dataset)||{};if(!l.length){toast('Cadastre a argila em Materiais primeiro.');return}
@@ -2472,7 +2607,7 @@ auth.onAuthStateChanged(function(u){
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 /* versão do app: é o número do cache em sw.js (lulux-vNN). Mude os dois juntos. A bolinha mostra a versão aberta e fica colorida quando há uma mais nova publicada. */
-var VERSAO=34;
+var VERSAO=35;
 function versaoMostra(nova){var b=document.getElementById('versao');if(!b)return;b.textContent=nova?'v'+nova+'!':'v'+VERSAO;b.classList.toggle('nova',!!nova);b.title=nova?'Versão nova publicada. Toque para atualizar':'Toque para procurar atualização'}
 function versaoChecar(){return fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lulux-v(\d+)/.exec(t),n=m?+m[1]:0;versaoMostra(n>VERSAO?n:0);return n}).catch(function(){return 0})}
 A.atualizar=function(){var b=document.getElementById('versao');if(b)b.classList.add('gira');toast('Procurando a versão mais nova…');
