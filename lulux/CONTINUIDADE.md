@@ -1,6 +1,6 @@
 # Lulux — arquivo de continuidade
 
-Atualizado em 14/12/2026. Serve para continuar o projeto em outra conversa sem perder nada.
+Atualizado em 24/12/2026. Serve para continuar o projeto em outra conversa sem perder nada.
 
 ## Ateliês: um programa, vários ateliês
 
@@ -58,7 +58,7 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 | `firestore.rules` | Regras do Firestore do Lulux (coladas à mão no console) |
 | `seed.json` | 6 sites e 14 inspirações iniciais |
 | `estoque-inicial.json` | 4 argilas, 8 matérias-primas, 2 esmaltes e a receita de verniz, lidos das etiquetas |
-| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v32` |
+| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v33` |
 | `manifest.webmanifest` | Nome e ícones do atalho no celular |
 | `lulux.webp` | Imagem da tela de entrada |
 | `lulux-escrita.png` | Escrita "Lulux" do topo (usada como máscara, acompanha o tema) |
@@ -115,6 +115,7 @@ Regras: o dono entra sempre; os outros entram quando o e-mail está em `pessoas`
 - Fotos por Câmera ou Galeria.
 - Visual: tons de barro, botões como placas de cerâmica tortas cortadas à mão, terracota nos principais, letras em baixo-relevo preenchidas de azul-cobalto, ícones nas abas, vaso do ícone na aba Peças.
 - Ficha técnica das argilas Terra Nova (links do fabricante).
+- Aba **Moldes** nos dois ateliês: moldes de papel em tamanho real a partir das medidas da peça pronta, já aumentados pela retração de cada argila. Ver a seção própria abaixo.
 - Catálogo da Arte Brasil no cadastro de argila, esmalte e matéria-prima: busca por nome ou código e preenche nome, queima, link e anotação.
 - Botão "Ler QR code" no cadastro: câmera ao vivo ou foto. Endereço da Arte Brasil vira o produto do catálogo; outro endereço vai para a ficha técnica (argila) ou anotações.
 
@@ -142,6 +143,18 @@ Limites, ditos também na tela:
 - As cores de partida dos corantes e das argilas são **palpites**. Só os testes reais dizem a cor de verdade. Nenhum teste real foi registrado ainda.
 - O pó transparente é de 1000 °C e as argilas são de 1222 a 1245 °C: o simulador avisa e deixa escolher a queima.
 - Conferido só em tela de teste (sem Firebase e sem celular de verdade): controles, tabelas, foto com toque, salvar, editar e excluir teste, fichas de cor, receita guardada, tema escuro e o ateliê da Juliana sem simulador.
+
+## Moldes (Lulux e ateliê da Juliana)
+
+Aba **Moldes** (ícone de tesoura), para todos, alunos também. Código em `index.html`, entre os comentários `MOLDES:` e `INSPIRAÇÃO`.
+
+- Tipos: Cilindro, Cone (abre ou fecha), Tigela e vaso (perfil: pares altura × Ø do fundo à boca, cada par vira uma faixa de cone; modelos prontos Tigela, Vaso bojudo, Caneca barriguda, Floreira), Esfera em gomos (com boca, fundo reto e gargalo), Caixa (cantos de topo ou chanfro 45°, tampa com encaixe), Prato e travessa (redondo, oval, retangular com ou sem raio, flor; borda que abre só no redondo e no retangular sem raio; tampa com encaixe vira pote) e Alça (C ou D, tira com pontas para colar e gabarito da curva em tamanho real).
+- As medidas digitadas são da peça **pronta**. Tudo é multiplicado por 1/(1 − retração). A espessura digitada é a da placa crua. As tiras usam o comprimento da linha do meio da placa (π × (Ø − espessura) no cilindro), e "parede em cima do fundo" ou "em volta do fundo" muda o fundo e a altura da parede.
+- Faixas de cone: setor de coroa com arcos concêntricos, raio pela linha do meio (`moFaixa`, `moParedes`). Paredes grandes se dividem em partes iguais (Automático escolhe o menor número que cabe numa folha; se nada couber, o que gasta menos folhas). Peças maiores que a folha saem em pedaços com faixa de 1,4 cm para colar (A1, A2…).
+- PDF feito no próprio app (sem biblioteca, Helvetica, A4 vetorial, `moPdf`), com régua de 10 cm em toda folha, ficha na primeira folha (pronta, no molde, o que medir depois da queima) e tira de teste de retração (120 × 22 mm com marcas a 10 cm, sem aumento). A prévia na tela é o mesmo desenho em SVG (`moSvg`); tocar numa folha abre grande.
+- **Retração por argila**: campo `retracao` (%) no cadastro da argila; conferências em `retConf` (`data`, `cru`, `q`, `pct`, `oque`, `por`). Ao guardar uma conferência, `retracao` vira a média de todas. Sem nada anotado, usa o valor do fabricante pelo nome (Branca Premium 14%, Azul Netuno 16%, Damasco 14%, Sépia 14%; `MO_FAB`) ou 12%. No ateliê da Juliana só quem administra guarda (regra das argilas); o aluno vê a conta.
+- No aparelho: formulário em `cc-molde` e os últimos 10 PDFs baixados em `cc-moldes-rec` (com a medida a conferir e o botão Conferir).
+- Os moldes comprados (Modele Fácil, pasta Cerâmica do Marcelo) foram estudados e não são usados: página de 158 × 223 mm, imagem de ~97 dpi sem escala nem medidas, as duas metades da parede da caneca diferentes (alturas 63,5 e 66,7 mm, inclinações diferentes, arcos que não são concêntricos), tiras do prato e da caixa de flores com o comprimento exato do contorno do fundo (sem contar a espessura da placa) e nenhuma retração.
 
 ## Pendências e limites conhecidos
 
