@@ -8,6 +8,24 @@
 ],
 "itens": [
 {
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Reflexão para o Domingo Dia da Sagrada Família",
+"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/reflexao-domingo-dia-sagrada-familia.html",
+"data": "2026-12-26T07:03:00+00:00",
+"resumo": "O perdão dos pecados acontece por causa de uma atitude de amor para com os pais, pois o lar, Igreja doméstica, voltou a ser o local do encontro com Deus. Leia tudo",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2018/12/28/26509607092_ac2b903219_bAEM.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Antonio Cardoso na Canção e a Prece: Um lar abençoado",
+"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/antonio-cardoso-cancao-prece-lar-abencoado.html",
+"data": "2026-12-26T07:00:00+00:00",
+"resumo": "O cantor, compositor e catequista está presente no Programa Brasileiro da Rádio Vaticano todos os domingos com o espaço especial intitulado \"A Canção e a Prece\". No programa de…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2021/12/26/famiglia.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
 "fonte": "Diocese de Petrópolis",
 "nivel": "local",
 "titulo": "Dom Joel celebra Missa de Natal na Catedral de Petrópolis e destaca amor, paz e solidariedade",
@@ -32,7 +50,7 @@
 "link": "https://www.vaticannews.va/pt/africa/news/2026-12/terrorismo-mocambique-ataque-comunidade-crista-bispos-governo.html",
 "data": "2026-12-25T10:54:50+00:00",
 "resumo": "Uma comunidade cristã foi atacada no distrito de Nipepe, província do Niassa, norte de Moçambique, num episódio que resultou em 32 mortos e cerca de 700 deslocados. O Arcebispo de…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/novembre/13/dom-inacio-saure-presidente-da-conferencia-episcopal-de-mocambique.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/dicembre/25/dom-inacio-saure-arcebispo-de-nampula.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
 },
 {
 "fonte": "Vatican News",
@@ -132,24 +150,6 @@
 "data": "2026-12-24T11:00:00+00:00",
 "resumo": "Em entrevista ao Vatican News, o ministro do Turismo e Antiguidades da Jordânia, Emad Naim Hijazeen, fala sobre os preparativos em Betânia, além do Jordão, e convida todos os…",
 "img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/reuters/2026/01/09/11/1767955603637.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Ucrânia, bispo de Zaporizhzhia: um Natal difícil, mas esperamos pela paz",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/ucrania-guerra-dialogo-paz-igreja.html",
-"data": "2026-12-24T10:54:00+00:00",
-"resumo": "O bispo auxiliar dom Jan Sobiło, relata os dias dramáticos que antecederam o Natal em Zaporizhzhia, devastada pelos contínuos ataques russos. Ele expressa sua gratidão aos…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/ansa/2026/12/18/12/1797591751031.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Família, artistas e esportistas: as vidas interrompidas em Zaporizhzhia",
-"link": "https://www.vaticannews.va/pt/mundo/news/2026-12/ucrania-zaporizhzhia-vitimas-familias-artistas-esportistas.html",
-"data": "2026-12-24T10:42:00+00:00",
-"resumo": "Uma mãe e suas duas filhas, de 13 e 11 anos, estão entre as vítimas de um ataque contra um edifício residencial. Nos últimos dias, a violência também tirou a vida de uma…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/reuters/2026/12/22/10/1797932811126.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
 },
 {
 "fonte": "Diocese de Petrópolis",
@@ -494,5 +494,5 @@
 "img": ""
 }
 ],
-"atualizado": "2026-12-25T20:42+00:00"
+"atualizado": "2026-12-26T08:49+00:00"
 }
