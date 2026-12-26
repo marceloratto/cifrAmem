@@ -496,7 +496,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
         <button data-v="2" data-t="sm2">Suave</button>
         <button data-v="3" data-t="sm3">Muito suave</button>
       </div>
-      <span class="hint" data-t="smoothHint">Quanto mais suave, mais calmo o ponteiro, mas ele demora um pouco mais para responder.</span>
+      <span class="hint" data-t="smoothHint">Quanto mais suave, mais calmo o ponteiro. Em Muito suave, ele para no centro quando a corda está afinada; o número continua mostrando o valor medido.</span>
     </div>
     <div class="set">
       <span class="lbl" data-t="doneLbl">Mensagem “Instrumento afinado”</span>
@@ -574,7 +574,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
         <li><b>Referência:</b> 440 Hz é o padrão. Mude só para acompanhar um órgão ou piano afinado diferente.</li>
         <li><b>Nomes das notas:</b> cifra (C D E) ou Dó Ré Mi.</li>
         <li><b>Tolerância:</b> o quanto perto precisa ficar para contar como afinado.</li>
-        <li><b>Ponteiro:</b> se ele estiver muito “nervoso”, escolha Suave ou Muito suave. Também dá para trocar direto no botão à direita da nota.</li>
+        <li><b>Ponteiro:</b> Rápido, Normal e Suave mostram cada variação da corda, para afinar com mais precisão. Muito suave para no centro quando a corda está afinada e só sai se ela desafinar; o número continua mostrando o valor medido. Também dá para trocar direto no botão à direita da nota.</li>
         <li><b>Microfone (botão à esquerda da nota):</b> a barrinha mostra o som que chega e a marca vermelha mostra o limite. Toque no botão e use <b>Medir o ruído do lugar</b>: fique 2 segundos em silêncio e a sensibilidade se ajusta sozinha. Depois, se quiser, faça o ajuste manual ali mesmo. A barra precisa passar da marca quando você toca a corda.</li>
         <li><b>Sensibilidade:</b> aumente em lugar silencioso; diminua se houver barulho.</li>
       </ul>
@@ -618,7 +618,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
         <li><b>Riferimento:</b> 440 Hz è lo standard. Cambialo solo per suonare con un organo o un pianoforte accordato diversamente.</li>
         <li><b>Nomi delle note:</b> sigle (C D E) o Do Re Mi.</li>
         <li><b>Tolleranza:</b> quanto vicino bisogna arrivare per considerarla accordata.</li>
-        <li><b>Lancetta:</b> se è troppo “nervosa”, scegli Morbida o Molto morbida. Puoi cambiarla anche con il pulsante a destra della nota.</li>
+        <li><b>Lancetta:</b> Rapida, Normale e Morbida mostrano ogni variazione della corda, per accordare con più precisione. Molto morbida si ferma al centro quando la corda è accordata e si sposta solo se si scorda; il numero continua a mostrare il valore misurato. Puoi cambiarla anche con il pulsante a destra della nota.</li>
         <li><b>Microfono (pulsante a sinistra della nota):</b> la barretta mostra il suono che arriva e il segno rosso mostra la soglia. Tocca il pulsante e usa <b>Misura il rumore del luogo</b>: resta 2 secondi in silenzio e la sensibilità si regola da sola. Poi, se vuoi, fai la regolazione manuale lì stesso. La barra deve superare il segno quando suoni la corda.</li>
         <li><b>Sensibilità:</b> aumentala in un luogo silenzioso; diminuiscila se c’è rumore.</li>
       </ul>
@@ -663,7 +663,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
 <script>
 (function () {
 'use strict';
-var VERSAO = 'v19';
+var VERSAO = 'v20';
 
 /* ---------- Música ---------- */
 var LETTERS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -746,7 +746,7 @@ var T = {
     refLbl: 'Referência (Lá 4)', refHint: 'Use 440 Hz no padrão. Ajuste para acompanhar um órgão ou piano que esteja um pouco diferente.',
     tapToStart: 'Toque para começar', tapToStartMsg: 'O microfone está ligado. Toque na tela para o afinador começar a ouvir.',
     doneTitle: 'Parabéns!', doneMsg: 'Instrumento afinado!', doneOk: 'Tocar!', doneAgain: 'Conferir de novo',
-    smooth: 'Ponteiro', sm0: 'Rápido', sm1: 'Normal', sm2: 'Suave', sm3: 'Muito suave', smoothHint: 'Quanto mais suave, mais calmo o ponteiro, mas ele demora um pouco mais para responder.',
+    smooth: 'Ponteiro', sm0: 'Rápido', sm1: 'Normal', sm2: 'Suave', sm3: 'Muito suave', smoothHint: 'Quanto mais suave, mais calmo o ponteiro. Em Muito suave, ele para no centro quando a corda está afinada; o número continua mostrando o valor medido.',
     names: 'Nomes das notas', namesLetters: 'C D E (cifra)', namesSolf: 'Dó Ré Mi', tol: 'Tolerância para “afinado”',
     sens: 'Sensibilidade do microfone', sensHint: 'Aumente em lugares silenciosos; diminua se houver muito barulho em volta.',
     stretch: 'Afinação esticada do piano (curva de Railsback aproximada)', wake: 'Manter a tela ligada',
@@ -787,7 +787,7 @@ var T = {
     refLbl: 'Riferimento (La 4)', refHint: 'Lo standard è 440 Hz. Cambialo per suonare con un organo o un pianoforte accordato un po’ diversamente.',
     tapToStart: 'Tocca per iniziare', tapToStartMsg: 'Il microfono è attivo. Tocca lo schermo perché l’accordatore inizi ad ascoltare.',
     doneTitle: 'Complimenti!', doneMsg: 'Strumento accordato!', doneOk: 'Suoniamo!', doneAgain: 'Ricontrolla',
-    smooth: 'Lancetta', sm0: 'Rapida', sm1: 'Normale', sm2: 'Morbida', sm3: 'Molto morbida', smoothHint: 'Più è morbida, più la lancetta è calma, ma impiega un po’ di più a rispondere.',
+    smooth: 'Lancetta', sm0: 'Rapida', sm1: 'Normale', sm2: 'Morbida', sm3: 'Molto morbida', smoothHint: 'Più è morbida, più la lancetta è calma. Con Molto morbida si ferma al centro quando la corda è accordata; il numero continua a mostrare il valore misurato.',
     names: 'Nomi delle note', namesLetters: 'C D E (sigle)', namesSolf: 'Do Re Mi', tol: 'Tolleranza per “accordato”',
     sens: 'Sensibilità del microfono', sensHint: 'Aumentala nei luoghi silenziosi; diminuiscila se c’è molto rumore intorno.',
     stretch: 'Accordatura allargata del pianoforte (curva di Railsback approssimata)', wake: 'Tieni lo schermo acceso',
@@ -1138,7 +1138,7 @@ $('classic').addEventListener('change', function () { prefs.classic = this.check
   if (/#lab\b/.test(location.hash)) setTimeout(function () { labOpen(true); }, 0);   // depois que o resto do script carregou
 })();
 // leitura do estado para diagnóstico (testes e laboratório)
-window.__accordatore = function () { return { lock: lockIdx, listen: listenM, have: haveReading, c: dispCents, fine: segOn, precise: precise, onset: onsetIdx, worklet: useWorklet, gaps: gapCount, mode: lab.mode, last: lab.last }; };
+window.__accordatore = function () { return { lock: lockIdx, listen: listenM, have: haveReading, c: dispCents, fine: segOn, precise: precise, trava: trava.on, onset: onsetIdx, worklet: useWorklet, gaps: gapCount, mode: lab.mode, last: lab.last }; };
 window.__accordatoreLab = function (m) { lab.mode = m; segStop(); };
 function paintLab() { [].forEach.call($('labMode').children, function (b) { b.setAttribute('aria-pressed', b.dataset.v === lab.mode); }); }
 function labOpen(v) { $('lab').hidden = !v; paintLab(); }
@@ -1504,7 +1504,7 @@ function median(a) { var s = a.slice().sort(function (x, y) { return x - y; }); 
 
 function markTuned(now, idx) {
   // não marca durante o ataque
-  if (Math.abs(dispCents) <= prefs.tol && now - onsetAt > 450) {
+  if ((Math.abs(dispCents) <= prefs.tol || (trava.on && prefs.smooth === 3 && shownMidi === trava.m)) && now - onsetAt > 450) {
     if (!inTuneSince) inTuneSince = now;
     else if (now - inTuneSince > 700 && idx >= 0 && !tunedSet[idx]) {
       tunedSet[idx] = true; updateLockUI();
@@ -1719,14 +1719,36 @@ function renderIdleText() {
 }
 
 var numC = 0, numT = 0;   // último número escrito na tela
+/* Ponteiro em "Muito suave": trava no centro. Entra quando a corda fica 0,25 s dentro da tolerância e só sai se passar
+   1 cent além dela por 0,15 s. O número e o estroboscópio continuam mostrando o valor medido. Os outros níveis não travam. */
+var trava = { on: false, dentro: 0, fora: 0, m: null, toque: 0, confere: false };
+function travaPonteiro(c, now) {
+  if (prefs.smooth !== 3 || shownMidi !== trava.m) { trava.on = false; trava.dentro = trava.fora = 0; trava.m = shownMidi; }
+  if (prefs.smooth !== 3) return false;
+  if (onsetAt !== trava.toque) { trava.toque = onsetAt; trava.confere = true; trava.dentro = trava.fora = 0; }   // toque novo: tem de provar de novo que está afinada
+  var a = Math.abs(c), dt = now - onsetAt;   // dt = tempo desde o toque
+  if (!trava.on) {
+    if (a > prefs.tol) trava.dentro = 0;
+    else if (!trava.dentro) trava.dentro = now;
+    else if (now - trava.dentro >= 250) { trava.on = true; trava.confere = false; trava.fora = 0; }
+  } else {
+    if (dt >= 450 && a <= prefs.tol) trava.confere = false;
+    // no ataque a corda sobe sozinha (até uns 12 cents num toque forte): não solta por isso
+    if (a <= prefs.tol + (dt < 450 ? 15 : dt < 800 || !trava.confere ? 1 : 0)) trava.fora = 0;
+    else if (!trava.fora) trava.fora = now;
+    else if (now - trava.fora >= 150) { trava.on = false; trava.dentro = 0; }
+  }
+  return trava.on;
+}
 function frame(now) {
   try { analyse(now); } catch (e) { if (!frame.err) { frame.err = 1; console.error(e); } }
   var card = $('card');
   var fresh = haveReading && now - lastGood < 1200;
-  var state = 'none';
+  var state = 'none', preso = false;
   if (fresh) {
     var c = dispCents, ac = Math.abs(c);
-    state = ac <= prefs.tol ? 'in' : (c < 0 ? 'flat' : 'sharp');
+    preso = travaPonteiro(c, now);
+    state = preso || ac <= prefs.tol ? 'in' : (c < 0 ? 'flat' : 'sharp');
     var txt;
     if (state === 'in') txt = L().inTune;
     else if (inst.tunings) txt = c < 0 ? (ac > 50 ? L().lowFar : L().low) : (ac > 50 ? L().highFar : L().high);
@@ -1751,7 +1773,7 @@ function frame(now) {
   $('prec').hidden = !(fresh && precise);
   labTick(now);
   updateQuickLevel();
-  drawMeter(fresh ? dispCents : null, state);
+  drawMeter(fresh ? (preso ? 0 : dispCents) : null, state);
   drawStrobe(now, fresh ? dispCents : null, state);
   requestAnimationFrame(frame);
 }
