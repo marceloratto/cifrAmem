@@ -1,6 +1,6 @@
 # Agenda Pastoral Familiar — arquivo de continuidade
 
-Escrito em 07/12/2026, na versão **212** da agenda (atualizado em 27/12/2026, versão **221**), para continuar o trabalho em outra conta do Claude sem perder contexto. Quem ler isto (pessoa ou Claude) deve conseguir retomar de onde parou.
+Escrito em 07/12/2026, na versão **212** da agenda (atualizado em 27/12/2026, versão **222**), para continuar o trabalho em outra conta do Claude sem perder contexto. Quem ler isto (pessoa ou Claude) deve conseguir retomar de onde parou.
 
 **Como usar:** numa conversa nova, anexe este arquivo (ou peça para ler `agenda-pastoral-fonte/CONTINUAR.md` no repositório) e diga: "Leia o arquivo de continuidade da Agenda Pastoral e siga as regras de trabalho dele."
 
@@ -88,7 +88,7 @@ O script imprime a versão publicada (`var APPV='NNN · data hora'`). Na fonte, 
 | t56 | Cancelar evento e avisos parecidos | 18 ok |
 | t57 | Evento online | 11 ok |
 | t58 | Link pelo quadro "Reunião online" | 6 ok |
-| t63 | "Em família" no aplicativo (usa `fdb.js`, um Firestore em memória, `msg-familia.txt` e `arte-teste.png`; com o jsPDF local testa também o PDF) | 88 ok |
+| t63 | "Em família" no aplicativo (usa `fdb.js`, um Firestore em memória, `msg-familia.txt` e `arte-teste.png`; com o jsPDF local testa também o PDF) | 89 ok |
 | t64 | Página do link "Em família" (servidor local e Firestore simulado) | 33 ok |
 
 ## 6. Firebase: regras
@@ -152,6 +152,7 @@ O script imprime a versão publicada (`var APPV='NNN · data hora'`). Na fonte, 
 | 219 | Cobrança do backup só depois de o servidor responder |
 | 220 | **Em família**: convite para rezar em casa, com link sem login, Fizemos, álbum e relatório |
 | 221 | Em família: quem não tem cadastro marca Fizemos na página do link, dizendo só a paróquia |
+| 222 | Em família: copiar o link e passo a passo para o Instagram, na tela Mandar o convite |
 
 Decisões que ele tomou e não devem ser refeitas: WhatsApp do aniversariante no aviso foi **cancelado** (exigiria mudar os termos de uso); avaliação do INAPAF é por dia (por isso pede voto duas vezes); turnos são criados depois de salvar o evento.
 
