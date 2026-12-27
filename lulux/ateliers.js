@@ -50,7 +50,7 @@ window.ATELIES = {
     escola: true,                           // aba Aulas, turmas, horários e pedidos de cadastro
     simulador: true,                        // simulador de verniz na aba Testes (cores e receitas: só quem administra muda)
     textos: { fora: 'Trazido de casa ou de outro lugar, por exemplo.', argilaFora: 'Argila trazida de fora…', pedirA: 'à Juliana', professora: 'a Juliana' },
-    // Aulas, do folheto "Aulas de Cerâmica". A frequência e o valor são de cada aluno.
+    // Aulas, do folheto "Aulas de Cerâmica". Estes valores são só o começo: a Juliana muda em Configurações do ateliê.
     aulas: {
       dias: [2, 3, 4, 5, 6],                // terça a sábado (0 = domingo)
       periodos: [
@@ -60,7 +60,8 @@ window.ATELIES = {
       ],
       planos: [
         { freq: '15', nome: 'Quinzenal', valor: 180 },
-        { freq: '7', nome: 'Semanal', valor: 300 }
+        { freq: '7', nome: 'Semanal', valor: 300 },
+        { freq: '2x', nome: 'Duas vezes por semana', valor: '' }   // sem valor: cobra duas semanais
       ],
       avisos: ['Aulas de 2 horas.', 'Aulas livres e projetos personalizados, individuais ou em grupo.', 'Argilas e queimas são cobradas à parte.']
     },

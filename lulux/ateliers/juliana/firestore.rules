@@ -117,8 +117,9 @@ service cloud.firestore {
       allow read, write: if dono();
     }
     // configurações do ateliê (nomes das etapas, valores, Pix): alunos leem, só a professora muda
+    // "precos" (valor dos planos) aparece também para quem está fazendo o pedido de cadastro
     match /config/{id} {
-      allow read: if membro();
+      allow read: if membro() || (logado() && id == 'precos');
       allow write: if professora();
     }
     // financeiro: só entre a professora e cada aluno
