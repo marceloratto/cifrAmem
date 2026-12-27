@@ -76,12 +76,20 @@ details>summary::-webkit-details-marker{display:none}
 #rezar.acesa #texto p.pri::first-letter{color:var(--chama)}
 #rezar.acesa #texto a{color:var(--chama)}
 @keyframes arde{0%{transform:scale(1,1) rotate(-1.2deg)}45%{transform:scale(.96,1.05) rotate(.8deg)}100%{transform:scale(1.03,.97) rotate(1.4deg)}}
+#fizemos{border-top:1px solid var(--linha);padding:1.7rem 0 1.9rem}
+#fizemos h2{margin-bottom:.6rem}
+#fizemos .soma{font-size:1.28rem;margin-bottom:.7em}
+#fizemos .soma b{font-weight:800;color:var(--rubrica)}
+#fizemos .bt.cheio{min-height:64px;font-size:1.3rem}
+#fizemos label{display:block;font-weight:700;margin:.2rem 0 .35rem}
+#fizemos select{font:700 1.08rem/1.25 "Alegreya Sans",system-ui,sans-serif;color:var(--tinta);width:100%;min-height:56px;border:2px solid var(--tinta);border-radius:6px;background:#fff;padding:.4rem .7rem;margin-bottom:.8rem;text-overflow:ellipsis}
+#fizemos .st{min-height:1.4em;margin:.5rem 0 0;color:var(--rubrica);font-size:1.08rem}
+#fizemos .cad{margin-top:1.2rem;padding-top:1.1rem;border-top:1px dashed var(--linha)}
 .recado{border-top:1px solid var(--linha);padding-top:1.5rem;padding-bottom:.8rem}
 .recado h2{margin-bottom:.7rem}
 .mandar{border-top:1px solid var(--linha);padding-top:1.6rem;padding-bottom:1.8rem;display:grid;gap:.7rem}
 .mandar h2{margin-bottom:.2rem}
 .mandar p{margin:0}
-.pasto{margin-top:.2rem;display:grid;gap:.7rem}
 footer{border-top:1px solid var(--linha);color:var(--cinza);font-size:1.02rem;padding:1.2rem 0 2.6rem}
 footer .col{display:flex;gap:.9rem;align-items:center}
 footer img{width:54px;height:54px;border-radius:50%;flex:none}
@@ -106,6 +114,7 @@ footer p{margin:0;line-height:1.35}
 var SITE='https://www.ciframem.com.br/agenda-pastoral/',pag=document.getElementById('pag'),cfg=window.AGP_FIREBASE||{};
 var m=/^\?(?:id=)?([\w~%.-]{3,120})/.exec(location.search||''),id='';
 try{id=m?decodeURIComponent(m[1]):''}catch(e){}
+var DOC=null,FZ=null,MARCOU=false;
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 // texto com links: endereços e, quando se fala de Instagram, os perfis com @
@@ -162,6 +171,8 @@ function mostra(d){
   function ap(){tx.style.setProperty('--z',TZ[z]+'rem')}t.appendChild(lz);c.appendChild(t);
   var tx=el('div');tx.id='texto';var ps=paras(tx,d.orac,false);if(ps.length>1&&ps[0].textContent.length<40&&!/^am[ée]m/i.test(ps[1].textContent)){ps[0].appendChild(el('br'));while(ps[1].firstChild)ps[0].appendChild(ps[1].firstChild);ps[1].remove();ps.splice(1,1)}if(ps[0]&&/^[A-Za-zÀ-ÿ]/.test(ps[0].textContent))ps[0].className='pri';
   ps.forEach(function(p){if(/^am[ée]m[.!]*$/i.test(p.textContent.trim())){var w=el('b','',p.textContent.trim());p.textContent='';p.appendChild(w)}});c.appendChild(tx);ap();rz.appendChild(c);f.appendChild(rz)}
+ // já rezaram? (preenchida quando chega a contagem)
+ s=el('section');s.id='fizemos';f.appendChild(s);
  // recado final
  if(d.rec){c=el('section','col recado');c.appendChild(el('h2','','Recado da coordenação'));paras(c,d.rec,insta);f.appendChild(c)}
  // mandar adiante
@@ -170,21 +181,52 @@ function mostra(d){
  a=el('a','bt cheio','Mandar no WhatsApp');a.href='https://wa.me/?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';du.appendChild(a);
  b=el('button','bt','Copiar o link');b.type='button';b.onclick=function(){var ok=function(){st.textContent='Link copiado.'},no=function(){st.textContent='Copie o endereço que aparece no alto do navegador.'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(L).then(ok,no);else no()};du.appendChild(b);c.appendChild(du);
  var st=el('p');st.id='status';st.setAttribute('aria-live','polite');c.appendChild(st);
- var pa=el('div','pasto');pa.appendChild(el('p','','É da Pastoral Familiar? Entre na agenda, marque “Fizemos” e ponha a foto da sua família.'));a=el('a','bt','Abrir na agenda');a.href='../#em-familia-'+encodeURIComponent(id);pa.appendChild(a);c.appendChild(pa);f.appendChild(c);
+ f.appendChild(c);
  // rodapé
- var ft=el('footer');c=el('div','col');a=el('img');a.src='../icon-192.png';a.alt='';c.appendChild(a);s=el('p','',String(d.quem||'Pastoral Familiar').replace(' · ',', ')+'. Esta página não pede nenhum dado seu. ');b=el('a','nimp','Imprimir');b.href='#';b.onclick=function(e){e.preventDefault();window.print()};s.appendChild(b);c.appendChild(s);ft.appendChild(c);f.appendChild(ft);
- pag.textContent='';pag.appendChild(f)}
-// dados: leitura pública do Firestore (só o texto do convite e a arte; nunca nomes nem fotos das famílias)
+ var ft=el('footer');c=el('div','col');a=el('img');a.src='../icon-192.png';a.alt='';c.appendChild(a);s=el('p','',String(d.quem||'Pastoral Familiar').replace(' · ',', ')+'. Esta página não pede nome, telefone nem e-mail. ');b=el('a','nimp','Imprimir');b.href='#';b.onclick=function(e){e.preventDefault();window.print()};s.appendChild(b);c.appendChild(s);ft.appendChild(c);f.appendChild(ft);
+ pag.textContent='';pag.appendChild(f);DOC=d;poeFz()}
+// "Fizemos" para quem não tem cadastro: grava só a paróquia escolhida, uma vez por celular; quem soma é o aplicativo da coordenação
+function chaveFz(){return 'emf-fz-'+id+(DOC&&DOC.rep?'-'+hojeIso():'')}
+function somaTx(n,p){var x=el('p','soma');x.appendChild(el('b','',n+(n===1?' família':' famílias')+(p?' de '+p+(p===1?' paróquia':' paróquias'):'')));x.appendChild(document.createTextNode(n===1?' já rezou.':' já rezaram.'));return x}
+function poeFz(){
+ var s=document.getElementById('fizemos');if(!s||!DOC)return;var d=DOC,z=FZ||{},h=hojeIso(),c=el('div','col'),n=+z.tg||0,p=+z.tp||0,fim=d.fim||d.date||'',lim='',a,b,st;
+ if(fim){var x=new Date(fim+'T12:00:00');x.setDate(x.getDate()+15);lim=x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}
+ var aberto=z.aberto===true,antes=!!d.date&&h<d.date,passou=!d.rep&&!!lim&&h>lim,ja=MARCOU||ls(chaveFz())==='1';
+ function agenda(t){var g=el('div','cad');g.appendChild(el('p','',t));a=el('a','bt','Abrir na agenda');a.href='../#em-familia-'+encodeURIComponent(id);g.appendChild(a);c.appendChild(g)}
+ s.textContent='';s.appendChild(c);
+ if(ja){c.appendChild(el('h2','','Obrigado! A família de vocês está contada'));if(MARCOU&&n<MARCOU)n=MARCOU;if(n>1)c.appendChild(somaTx(n,p));return}
+ if(antes){c.appendChild(el('h2','','Depois de rezar'));c.appendChild(el('p','',(aberto?'No dia, depois de rezar, voltem a este link e toquem em “Fizemos”. ':'No dia, depois de rezar, quem tem cadastro marca “Fizemos” na agenda. ')+'Assim a coordenação sabe quantas famílias rezaram.'));agenda('É agente da Pastoral Familiar, com cadastro? Na agenda dá também para pôr a foto da família.');return}
+ if(!aberto||passou){c.appendChild(el('h2','','É da Pastoral Familiar?'));if(n>1)c.appendChild(somaTx(n,p));agenda('Entre na agenda, marque “Fizemos” e ponha a foto da sua família.');return}
+ c.appendChild(el('h2','','Vocês já rezaram?'));if(n>1)c.appendChild(somaTx(n,p));
+ c.appendChild(el('p','','Toquem em “Fizemos”, e a coordenação fica sabendo quantas famílias rezaram. Não precisa dizer o nome.'));
+ b=el('button','bt cheio','Fizemos');b.type='button';c.appendChild(b);var fo=el('div');fo.hidden=true;c.appendChild(fo);
+ b.onclick=function(){b.hidden=true;fo.hidden=false;
+  var l=el('label','','De qual paróquia vocês são?'),q=el('select');l.htmlFor=q.id='paroquia';function op(v,t){var o=el('option','',t);o.value=v;q.appendChild(o)}
+  op('','Toque para escolher');(z.pars||[]).forEach(function(v){op(v,String(v).replace(/^Par[óo]quia /,''))});op('-','Outra, ou não sei');fo.appendChild(l);fo.appendChild(q);
+  var g=el('button','bt cheio','Contar a nossa família');g.type='button';fo.appendChild(g);st=el('p','st');st.setAttribute('aria-live','polite');fo.appendChild(st);q.focus();q.onchange=function(){st.textContent=''};
+  g.onclick=function(){if(!q.value){st.textContent='Escolha a paróquia. Se não estiver na lista, escolha “Outra, ou não sei”.';q.focus();return}
+   g.disabled=true;st.textContent='Contando…';marca(q.value==='-'?'':q.value).then(function(){MARCOU=n+1;ls(chaveFz(),'1');poeFz();document.getElementById('fizemos').scrollIntoView({block:'center'})},function(e){g.disabled=false;st.textContent=e&&e.st===403?'A contagem deste convite não está aberta agora.':'Não deu para contar agora. Confira a internet e tente de novo.'})}};
+ agenda('É agente da Pastoral Familiar, com cadastro? Então marque na agenda, para a família não contar duas vezes. Lá também dá para pôr a foto.')}
+function marca(par){
+ var dev=ls('emf-dev');if(!dev){dev=Math.random().toString(36).slice(2,10)+Date.now().toString(36);ls('emf-dev',dev)}
+ var did='fz-'+id+'-'+dev+(DOC.rep?'-'+hojeIso():''),b={form:'fz-'+id,ag:String(FZ.ag||''),nome1:'Família',tel:'-',paroquia:par,dia:hojeIso(),quando:new Date().toISOString()},f={};for(var k in b)f[k]={stringValue:b[k]};
+ return tempo(fetch(BASE+'inscritos?documentId='+encodeURIComponent(did)+'&'+CH,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:f})}),12000).then(function(r){
+  if(r.ok||r.status===409)return;var e=new Error('http '+r.status);e.st=r.status;throw e}).catch(function(e){if(e.st===403)throw e;
+  return tempo(sdk().then(function(db){return db.collection('inscritos').doc(did).set(b)}),20000).catch(function(x){if(x&&x.code==='permission-denied')x.st=403;throw x})})}
+function buscaFz(){return tempo(fetch(BASE+'formularios/fz-'+encodeURIComponent(id)+'?'+CH),12000).then(function(r){return r.ok?r.json():null}).then(function(j){FZ=j?campos(j.fields):{};poeFz()}).catch(function(){FZ=FZ||{};poeFz()})}
+// dados: leitura pública do Firestore (só o texto do convite, a arte e os totais; nunca nomes nem fotos das famílias)
+var BASE='https://firestore.googleapis.com/v1/projects/'+cfg.projectId+'/databases/(default)/documents/',CH='key='+encodeURIComponent(cfg.apiKey||'');
 function val(v){if(!v)return'';if('stringValue'in v)return v.stringValue;if('booleanValue'in v)return v.booleanValue;if('integerValue'in v)return +v.integerValue;if('doubleValue'in v)return v.doubleValue;if('arrayValue'in v)return(v.arrayValue.values||[]).map(val);if('mapValue'in v)return campos(v.mapValue.fields);return''}
 function campos(f){var o={};for(var k in f||{})o[k]=val(f[k]);return o}
 function tempo(p,ms){return new Promise(function(ok,no){var t=setTimeout(function(){no(new Error('tempo'))},ms);p.then(function(x){clearTimeout(t);ok(x)},function(e){clearTimeout(t);no(e)})})}
 function porRest(){
- return fetch('https://firestore.googleapis.com/v1/projects/'+cfg.projectId+'/databases/(default)/documents/formularios/fam-'+encodeURIComponent(id)+'?key='+encodeURIComponent(cfg.apiKey||'')).then(function(r){
+ return fetch(BASE+'formularios/fam-'+encodeURIComponent(id)+'?'+CH).then(function(r){
   if(r.status===404)return null;if(!r.ok)throw new Error('http '+r.status);return r.json().then(function(j){return campos(j.fields)})})}
 function script(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 // se o caminho curto falhar, usa a biblioteca do Firebase, a mesma da agenda
-function porSdk(){var B='https://www.gstatic.com/firebasejs/10.14.1/firebase-';
- return script(B+'app-compat.js').then(function(){return script(B+'firestore-compat.js')}).then(function(){if(!firebase.apps.length)firebase.initializeApp(cfg);return firebase.firestore().collection('formularios').doc('fam-'+id).get()}).then(function(s){return s.exists?s.data():null})}
+function sdk(){var B='https://www.gstatic.com/firebasejs/10.14.1/firebase-';if(window.firebase&&firebase.firestore)return Promise.resolve(firebase.firestore());
+ return script(B+'app-compat.js').then(function(){return script(B+'firestore-compat.js')}).then(function(){if(!firebase.apps.length)firebase.initializeApp(cfg);return firebase.firestore()})}
+function porSdk(){return sdk().then(function(db){return db.collection('formularios').doc('fam-'+id).get()}).then(function(s){return s.exists?s.data():null})}
 function guarda(d){var J=JSON.stringify(d);try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(/^emf-d-/.test(k)&&k!=='emf-d-'+id)localStorage.removeItem(k)}}catch(e){}ls('emf-d-'+id,J);return J}
 function busca(){
  var ant=ls('emf-d-'+id),mostrou=false;if(ant){try{mostra(JSON.parse(ant));mostrou=true}catch(e){}}
@@ -194,7 +236,7 @@ function busca(){
  },function(){if(!mostrou)aviso('Sem internet agora','Confira a conexão do celular e tente de novo.','Tentar de novo',function(){pag.textContent='';aviso('Abrindo o convite…','');busca()})})}
 if(!id)aviso('Falta um pedaço do link','Abra de novo o link que você recebeu no WhatsApp, inteiro.');
 else if(!cfg.projectId)aviso('Sem internet agora','Confira a conexão do celular e tente de novo.','Tentar de novo',function(){location.reload()});
-else busca();
+else{busca();buscaFz()}
 })();
 </script>
 <!-- Contagem de acessos anônima (GoatCounter, sem cookies) -->
