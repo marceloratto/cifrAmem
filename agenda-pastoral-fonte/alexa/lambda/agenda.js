@@ -62,6 +62,7 @@ function faixaTxt(h, hf) {
   return a.replace(/^às /, 'das ').replace(/^à /, 'da ').replace(/^ao /, 'do ').replace(/ horas$/, '') + ' às ' + b;
 }
 function ondeTxt(e) {
+  if (e.fam) return 'em família, cada um em sua casa';
   if (e.onde === 'on') return 'online';
   const l = e.local || e.sede || '';
   return l ? (e.onde === 'mix' ? `em ${l} e online` : `em ${l}`) : (e.onde === 'mix' ? 'presencial e online' : '');

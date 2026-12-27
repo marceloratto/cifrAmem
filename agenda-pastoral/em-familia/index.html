@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Em família: um convite para rezar em casa</title>
+<meta name="description" content="Abra para ver como fazer e rezar com os seus. Não precisa de senha.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agenda da Pastoral Familiar">
+<meta property="og:title" content="Em família: um convite para rezar em casa">
+<meta property="og:description" content="Abra para ver como fazer e rezar com os seus. Não precisa de senha.">
+<meta property="og:image" content="https://www.ciframem.com.br/agenda-pastoral/em-familia/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="preload" href="alegreya.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Como nos livros da missa: em vermelho, o que fazer (as rubricas); em preto, o que rezar. */
+@font-face{font-family:Alegreya;src:url(alegreya.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(alegreya-sans.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--papel:#fff;--tinta:#231a18;--rubrica:#a01c2c;--cinza:#6b605c;--linha:#e4dedb;--noite:#1a1b33;--luz:#ffe6b8;--chama:#ffb347;--z:1.42rem}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.2rem/1.5 Alegreya,Georgia,"Times New Roman",serif}
+.col{max-width:38rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--rubrica);text-underline-offset:.15em}
+h1,h2{font-weight:800;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,9.4vw,3rem);letter-spacing:-.01em}
+h2{font-size:1.65rem}
+p{margin:0 0 .8em}
+.bt{font:700 1.12rem/1.2 "Alegreya Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;width:100%;padding:.6rem 1rem;border:2px solid var(--tinta);border-radius:6px;background:none;color:var(--tinta);text-decoration:none;cursor:pointer}
+.bt.cheio{background:var(--rubrica);border-color:var(--rubrica);color:#fff}
+.bt:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--chama);outline-offset:3px}
+#arte{display:block;width:100%;padding:0;border:0;background:var(--noite);cursor:zoom-in}
+#arte img{display:block;width:100%;max-width:38rem;height:auto;margin:0 auto}
+.abre{padding-top:1.6rem;padding-bottom:1.4rem}
+.abre .quando{font-size:1.35rem;font-weight:600;margin:.7rem 0 .1rem}
+.abre .quem{color:var(--cinza);margin:0}
+.semarte{background:var(--noite);color:var(--luz)}
+.semarte .abre{padding-top:3rem;padding-bottom:2.2rem}
+.semarte .abre .quem{color:var(--luz)}
+.convite{padding-bottom:.6rem}
+details>summary{cursor:pointer;color:var(--rubrica);text-decoration:underline;min-height:44px;display:flex;align-items:center;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+.fazer{border-top:1px solid var(--linha);padding-top:1.5rem;padding-bottom:1.8rem}
+.fazer .chave{color:var(--cinza);margin:.35rem 0 1.1rem;font-size:1.08rem}
+.fazer .chave b{color:var(--rubrica);font-weight:700}
+.passos{list-style:none;margin:0 0 1.4rem;padding:0;counter-reset:p;color:var(--rubrica)}
+.passos li{counter-increment:p;position:relative;padding:0 0 0 2.6rem;margin:0 0 .95rem;font-size:1.28rem;line-height:1.38}
+.passos li::before{content:counter(p);position:absolute;left:0;top:-.16em;font-size:2.1rem;font-weight:800;line-height:1.15}
+#rezar{padding:1.6rem 0 2.2rem;border-top:1px solid var(--linha);transition:background-color .9s,color .9s}
+.vela{display:flex;align-items:flex-end;gap:1.1rem;margin-bottom:1.5rem}
+.vela svg{flex:none;width:58px;height:118px;overflow:visible}
+.vela .chamas{opacity:0;transition:opacity .7s;transform-origin:29px 50px}
+.vela div{flex:1;min-width:0}
+.vela p{margin:.5rem 0 0;color:var(--cinza);font-size:1.02rem;line-height:1.35}
+.titor{display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between;margin-bottom:1rem}
+.letra{display:flex;gap:.45rem;flex:none}
+.letra button{font:700 1.15rem/1 "Alegreya Sans",system-ui,sans-serif;width:50px;height:50px;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;cursor:pointer}
+#texto{font-size:var(--z);line-height:1.52}
+#texto p{margin:0 0 .85em}
+#texto p.pri::first-letter{float:left;font-size:3.15em;line-height:.78;font-weight:800;color:var(--rubrica);padding:.07em .09em 0 0;transition:color .9s}
+#texto b{font-weight:800}
+#rezar.acesa{background:var(--noite);color:var(--luz);border-top-color:var(--noite)}
+#rezar.acesa .chamas{opacity:1;animation:arde 2.3s ease-in-out infinite alternate}
+#rezar.acesa .vela p{color:var(--luz)}
+#rezar.acesa .bt{border-color:var(--luz);color:var(--luz)}
+#rezar.acesa #texto p.pri::first-letter{color:var(--chama)}
+#rezar.acesa #texto a{color:var(--chama)}
+@keyframes arde{0%{transform:scale(1,1) rotate(-1.2deg)}45%{transform:scale(.96,1.05) rotate(.8deg)}100%{transform:scale(1.03,.97) rotate(1.4deg)}}
+.recado{border-top:1px solid var(--linha);padding-top:1.5rem;padding-bottom:.8rem}
+.recado h2{margin-bottom:.7rem}
+.mandar{border-top:1px solid var(--linha);padding-top:1.6rem;padding-bottom:1.8rem;display:grid;gap:.7rem}
+.mandar h2{margin-bottom:.2rem}
+.mandar p{margin:0}
+.pasto{margin-top:.2rem;display:grid;gap:.7rem}
+footer{border-top:1px solid var(--linha);color:var(--cinza);font-size:1.02rem;padding:1.2rem 0 2.6rem}
+footer .col{display:flex;gap:.9rem;align-items:center}
+footer img{width:54px;height:54px;border-radius:50%;flex:none}
+footer p{margin:0;line-height:1.35}
+.aviso{padding-top:3.4rem;padding-bottom:3rem;min-height:60vh}
+.aviso h1{font-size:2rem;margin-bottom:.8rem}
+.aviso .bt{margin-top:1.2rem}
+#status{min-height:1.4em;color:var(--cinza);font-size:1.05rem}
+#grande{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9;background:rgba(10,8,14,.95);overflow:auto;padding:0;border:0;width:100%;cursor:zoom-out;display:block}
+#grande img{display:block;width:100%;max-width:60rem;margin:0 auto}
+@media(min-width:44rem){#arte img{max-width:30rem}.mandar .dois{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{#arte,.vela,.letra,.mandar,.nimp,footer img{display:none!important}body{font-size:12pt}#rezar,#rezar.acesa{background:none;color:#000}#texto{font-size:14pt}.fazer,#rezar,.recado{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main id="pag"><div class="col aviso"><h1>Abrindo o convite…</h1><noscript><p>Para ver este convite, ligue o JavaScript do navegador.</p></noscript></div></main>
+<script src="../firebase-config.js"></script>
+<script>
+(function(){
+'use strict';
+var SITE='https://www.ciframem.com.br/agenda-pastoral/',pag=document.getElementById('pag'),cfg=window.AGP_FIREBASE||{};
+var m=/^\?(?:id=)?([\w~%.-]{3,120})/.exec(location.search||''),id='';
+try{id=m?decodeURIComponent(m[1]):''}catch(e){}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+// texto com links: endereços e, quando se fala de Instagram, os perfis com @
+function poe(n,s,insta){
+ var re=/(https?:\/\/[^\s<>"]+)|(^|[\s(])@([A-Za-z0-9_.]{3,30})/g,i=0,k,a;
+ while((k=re.exec(s))){
+  if(k[3]&&!insta)continue;
+  var ini=k.index+(k[2]||'').length,tx=k[1]||'@'+k[3],sobra=/[.,;:!?)]+$/.exec(tx);if(sobra)tx=tx.slice(0,-sobra[0].length);
+  n.appendChild(document.createTextNode(s.slice(i,ini)));a=el('a','',tx);a.href=k[1]?tx:'https://www.instagram.com/'+tx.slice(1)+'/';a.target='_blank';a.rel='noopener';n.appendChild(a);i=ini+tx.length}
+ n.appendChild(document.createTextNode(s.slice(i)))}
+function paras(onde,s,insta){
+ return String(s||'').split(/\n\s*\n/).filter(function(x){return x.trim()}).map(function(b){
+  var p=el('p');b.trim().split('\n').forEach(function(l,j){if(j)p.appendChild(el('br'));poe(p,l,insta)});onde.appendChild(p);return p})}
+function hojeIso(){var n=new Date();return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2)}
+function aviso(t,x,bt,fn){
+ var c=el('div','col aviso');c.appendChild(el('h1','',t));paras(c,x);
+ if(bt){var b=el('button','bt cheio',bt);b.type='button';b.onclick=fn;c.appendChild(b)}
+ var a=el('a','bt','Conhecer a Agenda da Pastoral Familiar');a.href='../';c.appendChild(a);pag.textContent='';pag.appendChild(c)}
+var VELA='<svg viewBox="0 0 58 118" aria-hidden="true"><g class="chamas"><ellipse cx="29" cy="28" rx="25" ry="27" fill="#ffb347" opacity=".22"/><path d="M29 2c8 11 13 19 13 27a13 13 0 0 1-26 0C16 21 21 13 29 2z" fill="#ffb347"/><path d="M29 19c4 6 6 9 6 13a6 6 0 0 1-12 0c0-4 2-7 6-13z" fill="#fff3d2"/></g><path d="M29 44v9" stroke="#4a3a34" stroke-width="2.4" stroke-linecap="round"/><path d="M15 56c0-3 6-5 14-5s14 2 14 5v56H15z" fill="#efe3cf"/><path d="M35 53c5 0 8 1.500 8 3v56h-8z" fill="#dccbb0"/><path d="M43 57c0 5-1 7-1 13s-4 6-4 1 0-8-3-9-6-2-6-5 14-5 14 0z" fill="#fbf4e6"/><path d="M8 113h42" stroke="#a01c2c" stroke-width="5" stroke-linecap="round"/></svg>';
+var trava=null;
+function acordado(liga){
+ if(!navigator.wakeLock)return;
+ if(liga){navigator.wakeLock.request('screen').then(function(w){trava=w}).catch(function(){})}
+ else if(trava){trava.release().catch(function(){});trava=null}}
+document.addEventListener('visibilitychange',function(){var r=document.getElementById('rezar');if(!document.hidden&&r&&r.className==='acesa')acordado(true)});
+function mostra(d){
+ var L=location.href.split('#')[0].split('&')[0],titulo=String(d.titulo||'Em família'),hoje=hojeIso(),q=String(d.quando||''),ehHoje=!d.rep&&d.date&&d.date<=hoje&&hoje<=(d.fim||d.date),insta=/instagram/i.test((d.conv||'')+(d.rec||''));
+ document.title=titulo+' · Em família';
+ if(d.canc){aviso('“'+titulo+'” foi cancelado','Motivo: '+d.canc);return}
+ var f=document.createDocumentFragment(),c,a,b,s;
+ // arte e abertura
+ var arte=/^data:image\/(?:jpe?g|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(d.arte||'')?d.arte:'';
+ if(arte){var ba=el('button');ba.id='arte';ba.type='button';ba.setAttribute('aria-label','Ver a arte maior');a=el('img');a.src=arte;a.alt='Arte do convite: '+titulo;ba.appendChild(a);
+  ba.onclick=function(){var g=el('button');g.id='grande';g.type='button';g.setAttribute('aria-label','Fechar a arte');var i=el('img');i.src=arte;i.alt='';g.appendChild(i);function sai(){g.remove();document.removeEventListener('keydown',te);ba.focus()}function te(e){if(e.key==='Escape')sai()}g.onclick=sai;document.addEventListener('keydown',te);document.body.appendChild(g);g.focus()};f.appendChild(ba)}
+ var cab=el('header',arte?'':'semarte');c=el('div','col abre');c.appendChild(el('h1','',titulo));
+ if(q)c.appendChild(el('p','quando',ehHoje?(d.fim&&d.fim>d.date?q+' (é hoje)':'Hoje, '+(q.charAt(0).toLowerCase()+q.slice(1)).replace(/ de \d{4}$/,'')):q));
+ c.appendChild(el('p','quem','Em família, cada um em sua casa'));if(d.quem)c.appendChild(el('p','quem',String(d.quem).replace(' · ',', ')));cab.appendChild(c);f.appendChild(cab);
+ // convite: o começo à vista, o resto ao toque
+ if(d.conv){c=el('div','col convite');if(!arte)c.style.paddingTop='1.4rem';var P=String(d.conv).split(/\n\s*\n/).filter(function(x){return x.trim()}),n=0,k=0;while(k<P.length&&n<170){n+=P[k].length;k++}if(P.length-k<2&&P.slice(k).join('').length<140)k=P.length;
+  paras(c,P.slice(0,k).join('\n\n'),insta);if(k<P.length){s=el('details');s.appendChild(el('summary','','Ler o convite inteiro'));paras(s,P.slice(k).join('\n\n'),insta);c.appendChild(s)}f.appendChild(c)}
+ // como fazer
+ var passos=(d.passos||[]).filter(Boolean);
+ if(passos.length||d.leit){c=el('section','col fazer');c.appendChild(el('h2','','Como fazer'));
+  if(passos.length&&d.orac){var ch=el('p','chave');ch.appendChild(el('b','','Em vermelho'));ch.appendChild(document.createTextNode(', o que fazer. Em preto, o que rezar juntos.'));c.appendChild(ch)}else c.lastChild.style.marginBottom='1rem';
+  if(passos.length){var ol=el('ol','passos');passos.forEach(function(x){var li=el('li');poe(li,String(x),insta);ol.appendChild(li)});c.appendChild(ol)}
+  if(d.leit){if(/^https:\/\/www\.bible\.com\//.test(d.bib||'')){a=el('a','bt','Abrir '+d.leit+' na Bíblia');a.href=d.bib;a.target='_blank';a.rel='noopener';c.appendChild(a)}else c.appendChild(el('p','','Leitura: '+d.leit))}
+  f.appendChild(c)}
+ // oração
+ if(d.orac){var rz=el('section');rz.id='rezar';c=el('div','col');
+  var v=el('div','vela');v.innerHTML=VELA;var vd=el('div'),vb=el('button','bt','Acender a vela');vb.type='button';vb.setAttribute('aria-pressed','false');vd.appendChild(vb);if(navigator.wakeLock)vd.appendChild(el('p','','Com a vela acesa, a tela do celular não apaga enquanto vocês rezam.'));v.appendChild(vd);
+  vb.onclick=function(){var on=rz.className!=='acesa';rz.className=on?'acesa':'';vb.textContent=on?'Apagar a vela':'Acender a vela';vb.setAttribute('aria-pressed',on);acordado(on)};c.appendChild(v);
+  var t=el('div','titor');t.appendChild(el('h2','',d.orT||'Oração'));var lz=el('div','letra'),TZ=[1.2,1.42,1.7,2.05,2.5],z=Math.min(4,Math.max(0,+(ls('emf-z')||1)||0));
+  [['A−','Diminuir a letra',-1],['A+','Aumentar a letra',1]].forEach(function(x){var g=el('button','',x[0]);g.type='button';g.setAttribute('aria-label',x[1]);g.onclick=function(){z=Math.min(4,Math.max(0,z+x[2]));ls('emf-z',z);ap()};lz.appendChild(g)});
+  function ap(){tx.style.setProperty('--z',TZ[z]+'rem')}t.appendChild(lz);c.appendChild(t);
+  var tx=el('div');tx.id='texto';var ps=paras(tx,d.orac,false);if(ps.length>1&&ps[0].textContent.length<40&&!/^am[ée]m/i.test(ps[1].textContent)){ps[0].appendChild(el('br'));while(ps[1].firstChild)ps[0].appendChild(ps[1].firstChild);ps[1].remove();ps.splice(1,1)}if(ps[0]&&/^[A-Za-zÀ-ÿ]/.test(ps[0].textContent))ps[0].className='pri';
+  ps.forEach(function(p){if(/^am[ée]m[.!]*$/i.test(p.textContent.trim())){var w=el('b','',p.textContent.trim());p.textContent='';p.appendChild(w)}});c.appendChild(tx);ap();rz.appendChild(c);f.appendChild(rz)}
+ // recado final
+ if(d.rec){c=el('section','col recado');c.appendChild(el('h2','','Recado da coordenação'));paras(c,d.rec,insta);f.appendChild(c)}
+ // mandar adiante
+ var msg='🕯️ *'+titulo+'*\nEm família, cada um em sua casa'+(q?'\n📅 '+q:'')+'\n\nVeja como fazer e reze com os seus:\n'+L;
+ c=el('section','col mandar');c.appendChild(el('h2','','Convide mais uma família'));var du=el('div','dois');du.style.display='grid';du.style.gap='.7rem';
+ a=el('a','bt cheio','Mandar no WhatsApp');a.href='https://wa.me/?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';du.appendChild(a);
+ b=el('button','bt','Copiar o link');b.type='button';b.onclick=function(){var ok=function(){st.textContent='Link copiado.'},no=function(){st.textContent='Copie o endereço que aparece no alto do navegador.'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(L).then(ok,no);else no()};du.appendChild(b);c.appendChild(du);
+ var st=el('p');st.id='status';st.setAttribute('aria-live','polite');c.appendChild(st);
+ var pa=el('div','pasto');pa.appendChild(el('p','','É da Pastoral Familiar? Entre na agenda, marque “Fizemos” e ponha a foto da sua família.'));a=el('a','bt','Abrir na agenda');a.href='../#em-familia-'+encodeURIComponent(id);pa.appendChild(a);c.appendChild(pa);f.appendChild(c);
+ // rodapé
+ var ft=el('footer');c=el('div','col');a=el('img');a.src='../icon-192.png';a.alt='';c.appendChild(a);s=el('p','',String(d.quem||'Pastoral Familiar').replace(' · ',', ')+'. Esta página não pede nenhum dado seu. ');b=el('a','nimp','Imprimir');b.href='#';b.onclick=function(e){e.preventDefault();window.print()};s.appendChild(b);c.appendChild(s);ft.appendChild(c);f.appendChild(ft);
+ pag.textContent='';pag.appendChild(f)}
+// dados: leitura pública do Firestore (só o texto do convite e a arte; nunca nomes nem fotos das famílias)
+function val(v){if(!v)return'';if('stringValue'in v)return v.stringValue;if('booleanValue'in v)return v.booleanValue;if('integerValue'in v)return +v.integerValue;if('doubleValue'in v)return v.doubleValue;if('arrayValue'in v)return(v.arrayValue.values||[]).map(val);if('mapValue'in v)return campos(v.mapValue.fields);return''}
+function campos(f){var o={};for(var k in f||{})o[k]=val(f[k]);return o}
+function tempo(p,ms){return new Promise(function(ok,no){var t=setTimeout(function(){no(new Error('tempo'))},ms);p.then(function(x){clearTimeout(t);ok(x)},function(e){clearTimeout(t);no(e)})})}
+function porRest(){
+ return fetch('https://firestore.googleapis.com/v1/projects/'+cfg.projectId+'/databases/(default)/documents/formularios/fam-'+encodeURIComponent(id)+'?key='+encodeURIComponent(cfg.apiKey||'')).then(function(r){
+  if(r.status===404)return null;if(!r.ok)throw new Error('http '+r.status);return r.json().then(function(j){return campos(j.fields)})})}
+function script(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+// se o caminho curto falhar, usa a biblioteca do Firebase, a mesma da agenda
+function porSdk(){var B='https://www.gstatic.com/firebasejs/10.14.1/firebase-';
+ return script(B+'app-compat.js').then(function(){return script(B+'firestore-compat.js')}).then(function(){if(!firebase.apps.length)firebase.initializeApp(cfg);return firebase.firestore().collection('formularios').doc('fam-'+id).get()}).then(function(s){return s.exists?s.data():null})}
+function guarda(d){var J=JSON.stringify(d);try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(/^emf-d-/.test(k)&&k!=='emf-d-'+id)localStorage.removeItem(k)}}catch(e){}ls('emf-d-'+id,J);return J}
+function busca(){
+ var ant=ls('emf-d-'+id),mostrou=false;if(ant){try{mostra(JSON.parse(ant));mostrou=true}catch(e){}}
+ tempo(porRest(),12000).catch(function(){return tempo(porSdk(),20000)}).then(function(d){
+  if(!d||d.tipo!=='fam'){try{localStorage.removeItem('emf-d-'+id)}catch(e){}aviso('Este convite não está mais aqui','O link pode ter sido copiado pela metade, ou o convite foi retirado. Peça o link de novo a quem mandou.');return}
+  var J=guarda(d);if(!mostrou||J!==ant)mostra(d)
+ },function(){if(!mostrou)aviso('Sem internet agora','Confira a conexão do celular e tente de novo.','Tentar de novo',function(){pag.textContent='';aviso('Abrindo o convite…','');busca()})})}
+if(!id)aviso('Falta um pedaço do link','Abra de novo o link que você recebeu no WhatsApp, inteiro.');
+else if(!cfg.projectId)aviso('Sem internet agora','Confira a conexão do celular e tente de novo.','Tentar de novo',function(){location.reload()});
+else busca();
+})();
+</script>
+<!-- Contagem de acessos anônima (GoatCounter, sem cookies) -->
+<script data-goatcounter="https://ciframem.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Agenda Pastoral Familiar — arquivo de continuidade
 
-Escrito em 07/12/2026, na versão **212** da agenda, para continuar o trabalho em outra conta do Claude sem perder contexto. Quem ler isto (pessoa ou Claude) deve conseguir retomar de onde parou.
+Escrito em 07/12/2026, na versão **212** da agenda (atualizado em 27/12/2026, versão **220**), para continuar o trabalho em outra conta do Claude sem perder contexto. Quem ler isto (pessoa ou Claude) deve conseguir retomar de onde parou.
 
 **Como usar:** numa conversa nova, anexe este arquivo (ou peça para ler `agenda-pastoral-fonte/CONTINUAR.md` no repositório) e diga: "Leia o arquivo de continuidade da Agenda Pastoral e siga as regras de trabalho dele."
 
@@ -22,6 +22,7 @@ Escrito em 07/12/2026, na versão **212** da agenda, para continuar o trabalho e
 - `agenda-pastoral/` — o site publicado (gerado; não editar o `index.html` daqui à mão).
   - `firestore.rules` — regras do Firebase (o Marcelo cola no console; ver item 6).
   - `manual.html` — manual público (editado direto aqui; está na lista de arquivos do `sw.js`).
+  - `em-familia/` — página pública do link "Em família" (v220), editada direto aqui: `index.html`, letras Alegreya (licença OFL) e `og.jpg` (prévia do WhatsApp).
   - `sw.js`, `firebase-config.js`, `noticias.json`, ícones.
 - Os outros `.js` soltos em `agenda-pastoral-fonte/` (`app.js`, `ui.js`, …) são antigos; o que vale é o `index.html`.
 - Backend: **Firebase** (Auth com Google + Firestore). Não há servidor próprio nem Cloud Functions: lembretes e alertas são gerados no aparelho, quando a pessoa abre a agenda.
@@ -87,6 +88,8 @@ O script imprime a versão publicada (`var APPV='NNN · data hora'`). Na fonte, 
 | t56 | Cancelar evento e avisos parecidos | 18 ok |
 | t57 | Evento online | 11 ok |
 | t58 | Link pelo quadro "Reunião online" | 6 ok |
+| t63 | "Em família" no aplicativo (usa `fdb.js`, um Firestore em memória, `msg-familia.txt` e `arte-teste.png`) | 76 ok |
+| t64 | Página do link "Em família" (servidor local e Firestore simulado) | 22 ok |
 
 ## 6. Firebase: regras
 
@@ -112,6 +115,8 @@ O script imprime a versão publicada (`var APPV='NNN · data hora'`). Na fonte, 
 **Cancelamento (v208/209)** — `e.canc={motivo,por,porNome,sol,em}` (evento todo) ou `e.cancD[data]` (uma data de evento repetido); `evCanc`, `cancTag`, `cancTit`, `cancBox`; `put()` preserva esses campos ao editar; lembretes param; `evRelac(e)`/`evRelacAviso` procuram avisos e recados parecidos ao cancelar ou excluir.
 
 **Evento online (v210/211)** — `e.onde` (`''` presencial, `'on'` online, `'mix'` os dois), `e.link`, `e.linkObs`; `linkOk`, `onlBox`, `onlForm`, `icoE`, `ondeTxt`. O link **não** entra em páginas públicas (`locFull` devolve só "Online").
+
+**Em família (v220)** — momento que cada família vive em sua casa (consagração, terço, novena). `e.fam={conv,passos[],leit,orT,orac,rec}`, com `e.onde`, `e.local` e `e.sede` vazios (versões antigas do app mostram como evento sem local). Funções `fam*`; `famLe` separa a mensagem do WhatsApp (título, dia pelo calendário litúrgico, passos, leitura, oração) e troca "Amanhã"/"Hoje" pela data. Cópia pública em `formularios/fam-{id}` (com a arte, até ~200 KB, **sem nomes nem e-mails**), lida sem login por `em-familia/?{id}` (REST; se falhar, SDK). A lista `FORMS` só assina documentos com `aberto`, para não baixar as artes. "Fizemos" = `rsvp` 'sim' com `paroquia`, `fk` (chave do casal: conta uma família) e `foto`. Fotos das famílias = `posts` com `ev` e **sem** `quando` (não entram nas 40 de Notícias; ficam no álbum do evento), nome do documento `fam-{tempo invertido}-…` para vir a mais nova primeiro. Cancelar, reativar, excluir e trocar para Presencial atualizam a cópia pública. `#em-familia-{id}` abre o evento na agenda. **Não precisou de regra nova no Firebase.**
 
 **Outros** — relatório de um evento em PDF/HTML (`openRelEv`, `mkPdf`); INAPAF Pegue e Pague só para administrador; selo de versão no PC é botão de atualizar (`#vtagb`); login Google com alternativa por redirecionamento.
 
@@ -144,6 +149,8 @@ O script imprime a versão publicada (`var APPV='NNN · data hora'`). Na fonte, 
 | 216 | Link do resumo da reunião online, por data (`atas.rsmLink`) |
 | 217 | Colar foto em Resultado e fotos · botão "Ver ata" na tela do evento |
 | 218 | Setas do mês fixas · cabeçalho não sai da tela em telas médias |
+| 219 | Cobrança do backup só depois de o servidor responder |
+| 220 | **Em família**: convite para rezar em casa, com link sem login, Fizemos, álbum e relatório |
 
 Decisões que ele tomou e não devem ser refeitas: WhatsApp do aniversariante no aviso foi **cancelado** (exigiria mudar os termos de uso); avaliação do INAPAF é por dia (por isso pede voto duas vezes); turnos são criados depois de salvar o evento.
 
@@ -162,6 +169,7 @@ Tudo em `agenda-pastoral-fonte/alexa/` — ler `alexa/GUIA-ALEXA.md`. Skill "Age
 - Avaliação única por evento, em vez de por dia.
 - Evento cancelado sair (ou ir marcado) na exportação para a agenda do celular e na impressão.
 - Restringir quem pode cancelar só a criador e administrador (hoje coordenadores da área também podem) e tirar o botão de dentro de "Mais ações".
+- Em família, próximos passos possíveis: famílias sem cadastro marcarem Fizemos na página do link; novena com uma oração por dia; lembrar a coordenação umas duas semanas antes das datas fortes; a Alexa rezar com a família.
 
 **Adiado por ele**
 - Vários cargos por pessoa, com datas de início e fim.
@@ -172,6 +180,7 @@ Tudo em `agenda-pastoral-fonte/alexa/` — ler `alexa/GUIA-ALEXA.md`. Skill "Age
 - Gravar um evento online de ponta a ponta pelo botão Salvar.
 - Excluir evento com avisos parecidos (usa a mesma tela do cancelamento, sem teste próprio).
 - Qualquer versão no site no ar ou no celular; as regras no Firebase real.
+- v220: a leitura pública de `formularios` pelo endereço REST, com o Firebase de verdade.
 - O teste t49 precisa ser refeito.
 
 **Fora deste arquivo**

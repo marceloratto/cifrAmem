@@ -189,14 +189,14 @@ async function conversa(titulo, passos) {
     ['OutraDataIntent', { data: D(sab) }, r => ok('"e no sábado?" -> agenda', /Reunião da Pastoral Familiar/.test(fala(r)), fala(r))],
   ]);
   await conversa('3f. Busca "quando é o aniversário" -> próximo aniversário', [['BuscaIntent', { nome: 'aniversário' }, r => ok('busca de aniversário', /^O próximo é amanhã: aniversário de Beatriz/.test(fala(r)), fala(r))]]);
-  await conversa('4. Liturgia', [['LiturgiaIntent', {}, r => ok('fala a liturgia e a cor', /^Hoje é .*cor (branca|verde|roxa|vermelha|rosa)\./.test(fala(r)), fala(r))]]);
+  await conversa('4. Liturgia', [['LiturgiaIntent', {}, r => ok('fala a liturgia e a cor', /^Hoje(?: é|, a Igreja celebra:|:) .*cor (branca|verde|roxa|vermelha|rosa)\./.test(fala(r)), fala(r))]]);
   for (const [d, re] of [['2026-12-25', /Natal do Senhor/], ['2026-12-26', /Santo Estêvão/], ['2027-02-10', /Cinzas, abertura/], ['2027-03-28', /Páscoa/], ['2027-07-14', /semana do Tempo Comum/], ['2027-07-11', /domingo do Tempo Comum/], ['2027-03-03', /semana da Quaresma/]]) {
     const t = C.parse(d), f = A.falaLiturgia(t, hoje); ok('liturgia ' + d, re.test(f), f); console.log('  ' + d + ': ' + f);
   }
 
-  await conversa('4b. Santo do dia', [['SantoIntent', {}, r => ok('santo: começa pelo santo ou diz que não há', /^(Hoje, o santo do dia é|Hoje não há santo do dia no calendário\. Na liturgia: )/.test(fala(r)), fala(r))]]);
+  await conversa('4b. Santo do dia', [['SantoIntent', {}, r => ok('santo: começa pelo santo ou diz que não há', /^(Hoje, o santo do dia é|Hoje, a Igreja celebra: |Hoje não há santo do dia no calendário\. Na liturgia: )/.test(fala(r)), fala(r))]]);
   ok('santo de 26/12', /o santo do dia é Santo Estêvão/.test(A.falaSanto(C.parse('2026-12-26'), hoje)));
-  ok('Natal responde a celebração', /a Igreja celebra: Natal do Senhor/.test(A.falaSanto(C.parse('2026-12-25'), hoje)));
+  ok('Natal responde a celebração', /a Igreja (?:celebra|celebrou): Natal do Senhor/.test(A.falaSanto(C.parse('2026-12-25'), hoje)));
   await conversa('5/8. Escala: vagos e assumir', [
     ['MeuTurnoIntent', {}, r => ok('ainda sem turno', /não está em nenhuma escala/.test(fala(r)))],
   ]);
