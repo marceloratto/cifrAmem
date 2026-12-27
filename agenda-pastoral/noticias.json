@@ -8,6 +8,15 @@
 ],
 "itens": [
 {
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Ucrânia: campeão de atletismo Viktor Solianov morre aos 29 anos no front de batalha",
+"link": "https://www.vaticannews.va/pt/mundo/news/2026-12/ucrania-guerra-ucrania-atletismo-viktor-solianov-morre-29-anos.html",
+"data": "2026-12-27T18:31:00+00:00",
+"resumo": "Especialista nas provas com barreiras, o atleta representou a Ucrânia em competições internacionais e conquistou títulos nacionais antes de integrar as Forças Armadas. Sua morte…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/afp/2026/02/12/09/1770885379269.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
 "fonte": "Diocese de Petrópolis",
 "nivel": "local",
 "titulo": "Festa da Sagrada Família – Pe. Leonardo João",
@@ -150,15 +159,6 @@
 "data": "2026-12-26T10:00:20+00:00",
 "resumo": "Dois dias depois do Natal, a Igreja não nos convida a olhar para um presépio bonito, mas a entrar numa casa. A casa de Nazaré não tinha tudo resolvido, Maria e José eram pobres,…",
 "img": ""
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Reflexão para o Domingo Dia da Sagrada Família",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/reflexao-domingo-dia-sagrada-familia.html",
-"data": "2026-12-26T07:03:00+00:00",
-"resumo": "O perdão dos pecados acontece por causa de uma atitude de amor para com os pais, pois o lar, Igreja doméstica, voltou a ser o local do encontro com Deus. Leia tudo",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2018/12/28/26509607092_ac2b903219_bAEM.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
 },
 {
 "fonte": "Diocese de Petrópolis",
@@ -494,5 +494,5 @@
 "img": ""
 }
 ],
-"atualizado": "2026-12-27T13:42+00:00"
+"atualizado": "2026-12-27T22:59+00:00"
 }
