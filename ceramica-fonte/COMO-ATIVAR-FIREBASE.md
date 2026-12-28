@@ -4,7 +4,7 @@ O Lulux guarda peças e fotos num projeto Firebase só dele. Enquanto o projeto 
 
 1. Em console.firebase.google.com, crie um projeto (por exemplo "lulux"). Não precisa de Analytics.
 2. Em **Authentication → Sign-in method**, ative **Google**.
-3. Em **Authentication → Settings → Authorized domains**, adicione `www.ciframem.com.br`.
+3. Em **Authentication → Settings → Authorized domains**, adicione `ratto.app.br`.
 4. Em **Firestore Database**, crie o banco (modo produção).
 5. Em **Firestore → Regras**, cole o conteúdo de `firestore.rules` e publique.
 6. Em **Configurações do projeto → Seus apps**, registre um app da Web e copie o `firebaseConfig`.

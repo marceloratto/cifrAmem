@@ -1,6 +1,30 @@
 # Lulux — arquivo de continuidade
 
-Atualizado em 24/12/2026. Serve para continuar o projeto em outra conversa sem perder nada.
+Atualizado em 28/12/2026. Serve para continuar o projeto em outra conversa sem perder nada.
+
+## Mudança de endereço (28/12/2026)
+
+O app saiu do ciframem.com.br e foi para o domínio próprio do Marcelo, **ratto.app.br**.
+
+| O quê | Onde |
+| --- | --- |
+| **Programa (é aqui que se edita e publica)** | repositório `marceloratto/ratto`, pastas `lulux/` e `juliana/`, ramo `main` |
+| Guias internos, regras do Firestore, lotes de estoque e geradores de catálogo | repositório `marceloratto/cifrAmem`, pasta `ceramica-fonte/` (esta) |
+| Endereço antigo | `marceloratto/cifrAmem`, pasta `lulux/`: só uma página que leva para o novo |
+
+- O repositório `ratto` é público e tem outros programas do Marcelo (coniugatore, matarello, partenza, caderneta), mexidos em outras conversas. Buscar o `main` antes de publicar e mexer só em `lulux/` e `juliana/`. Não pôr lá guias internos nem listas de estoque.
+- Os dados não mudaram: são os mesmos dois projetos Firebase.
+- **Página antiga** (`cifrAmem/lulux/index.html`): no navegador leva direto para o endereço novo; pelo ícone instalado, explica como trocar o ícone; se achar registro feito sem internet e ainda não enviado (tabela `mutations` do IndexedDB do Firestore), envia antes. O `sw.js` antigo só limpa o que estava guardado e se desliga. Deixar no ar enquanto alguém ainda tiver o ícone antigo.
+- A última versão completa no endereço antigo foi a v47 (commit `433cf57` do cifrAmem).
+
+### Login direto no Google
+
+No ratto.app.br o login não usa a janela do Firebase: no iPhone o Safari bloqueava `firebaseapp.com` ("Unable to save initial state"). `A.login` leva a página ao Google (`gVai`, resposta `id_token`), o Google volta para `google.volta` com a resposta depois do `#`, `gVolta` confere `state` e `nonce` (guardados em `cc-glogin`, valem 15 minutos), limpa o endereço e entra com `signInWithCredential`.
+
+- Em `ateliers.js`, cada ateliê tem `google: { cliente, volta }`. `cliente` é o ID do cliente OAuth do projeto (não é segredo) e `volta` tem que estar igual, com a barra no final, em **URIs de redirecionamento autorizados** no Google Cloud (Clientes › Web client) daquele projeto.
+- A volta da Juliana é `https://ratto.app.br/juliana/`, que repassa a resposta para `lulux/?atelie=juliana`.
+- Aberto em outro domínio, ou sem `cliente`, usa a janela do Firebase como antes.
+- Se der errado, a tela de entrada mostra o código do erro.
 
 ## Ateliês: um programa, vários ateliês
 
@@ -8,8 +32,8 @@ O mesmo programa atende mais de um ateliê. O endereço escolhe qual:
 
 | Ateliê | Endereço | Escola? |
 | --- | --- | --- |
-| Lulux (Marcelo, Luciana, Felipe) | https://www.ciframem.com.br/lulux/ | Não |
-| Ateliê Juliana Elael (professora e alunos) | https://www.ciframem.com.br/juliana/ (leva para `lulux/?atelie=juliana`) | Sim |
+| Lulux (Marcelo, Luciana, Felipe) | https://ratto.app.br/lulux/ | Não |
+| Ateliê Juliana Elael (professora e alunos) | https://ratto.app.br/juliana/ (leva para `lulux/?atelie=juliana`) | Sim |
 
 - Tudo de cada ateliê fica em `ateliers.js`: nome, cores, letras, ícones, Firebase, quem administra, `escola` e `simulador`.
 - **Simulador de verniz: nos dois ateliês** (`simulador: true`). No da Juliana, só quem administra salva cores de corantes e argilas e guarda receita; alunos usam o simulador e registram testes reais (`simtestes`, liberado pela regra genérica do Firestore dela).
@@ -26,8 +50,8 @@ Cole isto na nova conversa:
 
 ```
 Vamos continuar o app Lulux (caderno de cerâmica).
-O código está no repositório GitHub marceloratto/cifrAmem, na pasta lulux/.
-Leia primeiro lulux/CONTINUIDADE.md, que explica tudo.
+O programa está no repositório GitHub marceloratto/ratto, na pasta lulux/.
+Leia primeiro ceramica-fonte/CONTINUIDADE.md, no repositório marceloratto/cifrAmem, que explica tudo.
 Responda em português, curto, pensando no celular.
 ```
 
@@ -36,16 +60,16 @@ Responda em português, curto, pensando no celular.
 App de celular para registrar as peças de cerâmica feitas por hobby por Marcelo, Luciana e Felipe.
 O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cada peça, para repetir o que deu certo.
 
-- Endereço: https://www.ciframem.com.br/lulux/
+- Endereço: https://ratto.app.br/lulux/
 - Sem inteligência artificial dentro do app.
 - Dados conjuntos: todos veem as mesmas peças, estoque e testes.
 
 ## Onde fica cada coisa
 
-- Repositório: `marceloratto/cifrAmem`, pasta `lulux/`. Publicação pelo GitHub Pages, direto do ramo `main` (leva uns 5 minutos).
+- Repositório: `marceloratto/ratto`, pasta `lulux/`. Publicação pelo GitHub Pages, direto do ramo `main` (leva de 1 a 5 minutos). Os arquivos `.md`, `.rules`, `.py` e `estoque-inicial.json` ficam em `cifrAmem/ceramica-fonte/`.
 - Firebase: projeto **Atelier-Lulux** (`atelier-lulux`), só do Lulux. Usa Authentication (Google) e Firestore. Não usa Storage.
 - Dono: `marceloratto71@gmail.com` (em `ateliers.js` e em `firestore.rules`).
-- Firebase da Juliana: projeto `atelier-juliana-elael`, configuração já em `ateliers.js`. Regras em `ateliers/juliana/firestore.rules`, coladas à mão no console. O domínio `www.ciframem.com.br` precisa estar nos domínios autorizados do Authentication.
+- Firebase da Juliana: projeto `atelier-juliana-elael`, configuração já em `ateliers.js`. Regras em `ceramica-fonte/ateliers/juliana/firestore.rules`, coladas à mão no console. O domínio `ratto.app.br` precisa estar nos domínios autorizados do Authentication dos dois projetos.
 
 | Arquivo | Para que serve |
 | --- | --- |
@@ -61,7 +85,7 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 | `firestore.rules` | Regras do Firestore do Lulux (coladas à mão no console) |
 | `seed.json` | 6 sites e 14 inspirações iniciais |
 | `estoque-inicial.json` | 4 argilas, 8 matérias-primas, 2 esmaltes e a receita de verniz, lidos das etiquetas |
-| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v47` |
+| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v50` |
 | `manifest.webmanifest` | Nome e ícones do atalho no celular |
 | `lulux.webp` | Imagem da tela de entrada |
 | `lulux-escrita.png` | Escrita "Lulux" do topo (usada como máscara, acompanha o tema) |
@@ -125,9 +149,9 @@ Regras: o dono entra sempre; os outros entram quando o e-mail está em `pessoas`
 - Catálogo da Arte Brasil no cadastro de argila, esmalte e matéria-prima: busca por nome ou código e preenche nome, queima, link e anotação.
 - Botão "Ler QR code" no cadastro: câmera ao vivo ou foto. Endereço da Arte Brasil vira o produto do catálogo; outro endereço vai para a ficha técnica (argila) ou anotações. **O QR da Terra Nova é o mesmo em todos os sacos** (leva à página geral das massas, não diz qual é a argila): por isso ele abre a lista da Terra Nova para marcar. O leitor tenta vários tamanhos da imagem (`jsqrDecoder`), porque etiqueta amassada só é lida em alguns.
 - **Escolher da lista** (Materiais › Argilas): marca várias argilas de uma vez (Terra Nova, Pascoal, Nova Farias), com número de pacotes e peso; a que já existe soma pacotes. Código em `AL`, `alDraw`, `A.variasArgilas`, `A.alSalva`. A retração do fabricante fica em `retFab` e vale até alguém conferir em Moldes.
-- **Estoque das etiquetas** (`estoque-inicial.json` de cada ateliê, com `id` próprio): aviso no alto de Materiais, só para quem administra, com "Ver a lista" e "Cadastrar todos". Pula o que já foi cadastrado à mão (mesmo código, link ou nome: `packTem`). O banco só aceita gravação com a conta de quem administra, então o Claude não grava direto. Para um lote novo, troque o arquivo e o `id`. Com `"auto": true` no arquivo, o lote entra sozinho quando quem administra abre o app, uma vez só (marca em `config/estoque`). O lote de 28/12/2026 da Juliana já entrou.
+- **Estoque das etiquetas** (`estoque-inicial.json` de cada ateliê, com `id` próprio; desligado no ratto.app.br com `estoqueInicial: false`, porque os dois lotes já entraram): aviso no alto de Materiais, só para quem administra, com "Ver a lista" e "Cadastrar todos". Pula o que já foi cadastrado à mão (mesmo código, link ou nome: `packTem`). O banco só aceita gravação com a conta de quem administra, então o Claude não grava direto. Para um lote novo, troque o arquivo e o `id`. Com `"auto": true` no arquivo, o lote entra sozinho quando quem administra abre o app, uma vez só (marca em `config/estoque`). O lote de 28/12/2026 da Juliana já entrou.
 - **Férias** (escola, Aulas › Férias): períodos em `config/ferias.lista`; `ocorrencias` marca `ferias` e `cancelada`, a agenda esconde essas aulas e mostra o aviso; aula marcada à mão continua. Mensalidade: normal ou descontando as aulas (`feriasMes`: aulas que houver × valor de uma aula, até o valor da mensalidade).
-- **Esmaltes prontos** (Testes › Esmaltes prontos, nos dois ateliês): cor prevista de cada esmalte comprado em cada argila cadastrada, sem receita. Dados em `catalogo/queima.json`: K e S (Kubelka-Munk) ajustados às cores medidas nas fotos de peças queimadas da Arte Brasil e da Casa do Ceramista, com a argila de cada foto (`pts`). A previsão (`epPred`) soma uma correção pelas fotos feitas em argila parecida. Para incluir outro esmalte: medir as cores nas fotos do produto, acrescentar a linha em `catalogo/gerar-queima.py` e rodar. Escondendo a foto que ele tenta prever, a diferença média é de ΔE 15 (as fotos do próprio fabricante variam quase isso entre si). Esmalte sem foto usa a cor do nome (`EP_COR`) e avisa que é palpite. Teste do Mostruário com a cor marcada na foto (`cor`, `fundo`, `ref`) entra com peso 3. Aditivos ficam de fora.
+- **Esmaltes prontos** (Testes › Esmaltes prontos, nos dois ateliês): cor prevista de cada esmalte comprado em cada argila cadastrada, sem receita. Dados em `catalogo/queima.json`: K e S (Kubelka-Munk) ajustados às cores medidas nas fotos de peças queimadas da Arte Brasil e da Casa do Ceramista, com a argila de cada foto (`pts`). A previsão (`epPred`) soma uma correção pelas fotos feitas em argila parecida. Para incluir outro esmalte: medir as cores nas fotos do produto, acrescentar a linha em `ceramica-fonte/catalogo/gerar-queima.py` e rodar dentro de `ratto/lulux/catalogo/` (ele lê o `artebrasil.json` e grava o `queima.json` da pasta em que é rodado). Escondendo a foto que ele tenta prever, a diferença média é de ΔE 15 (as fotos do próprio fabricante variam quase isso entre si). Esmalte sem foto usa a cor do nome (`EP_COR`) e avisa que é palpite. Teste do Mostruário com a cor marcada na foto (`cor`, `fundo`, `ref`) entra com peso 3. Aditivos ficam de fora.
 - **Argilas queimadas**: `ARG_TN` (amostras do site da Terra Nova) e `ARG_PA` (Pascoal) substituem os palpites antigos; Damasco e Sépia estavam bem errados.
 - **Estoque**: na Juliana, liga e desliga no alto de Materiais (`config/estoque.controla`; `temEstoque()`). Desligado, somem Compras, pacotes, quantidades e o peso cru da peça (a não ser que a cobrança seja separada); nada é apagado. **Acertar estoque** (nos dois ateliês): digita-se o que foi pesado; na argila a diferença vai para `ajusteG`, no esmalte troca `quant`, na matéria-prima ajusta `compradoG`; `acertoEm` guarda o dia.
 - Inspiração: o Instagram da Juliana aparece sempre em primeiro, nos dois ateliês (`inspira` em `ateliers.js`; aceita mais de um).
@@ -189,8 +213,8 @@ Escola (ateliê da Juliana): já existem identidade por ateliê, aulas e turmas,
 
 ## Como publicar uma mudança
 
-1. Editar os arquivos em `lulux/`.
-2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v48`, e assim por diante). **Trocar também o número em `ateliers.js?v=NN`, que aparece no alto do `index.html` e na lista do `sw.js`**: sem isso o celular reaproveita o arquivo antigo por até 10 minutos (aconteceu na v41: o app novo abriu sem o aviso do estoque da Juliana).
+1. Editar os arquivos em `lulux/`, no repositório `ratto`.
+2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v51`, e assim por diante). **Trocar também o número em `ateliers.js?v=NN`, que aparece no alto do `index.html` e na lista do `sw.js`**: sem isso o celular reaproveita o arquivo antigo por até 10 minutos (aconteceu na v41: o app novo abriu sem o aviso do estoque da Juliana).
 3. Commit e push no ramo `main`.
 4. Esperar uns 5 minutos e recarregar o site.
 5. Se mudar `firestore.rules` (ou as regras de um ateliê), o Marcelo precisa colar e publicar as regras no console do Firebase daquele ateliê.

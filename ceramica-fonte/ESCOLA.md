@@ -22,7 +22,7 @@ A professora de cerâmica do Marcelo e da Luciana, Juliana Elael, usaria o progr
 
 - **Feito:** cada ateliê tem nome, logo, cores, letras e ícone do celular próprios.
 - **Feito:** Ateliê Juliana Elael com petróleo, areia e creme (do folheto e do logo dela), letra Andika e o logo redondo limpo.
-- **Feito:** endereço curto: https://www.ciframem.com.br/juliana/
+- **Feito:** endereço curto: https://ratto.app.br/juliana/
 - **Feito:** cada ateliê usa o seu próprio projeto Firebase (dados, alunos e fotos separados).
 - **Feito:** e-mail da Juliana (julianaelael.atelie@gmail.com) como administradora, em `ateliers.js` e nas regras.
 - **Feito:** ícone do celular com o símbolo dela (espiral areia sobre petróleo).
