@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script src="ateliers.js?v=43"></script>
+<script src="ateliers.js?v=44"></script>
 <script>
 /* Nome, ícones e manifest de cada ateliê já na primeira leitura da página.
    Assim, ao pôr o app na tela do celular (iPhone e Android), o nome sugerido e o ícone saem do ateliê certo. */
@@ -1670,6 +1670,7 @@ function mensalidades(e,m){var r=[],pe=by('pessoas',e),p=planoAluno(e),c=conf(),
   if(proxDoMes(e,m)||!p||p==='av'||(c.aulas&&!ts.length)||(dm&&dm>m))return r;var v=valorAluno(e);if(!v)return r;
   var nm=plNome(p).toLowerCase(),pa=dm===m?parcial(e):null;
   if(pa){if(pa.v)r.push({t:'mens',d:'Mensalidade '+nm+', só as aulas de '+mesNome(m).split(' ')[0]+': '+aulasTxt(pa.n)+' × '+reais(pa.u),v:pa.v});return r}
+  var fm=feriasMes(e,m);if(fm){if(fm.v)r.push({t:'mens',d:'Mensalidade '+nm+', mês com férias: '+aulasTxt(fm.n)+' × '+reais(fm.u),v:fm.v});return r}
   r.push({t:'mens',d:'Mensalidade '+nm+(ts.length?' · '+ts.map(function(t){return t.nome||'turma'}).join(' e '):''),v:v});return r}
 function parcialHtml(e,m){var pe=by('pessoas',e),pa=pe&&mm7(pe.desde)===m&&planoAluno(e)!=='av'&&(!conf().aulas||turmasMes(e,m).length)?parcial(e):null,g=proxDoMes(e,m);if(g)pa=g;if(!pe||!pa||!pa.v)return '';
   var px=mesSoma(m,1),mp=mesNome(px).split(' ')[0],ma=mesNome(m).split(' ')[0];if(contaDe(e,px))return '';
@@ -1846,7 +1847,7 @@ A.ajuda=function(){
     '<em>Quarta, 16/12 · 18:00 até 20:00</em> quer dizer: sua aula é quarta-feira, dia 16 de dezembro, das 18h às 20h.'):'';
   T.aulasP=aul?ajTop('aulas','Turmas e aulas','Dias, horários e quem vem',
     'Em '+bt('Aulas')+' você vê quem vem nos próximos dias e organiza as turmas.',
-    [bt('Nova turma')+' cria uma turma com dia, horário e número de vagas.','Toque na turma para pôr ou tirar alunos e escolher se cada um vem toda semana ou a cada 15 dias.',bt('Marcar aula')+' serve para reposição ou vale-presente.','Feriado? Toque na aula daquele dia › '+bt('Cancelar só esta aula')+'. A turma continua igual.'],
+    [bt('Nova turma')+' cria uma turma com dia, horário e número de vagas.','Toque na turma para pôr ou tirar alunos e escolher se cada um vem toda semana ou a cada 15 dias.',bt('Marcar aula')+' serve para reposição ou vale-presente.','Feriado? Toque na aula daquele dia › '+bt('Cancelar só esta aula')+'. A turma continua igual.','Férias? Toque em '+bt('Férias')+' e diga de que dia a que dia. As aulas somem da agenda e voltam sozinhas depois.'],
     'O Bruno vai repor na sexta: '+bt('Marcar aula')+' › escolha sexta, 14:00 › marque o Bruno › '+bt('Salvar')+'. Ele vê a aula no app dele.'):'';
   T.pedidos=prof?ajTop('gente','Novos alunos','Pedidos de cadastro',
     'Para chamar alguém, mande o link <strong>'+esc(location.host+'/'+AT.id)+'</strong>. A pessoa entra com a conta Google e manda um pedido.',
@@ -2593,22 +2594,51 @@ function cel(t){var d=diasOrd(t),n=(t.alunos||[]).length,v=num(t.vagas),lo=lotac
 function grade(ts){var g={},ord=[];ts.forEach(function(t){var d=diasOrd(t);(d.length?d:[-1]).forEach(function(k){if(!g[k]){g[k]=[];ord.push(k)}g[k].push(t)})});
   ord.sort(function(a,b){return (a<0?9:(a+6)%7)-(b<0?9:(b+6)%7)});ord.forEach(function(k){g[k].sort(function(a,b){return String(a.hora||'').localeCompare(String(b.hora||''))})});
   return '<div class="grade">'+ord.map(function(k){return '<div class="gd"><span class="gdia">'+(k<0?'—':DIA3[k])+'</span><span class="gsl">'+g[k].map(cel).join('')+'</span></div>'}).join('')+'</div>'}
-function proxDe(t,e){var h=dParse(today()),o=ocorrencias(h,dAdd(h,28)).filter(function(o){return o.tipo==='turma'&&o.id===t.id&&!o.cancelada&&o.alunos.indexOf(e)>=0})[0];return o?dParse(o.data):null}
+function proxDe(t,e){var h=dParse(today()),o=ocorrencias(h,dAdd(h,150)).filter(function(o){return o.tipo==='turma'&&o.id===t.id&&!o.cancelada&&o.alunos.indexOf(e)>=0})[0];return o?dParse(o.data):null}
+/* férias da professora: config/ferias = {lista:[{id,nome,ini,fim,mens}]}. As aulas das turmas somem da agenda no período; aula marcada à mão continua.
+   mens: 'normal' (mensalidade cheia) ou 'desconta' (o mês é cobrado pelas aulas que houver, nunca acima da mensalidade) */
+function feriasL(){var f=S.config&&by('config','ferias');return ((f&&f.lista)||[]).filter(function(x){return dParse(x.ini)&&dParse(x.fim)}).slice().sort(function(a,b){return a.ini.localeCompare(b.ini)})}
+function feriasEm(iso){return feriasL().filter(function(x){return x.ini<=iso&&iso<=x.fim})[0]||null}
+function feriasTxt(x){var a=dParse(x.ini),b=dParse(x.fim);return x.ini===x.fim?'em '+ddm(a):'de '+ddm(a)+' a '+ddm(b)+(a.getFullYear()!==b.getFullYear()||b.getFullYear()!==dParse(today()).getFullYear()?'/'+b.getFullYear():'')}
+function feriasAviso(ini,fim){var a=dIso(ini),b=dIso(dAdd(fim,-1)),h=today(),lim=dIso(dAdd(dParse(h),60));
+  return feriasL().filter(function(x){return (x.ini<=b&&x.fim>=a)||(x.fim>=h&&x.ini<=lim)}).map(function(x){return '<div class="msg"><strong>'+esc(x.nome||'Férias')+' '+esc(feriasTxt(x))+'.</strong> '+(x.fim>=h?'As aulas voltam a partir de '+esc(ddm(dAdd(dParse(x.fim),1)))+'.':'')+'</div>'}).join('')}
+/* mês com férias que descontam: aulas que houver × valor de uma aula. null = mês cheio */
+function feriasMes(e,m){if(!conf().aulas||!feriasL().some(function(x){return x.mens==='desconta'&&mm7(x.ini)<=m&&mm7(x.fim)>=m}))return null;
+  var p=m.split('-'),n=0,fe=0,b=plBase(planoAluno(e),e),v=valorAluno(e);ocorrencias(new Date(+p[0],+p[1]-1,1),new Date(+p[0],+p[1],1)).forEach(function(o){if(o.tipo!=='turma'||o.alunos.indexOf(e)<0)return;n++;if(o.ferias&&o.ferias.mens==='desconta')fe++});
+  if(!fe||n-fe>=b)return null;var u=v/b;return {n:n-fe,u:u,v:Math.round((n-fe)*u*100)/100}}
+A.ferias=function(){if(!isDono)return;F=null;var h=today(),l=feriasL().slice().sort(function(a,b){return (a.fim<h)-(b.fim<h)||a.ini.localeCompare(b.ini)});
+  openSheet('Férias','<p class="mut">Nos dias de férias as aulas das turmas saem da agenda e os alunos veem o aviso. Aula marcada à mão continua valendo.</p>'
+    +(l.length?'<div class="list">'+l.map(function(x){return '<button class="card" data-act="editaFerias" data-id="'+esc(x.id)+'"><span class="col"><strong>'+esc(x.nome||'Férias')+'</strong><span class="mut">'+esc(feriasTxt(x))+(conf().financeiro?' · '+(x.mens==='desconta'?'desconta as aulas':'mensalidade normal'):'')+'</span></span>'+(x.fim<h?'<span class="tag">passou</span>':'')+'</button>'}).join('')+'</div>':'')
+    +'<div class="acts"><button class="btn pri" data-act="editaFerias">Novo período</button></div>')};
+function feriasLe(){return {id:F.d.id,nome:$('#fe-nome').value.trim()||'Férias',ini:$('#fe-ini').value,fim:$('#fe-fim').value||$('#fe-ini').value,mens:$('#fe-mens')?$('#fe-mens').value:(F.d.mens||'normal')}}
+function feriasConta(){var e=$('#fe-res');if(!e)return;var x=feriasLe(),a=dParse(x.ini),b=dParse(x.fim);if(!a||!b||b<a||b-a>400*864e5){e.textContent='';return}
+  var oc=ocorrencias(a,dAdd(b,1)),t=oc.filter(function(o){return o.tipo==='turma'&&(!o.cancelada||o.ferias)}).length,av=oc.length-oc.filter(function(o){return o.tipo==='turma'}).length;
+  e.textContent=(t?aulasTxt(t)+' de turma '+(t===1?'sai':'saem')+' da agenda.':'Nenhuma aula de turma nesses dias.')+(av?' Atenção: '+(av===1?'há 1 aula marcada à mão que continua':'há '+av+' aulas marcadas à mão que continuam')+' na agenda.':'')}
+A.editaFerias=function(id){var x=feriasL().filter(function(y){return y.id===id})[0];F={d:x?clone(x):{id:'',nome:'Férias',ini:'',fim:'',mens:'normal'}};
+  openSheet(x?'Editar férias':'Novo período de férias',fld('Nome',inp('fe-nome','text',F.d.nome,'maxlength="40" placeholder="Férias, recesso, feriadão…"'))+'<div class="row2">'+fld('Do dia',inp('fe-ini','date',F.d.ini))+fld('Até o dia',inp('fe-fim','date',F.d.fim))+'</div><p class="mut" id="fe-res"></p>'
+    +(conf().financeiro?fld('Mensalidade','<select id="fe-mens">'+opts([['normal','Cobrar normal'],['desconta','Descontar as aulas que não houver']],F.d.mens||'normal')+'</select>')+'<p class="mut">Descontando, o mês é cobrado pelas aulas que houver, sem passar da mensalidade. Conta já fechada não muda.</p>':'')
+    +'<div class="acts"><button class="btn pri" data-act="salvaFerias">Salvar</button>'+(x?'<button class="btn dan" data-act="apagaFerias" data-id="'+esc(x.id)+'">Excluir</button>':'')+'</div>');feriasConta()};
+document.addEventListener('change',function(e){var t=e.target;if(!t||!F||(t.id!=='fe-ini'&&t.id!=='fe-fim'))return;if(t.id==='fe-ini'&&t.value&&(!$('#fe-fim').value||$('#fe-fim').value<t.value))$('#fe-fim').value=t.value;feriasConta()});
+function feriasGrava(l,tx){return put('config','ferias',{lista:l}).then(function(id){if(!id)return;S.config=(S.config||[]).filter(function(c){return c.id!=='ferias'}).concat([{id:'ferias',lista:l}]);closeSheet();toast(tx);render(true)})}
+A.salvaFerias=function(){var x=feriasLe();if(!dParse(x.ini)){toast('Escolha o primeiro dia.');return}if(x.fim<x.ini){toast('O último dia ficou antes do primeiro.');return}
+  var l=feriasL().filter(function(y){return y.id!==x.id});if(!x.id)x.id='f'+Date.now().toString(36);l.push(x);return feriasGrava(l,'Férias guardadas. Os alunos já veem na agenda.')};
+A.apagaFerias=function(id,b){if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Tocar de novo para excluir';return}return feriasGrava(feriasL().filter(function(y){return y.id!==id}),'Férias excluídas. As aulas voltaram para a agenda.')};
 function ocorrencias(ini,fim){var r=[];
   S.turmas.forEach(function(t){if(t.ativa===false)return;var i0=dParse(t.inicio),f0=dParse(t.ate);
     for(var d=ini;d<fim;d=dAdd(d,1)){if((t.dias||[]).indexOf(d.getDay())<0||(i0&&d<i0)||(f0&&d>f0))continue;
       var al=(t.alunos||[]).filter(function(e){return vem(t,e,d)});if(!al.length)continue;
-      var iso=dIso(d);r.push({data:iso,hora:t.hora||'',fim:t.fim||'',tipo:'turma',id:t.id,titulo:t.nome||'Turma',alunos:al,vagas:t.vagas,cancelada:(t.canceladas||[]).indexOf(iso)>=0})}});
+      var iso=dIso(d),fr=feriasEm(iso);r.push({data:iso,hora:t.hora||'',fim:t.fim||'',tipo:'turma',id:t.id,titulo:t.nome||'Turma',alunos:al,vagas:t.vagas,cancelada:!!fr||(t.canceladas||[]).indexOf(iso)>=0,ferias:fr})}});
   S.avulsas.forEach(function(a){var d=dParse(a.data);if(d&&d>=ini&&d<fim)r.push({data:a.data,hora:a.hora||'',fim:a.fim||'',tipo:'avulsa',id:a.id,titulo:a.titulo||'Aula marcada',alunos:a.alunos||[],convidados:a.convidados||''})});
   return r.sort(function(a,b){return (a.data+a.hora).localeCompare(b.data+b.hora)})}
 function ocCard(o,comData){var d=dParse(o.data),eu=o.alunos.indexOf(userEmail)>=0,n=o.alunos.length;
   return '<button class="card'+(eu?' minha':'')+'" data-act="verOc" data-id="'+esc(o.tipo+'|'+o.id+'|'+o.data)+'"><span class="hora">'+esc(o.hora||'—')+'</span><span class="col"><strong>'+esc(o.titulo)+(o.cancelada?' <span class="tag warn">cancelada</span>':'')+'</strong><span class="mut">'+(comData?esc(DIAS[d.getDay()]+', '+ddm(d))+' · ':'')+(o.fim?'até '+esc(o.fim)+' · ':'')+n+(n===1?' aluno':' alunos')+(o.vagas?' de '+esc(o.vagas)+(num(o.vagas)===1?' vaga':' vagas'):'')+(o.convidados?' · e convidados':'')+'</span></span></button>'}
-V.aulas=function(){var h='<div class="vh"><h2>Aulas</h2>'+(isDono?'<span class="acts"><button class="btn" data-act="novaAvulsa">Marcar aula</button><button class="btn pri" data-act="novaTurma">Nova turma</button></span>':'')+'</div>';
+V.aulas=function(){var h='<div class="vh"><h2>Aulas</h2>'+(isDono?'<span class="acts"><button class="btn" data-act="ferias">Férias</button><button class="btn" data-act="novaAvulsa">Marcar aula</button><button class="btn pri" data-act="novaTurma">Nova turma</button></span>':'')+'</div>';
   if(!loaded.turmas&&!S.turmas.length&&dbState==='wait')return h+'<div class="empty">Carregando…</div>';
-  var hoje=dParse(today()),prox=ocorrencias(hoje,dAdd(hoje,63)).filter(function(o){return !o.cancelada&&o.alunos.indexOf(userEmail)>=0}).slice(0,4);
+  var hoje=dParse(today()),prox=ocorrencias(hoje,dAdd(hoje,120)).filter(function(o){return !o.cancelada&&o.alunos.indexOf(userEmail)>=0}).slice(0,4);
   if(prox.length)h+='<div class="sec"><h3>Suas próximas aulas</h3><div class="list">'+prox.map(function(o){return ocCard(o,true)}).join('')+'</div></div>';
   else if(!isDono)h+='<div class="msg">Quando '+esc(TX.professora||'a professora')+' colocar você numa turma ou marcar uma aula, ela aparece aqui.</div>';
-  var ini=dAdd(hoje,7*semana),fim=dAdd(ini,7),oc=ocorrencias(ini,fim);
+  var ini=dAdd(hoje,7*semana),fim=dAdd(ini,7),oc=ocorrencias(ini,fim).filter(function(o){return !o.ferias});
+  h+=feriasAviso(ini,fim);
   h+='<div class="vh"><h3>'+(semana===0?'Próximos 7 dias':semana>0?'Mais adiante':'Antes')+' <span class="mut tn">'+ddm(ini)+' a '+ddm(dAdd(fim,-1))+'</span></h3><span class="acts"><button class="btn sm" data-act="semana" data-id="-1" aria-label="7 dias antes">‹</button>'+(semana?'<button class="btn sm" data-act="semana" data-id="0">Hoje</button>':'')+'<button class="btn sm" data-act="semana" data-id="1" aria-label="7 dias depois">›</button></span></div>';
   if(!oc.length)h+='<div class="empty">Nenhuma aula nestes dias.</div>';
   else{var dia='';h+='<div class="list">';oc.forEach(function(o){if(o.data!==dia){dia=o.data;var d=dParse(o.data);h+='<div class="dia">'+DIAS[d.getDay()]+', '+ddm(d)+(o.data===today()?' · hoje':'')+'</div>'}h+=ocCard(o)});h+='</div>'}
@@ -2792,7 +2822,7 @@ auth.onAuthStateChanged(function(u){
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 /* versão do app: é o número do cache em sw.js (lulux-vNN). Mude os dois juntos. A bolinha mostra a versão aberta e fica colorida quando há uma mais nova publicada. */
-var VERSAO=43;
+var VERSAO=44;
 function versaoMostra(nova){var b=document.getElementById('versao');if(!b)return;b.textContent=nova?'v'+nova+'!':'v'+VERSAO;b.classList.toggle('nova',!!nova);b.title=nova?'Versão nova publicada. Toque para atualizar':'Toque para procurar atualização'}
 function versaoChecar(){return fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lulux-v(\d+)/.exec(t),n=m?+m[1]:0;versaoMostra(n>VERSAO?n:0);return n}).catch(function(){return 0})}
 A.atualizar=function(){var b=document.getElementById('versao');if(b)b.classList.add('gira');toast('Procurando a versão mais nova…');
