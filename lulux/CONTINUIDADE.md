@@ -61,7 +61,7 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 | `firestore.rules` | Regras do Firestore do Lulux (coladas à mão no console) |
 | `seed.json` | 6 sites e 14 inspirações iniciais |
 | `estoque-inicial.json` | 4 argilas, 8 matérias-primas, 2 esmaltes e a receita de verniz, lidos das etiquetas |
-| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v45` |
+| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v46` |
 | `manifest.webmanifest` | Nome e ícones do atalho no celular |
 | `lulux.webp` | Imagem da tela de entrada |
 | `lulux-escrita.png` | Escrita "Lulux" do topo (usada como máscara, acompanha o tema) |
@@ -129,6 +129,7 @@ Regras: o dono entra sempre; os outros entram quando o e-mail está em `pessoas`
 - **Férias** (escola, Aulas › Férias): períodos em `config/ferias.lista`; `ocorrencias` marca `ferias` e `cancelada`, a agenda esconde essas aulas e mostra o aviso; aula marcada à mão continua. Mensalidade: normal ou descontando as aulas (`feriasMes`: aulas que houver × valor de uma aula, até o valor da mensalidade).
 - **Esmaltes prontos** (Testes › Esmaltes prontos, nos dois ateliês): cor prevista de cada esmalte comprado em cada argila cadastrada, sem receita. Dados em `catalogo/queima.json`: K e S (Kubelka-Munk) ajustados às cores medidas nas fotos de peças queimadas da Arte Brasil e da Casa do Ceramista, com a argila de cada foto (`pts`). A previsão (`epPred`) soma uma correção pelas fotos feitas em argila parecida. Para incluir outro esmalte: medir as cores nas fotos do produto, acrescentar a linha em `catalogo/gerar-queima.py` e rodar. Escondendo a foto que ele tenta prever, a diferença média é de ΔE 15 (as fotos do próprio fabricante variam quase isso entre si). Esmalte sem foto usa a cor do nome (`EP_COR`) e avisa que é palpite. Teste do Mostruário com a cor marcada na foto (`cor`, `fundo`, `ref`) entra com peso 3. Aditivos ficam de fora.
 - **Argilas queimadas**: `ARG_TN` (amostras do site da Terra Nova) e `ARG_PA` (Pascoal) substituem os palpites antigos; Damasco e Sépia estavam bem errados.
+- **Estoque**: na Juliana, liga e desliga no alto de Materiais (`config/estoque.controla`; `temEstoque()`). Desligado, somem Compras, pacotes, quantidades e o peso cru da peça (a não ser que a cobrança seja separada); nada é apagado. **Acertar estoque** (nos dois ateliês): digita-se o que foi pesado; na argila a diferença vai para `ajusteG`, no esmalte troca `quant`, na matéria-prima ajusta `compradoG`; `acertoEm` guarda o dia.
 - Técnica padrão de Nova peça: Torno no Lulux; na Juliana, Modelagem à mão (`tecnica` em `ateliers.js`).
 - Esmalte com `un:'ml'` mostra a quantidade em ml.
 
@@ -188,7 +189,7 @@ Escola (ateliê da Juliana): já existem identidade por ateliê, aulas e turmas,
 ## Como publicar uma mudança
 
 1. Editar os arquivos em `lulux/`.
-2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v46`, e assim por diante). **Trocar também o número em `ateliers.js?v=NN`, que aparece no alto do `index.html` e na lista do `sw.js`**: sem isso o celular reaproveita o arquivo antigo por até 10 minutos (aconteceu na v41: o app novo abriu sem o aviso do estoque da Juliana).
+2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v47`, e assim por diante). **Trocar também o número em `ateliers.js?v=NN`, que aparece no alto do `index.html` e na lista do `sw.js`**: sem isso o celular reaproveita o arquivo antigo por até 10 minutos (aconteceu na v41: o app novo abriu sem o aviso do estoque da Juliana).
 3. Commit e push no ramo `main`.
 4. Esperar uns 5 minutos e recarregar o site.
 5. Se mudar `firestore.rules` (ou as regras de um ateliê), o Marcelo precisa colar e publicar as regras no console do Firebase daquele ateliê.

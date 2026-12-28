@@ -1,6 +1,6 @@
 /* Lulux (e os outros ateliês do mesmo programa): abre a tela mesmo sem internet depois da primeira visita */
-var CACHE = 'lulux-v45';
-var FILES = ['./', 'index.html', 'ateliers.js?v=45', 'manifest.webmanifest', 'lulux.webp', 'lulux-escrita.png', 'vaso.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-48.png',
+var CACHE = 'lulux-v46';
+var FILES = ['./', 'index.html', 'ateliers.js?v=46', 'manifest.webmanifest', 'lulux.webp', 'lulux-escrita.png', 'vaso.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon-48.png',
   'ateliers/juliana/logo.webp', 'ateliers/juliana/logo-mini.png', 'ateliers/juliana/favicon-48.png', 'ateliers/juliana/icon-192.png', 'ateliers/juliana/apple-touch-icon.png', 'ateliers/juliana/manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));
