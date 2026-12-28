@@ -56,11 +56,12 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 | `catalogo/atualizar-artebrasil.py` | Baixa de novo a lista da Arte Brasil e regrava o catálogo |
 | `catalogo/terranova.json` | 28 massas da Mineração Terra Nova: queima, cone, chamote, retração (cone 6 e 7) e link da ficha. Fonte: tabela técnica do fabricante, revisão de 14/01/2026 |
 | `ateliers/juliana/estoque-inicial.json` | 29 esmaltes (33 potes) e 5 argilas da Juliana, lidos das fotos das etiquetas em 28/12/2026 |
+| `catalogo/queima.json`, `catalogo/gerar-queima.py` | Cor de cada esmalte pronto depois da queima e o programa que faz a conta |
 | `vendor/jsQR.js` | Leitor de QR para celulares sem leitor próprio (iPhone). Apache-2.0 |
 | `firestore.rules` | Regras do Firestore do Lulux (coladas à mão no console) |
 | `seed.json` | 6 sites e 14 inspirações iniciais |
 | `estoque-inicial.json` | 4 argilas, 8 matérias-primas, 2 esmaltes e a receita de verniz, lidos das etiquetas |
-| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v44` |
+| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v45` |
 | `manifest.webmanifest` | Nome e ícones do atalho no celular |
 | `lulux.webp` | Imagem da tela de entrada |
 | `lulux-escrita.png` | Escrita "Lulux" do topo (usada como máscara, acompanha o tema) |
@@ -126,6 +127,8 @@ Regras: o dono entra sempre; os outros entram quando o e-mail está em `pessoas`
 - **Escolher da lista** (Materiais › Argilas): marca várias argilas de uma vez (Terra Nova, Pascoal, Nova Farias), com número de pacotes e peso; a que já existe soma pacotes. Código em `AL`, `alDraw`, `A.variasArgilas`, `A.alSalva`. A retração do fabricante fica em `retFab` e vale até alguém conferir em Moldes.
 - **Estoque das etiquetas** (`estoque-inicial.json` de cada ateliê, com `id` próprio): aviso no alto de Materiais, só para quem administra, com "Ver a lista" e "Cadastrar todos". Pula o que já foi cadastrado à mão (mesmo código, link ou nome: `packTem`). O banco só aceita gravação com a conta de quem administra, então o Claude não grava direto. Para um lote novo, troque o arquivo e o `id`. Com `"auto": true` no arquivo, o lote entra sozinho quando quem administra abre o app, uma vez só (marca em `config/estoque`). O lote de 28/12/2026 da Juliana já entrou.
 - **Férias** (escola, Aulas › Férias): períodos em `config/ferias.lista`; `ocorrencias` marca `ferias` e `cancelada`, a agenda esconde essas aulas e mostra o aviso; aula marcada à mão continua. Mensalidade: normal ou descontando as aulas (`feriasMes`: aulas que houver × valor de uma aula, até o valor da mensalidade).
+- **Esmaltes prontos** (Testes › Esmaltes prontos, nos dois ateliês): cor prevista de cada esmalte comprado em cada argila cadastrada, sem receita. Dados em `catalogo/queima.json`: K e S (Kubelka-Munk) ajustados às cores medidas nas fotos de peças queimadas da Arte Brasil e da Casa do Ceramista, com a argila de cada foto (`pts`). A previsão (`epPred`) soma uma correção pelas fotos feitas em argila parecida. Para incluir outro esmalte: medir as cores nas fotos do produto, acrescentar a linha em `catalogo/gerar-queima.py` e rodar. Escondendo a foto que ele tenta prever, a diferença média é de ΔE 15 (as fotos do próprio fabricante variam quase isso entre si). Esmalte sem foto usa a cor do nome (`EP_COR`) e avisa que é palpite. Teste do Mostruário com a cor marcada na foto (`cor`, `fundo`, `ref`) entra com peso 3. Aditivos ficam de fora.
+- **Argilas queimadas**: `ARG_TN` (amostras do site da Terra Nova) e `ARG_PA` (Pascoal) substituem os palpites antigos; Damasco e Sépia estavam bem errados.
 - Técnica padrão de Nova peça: Torno no Lulux; na Juliana, Modelagem à mão (`tecnica` em `ateliers.js`).
 - Esmalte com `un:'ml'` mostra a quantidade em ml.
 
@@ -185,7 +188,7 @@ Escola (ateliê da Juliana): já existem identidade por ateliê, aulas e turmas,
 ## Como publicar uma mudança
 
 1. Editar os arquivos em `lulux/`.
-2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v45`, e assim por diante). **Trocar também o número em `ateliers.js?v=NN`, que aparece no alto do `index.html` e na lista do `sw.js`**: sem isso o celular reaproveita o arquivo antigo por até 10 minutos (aconteceu na v41: o app novo abriu sem o aviso do estoque da Juliana).
+2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v46`, e assim por diante). **Trocar também o número em `ateliers.js?v=NN`, que aparece no alto do `index.html` e na lista do `sw.js`**: sem isso o celular reaproveita o arquivo antigo por até 10 minutos (aconteceu na v41: o app novo abriu sem o aviso do estoque da Juliana).
 3. Commit e push no ramo `main`.
 4. Esperar uns 5 minutos e recarregar o site.
 5. Se mudar `firestore.rules` (ou as regras de um ateliê), o Marcelo precisa colar e publicar as regras no console do Firebase daquele ateliê.

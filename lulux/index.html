@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script src="ateliers.js?v=44"></script>
+<script src="ateliers.js?v=45"></script>
 <script>
 /* Nome, ícones e manifest de cada ateliê já na primeira leitura da página.
    Assim, ao pôr o app na tela do celular (iPhone e Android), o nome sugerido e o ícone saem do ateliê certo. */
@@ -142,7 +142,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
 dt{color:var(--muted);font-size:13px} dd{margin:0;overflow-wrap:anywhere}
 ol.plain{margin:0;padding-left:20px}
 .tn{font-variant-numeric:tabular-nums}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 76px);z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;max-width:90%}
+#toast{pointer-events:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 76px);z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;max-width:90%}
 @media (prefers-reduced-motion:no-preference){ .btn,.chip,.tabs button{transition:background .15s,color .15s} }
 
 /* ---------- acabamento de cerâmica: peças esmaltadas, formas irregulares, filete pintado à mão ---------- */
@@ -405,6 +405,14 @@ input[type=time],input[type=tel],input[type=search]{width:100%;background:var(--
 #qr{position:fixed;inset:0;z-index:35;background:var(--bg);overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:24px}
 #qr .wrap{display:flex;flex-direction:column;gap:14px}
 #qr-box::after{content:"";position:absolute;inset:18%;border:3px solid rgba(255,255,255,.85);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.28)}
+/* esmaltes prontos nas argilas */
+.ep-p b u{display:block;height:100%;text-decoration:none}
+.ep-x .simplaca{opacity:.45}
+.ep-g .simplaca{height:190px;border-radius:18px 26px 16px 24px/24px 16px 26px 18px;border:1px solid var(--line)}
+.ep-cel{background-size:cover}
+.ep-nao{position:relative;opacity:.5}
+.ep-nao::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1.2px),var(--danger) calc(50% - 1.2px),var(--danger) calc(50% + 1.2px),transparent calc(50% + 1.2px))}
+.ep-fs{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px}.ep-f{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .pk-l{margin-top:6px}.pk-l summary{cursor:pointer;font-weight:600}.pk-l span{display:block;padding:3px 0 0 4px;font-size:14px}
 /* marcar várias argilas */
 .al-b{display:flex;gap:10px;align-items:center}.al-b input{flex:1;min-width:0}.al-b .btn{flex:none}
@@ -1040,7 +1048,8 @@ A.rmLote=function(id,b){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Co
   return put('esmaltes',id,d).then(function(ok){if(ok){e.lotes=d.lotes;A.verEsmalte(id)}})};
 
 /* ---------- TESTES ---------- */
-V.testes=function(){var sm=AT.simulador?seg('tes',[['most','Mostruário'],['sim','Simulador de verniz']]):'';
+V.testes=function(){var sm=AT.simulador?seg('tes',[['most','Mostruário'],['ep','Esmaltes prontos'],['sim','Verniz com corante']]):'';
+  if(AT.simulador&&sub.tes==='ep')return '<div class="vh"><h2>Como o esmalte fica</h2></div>'+sm+epHtml();
   if(AT.simulador&&sub.tes==='sim')return '<div class="vh"><h2>Simulador de verniz</h2></div>'+sm+simHtml();
   var h='<div class="vh"><h2>Mostruário de testes</h2><button class="btn pri" data-act="novoTeste">Novo teste</button></div>'+sm;
   if(!S.testes.length)return h+empty('testes','Guarde aqui a foto do resultado de cada esmalte em cada argila, para consultar antes de esmaltar uma peça.');
@@ -1048,14 +1057,17 @@ V.testes=function(){var sm=AT.simulador?seg('tes',[['most','Mostruário'],['sim'
   var l=S.testes.filter(function(t){return (!filt.ta||t.argilaId===filt.ta)&&(!filt.te||t.esmalteId===filt.te)});
   if(!l.length)return h+'<div class="empty">Nenhum teste com essa combinação ainda.</div>';
   return h+'<div class="grid">'+l.map(function(t){return '<button class="tile" data-act="editaTeste" data-id="'+esc(t.id)+'"><span class="ph">'+img(t.foto)+'</span><span class="tb"><strong>'+esc(nm('esmaltes',t.esmalteId))+'</strong><span class="mut">'+esc(nm('argilas',t.argilaId))+(t.temp?' · '+esc(t.temp)+' °C':'')+'</span></span></button>'}).join('')+'</div>'};
-function testeForm(d){F={d:d};
+function testeForm(d){F={d:d,pkModos:[['ref','Papel branco'],['cor','Esmalte'],['fundo','Argila sem esmalte']],pkModo:hexOk(d.ref)?'cor':'ref'};
+  F.pinta=function(){if(!$('#sw-cor'))return;simPintaCores(['cor','fundo']);$('#lb-cor').textContent=hexOk(F.d.cor)?'Esmalte: '+corNome(F.d.cor):'Cor do esmalte: falta escolher';$('#lb-fundo').textContent=hexOk(F.d.fundo)?'Argila: '+corNome(F.d.fundo):'Argila sem esmalte (se aparecer)'};
   F.collect=function(){var x=F.d;x.argilaId=$('#t-arg').value;x.esmalteId=$('#t-esm').value;x.camadas=$('#t-cam').value;x.temp=$('#t-temp').value;x.data=$('#t-data').value;x.notas=$('#t-notas').value};
   F.draw=function(){var x=F.d;$('#sbody').innerHTML=fld('Argila','<select id="t-arg">'+opts(S.argilas.map(function(a){return [a.id,a.nome]}),x.argilaId,'Escolher')+'</select>')+fld('Esmalte','<select id="t-esm">'+opts(S.esmaltes.map(function(e){return [e.id,e.nome]}),x.esmalteId,'Escolher')+'</select>')
-    +'<div class="row2">'+fld('Camadas',dec('t-cam',x.camadas))+fld('Queima (°C)',dec('t-temp',x.temp))+'</div>'+fld('Data',inp('t-data','date',x.data))+slot('Foto do resultado','foto')+fld('Anotações','<textarea id="t-notas">'+esc(x.notas)+'</textarea>')+saveBar('salvaTeste','testes',x.id)};
+    +'<div class="row2">'+fld('Camadas',dec('t-cam',x.camadas))+fld('Queima (°C)',dec('t-temp',x.temp))+'</div>'+fld('Data',inp('t-data','date',x.data))+slot('Foto do resultado','foto')
+    +(AT.simulador&&x.foto?'<details class="cx"'+(hexOk(x.cor)||x.ensina?' open':'')+'><summary>Ensinar o simulador com esta foto</summary><p class="mut">Toque na foto: primeiro num papel branco ao lado da peça (corrige a luz), depois no esmalte e, se aparecer, na argila sem esmalte. O simulador passa a usar esta cor.</p>'+pkHtml()+corCampo('cor','Cor do esmalte','',1)+corCampo('fundo','Argila sem esmalte','',1)+'</details>':'')
+    +fld('Anotações','<textarea id="t-notas">'+esc(x.notas)+'</textarea>')+saveBar('salvaTeste','testes',x.id);if(AT.simulador&&x.foto){pkAbre(x.foto);F.pinta()}};
   openSheet(d.id?'Editar teste':'Novo teste');F.draw()}
 A.novoTeste=function(){testeForm({argilaId:filt.ta||'',esmalteId:filt.te||'',camadas:'',temp:'',data:today(),notas:''})};
 A.editaTeste=function(id){var t=by('testes',id);if(t)testeForm(clone(t))};
-A.salvaTeste=function(){F.collect();var d=F.d;if(!d.argilaId||!d.esmalteId){toast('Escolha a argila e o esmalte.');return}return put('testes',d.id,d).then(function(id){if(id){closeSheet();toast('Teste salvo.')}})};
+A.salvaTeste=function(){F.collect();var d=F.d;delete d.ensina;if(!d.argilaId||!d.esmalteId){toast('Escolha a argila e o esmalte.');return}return put('testes',d.id,d).then(function(id){if(id){closeSheet();toast('Teste salvo.')}})};
 
 /* ---------- SIMULADOR DE VERNIZ (nos ateliês com simulador: true em ateliers.js) ----------
    A conta: a camada de verniz é tratada como uma tinta transparente sobre a argila. Cada corante absorve (K) e
@@ -1138,6 +1150,10 @@ var SIM_FORA=/transparente|cmc|carboxi|caulim|feldspato|quartzo|s[ií]lica|frita
 /* [nome contém, queimada a 1240 °C, queimada a 1000 °C, crua] */
 var SIM_ARG=[[/branc/i,'#ebe6da','#f1eadf','#96794f'],[/netuno/i,'#70849a','#95a4b3','#4f504e'],[/damasco/i,'#d7a37b','#e5b999','#6a4f40'],[/s[eé]pia/i,'#6b4b38','#a8795d','#5d5b57'],
   [/pret/i,'#2e2a28','#6b5a52','#4a4644'],[/vermelh|terracota/i,'#b05f3b','#c9764f','#8a5a44'],[/creme|marfim/i,'#e0cfae','#ead9bf','#a89878'],[/azul/i,'#70849a','#95a4b3','#4f504e']];
+/* cor depois da queima (cone 6/7), medida nas amostras queimadas do site da Terra Nova e no pé sem esmalte das peças da Arte Brasil (argilas Pascoal). A 1000 °C a argila fica mais clara: conta aproximada. */
+var ARG_TN={ambar:'#955a36',everest:'#cabbb0',cappuccino:'#8c6d5d',damasco:'#764437',fenix:'#79655b',havai:'#352a33',marrocos:'#634842',saara:'#8f7260',terracota:'#934e3d',netuno:'#315475',premium:'#d2dfdd',areia:'#c0a78f',egito:'#b29886',flocos:'#8c6e5d',londres:'#786158',vesuvio:'#342a34',sepia:'#ae9788',toscana:'#7c4940',duna:'#d8cbc1',canela:'#9c6d5b',baunilha:'#d2beac',fendi:'#ae8568',fogo:'#b5957a',lotus:'#503a36',raku:'#d6ccc4',siberia:'#c0b2a6',amazonia:'#635954'};
+var ARG_PA={marfim:'#c8a981',tabaco:'#ab9480',creme:'#b98256',bianca:'#d5bfa4',shiro:'#cbbfae'};
+function argQueimada(a){var n=sem(a.nome),t=/terra nova/.test(n)||/^tn-/.test(a.id||'')?ARG_TN:/pascoal/.test(n)?ARG_PA:null,k;if(t)for(k in t)if(n.indexOf(k)>=0)return t[k];return ''}
 var SIM_REAT=18;
 var SIM_OP=[[0.03,'Não: dissolve no verniz'],[0.2,'Pouco'],[0.5,'Médio'],[0.8,'Muito: fica opaco']];
 var SIM=(function(){var o={};try{o=JSON.parse(lsGet(LS+'sim')||'{}')||{}}catch(e){}return {pct:o.pct&&typeof o.pct==='object'?o.pct:{},cam:Math.min(4,Math.max(1,Math.round(num(o.cam))||2)),q:o.q==='baixa'?'baixa':'alta',po:num(o.po)||100,linha:''}})();
@@ -1158,6 +1174,7 @@ function simCfg(m){var s=m.sim||{},r=null,i,n=m.nome||'',pig=/corante|pigmento/i
 function simArgCor(a,k){var s=a.simCor||{},i,j=k==='baixa'?2:k==='cru'?3:1,o;if(hexOk(s[k]))return {cor:s[k],palpite:false};
   if(k==='baixa'&&(o=hexLin(s.alta)))return {cor:linHex([o[0]*0.6+0.32,o[1]*0.6+0.296,o[2]*0.6+0.264]),palpite:true};
   if(k==='alta'&&(o=hexLin(s.baixa)))return {cor:linHex(o.map(function(v){return Math.pow(v,1.35)})),palpite:true};
+  if(k!=='cru'&&(o=argQueimada(a)))return {cor:k==='baixa'?linHex(hexLin(o).map(function(v){return Math.min(0.86,v*1.35+0.03)})):o,palpite:k==='baixa',fab:true};
   for(i=0;i<SIM_ARG.length;i++)if(SIM_ARG[i][0].test(a.nome||''))return {cor:SIM_ARG[i][j],palpite:true};
   return {cor:['','#d6c5ab','#e2d3bd','#8a7a66'][j],palpite:true}}
 function simMatsTodos(){return S.materiais.map(function(m){return {m:m,c:simCfg(m)}}).filter(function(x){return x.c.on}).sort(function(a,b){return String(a.m.nome).localeCompare(String(b.m.nome))})}
@@ -1213,7 +1230,8 @@ function corNome(hex){if(!hexOk(hex))return '';var n=parseInt(hex.slice(1),16),r
   if(Sa<0.07)return L>0.68?'cinza-claro':L>0.33?'cinza':'cinza-escuro';
   if(Sa<0.16){t=L>0.66?'cinza-claro':L>0.33?'cinza':'cinza-escuro';
     return t+(h<20||h>=340?' rosado':h<75?(L>0.6?' amarelado':' amarronzado'):h<170?' esverdeado':h<265?' azulado':' arroxeado')}
-  if(h>=10&&h<46){if(L<0.3)return 'marrom-escuro';if(L<0.46)return h<26&&Sa>0.4?'marrom-avermelhado':'marrom';
+  if(h>=36&&h<50&&Sa>0.6&&L>0.33&&L<0.5)return L<0.38?'mostarda':'amarelo-ouro';
+  if(h>=10&&h<46){if(L<0.3)return 'marrom-escuro';if(L<0.46&&Sa>0.62&&L>0.33)return h<24?'laranja-queimado':'caramelo';if(L<0.46)return h<26&&Sa>0.4?'marrom-avermelhado':'marrom';
     if(Sa<(L>0.6?0.42:0.36))return L>0.74?'bege':'areia';
     if(h<22)return L>0.6?'salmão':'terracota';if(h<38)return Sa>0.8?'laranja':L>0.62?'pêssego':'caramelo';return Sa>0.55?'amarelo-ouro':'ocre'}
   if(h<10||h>=345)t=L<0.3?'vinho':L>0.7?'rosa':Sa<0.35?(L>0.5?'rosa-antigo':'marrom rosado'):'vermelho';
@@ -1488,6 +1506,69 @@ A.simMatPalpite=function(){var x=F.d,m=by('materiais',x.id);if(!m)return;var s={
   return upd('materiais',x.id,{sim:s}).then(function(ok){if(ok){m.sim=s;simSujo();closeSheet();toast('Voltou ao palpite.');render(true)}})};
 A.simOutros=function(){F=null;var l=simOutros();openSheet('Outros materiais','<p class="mut">Materiais que o simulador não usa. Toque em um para usar como corante e dizer a cor dele.</p><div class="list">'
   +l.map(function(m){return '<button class="card" data-act="simMat" data-id="'+esc(m.id)+'"><span class="col"><strong>'+esc(m.nome)+'</strong></span></button>'}).join('')+'</div>')};
+
+/* ---------- ESMALTES PRONTOS: como cada esmalte comprado fica em cada argila ----------
+   catalogo/queima.json traz, para cada esmalte, K e S (Kubelka-Munk, 3 camadas = X 1) ajustados às fotos de peças queimadas do fabricante, e as cores medidas em cada foto (pts: argila, pé sem esmalte, esmalte).
+   A cor prevista = conta de K e S sobre a cor da argila + correção pelas fotos feitas em argila parecida. Teste do Mostruário com a cor marcada entra como foto, com peso maior. */
+var QM=null,qmP=null,EP=(function(){var o={};try{o=JSON.parse(lsGet(LS+'ep')||'{}')||{}}catch(e){}return {q:o.q==='baixa'?'baixa':'alta',cam:Math.min(5,Math.max(1,Math.round(num(o.cam))||3))}})();
+function qmLoad(){if(QM)return Promise.resolve(QM);if(!qmP)qmP=fetch('catalogo/queima.json?v='+VERSAO).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){QM=j;return j},function(e){qmP=null;throw e});return qmP}
+var EP_COR=[[/transparente/i,'#c9b79a',0.15],[/rubi|vinho|bord[oô]/i,'#7d2633',1.6],[/vermelho/i,'#a5352a',1.8],[/laranja/i,'#c0602c',1.8],[/coral|salm[aã]o/i,'#c9745c',1.6],[/rosa/i,'#c98f93',1.6],[/amarelo|gema/i,'#d3a530',1.8],[/turquesa/i,'#4f8a86',1.6],[/verde/i,'#6b8f5e',1.6],[/azul/i,'#4a6496',1.6],[/roxo|lil[aá]s|violeta/i,'#75608a',1.6],[/preto|negro/i,'#33302e',2],[/marrom|caf[eé]|chocolate/i,'#5a4231',1.8],[/caramelo|[aâ]mbar|mel\b/i,'#a5743a',0.8],[/cinza/i,'#85837e',1.6],[/bege|areia|creme/i,'#c9b596',1.4],[/branco|gelo|neve/i,'#ddd8cc',1.4]];
+function epCods(e){return (((e.nome||'')+' '+(e.notas||'')).toUpperCase().match(/\b(?:EAB[ABF]?|AT) ?\d{3,4}\b/g)||[]).map(function(c){return c.replace(' ','')})}
+function epDados(e){if(!QM)return null;var c=epCods(e),k;for(k in QM.esmaltes)if(QM.esmaltes[k].cods.some(function(x){return c.indexOf(x)>=0}))return QM.esmaltes[k];return null}
+function epAditivo(e){return /aditivo|sobreposi/i.test((e.nome||'')+' '+(e.notas||''))}
+function epTestes(e,q){return S.testes.filter(function(t){return t.esmalteId===e.id&&hexOk(t.cor)&&((num(t.temp)>0&&num(t.temp)<1100)?'baixa':'alta')===q}).map(function(t){var a=by('argilas',t.argilaId);return {n:a?a.nome:'',f:hexLin(t.fundo)||(a?hexLin(simArgCor(a,q).cor):SIMW),c:hexLin(t.cor),X:Math.max(1,num(t.camadas)||3)/3,w:3,meu:true}})}
+function epDeCor(h,S){return {K:hexLin(h).map(function(c){var R=Math.min(0.96,Math.max(0.004,c/((1-SIMK1)*(1-SIMK2)+SIMK2*c)));return S*(1-R)*(1-R)/(2*R)}),S:S}}
+/* tudo o que se sabe de um esmalte numa queima. fonte: 'fab' (fotos do fabricante), 'meu' (só testes do ateliê), 'nome' (palpite pela cor do nome) */
+function epCfg(e,q){var d=epDados(e),ts=epTestes(e,q),b=d&&(d[q]||d.alta||d.baixa),i,r;
+  if(b)r={K:b.K,S:b.S,fonte:'fab',outra:!d[q],pts:b.pts.map(function(p){return {n:p[0],f:hexLin(p[1]),c:hexLin(p[2]),X:1,w:1}})};
+  else if(ts.length){var m=[0,0,0];ts.forEach(function(t){t.c.forEach(function(v,k){m[k]+=v/ts.length})});r=epDeCor(linHex(m),1.4);r.fonte='meu';r.pts=[]}
+  else{var tx=(e.nome||'')+' '+(e.cor||'');for(i=0;i<EP_COR.length;i++)if(EP_COR[i][0].test(tx)){r=epDeCor(EP_COR[i][1],EP_COR[i][2]);r.fonte='nome';r.pts=[];break}if(!r)return null}
+  r.pts=r.pts.concat(ts);r.meus=ts.length;r.ef=d?d.ef:/reativo/i.test(e.notas||'')?'reativo':'liso';r.br=d?d.br:/mate|fosco/i.test(e.nome||'')?'mate':'brilhante';r.t=d?d.t:'';r.u=e.loja||(d&&d.u)||'';r.pintas=(d&&d.pintas)||[];return r}
+function epKM(c,X,rg){return [0,1,2].map(function(k){return simSaun(simKM(c.K[k],c.S,X,Math.min(0.97,Math.max(0.01,rg[k]))))})}
+function epPred(c,argHex,cam){var rg=hexLin(argHex)||SIMW,X=cam/3,p=epKM(c,X,rg).map(simG),a=[0,0,0],w=0.35;
+  c.pts.forEach(function(t){var d=simDE(t.f,rg),g=t.w*Math.exp(-d*d/512),m=epKM(c,t.X,t.f);w+=g;for(var k=0;k<3;k++)a[k]+=g*(simG(t.c[k])-simG(m[k]))});
+  return linHex(p.map(function(v,k){return Math.pow(Math.max(0,Math.min(1,v+a[k]/w)),2.2)}))}
+/* por que essa combinação não serve nesta queima ('' = serve) */
+function epNao(e,a,q,c){var et=num(e.temp),at=a?num(a.temp):0;
+  if(q==='alta'){if(et&&et<1100)return ['esmalte de '+et+' °C','A etiqueta deste esmalte diz '+et+' °C. A 1240 °C ele pode escorrer e grudar na placa do forno.'];if(at&&at<1100)return ['argila de '+at+' °C','Esta argila é indicada para '+at+' °C. A 1240 °C ela pode deformar.'];return null}
+  if(!(et&&et<1100)&&!/1000/.test((c&&c.t)||'')&&!/queima 1000/i.test(e.notas||'')&&(et||(c&&c.t)))return ['esmalte de 1240 °C','Este esmalte é de 1240 °C. A 1000 °C ele não derrete por completo.'];return null}
+function epUm(e,a){var c=epCfg(e,EP.q);if(!c)return null;var ar=simArgCor(a,EP.q),fino=epPred(c,ar.cor,EP.cam*0.55),gr=epPred(c,ar.cor,EP.cam*1.6);return {c:c,ar:ar,hx:epPred(c,ar.cor,EP.cam),fino:fino,gr:gr,nao:epNao(e,a,EP.q,c)}}
+function hexA(h,o){var n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+o+')'}
+/* plaquinha: esmalte em cima (fino na borda, grosso embaixo quando é reativo), argila sem esmalte no pé */
+function epFundo(u){var bi=[],P=[[12,20,3],[30,58,2.2],[47,25,2.6],[63,66,3],[80,34,2],[90,72,2.6],[22,82,2],[55,88,2.4],[72,12,2.2],[38,40,1.6],[8,56,1.8],[96,18,1.8]];
+  if(u.c.pintas.length)P.forEach(function(p,i){bi.push('radial-gradient(circle at '+p[0]+'% '+p[1]+'%,'+u.c.pintas[i%u.c.pintas.length]+' 0 '+p[2]+'px,transparent '+(p[2]+1)+'px)')});
+  if(u.c.ef==='reativo'||u.c.ef==='cristal'){[[18,34,26],[62,22,30],[84,60,24],[38,72,30]].forEach(function(p,i){bi.push('radial-gradient(ellipse at '+p[0]+'% '+p[1]+'%,'+hexA(i%2?u.gr:u.fino,0.55)+' 0,'+hexA(i%2?u.gr:u.fino,0)+' '+p[2]+'%)')});bi.push('linear-gradient(180deg,'+u.fino+' 0,'+u.hx+' 26%,'+u.hx+' 64%,'+u.gr+' 100%)')}
+  else bi.push('linear-gradient(180deg,'+u.fino+' 0,'+u.hx+' 9%,'+u.hx+' 100%)');
+  return 'background-color:'+u.hx+';background-image:'+bi.join(',')}
+function epPlaca(u){return '<span class="simplaca ep-p"><b style="'+epFundo(u)+'"><u class="'+(u.c.br==='brilhante'?'vz':u.c.br==='acetinado'?'vza':'')+'"></u></b><i style="background-color:'+u.ar.cor+'"></i></span>'}
+function epFonte(c){return c.meus?'seu teste'+(c.fonte==='fab'?' + fabricante':''):c.fonte==='fab'?'fotos do fabricante':'palpite pelo nome'}
+function epNome(e){return String(e.nome||'').replace(/\s+(?:EAB[ABF]?|AT) ?\d{3,4}\b/i,'').replace(/^(?:EAB[ABF]?\d{4})\s*-?\s*(?:Esmalte\s*)?/i,'')}
+function epTile(e,a,tit){var u=epUm(e,a);return '<button class="tile'+(u&&u.nao?' ep-x':'')+'" data-act="epVer" data-id="'+esc(e.id)+'" data-a="'+esc(a.id)+'">'+(u?epPlaca(u):'<span class="ph">sem informação</span>')+'<span class="tb"><strong>'+esc(tit)+'</strong>'+(u?'<span class="simnome">'+esc(corNome(u.hx))+'</span><span class="simvar"><i style="background-image:linear-gradient(90deg,'+u.fino+','+u.hx+','+u.gr+')"></i><small>fino a grosso</small></span>'+(u.nao?'<span class="tag warn">'+esc(u.nao[0])+'</span>':'')+(u.c.fonte==='nome'&&!u.c.meus?'<span class="mut">palpite pelo nome</span>':''):'<span class="mut">Registre um teste para ver a cor.</span>')+'</span></button>'}
+var EP_EF={reativo:'Reativo: a cor muda com a espessura e com a argila, e ele pode escorrer. Deixe uma faixa sem esmalte no pé da peça.',cristal:'Com cristais: aparecem manchas e pintas claras, diferentes em cada peça.',cometa:'Com pintas coloridas que se abrem na queima.',transp:'Transparente: a cor é a da argila, um pouco mais escura e sem brilho.',translucido:'Deixa a argila aparecer: muda bastante de uma argila para outra.',liso:'Cobre bem: a cor muda pouco de uma argila para outra.'};
+function epTopo(){return '<div class="simtop"><div class="fld"><span>Queima</span><div class="seg">'+[['baixa','1000 °C'],['alta','1240 °C']].map(function(x){return '<button data-act="epQ" data-id="'+x[0]+'"'+(EP.q===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div></div>'
+    +'<div class="fld"><span>Camadas</span><div class="step"><button type="button" class="btn sm" data-act="epCam" data-id="-1" aria-label="Menos uma camada">−</button><strong class="simn tn">'+EP.cam+'</strong><button type="button" class="btn sm" data-act="epCam" data-id="1" aria-label="Mais uma camada">+</button></div></div></div>'}
+function epHtml(){if(!QM){qmLoad().then(function(){render(true)},function(){QM={esmaltes:{}};render(true);toast('Não consegui abrir as cores do fabricante agora.')});return '<div class="empty">Carregando as cores…</div>'}
+  var es=porNome(S.esmaltes.filter(function(e){return e.tipo==='pronto'})),ad=es.filter(epAditivo),as=simArgs(),modo=sub.ep||'esm';es=es.filter(function(e){return !epAditivo(e)});
+  if(!es.length)return '<div class="empty">Cadastre os esmaltes prontos em Materiais, na parte de esmaltes. Eles aparecem aqui sozinhos.</div>';if(!as.length)return '<div class="empty">Cadastre as argilas em Materiais para comparar.</div>';
+  var h='<p class="mut">Cor prevista depois da queima, calculada com fotos de peças queimadas do fabricante. É uma ideia: forno e espessura mudam o resultado.</p>'+seg('ep',[['esm','Um esmalte'],['arg','Uma argila'],['tab','Todos']])+epTopo();
+  if(modo==='esm'){var e=by('esmaltes',filt.epe);if(!e||es.indexOf(e)<0)e=es.filter(epDados)[0]||es[0];var c=epCfg(e,EP.q);
+    h+='<div class="filters"><select data-f="epe" id="f-epe" aria-label="Esmalte">'+opts(es.map(function(x){return [x.id,x.nome]}),e.id)+'</select></div>'+(c?'<p class="mut">'+esc(EP_EF[c.ef]||'')+' <strong>Fonte: '+esc(epFonte(c))+'.</strong>'+(c.outra?' Só há foto a '+(EP.q==='alta'?'1000':'1240')+' °C: nesta queima a cor é aproximada.':'')+'</p>':'')
+      +'<div class="grid">'+as.map(function(a){return epTile(e,a,simCurto(a.nome))}).join('')+'</div>'}
+  else if(modo==='arg'){var a=by('argilas',filt.epa);if(!a||as.indexOf(a)<0)a=as.filter(function(x){var t=num(x.temp);return EP.q==='baixa'||!t||t>=1100})[0]||as[0];
+    h+='<div class="filters"><select data-f="epa" id="f-epa" aria-label="Argila">'+opts(as.map(function(x){return [x.id,x.nome]}),a.id)+'</select></div><div class="grid">'+es.map(function(x){return epTile(x,a,epNome(x))}).join('')+'</div>'}
+  else h+='<p class="mut">Toque numa cor para ver de perto. Riscado: não serve para esta queima.</p><div class="simmx-w"><div class="simmx" style="grid-template-columns:minmax(84px,1.4fr) repeat('+as.length+',minmax(46px,1fr))"><span></span>'+as.map(function(a){return '<span class="simmh"><i style="background-color:'+simArgCor(a,EP.q).cor+'"></i>'+esc(simCurto(a.nome))+'</span>'}).join('')
+      +es.map(function(e){return '<span class="simml">'+esc(epNome(e))+'</span>'+as.map(function(a){var u=epUm(e,a);return u?'<button class="simcel ep-cel'+(u.nao?' ep-nao':'')+'" data-act="epVer" data-id="'+esc(e.id)+'" data-a="'+esc(a.id)+'" style="'+epFundo(u)+'" aria-label="'+esc(epNome(e)+' em '+simCurto(a.nome)+': '+corNome(u.hx)+(u.nao?', '+u.nao[0]:''))+'"></button>':'<button class="simcel" data-act="epVer" data-id="'+esc(e.id)+'" data-a="'+esc(a.id)+'" aria-label="sem informação">?</button>'}).join('')}).join('')+'</div></div>';
+  if(ad.length)h+='<p class="mut">'+esc(ad.map(epNome).join(' e '))+(ad.length>1?' ficam':' fica')+' de fora: aditivo vai por cima de outro esmalte e muda conforme o que está embaixo.</p>';
+  return h}
+A.epQ=function(id){EP.q=id==='baixa'?'baixa':'alta';lsSet(LS+'ep',JSON.stringify(EP));render(true)};
+A.epCam=function(id){EP.cam=Math.min(5,Math.max(1,EP.cam+num(id)));lsSet(LS+'ep',JSON.stringify(EP));render(true)};
+A.epVer=function(id,b){var e=by('esmaltes',id),a=by('argilas',b.dataset.a);if(!e||!a)return;var u=epUm(e,a),c=u&&u.c,sw=function(f,g,n,m){return '<span class="ep-f"><span class="simpar"><i style="background-color:'+f+'"></i><i style="background-color:'+g+'"></i></span><small>'+esc(n||'')+(m?' (seu teste)':'')+'</small></span>'};F=null;
+  openSheet(epNome(e)+' em '+simCurto(a.nome),(u?'<div class="ep-g">'+epPlaca(u)+'</div><p><strong>Cor prevista: '+esc(corNome(u.hx))+'.</strong> '+EP.cam+(EP.cam===1?' camada':' camadas')+', '+simGrau(EP.q)+' °C.</p>'+(u.nao?'<div class="msg"><strong>Atenção:</strong> '+esc(u.nao[1])+'</div>':'')
+      +'<span class="simvar"><i style="height:22px;background-image:linear-gradient(90deg,'+u.fino+','+u.hx+','+u.gr+')"></i></span><p class="mut">Da camada fina (esquerda) à grossa (direita).</p><p>'+esc(EP_EF[c.ef]||'')+'</p>'
+      +(c.pts.length?'<div class="sec"><h3>'+(c.fonte==='fab'?'Cores medidas nas fotos do fabricante':'Testes do ateliê')+'</h3><p class="mut">Em cada par: a argila sem esmalte e o esmalte queimado.</p><div class="ep-fs">'+c.pts.map(function(p){return sw(linHex(p.f),linHex(p.c),simCurto(p.n),p.meu)}).join('')+'</div></div>':'<p class="mut">Não achei foto do fabricante para este esmalte: a cor é um palpite pelo nome. Um teste seu acerta na hora.</p>')
+      +(u.ar.palpite?'<p class="mut">A cor desta argila queimada é um palpite. Acerte em Verniz com corante › Cores, tocando na argila.</p>':''):'<p>Ainda não há informação da cor deste esmalte depois da queima. Registre um teste com foto e ele aparece aqui.</p>')
+    +'<div class="acts"><button class="btn pri" data-act="epTeste" data-id="'+esc(e.id)+'" data-a="'+esc(a.id)+'">Registrar resultado real</button>'+(c&&/^https:\/\//.test(c.u)?'<a class="btn" href="'+esc(c.u)+'" target="_blank" rel="noopener">Fotos na loja</a>':'')+'</div>')};
+A.epTeste=function(id,b){testeForm({argilaId:b.dataset.a,esmalteId:id,camadas:EP.cam,temp:simGrau(EP.q),data:today(),notas:'',ensina:true})};
 
 /* ---------- FORNADAS ---------- */
 V.fornadas=function(){if(ESCOLA)return vQueimas();var h='<div class="vh"><h2>Fornadas</h2><button class="btn pri" data-act="novaFornada">Nova fornada</button></div>';
@@ -1894,7 +1975,7 @@ A.ajuda=function(){
   T.testes=ajTop('testes','Testes de esmalte','Ver como cada esmalte fica',
     'Um mostruário com as plaquinhas de teste: cada argila com cada esmalte.',
     ['Toque em '+bt('Testes')+' › '+bt('Novo teste')+'.','Escolha a argila e o esmalte.','Ponha a '+bt('Foto do resultado')+' e toque em '+bt('Salvar')+'.'],
-    'Antes de esmaltar a caneca, veja nos testes como o verde fica na argila branca.');
+    'Antes de esmaltar a caneca, veja nos testes como o verde fica na argila branca.'+(AT.simulador?' Em '+bt('Esmaltes prontos')+' dá para comparar os esmaltes do ateliê em cada argila, sem ter feito o teste.':''));
   T.forn=fam?ajTop('fornadas','Fornadas','O que vai ao forno',
     'Cada fornada guarda a data, a temperatura e as peças que foram ao forno.',
     ['Toque em '+bt('Fornadas')+' › '+bt('Nova fornada')+'.','Escreva a data e a temperatura.','Marque as peças que entram no forno e toque em '+bt('Salvar')+'.'],
@@ -2822,7 +2903,7 @@ auth.onAuthStateChanged(function(u){
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 /* versão do app: é o número do cache em sw.js (lulux-vNN). Mude os dois juntos. A bolinha mostra a versão aberta e fica colorida quando há uma mais nova publicada. */
-var VERSAO=44;
+var VERSAO=45;
 function versaoMostra(nova){var b=document.getElementById('versao');if(!b)return;b.textContent=nova?'v'+nova+'!':'v'+VERSAO;b.classList.toggle('nova',!!nova);b.title=nova?'Versão nova publicada. Toque para atualizar':'Toque para procurar atualização'}
 function versaoChecar(){return fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lulux-v(\d+)/.exec(t),n=m?+m[1]:0;versaoMostra(n>VERSAO?n:0);return n}).catch(function(){return 0})}
 A.atualizar=function(){var b=document.getElementById('versao');if(b)b.classList.add('gira');toast('Procurando a versão mais nova…');
