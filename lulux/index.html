@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script src="ateliers.js?v=46"></script>
+<script src="ateliers.js?v=47"></script>
 <script>
 /* Nome, ícones e manifest de cada ateliê já na primeira leitura da página.
    Assim, ao pôr o app na tela do celular (iPhone e Android), o nome sugerido e o ícone saem do ateliê certo. */
@@ -405,6 +405,8 @@ input[type=time],input[type=tel],input[type=search]{width:100%;background:var(--
 #qr{position:fixed;inset:0;z-index:35;background:var(--bg);overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:24px}
 #qr .wrap{display:flex;flex-direction:column;gap:14px}
 #qr-box::after{content:"";position:absolute;inset:18%;border:3px solid rgba(255,255,255,.85);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.28)}
+/* inspiração em destaque */
+.insp-f{text-decoration:none;color:inherit}.insp-f img{width:56px;height:56px;flex:none;border-radius:16px 22px 14px 20px/20px 14px 22px 16px;object-fit:cover}.insp-f .tag{margin-left:auto;flex:none}
 /* controle e acerto do estoque */
 .est-b{justify-content:space-between;flex-wrap:wrap}.est-b label{display:flex;gap:10px;align-items:flex-start;flex:1 1 200px;cursor:pointer}.est-b input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--accent)}
 .ac-h{margin:10px 0 0}.ac-r input{width:92px;flex:none;text-align:right}.ac-r>span:last-child{width:22px;flex:none;color:var(--muted)}
@@ -2521,7 +2523,9 @@ A.moConfRm=function(i){if(!moPodeRet())return;var a=by('argilas',F.d.arg);if(!a|
 
 /* ---------- INSPIRAÇÃO ---------- */
 function inspFiltradas(){return S.inspiracoes.filter(function(i){return (!filt.it||i.tipo===filt.it)&&(!filt.ic||i.cor===filt.ic)&&(!filt.ito||i.torno===filt.ito)&&(!filt.itm||i.tempo===filt.itm)&&(!filt.ix||i.complexidade===filt.ix)})}
-V.insp=function(){seedImgs();var h='<div class="vh"><h2>Inspiração</h2></div>'+seg('insp',[['album','Álbum'],['sites','Sites']]);
+/* sempre em primeiro, nas duas partes da aba: vem de "inspira" em ateliers.js, não do banco */
+function inspFixas(){return (AT.inspira||[]).filter(function(x){return /^https:\/\//i.test(x.url||'')}).map(function(x){return '<a class="card insp-f" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+(x.img?'<img src="'+esc(x.img)+'" alt="">':'')+'<span class="col"><strong>'+esc(x.nome)+'</strong><span class="mut">'+esc(x.sub||'')+'</span></span><span class="tag">Abrir</span></a>'}).join('')}
+V.insp=function(){seedImgs();var h='<div class="vh"><h2>Inspiração</h2></div>'+seg('insp',[['album','Álbum'],['sites','Sites']])+inspFixas();
   if(isDono&&loaded.links&&loaded.inspiracoes&&!S.links.length&&!S.inspiracoes.length)h+='<div class="msg">Quer começar com os sites e as ideias já pesquisados? <button class="btn sm" data-act="semente">Carregar sugestões iniciais</button></div>';
   if(sub.insp==='sites'){h+='<button class="btn pri" data-act="novoLink">Novo site</button>';if(!S.links.length)return h+empty('links','Guarde aqui os sites de cerâmica que vocês gostam de visitar.');
     return h+'<div class="list">'+S.links.map(function(l){var ok=/^https:\/\//i.test(l.url||'');
@@ -2936,7 +2940,7 @@ auth.onAuthStateChanged(function(u){
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 /* versão do app: é o número do cache em sw.js (lulux-vNN). Mude os dois juntos. A bolinha mostra a versão aberta e fica colorida quando há uma mais nova publicada. */
-var VERSAO=46;
+var VERSAO=47;
 function versaoMostra(nova){var b=document.getElementById('versao');if(!b)return;b.textContent=nova?'v'+nova+'!':'v'+VERSAO;b.classList.toggle('nova',!!nova);b.title=nova?'Versão nova publicada. Toque para atualizar':'Toque para procurar atualização'}
 function versaoChecar(){return fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lulux-v(\d+)/.exec(t),n=m?+m[1]:0;versaoMostra(n>VERSAO?n:0);return n}).catch(function(){return 0})}
 A.atualizar=function(){var b=document.getElementById('versao');if(b)b.classList.add('gira');toast('Procurando a versão mais nova…');

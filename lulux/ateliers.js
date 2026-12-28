@@ -23,6 +23,7 @@ window.ATELIES = {
     donos: ['marceloratto71@gmail.com'],   // os mesmos de firestore.rules
     estoqueInicial: true,                   // oferece estoque-inicial.json (etiquetas do Lulux)
     escola: false,                          // sem aulas, turmas e pedidos de cadastro
+    inspira: [{ nome: 'Juliana Elael', sub: 'Instagram · @julianaelael.atelie', url: 'https://www.instagram.com/julianaelael.atelie/', img: 'ateliers/juliana/icon-192.png' }],   // em destaque na aba Inspiração, antes de tudo
     simulador: true,                        // simulador de verniz na aba Testes
     textos: { fora: 'Da professora, por exemplo.', argilaFora: 'Argila da professora…', pedirA: 'ao dono' }
     // Cores, letras e ícones do Lulux são os padrões do index.html.
@@ -49,6 +50,7 @@ window.ATELIES = {
     estoqueInicial: true,                   // oferece ateliers/juliana/estoque-inicial.json (etiquetas dela)
     tecnica: 'Modelagem à mão',             // já vem escolhida em Nova peça (sem isto, é Torno)
     escola: true,                           // aba Aulas, turmas, horários e pedidos de cadastro
+    inspira: [{ nome: 'Juliana Elael', sub: 'Instagram · @julianaelael.atelie', url: 'https://www.instagram.com/julianaelael.atelie/', img: 'ateliers/juliana/icon-192.png' }],   // em destaque na aba Inspiração, antes de tudo
     simulador: true,                        // simulador de verniz na aba Testes (cores e receitas: só quem administra muda)
     textos: { fora: 'Trazido de casa ou de outro lugar, por exemplo.', argilaFora: 'Argila trazida de fora…', pedirA: 'à Juliana', professora: 'a Juliana' },
     // Aulas, do folheto "Aulas de Cerâmica". Estes valores são só o começo: a Juliana muda em Configurações do ateliê.
