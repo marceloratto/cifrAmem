@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script src="ateliers.js"></script>
+<script src="ateliers.js?v=42"></script>
 <script>
 /* Nome, ícones e manifest de cada ateliê já na primeira leitura da página.
    Assim, ao pôr o app na tela do celular (iPhone e Android), o nome sugerido e o ícone saem do ateliê certo. */
@@ -563,6 +563,7 @@ details.aj[open]>summary{border-bottom:1px dashed var(--line)}
 "use strict";
 var ETAPAS=['Modelada','Secando','Biscoito','Esmaltada','Pronta'];
 var TEC=['Torno','Modelagem à mão','Placas','Acordelado','Molde','Outra'];
+var TECP=TEC.indexOf(AT.tecnica)>=0?AT.tecnica:'Torno';TEC=[TECP].concat(TEC.filter(function(t){return t!==TECP})); /* a técnica padrão do ateliê vem marcada e em primeiro */
 var APL=['Pincel','Compressor','Mergulho','Derramado'];
 var ITIPO=['Caneca','Tigela','Prato','Vaso','Travessa','Bule','Escultura','Outro'];
 var ICOR=['Branco','Azul','Verde','Terra','Preto','Colorido','Outro'];
@@ -637,7 +638,7 @@ function compras(){var r=[];
 function put(col,id,data){
   if(!db){toast('Sem ligação com os dados agora.');return Promise.resolve(null)}
   var ref=id?db.collection(col).doc(id):db.collection(col).doc();var d=clone(data);delete d.id;
-  return ref.set(d).then(function(){return ref.id},function(e){toast(e&&e.code==='quota_exceeded'?'O espaço de dados está cheio.':'Não foi possível salvar. Tente de novo.');return null})}
+  return ref.set(d).then(function(){return ref.id},function(e){put.err=(e&&e.code)||'erro';toast(e&&e.code==='quota_exceeded'?'O espaço de dados está cheio.':'Não foi possível salvar. Tente de novo.');return null})}
 function upd(col,id,patch){if(!db)return Promise.resolve(false);return db.collection(col).doc(id).update(patch).then(function(){return true},function(){toast('Não foi possível salvar. Tente de novo.');return false})}
 function subscribe(){
   var timer=setTimeout(function(){if(!Object.keys(loaded).length){dbState='slow';note()}},10000);
@@ -649,6 +650,7 @@ function subscribe(){
       S[c]=um?(snap.exists?[(function(){var o=clone(snap.data()||{});o.id=snap.id;return o})()]:[]):snap.docs.map(function(d){var o=clone(d.data()||{});o.id=d.id;return o});
       if(!snap.metadata.fromCache){loaded[c]=true;clearTimeout(timer);if(dbState!=='ok'){dbState='ok';note()}}
       if(c==='avatares')setWho();
+      packAuto();
       if((c==='pessoas'||c==='avatares')&&quemOpen&&!/^(u-|pt-|pp-|pv-|pi-)/.test((document.activeElement||{}).id||''))A.quem();
       render();
     },function(){if(c==='simtestes'||c==='colecoes'){loaded[c]=true;return}clearTimeout(timer);dbState='err';note()});
@@ -777,11 +779,20 @@ function packChave(){return LS+'pack'+((PACK&&PACK.id)||'1')}
 /* já cadastrado à mão: mesmo código na etiqueta, mesmo link ou mesmo nome. Não repete. */
 function packTem(c,id){if(by(c,id))return true;var k=PACK[c][id],n=sem(k.nome),cod=(String(k.notas||'').match(/c[óo]digo ([A-Z]{2,4} ?\w+)/)||[])[1];cod=cod?sem(cod):'';
   return S[c].some(function(o){return sem(o.nome)===n||(k.loja&&o.loja===k.loja)||(k.ficha&&o.ficha===k.ficha)||(cod&&sem((o.nome||'')+' '+(o.notas||'')).split(/[^a-z0-9]+/).join(' ').indexOf(cod)>=0)})}
-function packLista(){packFichas();var l=[];if(!PACK||!isDono||lsGet(packChave()))return l;var ok=true;['esmaltes','argilas','materiais'].forEach(function(c){if(!loaded[c]){ok=false;return}Object.keys(PACK[c]||{}).forEach(function(id){if(!packTem(c,id))l.push([c,id])})});return ok?l:[]}
-function packAviso(){var l=packLista();if(!l.length)return '';var q=function(c,um,mais){var n=l.filter(function(x){return x[0]===c}).length;return n?n+' '+(n>1?mais:um):''},t=[q('esmaltes','esmalte','esmaltes'),q('argilas','argila','argilas'),q('materiais','matéria-prima','matérias-primas')].filter(Boolean);
-  return '<div class="msg"><strong>Das fotos das etiquetas:</strong> '+(t.length>1?t.slice(0,-1).join(', ')+' e '+t[t.length-1]:t[0])+', prontos para cadastrar.<details class="pk-l"><summary>Ver a lista</summary>'+l.map(function(x){return '<span>'+esc(PACK[x[0]][x[1]].nome)+'</span>'}).join('')+'</details><span class="acts" style="margin-top:8px"><button class="btn sm pri" data-act="packImporta">Cadastrar todos</button><button class="btn sm" data-act="packDispensa">Agora não</button></span></div>'}
-A.packImporta=function(){var l=packLista();return Promise.all(l.map(function(x){return put(x[0],x[1],PACK[x[0]][x[1]])})).then(function(r){var f=r.filter(function(v){return !v}).length;if(f){toast('Faltou gravar '+f+'. Toque de novo em Cadastrar todos.');render(true);return}lsSet(packChave(),'1');toast(r.length+' itens cadastrados.');render(true)})};
-A.packDispensa=function(){lsSet(packChave(),'1');render(true)};
+function packLista(tudo){packFichas();var l=[];if(!PACK||!isDono||(!tudo&&!PACK.auto&&lsGet(packChave())))return l;if(!tudo&&PACK.auto&&packFeito())return l;var ok=true;['esmaltes','argilas','materiais'].forEach(function(c){if(!loaded[c]){ok=false;return}Object.keys(PACK[c]||{}).forEach(function(id){if(!packTem(c,id))l.push([c,id])})});return ok?l:[]}
+/* lote com "auto": entra sozinho quando quem administra abre o app. A marca fica no banco (config/estoque), então entra uma vez só, em qualquer aparelho, e o que for excluído depois não volta. */
+var packIndo=false,packErr='';
+function packFeito(){var m=S.config&&by('config','estoque');return !!(m&&m.ids&&m.ids[PACK.id])}
+function packAuto(){if(!PACK||!PACK.auto||!isDono||packIndo||packErr||!db)return;if(['argilas','esmaltes','materiais','config'].some(function(c){return !loaded[c]})||packFeito())return;packGrava()}
+function packGrava(){if(packIndo)return Promise.resolve();packIndo=true;packErr='';var l=packLista(true);
+  return Promise.all(l.map(function(x){return put(x[0],x[1],PACK[x[0]][x[1]])})).then(function(r){var f=r.filter(function(v){return !v}).length;packIndo=false;
+    if(f){packErr=put.err||'erro';toast('Faltou gravar '+f+' de '+r.length+'.');render(true);return}
+    lsSet(packChave(),'1');if(PACK.auto){var m=clone((S.config&&by('config','estoque'))||{}),ids=m.ids||{};ids[PACK.id]=today();put('config','estoque',{ids:ids})}
+    if(r.length)toast('Estoque atualizado: '+r.length+' itens das fotos.');render(true)})}
+function packAviso(){if(packIndo)return '<div class="msg">Guardando os itens das fotos das etiquetas…</div>';var l=packLista();if(!l.length)return '';var q=function(c,um,mais){var n=l.filter(function(x){return x[0]===c}).length;return n?n+' '+(n>1?mais:um):''},t=[q('esmaltes','esmalte','esmaltes'),q('argilas','argila','argilas'),q('materiais','matéria-prima','matérias-primas')].filter(Boolean);
+  return '<div class="msg"><strong>Das fotos das etiquetas:</strong> '+(t.length>1?t.slice(0,-1).join(', ')+' e '+t[t.length-1]:t[0])+', prontos para cadastrar.<details class="pk-l"><summary>Ver a lista</summary>'+l.map(function(x){return '<span>'+esc(PACK[x[0]][x[1]].nome)+'</span>'}).join('')+'</details>'+(packErr?'<p>Não consegui gravar ('+esc(packErr)+'). Confira a internet e toque em Cadastrar todos.</p>':'')+'<span class="acts" style="margin-top:8px"><button class="btn sm pri" data-act="packImporta">Cadastrar todos</button><button class="btn sm" data-act="packDispensa">Agora não</button></span></div>'}
+A.packImporta=function(){return packGrava()};
+A.packDispensa=function(){lsSet(packChave(),'1');if(PACK&&PACK.auto){var m=clone((S.config&&by('config','estoque'))||{}),ids=m.ids||{};ids[PACK.id]=today();return put('config','estoque',{ids:ids}).then(function(){render(true)})}render(true)};
 A.semente=function(){return fetch('seed.json').then(function(r){return r.json()}).then(function(sd){var ch=Promise.resolve();['links','inspiracoes'].forEach(function(c){Object.keys(sd[c]||{}).forEach(function(id){ch=ch.then(function(){return put(c,id,sd[c][id])})})});return ch}).then(function(){toast('Sugestões carregadas.')},function(){toast('Não foi possível carregar as sugestões.')})};
 A.addRow=function(list){F.collect();F.d[list]=F.d[list]||[];F.d[list].push(F.rowT[list]());F.draw()};
 A.rmRow=function(i,b){F.collect();F.d[b.dataset.list].splice(+i,1);F.draw()};
@@ -849,9 +860,9 @@ A.novaAntiga=function(){F={d:{num:nextNum(),nome:'',autor:me,data:'',tecnica:'',
   openSheet('Peça antiga #'+F.d.num);F.draw()};
 A.salvaAntiga=function(id,b){F.collect();var d=F.d;if(!d.nome){toast('Diga o que é a peça.');return}if(!colPronta(d))return;d.criadoEm=new Date().toISOString();var mais=b.dataset.mais;
   return put('pecas',null,d).then(function(ok){if(!ok)return;fotosVis(d);toast('Peça #'+d.num+' salva.');if(mais){A.novaAntiga();if(d.colecaoId){F.d.colecaoId=d.colecaoId;F.d._cm='col';F.draw()}}else closeSheet()})};
-A.novaPeca=function(){pecaForm({num:nextNum(),nome:'',autor:me,data:today(),tecnica:'Torno',argilaId:'',peso:'',etapa:'Modelada',surpresa:false,esmaltes:[],fotos:{},notas:''},'Nova peça')};
+A.novaPeca=function(){pecaForm({num:nextNum(),nome:'',autor:me,data:today(),tecnica:TECP,argilaId:'',peso:'',etapa:'Modelada',surpresa:false,esmaltes:[],fotos:{},notas:''},'Nova peça')};
 A.editaPeca=function(id){var p=by('pecas',id);if(p&&minha(p)){var d=clone(p);d.fotos=d.fotos||{};d.esmaltes=d.esmaltes||[];pecaForm(d,'Editar peça')}};
-A.repetePeca=function(id){var p=by('pecas',id);if(!p||(ESCOLA&&!minha(p)&&!eProf()&&!p.receita))return;pecaForm({num:nextNum(),nome:p.nome||'',autor:me,data:today(),tecnica:p.tecnica||'Torno',argilaId:p.argilaId||'',peso:'',etapa:'Modelada',surpresa:false,esmaltes:clone(p.esmaltes||[]),fotos:{},notas:'',colecaoId:colDe(p)&&(minha(colDe(p))||colDe(p).vis==='todos')?p.colecaoId:''},'Repetir peça #'+p.num)};
+A.repetePeca=function(id){var p=by('pecas',id);if(!p||(ESCOLA&&!minha(p)&&!eProf()&&!p.receita))return;pecaForm({num:nextNum(),nome:p.nome||'',autor:me,data:today(),tecnica:p.tecnica||TECP,argilaId:p.argilaId||'',peso:'',etapa:'Modelada',surpresa:false,esmaltes:clone(p.esmaltes||[]),fotos:{},notas:'',colecaoId:colDe(p)&&(minha(colDe(p))||colDe(p).vis==='todos')?p.colecaoId:''},'Repetir peça #'+p.num)};
 A.salvaPeca=function(){F.collect();var d=F.d,pc=F.pcru;if(!d.nome){toast('Diga o que é a peça.');return}if(!colPronta(d))return;if(!ESCOLA)dataEtapa(d,d.etapa,d.etapa==='Modelada'?d.data:today());guardaJul(d);['pesoCru','pesoBisc','pesoPronta','biscEm','prontaEm'].forEach(function(k){delete d[k]});d.esmaltes=d.esmaltes.filter(function(e){return e.esmalteId});if(!d.criadoEm)d.criadoEm=new Date().toISOString();
   return put('pecas',d.id,d).then(function(id){if(id){fotosVis(d);if(ESCOLA&&pc!==undefined){var pp={id:id,por:d.por},w0=pz(pp);if(String(pc)!==String(w0.pesoCru==null?'':w0.pesoCru))pesoSet(pp,{pesoCru:pc})}closeSheet();toast('Peça salva.')}})};
 A.verPeca=function(id){var p=by('pecas',id);if(!p)return;var f=p.fotos||{},a=by('argilas',p.argilaId),outro=ESCOLA&&!minha(p)&&!eProf(),rec=!outro||!!p.receita;
@@ -2658,7 +2669,7 @@ A.salvaAvulsa=function(){F.collect();var d=F.d;if(!d.data){toast('Escolha a data
 /* ---------- catálogo do fornecedor e QR code da embalagem ---------- */
 var CAT=null,catTipo='';
 var CATS=[['artebrasil','Arte Brasil'],['terranova','Terra Nova']];
-function catLoad(){if(CAT&&!CAT.falta)return Promise.resolve(CAT);var f=0;return Promise.all(CATS.map(function(c){return fetch('catalogo/'+c[0]+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){j.itens.forEach(function(x){x.f=c[1];x.url=x.u?j.base+x.u+'/':j.espec||j.site;if(j.espec)x.espec=j.espec;
+function catLoad(){if(CAT&&!CAT.falta)return Promise.resolve(CAT);var f=0;return Promise.all(CATS.map(function(c){return fetch('catalogo/'+c[0]+'.json?v='+VERSAO).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){j.itens.forEach(function(x){x.f=c[1];x.url=x.u?j.base+x.u+'/':j.espec||j.site;if(j.espec)x.espec=j.espec;
   if(x.g==='a'){x.m=c[1]==='Terra Nova'?'Terra Nova':/farias/i.test(x.n+x.k)?'Nova Farias':'Pascoal';if(!x.id)x.id=('ab-'+x.u).slice(0,64)}});return j.itens},function(){f++;return []})})).then(function(l){if(f===CATS.length)throw 0;CAT={itens:[].concat.apply([],l),falta:f};return CAT})}
 function sem(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
 function catBloco(g){catTipo=g;return '<div class="sec"><div class="vh"><h3>Procurar no catálogo</h3><button type="button" class="btn sm ic-qr" data-act="qr">Ler QR code</button></div>'
@@ -2762,7 +2773,7 @@ render(true);
 function sx(h){$('#splash-x').innerHTML=h}
 function negado(u){if(ESCOLA){pedidoTela(u);return}sx('<p class="msg">O e-mail '+esc(userEmail)+' ainda não foi liberado neste caderno. Peça '+esc(TX.pedirA||'ao dono')+' para adicionar você nos usuários.</p><button class="btn" data-act="sair">Sair</button>')}
 var subscribed=false;
-function entra(){setWho();if(isDono&&!SEED)fetch('seed.json').then(function(r){return r.json()}).then(function(j){SEED=j;render()}).catch(function(){});if(isDono&&AT.estoqueInicial&&!PACK)fetch((AT.pasta||'')+'estoque-inicial.json').then(function(r){return r.json()}).then(function(j){PACK=j;render()}).catch(function(){});if(!subscribed){subscribed=true;subscribe();if(ESCOLA&&isDono)subPedidos();if(ESCOLA){subContas();subPesos()}}render(true);setTimeout(A.entrar,900)}
+function entra(){setWho();if(isDono&&!SEED)fetch('seed.json').then(function(r){return r.json()}).then(function(j){SEED=j;render()}).catch(function(){});if(isDono&&AT.estoqueInicial&&!PACK)fetch((AT.pasta||'')+'estoque-inicial.json?v='+VERSAO,{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){PACK=j;packAuto();render()}).catch(function(){});if(!subscribed){subscribed=true;subscribe();if(ESCOLA&&isDono)subPedidos();if(ESCOLA){subContas();subPesos()}}render(true);setTimeout(A.entrar,900)}
 var cfg=AT.firebase;
 if(!cfg||!cfg.apiKey||!window.firebase){sx('<p class="msg">Falta configurar o Firebase do '+esc(AT.nome)+'. Preencha o arquivo ateliers.js.</p>');return}
 firebase.initializeApp(cfg);auth=firebase.auth();fs=firebase.firestore();
@@ -2781,7 +2792,7 @@ auth.onAuthStateChanged(function(u){
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 /* versão do app: é o número do cache em sw.js (lulux-vNN). Mude os dois juntos. A bolinha mostra a versão aberta e fica colorida quando há uma mais nova publicada. */
-var VERSAO=41;
+var VERSAO=42;
 function versaoMostra(nova){var b=document.getElementById('versao');if(!b)return;b.textContent=nova?'v'+nova+'!':'v'+VERSAO;b.classList.toggle('nova',!!nova);b.title=nova?'Versão nova publicada. Toque para atualizar':'Toque para procurar atualização'}
 function versaoChecar(){return fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lulux-v(\d+)/.exec(t),n=m?+m[1]:0;versaoMostra(n>VERSAO?n:0);return n}).catch(function(){return 0})}
 A.atualizar=function(){var b=document.getElementById('versao');if(b)b.classList.add('gira');toast('Procurando a versão mais nova…');

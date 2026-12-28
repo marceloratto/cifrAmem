@@ -47,6 +47,7 @@ window.ATELIES = {
     // A professora vê as peças de todos os alunos e cuida das queimas e das contas. Os mesmos de firestore.rules (professora).
     professoras: ['julianaelael.atelie@gmail.com'],
     estoqueInicial: true,                   // oferece ateliers/juliana/estoque-inicial.json (etiquetas dela)
+    tecnica: 'Modelagem à mão',             // já vem escolhida em Nova peça (sem isto, é Torno)
     escola: true,                           // aba Aulas, turmas, horários e pedidos de cadastro
     simulador: true,                        // simulador de verniz na aba Testes (cores e receitas: só quem administra muda)
     textos: { fora: 'Trazido de casa ou de outro lugar, por exemplo.', argilaFora: 'Argila trazida de fora…', pedirA: 'à Juliana', professora: 'a Juliana' },
