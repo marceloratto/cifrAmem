@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script src="ateliers.js?v=42"></script>
+<script src="ateliers.js?v=43"></script>
 <script>
 /* Nome, ícones e manifest de cada ateliê já na primeira leitura da página.
    Assim, ao pôr o app na tela do celular (iPhone e Android), o nome sugerido e o ícone saem do ateliê certo. */
@@ -563,7 +563,6 @@ details.aj[open]>summary{border-bottom:1px dashed var(--line)}
 "use strict";
 var ETAPAS=['Modelada','Secando','Biscoito','Esmaltada','Pronta'];
 var TEC=['Torno','Modelagem à mão','Placas','Acordelado','Molde','Outra'];
-var TECP=TEC.indexOf(AT.tecnica)>=0?AT.tecnica:'Torno';TEC=[TECP].concat(TEC.filter(function(t){return t!==TECP})); /* a técnica padrão do ateliê vem marcada e em primeiro */
 var APL=['Pincel','Compressor','Mergulho','Derramado'];
 var ITIPO=['Caneca','Tigela','Prato','Vaso','Travessa','Bule','Escultura','Outro'];
 var ICOR=['Branco','Azul','Verde','Terra','Preto','Colorido','Outro'];
@@ -574,6 +573,7 @@ var AT=window.ATELIE,ESCOLA=!!AT.escola,TX=AT.textos,LS=AT.id==='lulux'?'cc-':'c
 if(ESCOLA)ETAPAS=['Modelada','Secando','Na queima de biscoito','Biscoito','Esmaltada','Na queima de esmalte','Pronta'];
 else ETAPAS=['Modelada','Retocada','Secando','Biscoito','Esmaltada','Pronta'];
 var LADOS=['Dentro e fora','Por dentro','Por fora'];
+var TECP=TEC.indexOf(AT.tecnica)>=0?AT.tecnica:'Torno';TEC=[TECP].concat(TEC.filter(function(t){return t!==TECP})); /* a técnica padrão do ateliê vem marcada e em primeiro */
 var COLS=['pecas','argilas','materiais','esmaltes','testes','fornadas','inspiracoes','links','pessoas','avatares','colecoes'].concat(ESCOLA?['turmas','avulsas','fornos','lancamentos','config']:[]).concat(AT.simulador?['simtestes']:[]);
 var SO_DONO=['fornadas','fornos','lancamentos'];
 var S={pedidos:[],fichas:[],contas:[],pesos:[]},loaded={};COLS.forEach(function(c){S[c]=[]});
@@ -2792,7 +2792,7 @@ auth.onAuthStateChanged(function(u){
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 /* versão do app: é o número do cache em sw.js (lulux-vNN). Mude os dois juntos. A bolinha mostra a versão aberta e fica colorida quando há uma mais nova publicada. */
-var VERSAO=42;
+var VERSAO=43;
 function versaoMostra(nova){var b=document.getElementById('versao');if(!b)return;b.textContent=nova?'v'+nova+'!':'v'+VERSAO;b.classList.toggle('nova',!!nova);b.title=nova?'Versão nova publicada. Toque para atualizar':'Toque para procurar atualização'}
 function versaoChecar(){return fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lulux-v(\d+)/.exec(t),n=m?+m[1]:0;versaoMostra(n>VERSAO?n:0);return n}).catch(function(){return 0})}
 A.atualizar=function(){var b=document.getElementById('versao');if(b)b.classList.add('gira');toast('Procurando a versão mais nova…');
