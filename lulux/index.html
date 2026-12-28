@@ -405,6 +405,17 @@ input[type=time],input[type=tel],input[type=search]{width:100%;background:var(--
 #qr{position:fixed;inset:0;z-index:35;background:var(--bg);overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:24px}
 #qr .wrap{display:flex;flex-direction:column;gap:14px}
 #qr-box::after{content:"";position:absolute;inset:18%;border:3px solid rgba(255,255,255,.85);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.28)}
+.pk-l{margin-top:6px}.pk-l summary{cursor:pointer;font-weight:600}.pk-l span{display:block;padding:3px 0 0 4px;font-size:14px}
+/* marcar várias argilas */
+.al-b{display:flex;gap:10px;align-items:center}.al-b input{flex:1;min-width:0}.al-b .btn{flex:none}
+.al-i .card{cursor:pointer;color:inherit;font:inherit}
+.al-c{width:26px;height:26px;flex:none;border-radius:8px 10px 7px 11px;box-shadow:inset 0 0 0 2px var(--line);background:var(--bg);display:grid;place-items:center}
+.al-i.on .al-c{background:var(--accent);box-shadow:none}
+.al-i.on .al-c::after{content:"";width:12px;height:6px;border:solid var(--accent-ink);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.al-i.on .card{box-shadow:inset 0 0 0 2px var(--accent),0 2px 0 var(--line)}
+.al-p{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 6px 6px 12px}
+.al-p .btn{min-width:42px}.al-p input{width:64px;text-align:center}.al-p strong{min-width:20px;text-align:center;font-size:18px}
+.al-s{position:sticky;bottom:0;background:var(--bg);padding:10px 0 12px;box-shadow:0 34px 0 var(--bg),0 -8px 10px var(--bg)}.al-s .btn{width:100%}
 /* ajuda (botão ?) */
 .topact{display:flex;align-items:center;gap:8px;flex-shrink:0}
 #versao{height:38px;padding:0 10px 0 8px;display:inline-flex;align-items:center;gap:4px;border-radius:999px;font-size:12.5px;font-variant-numeric:tabular-nums}
@@ -587,6 +598,8 @@ function avUrl(email){var a=email&&by('avatares',email);return a&&/^data:image\/
 function avatar(email,nome,cls){var u=avUrl(email);return u?'<img class="av '+(cls||'')+'" src="'+u+'" alt="">':'<span class="av ini '+(cls||'')+'">'+esc(String(nome||'?').trim().charAt(0).toUpperCase())+'</span>'}
 function avNome(nome){for(var i=0;i<S.pessoas.length;i++)if(S.pessoas[i].nome===nome)return avatar(S.pessoas[i].id,nome,'sm');return ''}
 function setWho(){var w=$('#who');if(!me)return;var u=avUrl(userEmail);w.classList.toggle('hasav',!!u);w.innerHTML=(u?'<img class="av" src="'+u+'" alt="">':'')+'<span>'+esc(String(me).split(' ')[0])+'</span>'+(S.pedidos.length?'<span class="badge" aria-label="pedidos de cadastro">'+S.pedidos.length+'</span>':'')}
+function porNome(l){return l.slice().sort(function(a,b){return String(a.nome||'').localeCompare(String(b.nome||''),'pt-BR')})}
+function qesm(e){return e.un==='ml'?num(e.quant).toLocaleString('pt-BR')+' ml':fg(e.quant)}
 function okId(id){return typeof id==='string'&&/^[A-Za-z0-9_-]{8,64}$/.test(id)}
 var PX='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==',fotoCache={},fs=null,auth=null,userEmail=null,isDono=false;
 function img(id){return okId(id)?'<img data-foto="'+esc(id)+'" alt="" src="'+PX+'">':''}
@@ -617,7 +630,7 @@ function matEstoque(m){return num(m.compradoG)-matUsado(m.id)}
 function compras(){var r=[];
   S.argilas.forEach(function(a){if(a.fora)return;var c=argilaComprado(a),e=c-argilaUsado(a.id);if((num(a.minimoG)>0&&e<=num(a.minimoG))||(c>0&&e<=0))r.push({k:'Argila',n:a.nome,e:fg(e)})});
   S.materiais.forEach(function(m){var e=matEstoque(m);if((num(m.minimoG)>0&&e<=num(m.minimoG))||(num(m.compradoG)>0&&e<=0))r.push({k:'Matéria-prima',n:m.nome,e:fg(e)})});
-  S.esmaltes.forEach(function(e){if(e.tipo==='pronto'&&!e.fora&&num(e.minimo)>0&&num(e.quant)<=num(e.minimo))r.push({k:'Esmalte',n:e.nome,e:fg(e.quant)})});
+  S.esmaltes.forEach(function(e){if(e.tipo==='pronto'&&!e.fora&&num(e.minimo)>0&&num(e.quant)<=num(e.minimo))r.push({k:'Esmalte',n:e.nome,e:qesm(e)})});
   return r}
 
 /* ---------- dados ---------- */
@@ -760,9 +773,15 @@ function seedImgs(){if(seedFeito||!SEED||!isDono||!loaded.inspiracoes)return;see
 var PACK=null;
 var fichaFeita=false;
 function packFichas(){if(fichaFeita||!PACK||!isDono||!loaded.argilas)return;fichaFeita=true;Object.keys(PACK.argilas||{}).forEach(function(id){var a=by('argilas',id),k=PACK.argilas[id];if(a&&!a.ficha&&!a.espec&&k.ficha)upd('argilas',id,{ficha:k.ficha,espec:k.espec||''})})}
-function packFalta(){packFichas();if(!PACK||!isDono||lsGet(LS+'pack1'))return 0;var n=0;['argilas','esmaltes','materiais'].forEach(function(c){if(!loaded[c]){n=-999;return}Object.keys(PACK[c]||{}).forEach(function(id){if(!by(c,id))n++})});return n>0?n:0}
-A.packImporta=function(){var ch=Promise.resolve();['argilas','esmaltes','materiais'].forEach(function(c){Object.keys(PACK[c]||{}).forEach(function(id){if(!by(c,id))ch=ch.then(function(){return put(c,id,PACK[c][id])})})});return ch.then(function(){lsSet(LS+'pack1','1');toast('Itens cadastrados.');render(true)})};
-A.packDispensa=function(){lsSet(LS+'pack1','1');render(true)};
+function packChave(){return LS+'pack'+((PACK&&PACK.id)||'1')}
+/* já cadastrado à mão: mesmo código na etiqueta, mesmo link ou mesmo nome. Não repete. */
+function packTem(c,id){if(by(c,id))return true;var k=PACK[c][id],n=sem(k.nome),cod=(String(k.notas||'').match(/c[óo]digo ([A-Z]{2,4} ?\w+)/)||[])[1];cod=cod?sem(cod):'';
+  return S[c].some(function(o){return sem(o.nome)===n||(k.loja&&o.loja===k.loja)||(k.ficha&&o.ficha===k.ficha)||(cod&&sem((o.nome||'')+' '+(o.notas||'')).split(/[^a-z0-9]+/).join(' ').indexOf(cod)>=0)})}
+function packLista(){packFichas();var l=[];if(!PACK||!isDono||lsGet(packChave()))return l;var ok=true;['esmaltes','argilas','materiais'].forEach(function(c){if(!loaded[c]){ok=false;return}Object.keys(PACK[c]||{}).forEach(function(id){if(!packTem(c,id))l.push([c,id])})});return ok?l:[]}
+function packAviso(){var l=packLista();if(!l.length)return '';var q=function(c,um,mais){var n=l.filter(function(x){return x[0]===c}).length;return n?n+' '+(n>1?mais:um):''},t=[q('esmaltes','esmalte','esmaltes'),q('argilas','argila','argilas'),q('materiais','matéria-prima','matérias-primas')].filter(Boolean);
+  return '<div class="msg"><strong>Das fotos das etiquetas:</strong> '+(t.length>1?t.slice(0,-1).join(', ')+' e '+t[t.length-1]:t[0])+', prontos para cadastrar.<details class="pk-l"><summary>Ver a lista</summary>'+l.map(function(x){return '<span>'+esc(PACK[x[0]][x[1]].nome)+'</span>'}).join('')+'</details><span class="acts" style="margin-top:8px"><button class="btn sm pri" data-act="packImporta">Cadastrar todos</button><button class="btn sm" data-act="packDispensa">Agora não</button></span></div>'}
+A.packImporta=function(){var l=packLista();return Promise.all(l.map(function(x){return put(x[0],x[1],PACK[x[0]][x[1]])})).then(function(r){var f=r.filter(function(v){return !v}).length;if(f){toast('Faltou gravar '+f+'. Toque de novo em Cadastrar todos.');render(true);return}lsSet(packChave(),'1');toast(r.length+' itens cadastrados.');render(true)})};
+A.packDispensa=function(){lsSet(packChave(),'1');render(true)};
 A.semente=function(){return fetch('seed.json').then(function(r){return r.json()}).then(function(sd){var ch=Promise.resolve();['links','inspiracoes'].forEach(function(c){Object.keys(sd[c]||{}).forEach(function(id){ch=ch.then(function(){return put(c,id,sd[c][id])})})});return ch}).then(function(){toast('Sugestões carregadas.')},function(){toast('Não foi possível carregar as sugestões.')})};
 A.addRow=function(list){F.collect();F.d[list]=F.d[list]||[];F.d[list].push(F.rowT[list]());F.draw()};
 A.rmRow=function(i,b){F.collect();F.d[b.dataset.list].splice(+i,1);F.draw()};
@@ -925,15 +944,15 @@ A.salvaCol=function(){F.collect();var d=F.d;d.link=colLink(d.link);var er=colErr
   return put('colecoes',d.id,d).then(function(id){if(!id)return;colFotoVis(d);toast('Coleção salva.');A.colecoes()})};
 
 /* ---------- MATERIAIS ---------- */
-V.mat=function(){var al=ESCOLA&&!isDono;if(al&&sub.mat!=='esmaltes')sub.mat='argilas';var pf=al?0:packFalta(),h='<div class="vh"><h2>Materiais</h2></div>'+(pf?'<div class="msg">Li '+pf+' itens nas fotos das etiquetas: argilas, esmaltes e matérias-primas. <span class="acts" style="margin-top:8px"><button class="btn sm pri" data-act="packImporta">Cadastrar todos</button><button class="btn sm" data-act="packDispensa">Agora não</button></span></div>':'')+seg('mat',al?[['argilas','Argilas'],['esmaltes','Esmaltes']]:[['compras','Compras'],['argilas','Argilas'],['esmaltes','Esmaltes'],['materias','Matérias-primas']]);
+V.mat=function(){var al=ESCOLA&&!isDono;if(al&&sub.mat!=='esmaltes')sub.mat='argilas';var h='<div class="vh"><h2>Materiais</h2></div>'+(al?'':packAviso())+seg('mat',al?[['argilas','Argilas'],['esmaltes','Esmaltes']]:[['compras','Compras'],['argilas','Argilas'],['esmaltes','Esmaltes'],['materias','Matérias-primas']]);
   if(sub.mat==='compras'){var c=compras();return h+(c.length?'<div class="list">'+c.map(function(x){return '<div class="card"><span class="col"><strong>'+esc(x.n)+'</strong><span class="mut">'+esc(x.k)+'</span></span><span class="tag warn tn">restam '+esc(x.e)+'</span></div>'}).join('')+'</div>':'<div class="empty">Nada para comprar agora. A lista aparece sozinha quando argila, matéria-prima ou esmalte ficar abaixo do aviso que você definir.</div>')}
-  if(sub.mat==='argilas'){if(!al)h+='<button class="btn pri" data-act="novaArgila">Nova argila</button>';if(!S.argilas.length)return h+(al?empty('argilas','Nenhuma argila cadastrada ainda.'):empty('argilas','Cadastre as argilas que vocês têm, com a temperatura de queima. As peças herdam essa temperatura.'));
-    return h+'<div class="list">'+S.argilas.map(function(a){var e=argilaComprado(a)-argilaUsado(a.id),ab=(a.pacotes||[]).filter(function(p){return p.aberto}).length;
+  if(sub.mat==='argilas'){if(!al)h+='<div class="acts"><button class="btn pri" data-act="variasArgilas">Escolher da lista</button><button class="btn" data-act="novaArgila">Nova argila</button></div>';if(!S.argilas.length)return h+(al?empty('argilas','Nenhuma argila cadastrada ainda.'):empty('argilas','Toque em Escolher da lista e marque as argilas que você tem. As peças herdam a temperatura de queima.'));
+    return h+'<div class="list">'+porNome(S.argilas).map(function(a){var e=argilaComprado(a)-argilaUsado(a.id),ab=(a.pacotes||[]).filter(function(p){return p.aberto}).length;
       var x='<span class="col"><strong>'+esc(a.nome)+'</strong><span class="mut">'+(a.temp?esc(a.temp)+' °C':'sem temperatura')+(a.cone?' · cone '+esc(a.cone):'')+(al?'':' · '+(a.pacotes||[]).length+' pacote(s), '+ab+' aberto(s)')+'</span></span>'+(a.fora?'<span class="tag warn">de fora</span>':al?'':'<span class="tag tn">'+esc(fg(e))+'</span>');
       return al?'<div class="card">'+x+'</div>':'<button class="card" data-act="editaArgila" data-id="'+esc(a.id)+'">'+x+'</button>'}).join('')+'</div>'}
   if(sub.mat==='esmaltes'){if(!al)h+='<button class="btn pri" data-act="novoEsmalte">Novo esmalte</button>';if(!S.esmaltes.length)return h+(al?empty('esmaltes','Nenhum esmalte cadastrado ainda.'):empty('esmaltes','Cadastre os esmaltes comprados prontos e os de receita própria.'));
-    return h+'<div class="list">'+S.esmaltes.map(function(e){var r=e.tipo==='receita';
-      var x='<span class="col"><strong>'+esc(e.nome)+'</strong><span class="mut">'+(al?(e.temp?esc(e.temp)+' °C':''):(r?'Receita própria · '+(e.versoes||[]).length+' versão(ões) · '+(e.lotes||[]).length+' mistura(s)':'Comprado pronto'))+(e.cor?(al&&!e.temp?'':' · ')+esc(e.cor):'')+'</span></span>'+(e.fora?'<span class="tag warn">de fora</span>':!al&&!r&&e.quant!==''&&e.quant!=null?'<span class="tag tn">'+esc(fg(e.quant))+'</span>':'');
+    return h+'<div class="list">'+porNome(S.esmaltes).map(function(e){var r=e.tipo==='receita';
+      var x='<span class="col"><strong>'+esc(e.nome)+'</strong><span class="mut">'+(al?(e.temp?esc(e.temp)+' °C':''):(r?'Receita própria · '+(e.versoes||[]).length+' versão(ões) · '+(e.lotes||[]).length+' mistura(s)':'Comprado pronto'+(e.temp?' · '+esc(e.temp)+' °C':'')))+(e.cor?(al&&!e.temp?'':' · ')+esc(e.cor):'')+'</span></span>'+(e.fora?'<span class="tag warn">de fora</span>':!al&&!r&&e.quant!==''&&e.quant!=null?'<span class="tag tn">'+esc(qesm(e))+'</span>':'');
       return al?'<div class="card">'+x+'</div>':'<button class="card" data-act="verEsmalte" data-id="'+esc(e.id)+'">'+x+'</button>'}).join('')+'</div>'}
   h+='<button class="btn pri" data-act="novoMat">Nova matéria-prima</button>';if(!S.materiais.length)return h+empty('materiais','Cadastre os pigmentos e matérias-primas. O estoque desconta sozinho a cada mistura registrada.');
   return h+'<div class="list">'+S.materiais.map(function(m){return '<button class="card" data-act="editaMat" data-id="'+esc(m.id)+'"><span class="col"><strong>'+esc(m.nome)+'</strong><span class="mut">usado em misturas: '+esc(fg(matUsado(m.id)))+'</span></span><span class="tag tn">'+esc(fg(matEstoque(m)))+'</span></button>'}).join('')+'</div>'};
@@ -944,7 +963,7 @@ function argilaForm(d){F={d:d,rowT:{pacotes:function(){return {kg:'',comprado:to
   F.draw=function(){var x=F.d;$('#sbody').innerHTML=(x.id?'':catBloco('a'))+fld('Nome',inp('a-nome','text',x.nome))+'<label class="chk"><input type="checkbox" id="a-fora"'+(x.fora?' checked':'')+'><span><strong>Não é do nosso ateliê</strong><br><span class="mut">'+esc(TX.fora||'')+' Não entra no estoque nem nas compras.</span></span></label>'
     +'<div class="row2">'+fld('Queima (°C)',dec('a-temp',x.temp))+fld('Cone',inp('a-cone','text',x.cone,'placeholder="opcional"'))+'</div>'
     +fld('Avisar quando restar menos de (kg)',dec('a-min',x.minimoG?x.minimoG/1000:''))
-    +fld('Retração total (%)',dec('a-ret',x.retracao,'ex.: 14'))+'<p class="mut">Quanto ela encolhe do molde até sair do forno. Em Moldes › Conferir você ajusta com medidas reais.'+((x.retConf||[]).length?' Já tem '+x.retConf.length+' medida'+(x.retConf.length>1?'s':'')+'.':'')+'</p>'
+    +fld('Retração total (%)',dec('a-ret',x.retracao,num(x.retFab)>0?'fabricante: '+String(x.retFab).replace('.',','):'ex.: 14'))+'<p class="mut">Quanto ela encolhe do molde até sair do forno. Em Moldes › Conferir você ajusta com medidas reais.'+((x.retConf||[]).length?' Já tem '+x.retConf.length+' medida'+(x.retConf.length>1?'s':'')+'.':'')+'</p>'
     +'<div class="sec"><h3>Pacotes</h3>'+(x.pacotes||[]).map(function(p,i){return '<div class="rowx pr">'+fld('Peso (kg)',dec('ap-kg-'+i,p.kg))+fld('Comprado em',inp('ap-c-'+i,'date',p.comprado))+fld('Aberto em',inp('ap-a-'+i,'date',p.aberto))+'<div class="acts"><button class="btn sm" data-act="abrePac" data-id="'+i+'">Abrir hoje</button><button class="btn sm" data-act="rmRow" data-list="pacotes" data-id="'+i+'">Remover</button></div></div>'}).join('')
     +'<button class="btn sm" data-act="addRow" data-id="pacotes">Adicionar pacote</button></div>'
     +(x.id?'<p class="mut tn">Comprado: '+esc(fg(argilaComprado(x)))+' · usado nas peças: '+esc(fg(argilaUsado(x.id)))+'</p>':'')
@@ -1858,7 +1877,7 @@ A.ajuda=function(){
     aluno?'Mostra as argilas e os esmaltes do ateliê, só para consulta. Quem cuida do estoque é '+esc(PR)+'.':
     'Aqui ficam as argilas, os esmaltes e as matérias-primas. Em '+bt('Compras')+' aparece o que está acabando.',
     aluno?['Toque em '+bt('Materiais')+', embaixo.','Escolha '+bt('Argilas')+' ou '+bt('Esmaltes')+'.']:
-    [bt('Nova argila')+' ou '+bt('Novo esmalte')+': escreva o nome ou o código. Os dados da Arte Brasil se preenchem sozinhos.',bt('Ler QR code')+' lê a etiqueta com a câmera.','Ao abrir um pacote, toque em '+bt('Abrir hoje')+'. O app vai contando o que sobra.'],
+    ['Argilas: '+bt('Escolher da lista')+' e marque todas as que você tem, de uma vez. O QR code do saco da Terra Nova abre essa mesma lista.',bt('Novo esmalte')+': escreva o nome ou o código, ou toque em '+bt('Ler QR code')+'. Os dados da Arte Brasil se preenchem sozinhos.','Ao abrir um pacote, toque em '+bt('Abrir hoje')+'. O app vai contando o que sobra.'],
     aluno?'':'Comprou o esmalte BP01: '+bt('Novo esmalte')+' › escreva <em>BP01</em> › escolha da lista › '+bt('Salvar')+'.');
   T.testes=ajTop('testes','Testes de esmalte','Ver como cada esmalte fica',
     'Um mostruário com as plaquinhas de teste: cada argila com cada esmalte.',
@@ -1923,6 +1942,7 @@ function moN1(v){return (Math.round(num(v)*10)/10).toLocaleString('pt-BR',{maxim
 function moTemEst(a){return !a.fora&&argilaComprado(a)-argilaUsado(a.id)>0}
 function moArgs(){return S.argilas.slice().sort(function(a,b){var x=moTemEst(a),y=moTemEst(b);return x!==y?(x?-1:1):String(a.nome||'').localeCompare(String(b.nome||''),'pt')})}
 function moRetArg(a){var c=a.retConf||[];if(a.retracao!=null&&a.retracao!==''&&num(a.retracao)>0)return {pct:num(a.retracao),fonte:c.length?'conf':'man',n:c.length};
+  if(num(a.retFab)>0)return {pct:num(a.retFab),fonte:'fab',n:0};
   for(var i=0;i<MO_FAB.length;i++)if(MO_FAB[i][0].test(a.nome||''))return {pct:MO_FAB[i][1],fonte:'fab',n:0};return {pct:12,fonte:'pad',n:0}}
 function moRetAtual(){var a=null;if(MO.arg!=='outra'){a=MO.arg?by('argilas',MO.arg):null;if(!a){var l=moArgs();a=l.length?l[0]:null}}
   if(!a)return {arg:null,pct:num(MO.ret),fonte:'outra',n:0};var r=moRetArg(a);r.arg=a;return r}
@@ -2637,10 +2657,12 @@ A.salvaAvulsa=function(){F.collect();var d=F.d;if(!d.data){toast('Escolha a data
 
 /* ---------- catálogo do fornecedor e QR code da embalagem ---------- */
 var CAT=null,catTipo='';
-function catLoad(){if(CAT)return Promise.resolve(CAT);return fetch('catalogo/artebrasil.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){CAT=j;return j})}
+var CATS=[['artebrasil','Arte Brasil'],['terranova','Terra Nova']];
+function catLoad(){if(CAT&&!CAT.falta)return Promise.resolve(CAT);var f=0;return Promise.all(CATS.map(function(c){return fetch('catalogo/'+c[0]+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){j.itens.forEach(function(x){x.f=c[1];x.url=x.u?j.base+x.u+'/':j.espec||j.site;if(j.espec)x.espec=j.espec;
+  if(x.g==='a'){x.m=c[1]==='Terra Nova'?'Terra Nova':/farias/i.test(x.n+x.k)?'Nova Farias':'Pascoal';if(!x.id)x.id=('ab-'+x.u).slice(0,64)}});return j.itens},function(){f++;return []})})).then(function(l){if(f===CATS.length)throw 0;CAT={itens:[].concat.apply([],l),falta:f};return CAT})}
 function sem(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
 function catBloco(g){catTipo=g;return '<div class="sec"><div class="vh"><h3>Procurar no catálogo</h3><button type="button" class="btn sm ic-qr" data-act="qr">Ler QR code</button></div>'
-  +'<input type="search" id="cat-q" placeholder="Nome ou código: BP01, Shiro, transparente…" autocomplete="off" aria-label="Procurar no catálogo da Arte Brasil"><div class="cat-res" id="cat-res"></div><span class="mut">Lista de produtos da Arte Brasil Cerâmica. Escolha um e os campos se preenchem.</span></div>'}
+  +'<input type="search" id="cat-q" placeholder="'+(g==='a'?'Nome: Damasco, Shiro, Terracota…':'Nome ou código: BP01, Shiro, transparente…')+'" autocomplete="off" aria-label="Procurar no catálogo"><div class="cat-res" id="cat-res"></div><span class="mut">'+(g==='a'?'Argilas da Terra Nova, Pascoal e Nova Farias.':'Lista de produtos da Arte Brasil Cerâmica.')+' Escolha um e os campos se preenchem.</span></div>'}
 function catBusca(q){var r=$('#cat-res');if(!r)return;q=sem(q).trim();if(q.length<2){r.innerHTML='';return}
   catLoad().then(function(c){var ws=q.split(/\s+/),l=[];c.itens.forEach(function(x,i){if(x.g!==catTipo)return;var t=sem(x.n+' '+x.c+' '+x.k);if(ws.every(function(w){return t.indexOf(w)>=0}))l.push(i)});
     r.innerHTML=l.length?l.slice(0,30).map(function(i){var x=c.itens[i];return '<button type="button" class="card" data-act="catUsa" data-id="'+i+'"><span class="col"><strong>'+esc(x.n)+'</strong><span class="mut">'+esc(x.k)+(x.t?' · '+esc(x.t)+' °C':'')+(x.c?' · cód. '+esc(x.c):'')+'</span></span></button>'}).join('')+(l.length>30?'<span class="mut">E mais '+(l.length-30)+'. Digite mais para filtrar.</span>':'')
@@ -2649,8 +2671,11 @@ document.addEventListener('input',function(e){if(e.target&&e.target.id==='cat-q'
 function tMax(t){var n=String(t||'').split('/').map(num).filter(Boolean);return n.length?Math.max.apply(null,n):''}
 function lojaLink(d){return /^https:\/\//i.test(d.loja||'')?'<div class="acts"><a class="btn sm" href="'+esc(d.loja)+'" target="_blank" rel="noopener">Ver na loja</a></div>':''}
 function notaAdd(sel,txt){var n=$(sel);if(n&&n.value.indexOf(txt)<0)n.value=(n.value?n.value+'\n':'')+txt}
-A.catUsa=function(i){if(!CAT||!F)return;var x=CAT.itens[+i];if(!x)return;var u=CAT.base+x.u+'/',nota='Arte Brasil'+(x.c?' · código '+x.c:'')+(x.t?' · queima '+x.t+' °C':'');
-  if(catTipo==='a'){F.collect();var d=F.d;d.nome=x.n;if(x.t)d.temp=tMax(x.t);d.ficha=u;if((d.notas||'').indexOf(nota)<0)d.notas=(d.notas?d.notas+'\n':'')+nota;F.draw()}
+function catNota(x){return x.f+(x.c?' · código '+x.c:'')+(x.t?' · queima '+x.t+' °C':'')+(x.ch?' · chamote '+x.ch+'%':'')}
+/* dados do catálogo na ficha da argila; retFab é a retração do fabricante, vale até alguém conferir */
+function catArg(d,x){d.nome=x.n;if(x.t)d.temp=String(x.q||tMax(x.t));if(x.cone)d.cone=x.cone;if(x.r)d.retFab=x.r;else delete d.retFab;if(x.espec)d.espec=x.espec;else delete d.espec;d.ficha=x.url;return d}
+A.catUsa=function(i){if(!CAT||!F)return;var x=CAT.itens[+i];if(!x)return;var u=x.url,nota=catNota(x);
+  if(catTipo==='a'){F.collect();var d=catArg(F.d,x);if((d.notas||'').indexOf(nota)<0)d.notas=(d.notas?d.notas+'\n':'')+nota;F.draw()}
   else if(catTipo==='e'){$('#e-nome').value=x.n;if(x.t)$('#e-temp').value=tMax(x.t);notaAdd('#e-notas',nota);F.d.loja=u}
   else{$('#m-nome').value=x.n;notaAdd('#m-notas',nota);F.d.loja=u}
   var r=$('#cat-res'),q=$('#cat-q');if(q)q.value='';if(r)r.innerHTML='<div class="msg">Preenchido com <strong>'+esc(x.n)+'</strong>. <a href="'+esc(u)+'" target="_blank" rel="noopener">Ver na loja</a></div>';toast('Dados do catálogo preenchidos. Confira antes de salvar.')};
@@ -2658,31 +2683,71 @@ var QR=null,jsqrP=null;
 function qrMsg(t){var m=$('#qr-msg');if(m)m.textContent=t}
 function jsqrDecoder(){if(!jsqrP)jsqrP=new Promise(function(res,rej){var s=document.createElement('script');s.src='vendor/jsQR.js';s.onload=function(){res()};s.onerror=function(){jsqrP=null;rej()};document.head.appendChild(s)});
   return jsqrP.then(function(){var c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
-    return function(src){var w=src.videoWidth||src.naturalWidth||src.width,h=src.videoHeight||src.naturalHeight||src.height;if(!w||!h)return Promise.resolve(null);var k=Math.min(1,1000/Math.max(w,h));c.width=Math.round(w*k);c.height=Math.round(h*k);x.drawImage(src,0,0,c.width,c.height);
-      var r=window.jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'attemptBoth'});return Promise.resolve(r?r.data:null)}})}
+    /* etiqueta amassada ou com reflexo: um tamanho não lê e outro lê. Na foto tenta todos; ao vivo, um por vez. [lado maior, parte do meio] */
+    var T=[[1000,1],[640,1],[520,1],[800,1],[1600,1],[640,.55],[420,1],[420,.55]],V=[[1000,1],[560,1],[460,.65],[760,1]],n=0;
+    return function(src,foto){var w=src.videoWidth||src.naturalWidth||src.width,h=src.videoHeight||src.naturalHeight||src.height;if(!w||!h)return Promise.resolve(null);var l=foto?T:[V[n++%V.length]],r=null;
+      for(var i=0;i<l.length&&!r;i++){var W=w*l[i][1],H=h*l[i][1],k=Math.min(1,l[i][0]/Math.max(W,H));c.width=Math.round(W*k);c.height=Math.round(H*k);x.imageSmoothingQuality='high';x.drawImage(src,(w-W)/2,(h-H)/2,W,H,0,0,c.width,c.height);
+        r=window.jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'attemptBoth'})}
+      return Promise.resolve(r&&r.data?r.data:null)}})}
 function qrDecoder(){if(!('BarcodeDetector' in window))return jsqrDecoder();
   return Promise.resolve(BarcodeDetector.getSupportedFormats?BarcodeDetector.getSupportedFormats():['qr_code']).then(function(f){if(f.indexOf('qr_code')<0)throw 0;var bd=new BarcodeDetector({formats:['qr_code']});
-    return function(src){return bd.detect(src).then(function(r){return r.length?r[0].rawValue:null})}}).catch(function(){return jsqrDecoder()})}
+    return function(src,foto){return bd.detect(src).then(function(r){return r.length?r[0].rawValue:null},function(e){if(foto)return null;throw e}).then(function(t){return t||!foto?t:jsqrDecoder().then(function(d){return d(src,true)},function(){return null})})}}).catch(function(){return jsqrDecoder()})}
 A.qr=function(){if(QR)return;var ov=document.createElement('div');ov.id='qr';
   ov.innerHTML='<div class="wrap"><div class="shead"><h2>Ler QR code</h2><button class="btn sm" data-act="qrFecha">Fechar</button></div><div id="qr-box"><video id="qr-v" playsinline muted autoplay></video></div><p class="mut" id="qr-msg">Abrindo a câmera…</p><div class="acts"><label class="btn ic-cam">Tirar foto do QR<input type="file" accept="image/*" capture="environment" id="qr-foto" hidden></label></div></div>';
   document.body.appendChild(ov);QR={ov:ov,on:true};
   qrDecoder().then(function(dec){if(!QR)return;QR.dec=dec;
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){qrMsg('Aqui a câmera não abre ao vivo. Use "Tirar foto do QR".');return}
-    return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}).then(function(st){if(!QR){st.getTracks().forEach(function(t){t.stop()});return}
-      QR.st=st;var v=$('#qr-v');v.srcObject=st;qrMsg('Aponte a câmera para o QR code da embalagem.');return Promise.resolve(v.play()).then(qrLoop)})
+    return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}},audio:false}).then(function(st){if(!QR){st.getTracks().forEach(function(t){t.stop()});return}
+      QR.st=st;QR.t0=Date.now();var v=$('#qr-v');v.srcObject=st;qrMsg('Aponte a câmera para o QR code da embalagem.');return Promise.resolve(v.play()).then(qrLoop)})
   }).catch(function(){qrMsg('Não consegui abrir a câmera. Use "Tirar foto do QR".')})};
 A.qrFecha=function(){if(!QR)return;QR.on=false;if(QR.st)QR.st.getTracks().forEach(function(t){t.stop()});QR.ov.remove();QR=null};
-function qrLoop(){if(!QR||!QR.on)return;var v=$('#qr-v');if(!QR.dec||!v||v.readyState<2){setTimeout(qrLoop,250);return}
+function qrLoop(){if(!QR||!QR.on)return;if(QR.t0&&!QR.av&&Date.now()-QR.t0>7000){QR.av=true;qrMsg('Ainda não consegui ler. Estique a etiqueta, fuja do reflexo ou toque em "Tirar foto do QR". Se não der, feche e procure pelo nome.')}var v=$('#qr-v');if(!QR.dec||!v||v.readyState<2){setTimeout(qrLoop,250);return}
   QR.dec(v).then(function(t){if(t)qrLido(t);else setTimeout(qrLoop,250)},function(){setTimeout(qrLoop,500)})}
 document.addEventListener('change',function(e){if(!e.target||e.target.id!=='qr-foto'||!QR)return;var f=e.target.files&&e.target.files[0];if(!f)return;qrMsg('Lendo a foto…');
-  var u=URL.createObjectURL(f),im=new Image();im.onload=function(){(QR&&QR.dec?Promise.resolve(QR.dec):qrDecoder()).then(function(dec){return dec(im)}).then(function(t){URL.revokeObjectURL(u);if(t)qrLido(t);else qrMsg('Não achei um QR code nessa foto. Tente mais perto e com luz.')},function(){qrMsg('Não consegui ler a foto.')})};
+  var u=URL.createObjectURL(f),im=new Image();im.onload=function(){(QR&&QR.dec?Promise.resolve(QR.dec):qrDecoder()).then(function(dec){return dec(im,true)}).then(function(t){URL.revokeObjectURL(u);if(t)qrLido(t);else qrMsg('Não consegui ler o QR nessa foto. Tente com a etiqueta esticada e sem reflexo, ou feche e procure pelo nome.')},function(){qrMsg('Não consegui ler a foto.')})};
   im.onerror=function(){qrMsg('Não consegui abrir essa foto.')};im.src=u});
+/* ---------- marcar várias argilas de uma vez ---------- */
+var AL=null;
+function alTem(x){var u=x.u?x.url:'',n=sem(x.n);return S.argilas.filter(function(a){return a.id===x.id||(u&&a.ficha===u)||sem(a.nome)===n})[0]||null}
+function alKg(x){var m=x.n.match(/(\d+)\s*kg/i);return m?m[1]:'10'}
+function alPoe(x){if(!AL.sel[x.id])AL.sel[x.id]={n:1,kg:alKg(x)};AL.m=x.m;AL.q='';alDraw();var e=$('#al-l [data-id="'+x.id+'"]');if(e)e.scrollIntoView({block:'center'})}
+function alTodas(){AL.m='Terra Nova';AL.q='';AL.qr=true;alDraw();$('#sheet').scrollTop=0}
+A.variasArgilas=function(){F=null;catTipo='a';AL={m:'Terra Nova',q:'',sel:{},c:null};openSheet('Argilas que tenho','<p class="mut">Carregando a lista…</p>');
+  return catLoad().then(function(c){if(!AL)return;AL.c=c.itens.filter(function(x){return x.g==='a'});AL.c.sort(function(a,b){return a.n.localeCompare(b.n,'pt-BR')});
+    $('#sbody').innerHTML='<div id="al-av"></div><p>Toque em cada argila que você tem. Ela já entra com queima, retração e ficha técnica.</p><div class="chips" id="al-m" role="group" aria-label="Marca"></div>'
+      +'<div class="al-b"><input type="search" id="al-q" placeholder="Procurar pelo nome" autocomplete="off" aria-label="Procurar argila"><button type="button" class="btn sm ic-qr" data-act="qr">Ler QR code</button></div><div class="list" id="al-l"></div>'
+      +'<p class="mut">A sua não está aqui? <button type="button" class="mo-lnk" data-act="novaArgila">Cadastrar à mão</button></p><div class="al-s" id="al-s"></div>';alDraw()},
+    function(){$('#sbody').innerHTML='<p class="msg">Não consegui abrir a lista agora. Veja a internet e tente de novo.</p>'})};
+function alDraw(){if(!AL||!AL.c||!$('#al-l'))return;var q=sem(AL.q).trim(),ws=q.split(/\s+/),ms=['Terra Nova','Pascoal','Nova Farias'];
+  $('#al-av').innerHTML=AL.qr?'<div class="msg">O QR code da Terra Nova é o mesmo em todos os sacos: ele não diz qual é a argila. Veja o nome no saco e marque aqui embaixo.</div>':'';
+  if($('#al-q').value!==AL.q)$('#al-q').value=AL.q;
+  $('#al-m').innerHTML=ms.map(function(m){return '<button type="button" class="chip'+(!q&&AL.m===m?' on':'')+'" data-act="alMarca" data-id="'+m+'">'+m+'</button>'}).join('');
+  var l=AL.c.filter(function(x){return q?ws.every(function(w){return sem(x.n+' '+x.k).indexOf(w)>=0}):x.m===AL.m});
+  $('#al-l').innerHTML=l.length?l.map(function(x){var s=AL.sel[x.id],t=alTem(x);return '<div class="al-i'+(s?' on':'')+'"><button type="button" class="card" data-act="alToca" data-id="'+esc(x.id)+'" aria-pressed="'+!!s+'"><span class="al-c" aria-hidden="true"></span><span class="col"><strong>'+esc(q?x.n:x.n.replace(/ \(Terra Nova\)$/,''))+'</strong><span class="mut">'+(x.t?esc(x.t.replace('/',' a '))+' °C':'queima não informada')+(x.r?' · encolhe '+fp(x.r):'')+'</span></span>'+(t?'<span class="tag tn">já tem</span>':'')+'</button>'
+    +(s?'<div class="al-p"><span>'+(t?'Somar pacotes':'Pacotes')+'</span><button type="button" class="btn sm" data-act="alMenos" data-id="'+esc(x.id)+'" aria-label="Menos um pacote">−</button><strong class="tn">'+s.n+'</strong><button type="button" class="btn sm" data-act="alMais" data-id="'+esc(x.id)+'" aria-label="Mais um pacote">+</button>'+(s.n?'<span>de</span><input type="text" inputmode="decimal" data-alkg="'+esc(x.id)+'" value="'+esc(s.kg)+'" aria-label="Peso de cada pacote em kg"><span>kg</span>':'<span class="mut">sem controlar estoque</span>')+'</div>':'')+'</div>'}).join('')
+    :'<div class="empty">Não achei essa argila na lista. Toque em Cadastrar à mão, aqui embaixo.</div>';
+  var n=Object.keys(AL.sel).length;$('#al-s').innerHTML='<button type="button" class="btn pri" data-act="alSalva"'+(n?'':' disabled')+'>'+(n?'Guardar '+n+' argila'+(n>1?'s':''):'Marque as que você tem')+'</button>'}
+A.alMarca=function(m){AL.m=m;AL.q='';alDraw()};
+A.alToca=function(id){if(AL.sel[id])delete AL.sel[id];else{var x=AL.c.filter(function(y){return y.id===id})[0];AL.sel[id]={n:1,kg:alKg(x)}}alDraw()};
+A.alMais=function(id){AL.sel[id].n=Math.min(99,AL.sel[id].n+1);alDraw()};
+A.alMenos=function(id){AL.sel[id].n=Math.max(0,AL.sel[id].n-1);alDraw()};
+document.addEventListener('input',function(e){var t=e.target;if(!t||!AL)return;if(t.id==='al-q'){AL.q=t.value;alDraw()}else if(t.dataset&&t.dataset.alkg&&AL.sel[t.dataset.alkg])AL.sel[t.dataset.alkg].kg=t.value});
+A.alSalva=function(){var ids=Object.keys(AL.sel),xs=ids.map(function(id){return AL.c.filter(function(x){return x.id===id})[0]}),ruim=xs.filter(function(x){var s=AL.sel[x.id];return s.n&&!(num(s.kg)>0)})[0];if(!ids.length)return;
+  if(ruim){toast('Diga o peso do pacote de '+ruim.n+'.');return}
+  var novas=0,som=0;return Promise.all(xs.map(function(x){var s=AL.sel[x.id],t=alTem(x),p=[];for(var i=0;i<s.n;i++)p.push({kg:String(s.kg).trim(),comprado:t?today():'',aberto:''});
+    if(t){if(!p.length)return true;som++;return upd('argilas',t.id,{pacotes:(t.pacotes||[]).concat(p)})}
+    novas++;return put('argilas',x.id,catArg({cone:'',temp:'',minimoG:0,pacotes:p,notas:catNota(x)},x))})).then(function(r){if(r.some(function(v){return !v}))return;closeSheet();AL=null;render(true);
+      toast((novas?novas+' argila'+(novas>1?'s cadastradas':' cadastrada'):'')+(novas&&som?' e ':'')+(som?'pacotes somados em '+som:'')+(novas||som?'.':'Nada mudou.'))})};
 function dURI(s){try{return decodeURIComponent(s)}catch(e){return s}}
-function qrLido(t){A.qrFecha();t=String(t).trim().slice(0,500);var m=t.match(/artebrasilmateriais\.com\.br\/produto\/([^\/?#\s]+)/i),https=/^https:\/\//i.test(t),url=/^https?:\/\//i.test(t);
+function qrLido(t){A.qrFecha();t=String(t).trim().slice(0,500);var m=t.match(/(artebrasilmateriais|mineracaoterranova)\.com\.br\/(?:portal\/)?produto\/([^\/?#\s]+)/i),tn=/^https?:\/\/(www\.)?mineracaoterranova\.com\.br/i.test(t),https=/^https:\/\//i.test(t),url=/^https?:\/\//i.test(t);
   catLoad().catch(function(){return {itens:[]}}).then(function(c){var i=-1;
-    if(m)c.itens.some(function(x,k){if(x.u===m[1].toLowerCase()){i=k;return true}});
+    if(m)c.itens.some(function(x,k){if(x.u===m[2].toLowerCase()&&(x.f==='Terra Nova')===tn){i=k;return true}});
     if(i<0&&!url)c.itens.some(function(x,k){if(x.g===catTipo&&x.c&&sem(x.c)===sem(t)){i=k;return true}});
+    /* o QR da Terra Nova é o mesmo em todos os sacos: abre a página geral das massas, não diz qual é a argila */
+    if($('#al-l')){if(i>=0&&c.itens[i].g==='a'){alPoe(c.itens[i]);toast('Marquei: '+c.itens[i].n)}else if(tn)alTodas();else toast('Este QR code não é de uma argila da lista. Procure pelo nome.');return}
     if(i>=0){A.catUsa(i);return}
+    if(tn&&F&&catTipo==='a'){F.collect();if(!F.d.id&&!F.d.nome){A.variasArgilas();alTodas();return}
+      var z=$('#cat-q');if(z){z.value='Terra Nova';catBusca(z.value)}toast('Este QR é o mesmo em todas as argilas da Terra Nova. Escolha a sua na lista.');return}
     if(F&&catTipo==='a'&&https){F.collect();F.d.ficha=t;F.draw()}
     else if(F&&catTipo==='a'){F.collect();F.d.notas=(F.d.notas?F.d.notas+'\n':'')+'QR: '+t;F.draw()}
     else notaAdd(catTipo==='e'?'#e-notas':'#m-notas','QR: '+t);
@@ -2697,7 +2762,7 @@ render(true);
 function sx(h){$('#splash-x').innerHTML=h}
 function negado(u){if(ESCOLA){pedidoTela(u);return}sx('<p class="msg">O e-mail '+esc(userEmail)+' ainda não foi liberado neste caderno. Peça '+esc(TX.pedirA||'ao dono')+' para adicionar você nos usuários.</p><button class="btn" data-act="sair">Sair</button>')}
 var subscribed=false;
-function entra(){setWho();if(isDono&&!SEED)fetch('seed.json').then(function(r){return r.json()}).then(function(j){SEED=j;render()}).catch(function(){});if(isDono&&AT.estoqueInicial&&!PACK)fetch('estoque-inicial.json').then(function(r){return r.json()}).then(function(j){PACK=j;render()}).catch(function(){});if(!subscribed){subscribed=true;subscribe();if(ESCOLA&&isDono)subPedidos();if(ESCOLA){subContas();subPesos()}}render(true);setTimeout(A.entrar,900)}
+function entra(){setWho();if(isDono&&!SEED)fetch('seed.json').then(function(r){return r.json()}).then(function(j){SEED=j;render()}).catch(function(){});if(isDono&&AT.estoqueInicial&&!PACK)fetch((AT.pasta||'')+'estoque-inicial.json').then(function(r){return r.json()}).then(function(j){PACK=j;render()}).catch(function(){});if(!subscribed){subscribed=true;subscribe();if(ESCOLA&&isDono)subPedidos();if(ESCOLA){subContas();subPesos()}}render(true);setTimeout(A.entrar,900)}
 var cfg=AT.firebase;
 if(!cfg||!cfg.apiKey||!window.firebase){sx('<p class="msg">Falta configurar o Firebase do '+esc(AT.nome)+'. Preencha o arquivo ateliers.js.</p>');return}
 firebase.initializeApp(cfg);auth=firebase.auth();fs=firebase.firestore();
@@ -2716,7 +2781,7 @@ auth.onAuthStateChanged(function(u){
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 /* versão do app: é o número do cache em sw.js (lulux-vNN). Mude os dois juntos. A bolinha mostra a versão aberta e fica colorida quando há uma mais nova publicada. */
-var VERSAO=40;
+var VERSAO=41;
 function versaoMostra(nova){var b=document.getElementById('versao');if(!b)return;b.textContent=nova?'v'+nova+'!':'v'+VERSAO;b.classList.toggle('nova',!!nova);b.title=nova?'Versão nova publicada. Toque para atualizar':'Toque para procurar atualização'}
 function versaoChecar(){return fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/lulux-v(\d+)/.exec(t),n=m?+m[1]:0;versaoMostra(n>VERSAO?n:0);return n}).catch(function(){return 0})}
 A.atualizar=function(){var b=document.getElementById('versao');if(b)b.classList.add('gira');toast('Procurando a versão mais nova…');

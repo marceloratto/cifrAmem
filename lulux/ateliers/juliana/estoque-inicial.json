@@ -1,0 +1,435 @@
+{
+ "id": "ju-2026-12-28",
+ "materiais": {},
+ "esmaltes": {
+  "ab-eaba0004": {
+   "nome": "Transparente Mate EABA0004",
+   "tipo": "pronto",
+   "cor": "Transparente mate",
+   "temp": "1240",
+   "quant": 1000,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABA0004 · queima 1240 °C. 1 pote de 1 kg, líquido. R$ 23,40. Etiqueta de 11/03/2024, validade de 6 meses: já passou, faça um teste antes de usar.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eaba0004-esmalte-mate-transparente-alta-1240-c/"
+  },
+  "ab-eaba5107": {
+   "nome": "Tartaruga Oliva EABA5107",
+   "tipo": "pronto",
+   "cor": "Oliva",
+   "temp": "1240",
+   "quant": 500,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABA5107 · queima 1240 °C. 1 pote de 500 g, líquido. Reativo. R$ 35,00. Etiqueta de 03/09/2025.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eaba5107-tartaruga-oliva-reativo-1240-c/"
+  },
+  "ab-eaba7042": {
+   "nome": "Acetinado Preto EABA7042",
+   "tipo": "pronto",
+   "cor": "Preto",
+   "temp": "1240",
+   "quant": 1000,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABA7042 · queima 1240 °C. 1 pote de 1 kg, líquido. R$ 88,45. Etiqueta de 10/10/2026.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eaba7042-esmalte-acetinado-preto-1240-c/"
+  },
+  "ab-eab2066": {
+   "nome": "Azul Oceano EAB2066",
+   "tipo": "pronto",
+   "cor": "Azul",
+   "temp": "1240",
+   "quant": 1000,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EAB2066 · queima 1000 ou 1240 °C. 1 pote de 1 kg, líquido. R$ 108,90.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eab2066-esmalte-azul-oceano-1000-1240-c/"
+  },
+  "ab-black-friday-vermelho": {
+   "nome": "Vermelho Black Friday",
+   "tipo": "pronto",
+   "cor": "Vermelho",
+   "temp": "1240",
+   "quant": "",
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · queima 1240 °C. 1 pote, líquido. Promoção Black Friday, sem código. R$ 29,00. Etiqueta de 20/11/2025. A etiqueta não diz o peso: pese o pote e anote."
+  },
+  "ab-eaba5100": {
+   "nome": "Marrocos EABA5100",
+   "tipo": "pronto",
+   "cor": "",
+   "temp": "1240",
+   "quant": 1000,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABA5100 · queima 1240 °C. 1 pote de 1 kg, líquido. Reativo. R$ 47,00. Etiqueta de 31/10/2024.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eaba5100-esmalte-reativo-marrocos-1240-c/"
+  },
+  "ab-eabb9034": {
+   "nome": "Laranja Citrus EABB9034",
+   "tipo": "pronto",
+   "cor": "Laranja",
+   "temp": "1240",
+   "quant": 1000,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABB9034 · queima 1000 ou 1240 °C. 2 potes de 500 g, líquido. R$ 52,00 cada. Um dos potes tem etiqueta de 25/05/2026 (EAB9034).",
+   "loja": "https://artebrasilmateriais.com.br/produto/eabb9034-esmalte-laranja-citrus-1000-1240-c/"
+  },
+  "ab-eab4012": {
+   "nome": "Amarelo Primavera EAB4012",
+   "tipo": "pronto",
+   "cor": "Amarelo",
+   "temp": "1240",
+   "quant": 1000,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EAB4012 · queima 1000 ou 1240 °C. 2 potes de 500 g, líquido. R$ 49,50 (etiqueta de 05/06/2026) e R$ 59,40.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eab-4012-esmalte-amarelo-primavera-1000-1240-c/"
+  },
+  "ab-eab6027": {
+   "nome": "Verde Turquesa EAB6027",
+   "tipo": "pronto",
+   "cor": "Verde turquesa",
+   "temp": "1240",
+   "quant": 500,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EAB6027 · queima 1000 ou 1240 °C. 1 pote de 500 g, líquido. R$ 46,80.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eab6027-esmalte-verde-turquesa-1000-1240-c/"
+  },
+  "ab-eaba3013": {
+   "nome": "Saara EABA3013",
+   "tipo": "pronto",
+   "cor": "",
+   "temp": "1240",
+   "quant": 1000,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABA3013 · queima 1240 °C. 2 potes de 500 g, líquido. R$ 24,00 e R$ 31,70.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eaba3013-esmalte-saara-1240-c/"
+  },
+  "ab-eaba8401": {
+   "nome": "Mate Rosa Isis EABA8401",
+   "tipo": "pronto",
+   "cor": "Rosa mate",
+   "temp": "1240",
+   "quant": 500,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABA8401 · queima 1240 °C. 1 pote de 500 g, líquido. R$ 44,00. Etiqueta de 11/10/2025.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eaba8401-esmalte-mate-rosa-isis-1240-c/"
+  },
+  "ab-eaba5102": {
+   "nome": "Cabreúva EABA5102",
+   "tipo": "pronto",
+   "cor": "",
+   "temp": "1240",
+   "quant": 500,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABA5102 · queima 1240 °C. 1 pote de 500 g, líquido. Reativo. R$ 29,50.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eaba5102-esmalte-reativo-cabreuva-1240-c/"
+  },
+  "ab-eaba8402": {
+   "nome": "Mate Roxo Deny EABA8402",
+   "tipo": "pronto",
+   "cor": "Roxo mate",
+   "temp": "1240",
+   "quant": 500,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABA8402 · queima 1240 °C. 1 pote de 500 g, líquido. R$ 40,00. Etiqueta de 11/10/2025.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eaba8402-esmalte-mate-roxo-deny-1240-c/"
+  },
+  "ab-eaba5113": {
+   "nome": "Cristal Orvalho EABA5113",
+   "tipo": "pronto",
+   "cor": "",
+   "temp": "1240",
+   "quant": 500,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABA5113 · queima 1240 °C. 1 pote de 500 g, líquido. R$ 50,15. Etiqueta de 18/11/2026.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eaba5113-esmalte-cristal-orvalho-1240-c/"
+  },
+  "ab-eaba8041": {
+   "nome": "Rubi Alta EABA8041",
+   "tipo": "pronto",
+   "cor": "Rubi",
+   "temp": "1240",
+   "quant": 1000,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABA8041 · queima 1240 °C. 2 potes de 500 g, líquido. R$ 34,00 cada. Um dos potes tem etiqueta de 05/11/2024."
+  },
+  "ab-eaba3023": {
+   "nome": "Magnífico EABA3023",
+   "tipo": "pronto",
+   "cor": "",
+   "temp": "1240",
+   "quant": 500,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABA3023 · queima 1240 °C. 1 pote de 500 g, líquido. O nome veio do código: a foto cortou o fim da etiqueta.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eaba3023-esmalte-magnifico-1240oc/"
+  },
+  "ab-eaba3043": {
+   "nome": "Leopardo EABA3043",
+   "tipo": "pronto",
+   "cor": "",
+   "temp": "1240",
+   "quant": 500,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABA3043 · queima 1240 °C. 1 pote de 500 g, líquido. R$ 41,50. Etiqueta de 17/07/2023.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eaba3043-esmalte-leopardo-1240-c/"
+  },
+  "ab-eabb2810": {
+   "nome": "Halley EABB2810",
+   "tipo": "pronto",
+   "cor": "Azul",
+   "temp": "1000",
+   "quant": 500,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABB2810 · queima 1000 °C. 1 pote de 500 g, líquido. A etiqueta diz 1000 °C (baixa). R$ 57,80. Etiqueta de 31/10/2024."
+  },
+  "ab-eaba5114": {
+   "nome": "Cristal Floco de Neve EABA5114",
+   "tipo": "pronto",
+   "cor": "",
+   "temp": "1240",
+   "quant": 500,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABA5114 · queima 1240 °C. 1 pote de 500 g, líquido. R$ 38,00. Etiqueta de 01/10/2025.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eaba5114-esmalte-cristal-floco-de-neve-1240-c/"
+  },
+  "ab-eabb9810": {
+   "nome": "Borelly EABB9810",
+   "tipo": "pronto",
+   "cor": "",
+   "temp": "1000",
+   "quant": 500,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABB9810 · queima 1000 °C. 1 pote de 500 g, líquido. A etiqueta diz 1000 °C (baixa). R$ 57,80. Etiqueta de 31/10/2024."
+  },
+  "ab-eaba4003": {
+   "nome": "Esplendore EABA4003",
+   "tipo": "pronto",
+   "cor": "",
+   "temp": "1240",
+   "quant": 500,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABA4003 · queima 1240 °C. 1 pote de 500 g, líquido. R$ 31,30.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eaba4003-esmalte-esplendore-1240-c/"
+  },
+  "ab-eabb6006": {
+   "nome": "Verde Alface EABB6006",
+   "tipo": "pronto",
+   "cor": "Verde alface",
+   "temp": "1000",
+   "quant": 500,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EABB6006 · queima 1000 °C. 1 pote de 500 g, líquido. A etiqueta diz 1000 °C (baixa). R$ 46,80. Etiqueta de 09/09/2026."
+  },
+  "ab-eab2014": {
+   "nome": "Azul Turquesa EAB2014",
+   "tipo": "pronto",
+   "cor": "Azul turquesa",
+   "temp": "1240",
+   "quant": 500,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Arte Brasil · código EAB2014 · queima 1000 ou 1240 °C. 1 pote de 500 g, líquido. R$ 48,00. Etiqueta de 18/11/2026.",
+   "loja": "https://artebrasilmateriais.com.br/produto/eab2014-esmalte-azul-turquesa-1000-1240-c/"
+  },
+  "cc-fl-lua": {
+   "nome": "Flow Lua (aditivo que escorre)",
+   "tipo": "pronto",
+   "cor": "",
+   "temp": "1240",
+   "quant": 150,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Casa do Ceramista · código FL Lua · queima 1220 a 1300 °C. 1 pote de 150 ml. Misture bem antes de aplicar. Pode ser usado em utilitários. Aditivo para sobreposição, pronto para pincelar. Reativo: escorre. Lote B-06, 05/26.",
+   "un": "ml"
+  },
+  "cc-fl-sol": {
+   "nome": "Flow Sol (aditivo que escorre)",
+   "tipo": "pronto",
+   "cor": "",
+   "temp": "1240",
+   "quant": 150,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Casa do Ceramista · código FL Sol · queima 1220 a 1300 °C. 1 pote de 150 ml. Misture bem antes de aplicar. Pode ser usado em utilitários. Aditivo para sobreposição, pronto para pincelar. Reativo: escorre. Lote B-04, 05/26.",
+   "un": "ml"
+  },
+  "cc-at582": {
+   "nome": "Branco Caramelo AT582",
+   "tipo": "pronto",
+   "cor": "Branco caramelo",
+   "temp": "1240",
+   "quant": 300,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Casa do Ceramista · código AT582 · queima 1220 a 1240 °C. 1 pote de 300 ml. Misture bem antes de aplicar. Pode ser usado em utilitários. Pronto para pincelar. Lote B-75, 05/26.",
+   "un": "ml"
+  },
+  "cc-at715": {
+   "nome": "Café Mocha AT715",
+   "tipo": "pronto",
+   "cor": "Café mocha",
+   "temp": "1240",
+   "quant": 300,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Casa do Ceramista · código AT715 · queima 1220 a 1240 °C. 1 pote de 300 ml. Misture bem antes de aplicar. Pode ser usado em utilitários. Pronto para pincelar. Lote B-06, 05/26.",
+   "un": "ml"
+  },
+  "cc-at703": {
+   "nome": "Corten AT703",
+   "tipo": "pronto",
+   "cor": "Corten",
+   "temp": "1240",
+   "quant": 300,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Casa do Ceramista · código AT703 · queima 1220 a 1240 °C. 1 pote de 300 ml. Misture bem antes de aplicar. Pode ser usado em utilitários. Pronto para pincelar. Lote B-22, 05/26.",
+   "un": "ml"
+  },
+  "cc-at706": {
+   "nome": "Azul Jeans AT706",
+   "tipo": "pronto",
+   "cor": "Azul jeans",
+   "temp": "1240",
+   "quant": 100,
+   "minimo": "",
+   "versoes": [],
+   "lotes": [],
+   "notas": "Casa do Ceramista · código AT706 · queima 1220 a 1240 °C. 1 pote de 100 g. Pode ser usado em utilitários. Lote B-10. Está num pote reaproveitado da Arte Brasil."
+  }
+ },
+ "argilas": {
+  "tn-argila-raku": {
+   "nome": "Raku (Terra Nova)",
+   "temp": "1000",
+   "cone": "06",
+   "minimoG": 0,
+   "pacotes": [
+    {
+     "kg": "10",
+     "comprado": "",
+     "aberto": ""
+    }
+   ],
+   "retFab": 7,
+   "notas": "Mineração Terra Nova · queima 1000 °C · chamote 20%. Lote AR 009, produzido em 09/01/2026.",
+   "ficha": "https://mineracaoterranova.com.br/portal/produto/argila-raku/",
+   "espec": "https://mineracaoterranova.com.br/portal/wp-content/uploads/2026/02/ESPEC-TECNICA-MASSAS.pdf"
+  },
+  "tn-baunilha": {
+   "nome": "Baunilha (Terra Nova)",
+   "temp": "1222",
+   "cone": "6 e 7",
+   "minimoG": 0,
+   "pacotes": [
+    {
+     "kg": "10",
+     "comprado": "",
+     "aberto": ""
+    }
+   ],
+   "retFab": 14,
+   "notas": "Mineração Terra Nova · queima 1222 a 1245 °C · chamote 5%. Lote ACB 040, produzido em 18/08/2026.",
+   "ficha": "https://mineracaoterranova.com.br/portal/produto/argila-baunilha/",
+   "espec": "https://mineracaoterranova.com.br/portal/wp-content/uploads/2026/02/ESPEC-TECNICA-MASSAS.pdf"
+  },
+  "tn-cappuccino": {
+   "nome": "Cappuccino (Terra Nova)",
+   "temp": "1222",
+   "cone": "6 e 7",
+   "minimoG": 0,
+   "pacotes": [
+    {
+     "kg": "10",
+     "comprado": "",
+     "aberto": ""
+    }
+   ],
+   "retFab": 14,
+   "notas": "Mineração Terra Nova · queima 1222 a 1245 °C · chamote 9%. Lote ACP 071, produzido em 28/08/2026.",
+   "ficha": "https://mineracaoterranova.com.br/portal/produto/argila-cappuccino/",
+   "espec": "https://mineracaoterranova.com.br/portal/wp-content/uploads/2026/02/ESPEC-TECNICA-MASSAS.pdf"
+  },
+  "tn-ambar": {
+   "nome": "Âmbar (Terra Nova)",
+   "temp": "1222",
+   "cone": "6 e 7",
+   "minimoG": 0,
+   "pacotes": [
+    {
+     "kg": "10",
+     "comprado": "",
+     "aberto": ""
+    }
+   ],
+   "retFab": 14,
+   "notas": "Mineração Terra Nova · queima 1222 a 1245 °C · chamote 3%. Lote AMB 005, produzido em 09/04/2026.",
+   "ficha": "https://mineracaoterranova.com.br/portal/produto/argila-ambar/",
+   "espec": "https://mineracaoterranova.com.br/portal/wp-content/uploads/2026/02/ESPEC-TECNICA-MASSAS.pdf"
+  },
+  "tn-toscana": {
+   "nome": "Toscana (Terra Nova)",
+   "temp": "1222",
+   "cone": "6 e 7",
+   "minimoG": 0,
+   "pacotes": [
+    {
+     "kg": "10",
+     "comprado": "",
+     "aberto": ""
+    }
+   ],
+   "retFab": 13,
+   "notas": "Mineração Terra Nova · queima 1222 a 1245 °C · chamote 10%. Lote AGT 021, produzido em 08/04/2026.",
+   "ficha": "https://mineracaoterranova.com.br/portal/produto/argila-toscana/",
+   "espec": "https://mineracaoterranova.com.br/portal/wp-content/uploads/2026/02/ESPEC-TECNICA-MASSAS.pdf"
+  }
+ }
+}

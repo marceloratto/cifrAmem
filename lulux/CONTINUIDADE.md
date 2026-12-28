@@ -54,11 +54,13 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 | `ateliers/juliana/` | Logo, ícones, manifest e `firestore.rules` do Ateliê Juliana Elael |
 | `catalogo/artebrasil.json` | 424 produtos da Arte Brasil (esmaltes, engobes, corantes, argilas, matérias-primas) |
 | `catalogo/atualizar-artebrasil.py` | Baixa de novo a lista da Arte Brasil e regrava o catálogo |
+| `catalogo/terranova.json` | 28 massas da Mineração Terra Nova: queima, cone, chamote, retração (cone 6 e 7) e link da ficha. Fonte: tabela técnica do fabricante, revisão de 14/01/2026 |
+| `ateliers/juliana/estoque-inicial.json` | 29 esmaltes (33 potes) e 5 argilas da Juliana, lidos das fotos das etiquetas em 28/12/2026 |
 | `vendor/jsQR.js` | Leitor de QR para celulares sem leitor próprio (iPhone). Apache-2.0 |
 | `firestore.rules` | Regras do Firestore do Lulux (coladas à mão no console) |
 | `seed.json` | 6 sites e 14 inspirações iniciais |
 | `estoque-inicial.json` | 4 argilas, 8 matérias-primas, 2 esmaltes e a receita de verniz, lidos das etiquetas |
-| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v40` |
+| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v41` |
 | `manifest.webmanifest` | Nome e ícones do atalho no celular |
 | `lulux.webp` | Imagem da tela de entrada |
 | `lulux-escrita.png` | Escrita "Lulux" do topo (usada como máscara, acompanha o tema) |
@@ -120,7 +122,10 @@ Regras: o dono entra sempre; os outros entram quando o e-mail está em `pessoas`
 - Ficha técnica das argilas Terra Nova (links do fabricante).
 - Aba **Moldes** nos dois ateliês: moldes de papel em tamanho real a partir das medidas da peça pronta, já aumentados pela retração de cada argila. Ver a seção própria abaixo.
 - Catálogo da Arte Brasil no cadastro de argila, esmalte e matéria-prima: busca por nome ou código e preenche nome, queima, link e anotação.
-- Botão "Ler QR code" no cadastro: câmera ao vivo ou foto. Endereço da Arte Brasil vira o produto do catálogo; outro endereço vai para a ficha técnica (argila) ou anotações.
+- Botão "Ler QR code" no cadastro: câmera ao vivo ou foto. Endereço da Arte Brasil vira o produto do catálogo; outro endereço vai para a ficha técnica (argila) ou anotações. **O QR da Terra Nova é o mesmo em todos os sacos** (leva à página geral das massas, não diz qual é a argila): por isso ele abre a lista da Terra Nova para marcar. O leitor tenta vários tamanhos da imagem (`jsqrDecoder`), porque etiqueta amassada só é lida em alguns.
+- **Escolher da lista** (Materiais › Argilas): marca várias argilas de uma vez (Terra Nova, Pascoal, Nova Farias), com número de pacotes e peso; a que já existe soma pacotes. Código em `AL`, `alDraw`, `A.variasArgilas`, `A.alSalva`. A retração do fabricante fica em `retFab` e vale até alguém conferir em Moldes.
+- **Estoque das etiquetas** (`estoque-inicial.json` de cada ateliê, com `id` próprio): aviso no alto de Materiais, só para quem administra, com "Ver a lista" e "Cadastrar todos". Pula o que já foi cadastrado à mão (mesmo código, link ou nome: `packTem`). O banco só aceita gravação com a conta de quem administra, então o Claude não grava direto. Para um lote novo, troque o arquivo e o `id`.
+- Esmalte com `un:'ml'` mostra a quantidade em ml.
 
 ## Simulador de verniz (Lulux e ateliê da Juliana)
 
@@ -178,7 +183,7 @@ Escola (ateliê da Juliana): já existem identidade por ateliê, aulas e turmas,
 ## Como publicar uma mudança
 
 1. Editar os arquivos em `lulux/`.
-2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v41`, e assim por diante).
+2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v42`, e assim por diante).
 3. Commit e push no ramo `main`.
 4. Esperar uns 5 minutos e recarregar o site.
 5. Se mudar `firestore.rules` (ou as regras de um ateliê), o Marcelo precisa colar e publicar as regras no console do Firebase daquele ateliê.
