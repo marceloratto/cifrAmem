@@ -85,7 +85,7 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 | `firestore.rules` | Regras do Firestore do Lulux (coladas à mão no console) |
 | `seed.json` | 6 sites e 14 inspirações iniciais |
 | `estoque-inicial.json` | 4 argilas, 8 matérias-primas, 2 esmaltes e a receita de verniz, lidos das etiquetas |
-| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v51` |
+| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v52` |
 | `manifest.webmanifest` | Nome e ícones do atalho no celular |
 | `lulux.webp` | Imagem da tela de entrada |
 | `lulux-escrita.png` | Escrita "Lulux" do topo (usada como máscara, acompanha o tema) |
@@ -143,6 +143,7 @@ Regras: o dono entra sempre; os outros entram quando o e-mail está em `pessoas`
 - Testes de queima, fornadas (atualiza a etapa das peças), inspiração com filtros, sugestão e "fazer esta peça", sites com botão Traduzir.
 - Simulador de verniz (só no Lulux), na aba Testes. Ver a seção própria abaixo.
 - Fotos por Câmera ou Galeria.
+- **Foto que some da ficha** (v52, 28/12/2026; a Luciana deu falta de uma foto na peça Porta novelo). Até a v51, a foto só entrava na ficha quando o envio terminava: quem tocava em Salvar antes disso, ou fechava sem salvar, deixava a foto solta na coleção `fotos`. Agora a foto entra na ficha na hora (`fotoShim.upload` devolve o id antes da confirmação; se o servidor recusar, `fotoNegada` tira) e Fechar avisa quando há foto sem salvar (`F.fotoNova`). Só no Lulux, em Editar peça, **Procurar foto que sumiu** (`A.achaFoto`, `achaHtml`) lista as fotos que não estão em nenhuma ficha; cada pessoa só vê as que ela enviou, das outras aparece a quantidade, por causa das peças surpresa. A foto nunca é apagada do banco, nem ao tocar em Remover.
 - Visual: tons de barro, botões como placas de cerâmica tortas cortadas à mão, terracota nos principais, letras em baixo-relevo preenchidas de azul-cobalto, ícones nas abas, vaso do ícone na aba Peças.
 - Ficha técnica das argilas Terra Nova (links do fabricante).
 - Aba **Moldes** nos dois ateliês: moldes de papel em tamanho real a partir das medidas da peça pronta, já aumentados pela retração de cada argila. Ver a seção própria abaixo.
@@ -214,7 +215,7 @@ Escola (ateliê da Juliana): já existem identidade por ateliê, aulas e turmas,
 ## Como publicar uma mudança
 
 1. Editar os arquivos em `lulux/`, no repositório `ratto`.
-2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v52`, e assim por diante). **Trocar também o número em `ateliers.js?v=NN`, que aparece no alto do `index.html` e na lista do `sw.js`**: sem isso o celular reaproveita o arquivo antigo por até 10 minutos (aconteceu na v41: o app novo abriu sem o aviso do estoque da Juliana).
+2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v53`, e assim por diante). **Trocar também o número em `ateliers.js?v=NN`, que aparece no alto do `index.html` e na lista do `sw.js`**: sem isso o celular reaproveita o arquivo antigo por até 10 minutos (aconteceu na v41: o app novo abriu sem o aviso do estoque da Juliana).
 3. Commit e push no ramo `main`.
 4. Esperar uns 5 minutos e recarregar o site.
 5. Se mudar `firestore.rules` (ou as regras de um ateliê), o Marcelo precisa colar e publicar as regras no console do Firebase daquele ateliê.
