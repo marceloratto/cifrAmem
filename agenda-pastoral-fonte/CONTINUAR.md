@@ -1,6 +1,6 @@
 # Agenda Pastoral Familiar — arquivo de continuidade
 
-Escrito em 07/12/2026, na versão **212** da agenda (atualizado em 30/12/2026, versão **223**), para continuar o trabalho em outra conta do Claude sem perder contexto. Quem ler isto (pessoa ou Claude) deve conseguir retomar de onde parou.
+Escrito em 07/12/2026, na versão **212** da agenda (atualizado em 30/12/2026, versão **224**), para continuar o trabalho em outra conta do Claude sem perder contexto. Quem ler isto (pessoa ou Claude) deve conseguir retomar de onde parou.
 
 **Como usar:** numa conversa nova, anexe este arquivo (ou peça para ler `agenda-pastoral-fonte/CONTINUAR.md` no repositório) e diga: "Leia o arquivo de continuidade da Agenda Pastoral e siga as regras de trabalho dele."
 
@@ -71,7 +71,7 @@ O script imprime a versão publicada (`var APPV='NNN · data hora'`). Na fonte, 
 - Usam Playwright + Chrome, com a rede bloqueada e o Firestore simulado (`db` falso).
 - Cada teste copia o `index.html` para `agenda-pastoral-fonte/_tNN.html`, injeta `window.T={…}` antes do marcador `// ===== Cantinho do carinho`, roda e apaga o arquivo.
 - **Os caminhos estão fixos** (`/home/claude/ciframem/…`, `/opt/npm-tools/node_modules/playwright`, `/usr/bin/google-chrome`): ajustar ao ambiente novo.
-- Conferência geral (clica em tudo e conta erros): `node crawl.js <caminho do index.html> | grep -i -E "cliques|erro"` → último resultado (30/12/2026): `cliques 983 erros 0`; o número de cliques muda com a data. Leva alguns minutos. Não pega erro visual.
+- Conferência geral (clica em tudo e conta erros): `node crawl.js <caminho do index.html> | grep -i -E "cliques|erro"` → último resultado (30/12/2026): `cliques 891 erros 0`; o número de cliques varia (já deu 983 no mesmo dia), o que importa é `erros 0`. Leva alguns minutos. Não pega erro visual.
 
 | Teste | Assunto | Situação |
 |---|---|---|
@@ -90,7 +90,7 @@ O script imprime a versão publicada (`var APPV='NNN · data hora'`). Na fonte, 
 | t58 | Link pelo quadro "Reunião online" | 6 ok |
 | t63 | "Em família" no aplicativo (usa `fdb.js`, um Firestore em memória, `msg-familia.txt` e `arte-teste.png`; com o jsPDF local testa também o PDF) | 89 ok |
 | t64 | Página do link "Em família" (servidor local e Firestore simulado) | 33 ok |
-| t65 | Lista Compartilhar do Android: o que chega, login, termos, prévia, repetida, manifesto e `sw.js` (servidor local) | 71 ok |
+| t65 | Lista Compartilhar do Android: o que chega, login, termos, prévia, repetida, manifesto e `sw.js` (servidor local); botão Colar o link | 81 ok |
 
 ## 6. Firebase: regras
 
@@ -119,7 +119,7 @@ O script imprime a versão publicada (`var APPV='NNN · data hora'`). Na fonte, 
 
 **Em família (v220)** — momento que cada família vive em sua casa (consagração, terço, novena). `e.fam={conv,passos[],leit,orT,orac,rec}`, com `e.onde`, `e.local` e `e.sede` vazios (versões antigas do app mostram como evento sem local). Funções `fam*`; `famLe` separa a mensagem do WhatsApp (título, dia pelo calendário litúrgico, passos, leitura, oração) e troca "Amanhã"/"Hoje" pela data. Cópia pública em `formularios/fam-{id}` (com a arte, até ~200 KB, **sem nomes nem e-mails**), lida sem login por `em-familia/?{id}` (REST; se falhar, SDK). A lista `FORMS` só assina documentos com `aberto`, para não baixar as artes. "Fizemos" = `rsvp` 'sim' com `paroquia`, `fk` (chave do casal: conta uma família) e `foto`. Fotos das famílias = `posts` com `ev` e **sem** `quando` (não entram nas 40 de Notícias; ficam no álbum do evento), nome do documento `fam-{tempo invertido}-…` para vir a mais nova primeiro. Cancelar, reativar, excluir e trocar para Presencial atualizam a cópia pública. `#em-familia-{id}` abre o evento na agenda. **Fizemos sem cadastro (v221)**: `formularios/fz-{id}` (`aberto`, `pars` = paróquias para escolher) abre a contagem; a página grava um documento por celular em `inscritos` (`form='fz-{id}'`, só com a paróquia; passa pela regra das inscrições públicas). Só a coordenação lê `inscritos`: `famSoma`, no aplicativo de quem pode alterar o evento, soma e grava em `fz-{id}` o total por data (`d`) e o geral (`tg`, `tp`), que todos leem; por isso o total anda quando alguém da coordenação está com a agenda aberta (15 a 45 s). Paróquia fora da lista vira "não informada". **Não precisou de regra nova no Firebase.**
 
-**Lista Compartilhar do Android (v223)** — ele chama a aba Notícias de "insta da agenda". `manifest.webmanifest` tem `share_target` com **GET** (`comp_t`, `comp_x`, `comp_u`); **não trocar para POST nem pedir arquivos**: com POST a instalação pelo navegador da Samsung falha. Na abertura, `compLe` limpa o endereço na hora (antes da contagem de acessos), `compSep` separa link, título e texto e guarda em `agp-comp` por 30 minutos; `compRoute` espera o login, os termos e a tela livre, e abre `openPub({rec:true})` com a prévia. Nada é publicado sem o toque em Publicar. O `sw.js` busca a página sem o `?comp_…` (o conteúdo não vai para o servidor) e passou a guardar uma cópia só por página, sem o `?…`. `pubLink` limpa o endereço; `igCurto` = `instagram.com/share/…`, que não traz o código da publicação e vira o botão "Ver no Instagram"; `postEmb` monta a publicação no cartão e na prévia. Só aparece na lista com o ícone instalado pelo Chrome ou pelo navegador da Samsung; quem já tinha o ícone recebe a mudança em um ou dois dias, ou desinstala e cria de novo. No iPhone não existe (o Safari não aceita).
+**Lista Compartilhar do Android (v223)** — ele chama a aba Notícias de "insta da agenda". `manifest.webmanifest` tem `share_target` com **GET** (`comp_t`, `comp_x`, `comp_u`); **não trocar para POST nem pedir arquivos**: com POST a instalação pelo navegador da Samsung falha. Na abertura, `compLe` limpa o endereço na hora (antes da contagem de acessos), `compSep` separa link, título e texto e guarda em `agp-comp` por 30 minutos; `compRoute` espera o login, os termos e a tela livre, e abre `openPub({rec:true})` com a prévia. Nada é publicado sem o toque em Publicar. O `sw.js` busca a página sem o `?comp_…` (o conteúdo não vai para o servidor) e passou a guardar uma cópia só por página, sem o `?…`. `pubLink` limpa o endereço; `igCurto` = `instagram.com/share/…`, que não traz o código da publicação e vira o botão "Ver no Instagram"; `postEmb` monta a publicação no cartão e na prévia. Só aparece na lista com o ícone instalado pelo Chrome ou pelo navegador da Samsung; quem já tinha o ícone recebe a mudança em um ou dois dias, ou desinstala e cria de novo. No iPhone não existe (o Safari não aceita); lá vale o botão **Colar o link** (v224, `#pb-cola`), que lê o link copiado e abre a mesma janela enxuta.
 
 **Outros** — relatório de um evento em PDF/HTML (`openRelEv`, `mkPdf`); INAPAF Pegue e Pague só para administrador; selo de versão no PC é botão de atualizar (`#vtagb`); login Google com alternativa por redirecionamento.
 
@@ -157,6 +157,7 @@ O script imprime a versão publicada (`var APPV='NNN · data hora'`). Na fonte, 
 | 221 | Em família: quem não tem cadastro marca Fizemos na página do link, dizendo só a paróquia |
 | 222 | Em família: copiar o link e passo a passo para o Instagram, na tela Mandar o convite |
 | 223 | A agenda na lista **Compartilhar** do Android: publicação do Instagram (carrossel inteiro) ou vídeo do YouTube abre pronta em Publicar em Notícias |
+| 224 | Botão **Colar o link** em + Publicar (para o iPhone, que não tem a lista), com a prévia e "Trocar o link" |
 
 Decisões que ele tomou e não devem ser refeitas: WhatsApp do aniversariante no aviso foi **cancelado** (exigiria mudar os termos de uso); avaliação do INAPAF é por dia (por isso pede voto duas vezes); turnos são criados depois de salvar o evento.
 
