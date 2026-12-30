@@ -4,7 +4,9 @@ Atualizado em 30/12/2026. Serve para continuar o projeto em outra conversa sem p
 
 ## Onde paramos (30/12/2026)
 
-No ar: **v52**, em ratto.app.br, nos dois ateliês. Marcelo e Juliana já entraram com o Google no endereço novo.
+No ar: **v53**, em ratto.app.br, nos dois ateliês. Marcelo e Juliana já entraram com o Google no endereço novo.
+
+A v53 trouxe **Molde, verniz e fogo** (peça em 3D, em Testes e na aba Moldes). O Marcelo pediu para pôr no app o jogo Morning at the Wheel com os vernizes do estoque ou da receita. O jogo é de outra pessoa (Barbara Cohen, itch.io): nada dele foi copiado, a tela foi feita do zero. Os nomes dos passos (Argila, Molde, Verniz, Fogo) são do Marcelo, que preferiu o molde no lugar do torno.
 
 **Esperando resposta do Marcelo:**
 
@@ -99,7 +101,7 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 | `firestore.rules` | Regras do Firestore do Lulux (coladas à mão no console) |
 | `seed.json` | 6 sites e 14 inspirações iniciais |
 | `estoque-inicial.json` | 4 argilas, 8 matérias-primas, 2 esmaltes e a receita de verniz, lidos das etiquetas |
-| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v52` |
+| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v53` |
 | `manifest.webmanifest` | Nome e ícones do atalho no celular |
 | `lulux.webp` | Imagem da tela de entrada |
 | `lulux-escrita.png` | Escrita "Lulux" do topo (usada como máscara, acompanha o tema) |
@@ -126,6 +128,7 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 | `materiais` | Matérias-primas e pigmentos. O simulador guarda aqui `sim` (`on`, `cor`, `cru`, `ref`, `op`) |
 | `esmaltes` | Prontos e de receita própria (`versoes`, `lotes`), `fora` |
 | `testes` | Mostruário: argila + esmalte + foto |
+| `torno` | Só no Lulux. Estante de Molde, verniz e fogo: a receita da peça (molde e medidas ou silhueta do torno, argila, esmaltes, queima), sem foto. No ateliê da Juliana a estante fica no aparelho (`cc-juliana-torno-est`), porque a regra genérica deixaria um aluno ver a do outro |
 | `simtestes` | Só no Lulux. Resultados reais do simulador: `argilaId`, `queima` (`alta` ou `baixa`), `camadas`, `itens` (`m`, `p` em %), `cor`, `fundo`, `ref`, `foto`, `data`, `notas`, `por` |
 | `fornadas` | Queimas: peças, data, temperatura, local |
 | `inspiracoes` | Álbum: foto própria (`foto`) ou imagem externa (`img`), link e classificação |
@@ -155,7 +158,8 @@ Regras: o dono entra sempre; os outros entram quando o e-mail está em `pessoas`
 - Argila e esmalte "de fora do ateliê", direto na peça ou no cadastro.
 - Materiais: compras, argilas, esmaltes, matérias-primas; receitas com versões e misturas.
 - Testes de queima, fornadas (atualiza a etapa das peças), inspiração com filtros, sugestão e "fazer esta peça", sites com botão Traduzir.
-- Simulador de verniz (só no Lulux), na aba Testes. Ver a seção própria abaixo.
+- Simulador de verniz, na aba Testes. Ver a seção própria abaixo.
+- Molde, verniz e fogo: a peça em 3D, da argila ao forno. Ver a seção própria abaixo.
 - Fotos por Câmera ou Galeria.
 - **Foto que some da ficha** (v52, 28/12/2026; a Luciana deu falta de uma foto na peça Porta novelo). Até a v51, a foto só entrava na ficha quando o envio terminava: quem tocava em Salvar antes disso, ou fechava sem salvar, deixava a foto solta na coleção `fotos`. Agora a foto entra na ficha na hora (`fotoShim.upload` devolve o id antes da confirmação; se o servidor recusar, `fotoNegada` tira) e Fechar avisa quando há foto sem salvar (`F.fotoNova`). Só no Lulux, em Editar peça, **Procurar foto que sumiu** (`A.achaFoto`, `achaHtml`) lista as fotos que não estão em nenhuma ficha; cada pessoa só vê as que ela enviou, das outras aparece a quantidade, por causa das peças surpresa. A foto nunca é apagada do banco, nem ao tocar em Remover.
 - Visual: tons de barro, botões como placas de cerâmica tortas cortadas à mão, terracota nos principais, letras em baixo-relevo preenchidas de azul-cobalto, ícones nas abas, vaso do ícone na aba Peças.
@@ -211,6 +215,21 @@ Aba **Moldes** (ícone de tesoura), para todos, alunos também. Código em `inde
 - No aparelho: formulário em `cc-molde` e os últimos 10 PDFs baixados em `cc-moldes-rec` (com a medida a conferir e o botão Conferir).
 - Os moldes comprados (Modele Fácil, pasta Cerâmica do Marcelo) foram estudados e não são usados: página de 158 × 223 mm, imagem de ~97 dpi sem escala nem medidas, as duas metades da parede da caneca diferentes (alturas 63,5 e 66,7 mm, inclinações diferentes, arcos que não são concêntricos), tiras do prato e da caixa de flores com o comprimento exato do contorno do fundo (sem contar a espessura da placa) e nenhuma retração.
 
+## Molde, verniz e fogo (Lulux e ateliê da Juliana)
+
+Em **Testes › Molde, verniz e fogo**, e na aba **Moldes**, no botão **Ver com verniz e fogo**. Código em `index.html`, entre os comentários `MOLDE, VERNIZ E FOGO` e `FORNADAS`; tudo começa com `tor` (o nome de trabalho era Torno).
+
+- Quatro passos: **Argila** (cor crua e queimada, quanto encolhe), **Molde**, **Verniz** e **Fogo**.
+- **Molde**: os mesmos tipos e campos da aba Moldes (`moCampos`), numa cópia própria da peça (`d.mv`), então mexer aqui não muda o que está em Moldes. Mais o **Torno**, para modelar com o dedo (Modelar, Alisar, Riscar). Do cilindro, cone ou tigela para o torno, ele começa da forma que estava na tela. Vindo de Moldes (**Ver com verniz e fogo**), a argila é a que aparece lá; com argila de fora do ateliê, abre no passo Argila. O molde de Alça não entra como peça: abre uma caneca com aquela alça.
+- **Verniz**: esmaltes prontos do estoque, receitas próprias (última versão) e a mistura do simulador. Primeiro os que servem para a queima; depois os que não combinam, os que acabaram, os de fora e os sem cor. Peça toda, por fora, por dentro, faixa com o dedo e esponja. O pé fica sem esmalte (0,6 cm). Botão Cru/Queimado.
+- **Fogo**: 1000 ou 1240 °C, animação, cor prevista em palavras, medida para fazer, avisos (esmalte ou argila fora da temperatura, esmalte no pé, reativo, palpite).
+- **A cor não tem conta nova**: esmalte pronto usa `epPred`, receita e mistura usam `simPred`. Onde um esmalte cobre outro, a cor do de baixo entra como fundo (é só uma ideia, e a tela diz). Teste real novo muda as peças da estante junto.
+- **Medidas**: `d.r` é o raio de fora da peça pronta em 49 alturas e `d.sec` o contorno visto de cima. A parede é a placa crua (`d.esp`, mm) já encolhida. Peso do barro cru: volume × (1/(1 − retração))³ × 1,9 g/cm³ (barro plástico), sem a sobra. Capacidade: até a borda.
+- **Desenho**: WebGL puro, sem biblioteca (`torGL`, `TOR_FS`, `TOR_FD`). A cor na parte iluminada fica a um ΔE de 2 a 5 da prevista. Sem WebGL, aparece um aviso e o resto funciona.
+- **Fazer esta peça** abre a ficha com argila, esmaltes, a foto prevista (`refFoto`, com `refDe: 'torno'`, enviada só ao salvar) e o plano nas anotações. Peso e medidas da ficha ficam em branco de propósito: são para o que foi medido.
+- Rascunho no aparelho (`cc-torno`); olhar uma peça da estante não apaga o rascunho.
+- Aberto também no motor do Safari (WebKit, `t_wk.py`): desenha igual, sem erro. Não testado em celular de verdade: velocidade e toque no iPhone.
+
 ## Pendências e limites conhecidos
 
 - **Imagens do Ceramic Arts Network não aparecem** no álbum (o site não deixa mostrar as imagens fora dele). São 10 fichas sem foto. Solução atual: abrir o link, tirar print e adicionar em Editar.
@@ -228,7 +247,7 @@ Escola (ateliê da Juliana): já existem identidade por ateliê, aulas e turmas,
 ## Como publicar uma mudança
 
 1. Editar os arquivos em `lulux/`, no repositório `ratto`.
-2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v53`, e assim por diante). **Trocar também o número em `ateliers.js?v=NN`, que aparece no alto do `index.html` e na lista do `sw.js`**: sem isso o celular reaproveita o arquivo antigo por até 10 minutos (aconteceu na v41: o app novo abriu sem o aviso do estoque da Juliana).
+2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v54`, e assim por diante). **Trocar também o número em `ateliers.js?v=NN`, que aparece no alto do `index.html` e na lista do `sw.js`**: sem isso o celular reaproveita o arquivo antigo por até 10 minutos (aconteceu na v41: o app novo abriu sem o aviso do estoque da Juliana).
 3. Rodar os testes de `ceramica-fonte/testes/` (`testa_ratto.sh`) e publicar com `publica_ratto.sh`, que só publica se eles passaram. Não publicar por fora: a v42 saiu sem teste e o app ficou preso na tela de entrada nos dois ateliês.
 4. Esperar uns 5 minutos e recarregar o site.
 5. Se mudar `firestore.rules` (ou as regras de um ateliê), o Marcelo precisa colar e publicar as regras no console do Firebase daquele ateliê.

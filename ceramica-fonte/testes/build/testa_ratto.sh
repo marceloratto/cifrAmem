@@ -8,6 +8,7 @@ for t in t1 t2 t3 t4 t5 t6 t7 t9 t8 t13 t14 t16 $2; do [ -f $t.py ] || continue;
 cd /home/claude/teste; rm -rf lulux; cp -r /home/claude/ratto/lulux .; python3 harness.py | tail -1; (nohup python3 -m http.server 8765 >/dev/null 2>&1 &); sleep 1
 timeout 60 python3 t_lx.py 2>&1 | tail -1 | tee /tmp/lx.log; grep -q "Lulux OK: Torno v$V erros \[\]" /tmp/lx.log || ok=0
 [ -f t_lx2.py ] && { timeout 90 python3 t_lx2.py 2>&1 | tail -6 | tee /tmp/lx2.log; grep -q "LX2 OK" /tmp/lx2.log || ok=0; }
+[ -f t_3d.py ] && { timeout 200 python3 -W ignore t_3d.py > /tmp/t3d.log 2>&1; grep "FALHOU\|3D OK\|Error" /tmp/t3d.log | cut -c1-200; grep -q "3D OK" /tmp/t3d.log || ok=0; }
 timeout 100 python3 t_col.py > /tmp/tcol.log 2>&1; grep "^erros" /tmp/tcol.log | grep -v "erros \[\]" && ok=0; pkill -f "http.server 8765"
 cd /home/claude/ratto; ant=$(git show HEAD:lulux/sw.js 2>/dev/null | grep -o "lulux-v[0-9]*" | head -1 | tr -dc 0-9); AO=/home/claude/ratto; [ -z "$ant" ] && { ant=47; AO=/home/claude/ciframem; }; rm -rf /home/claude/cx/v$ant /home/claude/cx/v$V; mkdir -p /home/claude/cx/v$ant /home/claude/cx/v$V; git -C $AO archive HEAD lulux juliana | tar x -C /home/claude/cx/v$ant; cp -r lulux juliana /home/claude/cx/v$V/
 cd /home/claude/fbtest; (nohup node server_cache.js /home/claude/cx/site 8790 /home/claude/ciframem/ceramica-fonte/ateliers/juliana/firestore.rules > srv.log 2>&1 &); sleep 1; timeout 90 python3 t15.py v$ant v$V 2>&1 | grep "ATUALIZA\|->" | tee /tmp/t15.log; pkill -f server_cache.js; grep -q "ATUALIZA OK" /tmp/t15.log || ok=0

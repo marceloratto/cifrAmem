@@ -25,7 +25,7 @@ S.materiais=[
 S.argilas=[
  {id:'tn-branca-premium',nome:'Branca Premium (Terra Nova)',temp:'1222'},{id:'tn-azul-netuno',nome:'Azul Netuno (Terra Nova)',temp:'1222'},
  {id:'tn-damasco',nome:'Damasco (Terra Nova)',temp:'1222'},{id:'tn-sepia',nome:'Sépia (Terra Nova)',temp:'1222'}];
-window.__t={S:S,SIM:typeof SIM!=='undefined'?SIM:null,sub:sub,render:render,A:A,simC:typeof simC!=='undefined'?simC:null,get F(){return F}};
+window.__t={S:S,SIM:typeof SIM!=='undefined'?SIM:null,sub:sub,render:render,A:A,simC:typeof simC!=='undefined'?simC:null,get F(){return F},tor:typeof torLe==='function'?{get T(){return TOR},le:torLe,grava:torGrava,muda:torMuda,nova:torNova,conta:torConta,partes:torPartes,MO:MO,PAD:MO_PAD}:null};
 new MutationObserver(hidrata).observe(document.body,{childList:true,subtree:true});
 if(/aluno/.test(location.search)){isDono=false;userEmail='aluna@gmail.com';S.pessoas.push({id:userEmail,nome:'Aluna'})}
 setWho();tab='testes';render(true);A.entrar();
