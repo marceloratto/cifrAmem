@@ -1,6 +1,19 @@
 # Lulux — arquivo de continuidade
 
-Atualizado em 28/12/2026. Serve para continuar o projeto em outra conversa sem perder nada.
+Atualizado em 30/12/2026. Serve para continuar o projeto em outra conversa sem perder nada.
+
+## Onde paramos (30/12/2026)
+
+No ar: **v52**, em ratto.app.br, nos dois ateliês. Marcelo e Juliana já entraram com o Google no endereço novo.
+
+**Esperando resposta do Marcelo:**
+
+1. **Foto da Luciana** (peça Porta novelo): ela deu falta de uma foto. A v52 tem o botão Procurar foto que sumiu (Editar peça, abaixo das fotos). Falta ela contar se achou. Se não apareceu nem em Procurar mais antigas, a foto não chegou ao banco: ver se ainda está presa no ícone antigo (abrir o ícone antigo com internet; não apagar antes) ou pôr de novo pela galeria.
+2. **Ícone novo no iPhone**: ninguém confirmou ainda se o login funciona abrindo pelo ícone instalado (pelo Safari funciona). Depois, todos trocam o ícone (Luciana, Felipe, Juliana e alunos).
+3. **Outras abas bagunçadas?** Ele achou a tela Peças bagunçada e aprovou a arrumação (v51). Foi oferecida uma prévia das outras (Materiais, Testes, Fornadas, Moldes, Inspiração) e ele ainda não respondeu. Mandar imagem antes e depois e esperar o sim antes de publicar.
+4. **Enforce HTTPS** em github.com/marceloratto/ratto/settings/pages: foi pedido, não há confirmação de que ele marcou.
+
+**Com a Juliana (nada disso trava o app):** colar no console as regras da v40 (`ateliers/juliana/firestore.rules`), se ainda não colou; preço de duas aulas por semana; "Começa em" dos alunos antigos; como ela calcula o valor de uma aula; pesar os esmaltes e usar Acertar estoque; experimentar o leitor de QR no celular dela.
 
 ## Mudança de endereço (28/12/2026)
 
@@ -51,7 +64,8 @@ Cole isto na nova conversa:
 ```
 Vamos continuar o app Lulux (caderno de cerâmica).
 O programa está no repositório GitHub marceloratto/ratto, na pasta lulux/.
-Leia primeiro ceramica-fonte/CONTINUIDADE.md, no repositório marceloratto/cifrAmem, que explica tudo.
+Leia primeiro ceramica-fonte/CONTINUIDADE.md, no repositório marceloratto/cifrAmem, que explica tudo e diz onde paramos.
+Antes de publicar, rode os testes de ceramica-fonte/testes/ (veja o LEIA-ME.md de lá).
 Responda em português, curto, pensando no celular.
 ```
 
@@ -200,8 +214,7 @@ Aba **Moldes** (ícone de tesoura), para todos, alunos também. Código em `inde
 ## Pendências e limites conhecidos
 
 - **Imagens do Ceramic Arts Network não aparecem** no álbum (o site não deixa mostrar as imagens fora dele). São 10 fichas sem foto. Solução atual: abrir o link, tirar print e adicionar em Editar.
-- Quase tudo foi conferido só em tela de teste, sem o Firebase de verdade. Falta confirmar no uso real: envio de fotos, foto do usuário, cadastro de Luciana e Felipe, atalho com o vaso no celular.
-- Dúvida em aberto do Marcelo: "onde achamos as peças que cadastramos?". Ficou sem confirmação se as peças apareceram na aba Peças.
+- Confirmado no uso real: login, peças, fotos, foto do usuário. Não dá para testar daqui: login de verdade, câmera do celular e WhatsApp.
 - Corante amarelo: pelo catálogo da Arte Brasil é o n.700. O `estoque-inicial.json` já foi corrigido; o cadastro que o Marcelo importou antes pode ainda dizer "n.70" (corrigir o nome na ficha).
 - Conferir na etiqueta o final do nome do esmalte Azul Céu.
 - O transparente alcalino é de 1000 °C e as argilas são de cerca de 1240 °C: confirmar com a professora antes de usar em queima alta.
@@ -216,14 +229,16 @@ Escola (ateliê da Juliana): já existem identidade por ateliê, aulas e turmas,
 
 1. Editar os arquivos em `lulux/`, no repositório `ratto`.
 2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v53`, e assim por diante). **Trocar também o número em `ateliers.js?v=NN`, que aparece no alto do `index.html` e na lista do `sw.js`**: sem isso o celular reaproveita o arquivo antigo por até 10 minutos (aconteceu na v41: o app novo abriu sem o aviso do estoque da Juliana).
-3. Commit e push no ramo `main`.
+3. Rodar os testes de `ceramica-fonte/testes/` (`testa_ratto.sh`) e publicar com `publica_ratto.sh`, que só publica se eles passaram. Não publicar por fora: a v42 saiu sem teste e o app ficou preso na tela de entrada nos dois ateliês.
 4. Esperar uns 5 minutos e recarregar o site.
 5. Se mudar `firestore.rules` (ou as regras de um ateliê), o Marcelo precisa colar e publicar as regras no console do Firebase daquele ateliê.
 
-Para testar sem Firebase: copiar a pasta `lulux/`, tirar os três `<script>` do Firebase, trocar o bloco de início (de `var cfg=AT.firebase;` até o registro do service worker) por dados de mentira em `S` e servir a pasta (`python -m http.server`). Abrir `lulux/` e `lulux/?atelie=juliana`. Não publicar essa cópia.
+Os testes usam uma cópia local com um banco de mentira que obedece às regras: nunca testar nos dados de verdade.
 
 ## Preferências do Marcelo neste projeto
 
 - Respostas em português, curtas.
-- Gosta de ver uma prévia da tela antes de publicar mudanças de visual.
+- Gosta de ver uma prévia da tela antes de publicar mudanças de visual. Não gosta de tela com muitos botões antes do conteúdo.
+- Sem palavras técnicas; passo a passo numerado quando for ele que tem que fazer.
+- Se o uso do Claude chegar a 95%, parar e dar as instruções para continuar em outro chat.
 - Terracota aprovada. Botões tortos aprovados. Não usar os temas das plaquinhas dele, só o jeito do corte.
