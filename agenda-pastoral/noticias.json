@@ -8,6 +8,24 @@
 ],
 "itens": [
 {
+"fonte": "Diocese de Petrópolis",
+"nivel": "local",
+"titulo": "Novo Ano com a Mãe de Deus! – Dom José Maria Pereira",
+"link": "https://diocesepetropolis.com.br/novo-ano-com-a-mae-de-deus-dom-jose-maria-pereira/",
+"data": "2026-12-31T18:00:54+00:00",
+"resumo": "No primeiro dia do ano, a Igreja fixa o olhar na celeste Mãe de Deus, que traz nos braços o Menino Jesus, fonte de toda a bênção. Hoje, na alegria do Natal do Senhor, veneramos a…",
+"img": ""
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Papa Leão no Te Deum: diante do mundo atraído pelo poder, aprender a lógica de Deus",
+"link": "https://www.vaticannews.va/pt/papa/news/2026-12/te-deum-com-o-papa-leao-homilia-31-dezembro-2026-logica-de-deus.html",
+"data": "2026-12-31T16:31:00+00:00",
+"resumo": "Ao presidir às Primeiras Vésperas da Solenidade de Maria Santíssima, Mãe de Deus, Leão XIV convidou a recordar os acontecimentos do ano transcorrido com um coração agradecido, a…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/srv/2026/12/31/2026-12-31-maria-santissima-madre-di-dio--primi-vespri-e-te-deum/1798735013124.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
 "fonte": "Vatican News",
 "nivel": "igreja",
 "titulo": "Estar com Deus no ano novo",
@@ -123,15 +141,6 @@
 "data": "2026-12-31T08:38:00+00:00",
 "resumo": "Na última Audiência Geral de 2026, Leão XIV convidou a redescobrir a riqueza do decreto Presbyterorum Ordinis e o coração do ministério dos presbíteros. Leia tudo",
 "img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/afp/2026/12/30/10/1798624341317.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Bispos apelam a valores cristãos, responsabilidade dos pais e protecção dos idosos",
-"link": "https://www.vaticannews.va/pt/africa/news/2026-12/bispos-valores-cristaos-educacao-filhos-idosos-familias-jovens.html",
-"data": "2026-12-31T08:35:00+00:00",
-"resumo": "Em Angola, a educação dos filhos com base no amor, no respeito, no diálogo e no testemunho dos pais, bem como a valorização e protecção das pessoas idosas, marcaram as mensagens…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/aprile/22/10.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
 },
 {
 "fonte": "CNBB",
@@ -368,15 +377,6 @@
 "img": "https://diocesepetropolis.com.br/wp-content/uploads/2026/12/IMG_8731.webp"
 },
 {
-"fonte": "Diocese de Petrópolis",
-"nivel": "local",
-"titulo": "Atos da Chancelaria: Decretos",
-"link": "https://diocesepetropolis.com.br/atos-da-chancelaria-decretos-6/",
-"data": "2026-12-23T19:24:10+00:00",
-"resumo": "",
-"img": "https://diocesepetropolis.com.br/wp-content/uploads/2026/12/ATOS-DA-CHANCELARIA-34-2026-scaled.jpg"
-},
-{
 "fonte": "Pastoral Familiar – Vida e Família",
 "nivel": "nacional",
 "titulo": "Baixe agora um roteiro de celebração para o Natal em família",
@@ -494,5 +494,5 @@
 "img": ""
 }
 ],
-"atualizado": "2026-12-31T16:32+00:00"
+"atualizado": "2026-12-31T22:43+00:00"
 }
