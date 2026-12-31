@@ -8,6 +8,15 @@
 ],
 "itens": [
 {
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Evangelho de 31 de dezembro",
+"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/evangelho-30-dezembro-2026-dom-mario-spaki0.html",
+"data": "2026-12-31T07:30:00+00:00",
+"resumo": "Dom Mário Spaki, bispo de Paranavaí, comenta o Evangelho de João 1,1-18 Leia tudo",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2023/12/06/wwww.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
 "fonte": "CNBB",
 "nivel": "nacional",
 "titulo": "Em Mensagem de Fim de Ano, CNBB deseja a paz fundada na dignidade humana, na justiça e na reconciliação",
@@ -177,15 +186,6 @@
 "data": "2026-12-30T10:00:03+00:00",
 "resumo": "Ao longo do ano, a Conferência Nacional dos Bispos do Brasil (CNBB), por meio de sua Presidência desenvolveu uma política de relações em Relações Institucionais e Governamentais,…",
 "img": "http://www.cnbb.org.br/wp-content/uploads/2026/12/Dom-Jaime-e-pr-TRT.jpg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Apelo do Papa: Cuba e EUA dialoguem pelo bem do povo cubano",
-"link": "https://www.vaticannews.va/pt/papa/news/2026-12/papa-leao-xiv-apelo-cuba-eua-audiencia-geral-30-dezembro.html",
-"data": "2026-12-30T09:42:00+00:00",
-"resumo": "Ao final da Audiência Geral desta quarta-feira, Leão XIV manifestou profunda preocupação com a situação em Cuba e pediu às autoridades dos dois países que iniciem um diálogo…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/srv/2026/12/30/2026-12-30-udienza-generale/1798624317187.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
 },
 {
 "fonte": "CNBB",
@@ -494,5 +494,5 @@
 "img": ""
 }
 ],
-"atualizado": "2026-12-31T00:31+00:00"
+"atualizado": "2026-12-31T08:03+00:00"
 }
