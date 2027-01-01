@@ -8,6 +8,69 @@
 ],
 "itens": [
 {
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Terra Santa, Pizzaballa: nenhuma violência pode apagar a dignidade humana",
+"link": "https://www.vaticannews.va/pt/igreja/news/2027-01/pizzaballa-terra-santa-violencias-paz-cristaos.html",
+"data": "2027-01-01T11:50:00+00:00",
+"resumo": "O Patriarca Latino de Jerusalém, na homilia proferida esta sexta-feira por ocasião da solenidade de Santa Maria, Mãe de Deus, reflete sobre os sofrimentos na escuridão dos…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/reuters/2026/12/25/03/1798164712749.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Papa no Angelus: a paz já existe e é dom de Deus",
+"link": "https://www.vaticannews.va/pt/papa/news/2027-01/papa-angelus-1-janeiro-2027-a-paz-ja-existe-e-e-dom-de-deus.html",
+"data": "2027-01-01T11:11:00+00:00",
+"resumo": "No primeiro Angelus de 2027, o Santo Padre convidou os fiéis a olharem uns para os outros com delicadeza e respeito e a caminharem juntos na concórdia. A partir do mistério de…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/srv/2027/01/01/2027-01-01-angelus/1798801619759.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Moçambique: Papa pede proteção aos cristãos e respeito à liberdade religiosa",
+"link": "https://www.vaticannews.va/pt/papa/news/2027-01/papa-leao-xiv-apelo-angelus-mocambique-paz-1-janeiro-2027.html",
+"data": "2027-01-01T11:11:00+00:00",
+"resumo": "Ao final do Angelus deste primeiro dia de janeiro, Leão XIV manifestou profunda dor pelos ataques contra as comunidades cristãs no norte de Moçambique e pediu às autoridades que…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/afp/2026/12/22/23/1797977563365.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Leão XIV: “Bem-vindos ao ano da graça do Senhor”",
+"link": "https://www.vaticannews.va/pt/papa/news/2027-01/papa-leao-xiv-missa-santa-mae-de-deus-1-janeiro-2027.html",
+"data": "2027-01-01T09:34:00+00:00",
+"resumo": "Na Solenidade de Maria Santíssima, Mãe de Deus, e no LX Dia Mundial da Paz, o Papa convidou os fiéis a iniciar o novo ano com a santidade da fé e a concretude das boas obras.…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/srv/2027/01/01/2027-01-01-santa-messa/1798795931979.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Evangelho de 1º de janeiro",
+"link": "https://www.vaticannews.va/pt/igreja/news/2027-01/evangelho-01-dezembro-2026-dom-mario-spaki.html",
+"data": "2027-01-01T07:30:00+00:00",
+"resumo": "Dom Mário Spaki, bispo de Paranavaí, comenta o Evangelho de Lucas 2,16-21 Leia tudo",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2023/12/06/wwww.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Curiosidades sobre a Igreja Católica: Guarda Suíça - o menor exército do mundo",
+"link": "https://www.vaticannews.va/pt/igreja/news/2027-01/curiosidades-igreja-catolica-guarda-suica-menor-exercito.html",
+"data": "2027-01-01T07:15:00+00:00",
+"resumo": "Atualmente a Guarda Suíça é composta por 05 oficiais, 26 sargentos e cabos e 78 soldados, podendo o efetivo total chegar a 135 soldados. Leia tudo",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2018/12/03/basilica-717974.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
+"fonte": "Vatican News",
+"nivel": "igreja",
+"titulo": "Desarmar o coração e a tecnologia para servir à paz",
+"link": "https://www.vaticannews.va/pt/igreja/news/2027-01/desarmar-coracao-tecnologia-para-servir-paz.html",
+"data": "2027-01-01T07:00:00+00:00",
+"resumo": "É para iluminar essa questão decisiva do nosso tempo que o Papa Leão XIV nos oferece sua Mensagem para o 60º Dia Mundial da Paz, com o tema: “Desarmar a tecnologia, servir a paz.…",
+"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/gennaio/09/colomba.jpeg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
+},
+{
 "fonte": "Diocese de Petrópolis",
 "nivel": "local",
 "titulo": "Dom Joel destacou a importância da contemplação do presépio e da oração a Maria e ao menino Jesus",
@@ -80,24 +143,6 @@
 "img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/afp/2026/12/25/12/1798198640607.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
 },
 {
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Gallagher: Bento XVI ainda tem muito a nos ensinar",
-"link": "https://www.vaticannews.va/pt/vaticano/news/2026-12/missa-gallagher-bento-xvi-ainda-tem-muito-a-nos-ensinar.html",
-"data": "2026-12-31T11:49:00+00:00",
-"resumo": "O secretário para as Relações com os Estados e as Organizações Internacionais da Santa Sé presidiu, na manhã desta quinta-feira, 31 de dezembro, na Basílica de São Pedro,a…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/srv/2026/12/31/2026-12-31-santa-messa-in-memoria-di-papa-benedetto-xvi/1798715521074.JPG/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Porto sediará o próximo Encontro Europeu de Jovens de Taizé",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/polonia-lodz-taize-cardeal-krajewski-jovens-paz-porto.html",
-"data": "2026-12-31T11:13:00+00:00",
-"resumo": "O cardeal arcebispo de Łódź, cidade que está sediando o 49º Encontro Europeu de Jovens organizado pela Comunidade de Taizé, fala, em entrevista, da necessidade de paz para o mundo…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/ansa/2026/12/30/12/1798631275783.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
 "fonte": "Pastoral Familiar – Vida e Família",
 "nivel": "nacional",
 "titulo": "Mensagem do Santo Padre para o Dia Mundial da Paz 2027",
@@ -114,51 +159,6 @@
 "data": "2026-12-31T10:00:17+00:00",
 "resumo": "Durante quase seis décadas, as relações entre a Santa Sé e o Reino da Itália viveram sob o signo do impasse conhecido como a “Questão Romana” (il funesto dissidio). Desde a…",
 "img": ""
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Bispo de Kiev: no Natal, bombas e tensão, mas o vivemos com fé",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/ucraina-vescovo-kyiv-kryvytskyi-natale-guerra-tregua-pace-fede.html",
-"data": "2026-12-31T09:34:00+00:00",
-"resumo": "“Mesmo neste momento, cerca de 30 foguetes voam em nossa direção.” O ordinário da Diocese latina de Kyiv-Zhytomyr relata aos meios de comunicação vaticanos o difícil cotidiano da…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/dicembre/30/incontro-natalizio-in-una-parrocchia-a-kyiv-s-e-m-kryvytskyi.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Terror em Nipepe obriga 1.800 pessoas a fugir, a Igreja mobiliza solidariedade",
-"link": "https://www.vaticannews.va/pt/africa/news/2026-12/violencia-mocambique-deslocados-igreja-solidariedade-apelos-paz.html",
-"data": "2026-12-31T09:30:00+00:00",
-"resumo": "Cerca de 1.800 pessoas fugiram da violência armada no distrito de Nipepe, província do Niassa (norte de Moçambique), e procuraram refúgio no posto administrativo de Meti, em…",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/dicembre/31/jira-02.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Colégio Cardinalício tem agora 236 membros, 116 deles eleitores",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/colegio-cardinalicio-tem-agora-236-membros-116-deles-eleitores0.html",
-"data": "2026-12-31T09:02:00+00:00",
-"resumo": "Em dezembro, Papa anunciou mais sete novos cardeais. Ao longo de 2026, nove faleceram, sendo três neste mês. Leia tudo",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2026/gennaio/13/Consistorio-1.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "Há 300 anos a Igreja canonizava o padroeiro dos seminaristas",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/ha-300-anos-a-igreja-canonizava-o-padroeiro-dos-seminaristas.html",
-"data": "2026-12-31T08:44:00+00:00",
-"resumo": "Canonizado em 31 de dezembro de 1726, junto com Santo Estanislau Kostka, o jovem jesuíta São Luiz Gonzaga foi recordado por Leão XIV na última audiência geral de 2026. Leia tudo",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/multimedia/2023/06/21/san-luigi-gonzaga.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
-},
-{
-"fonte": "Vatican News",
-"nivel": "igreja",
-"titulo": "O que sustenta a vida de um padre?",
-"link": "https://www.vaticannews.va/pt/igreja/news/2026-12/o-que-sustenta-a-vida-de-um-padre.html",
-"data": "2026-12-31T08:38:00+00:00",
-"resumo": "Na última Audiência Geral de 2026, Leão XIV convidou a redescobrir a riqueza do decreto Presbyterorum Ordinis e o coração do ministério dos presbíteros. Leia tudo",
-"img": "https://www.vaticannews.va/content/dam/vaticannews/agenzie/images/afp/2026/12/30/10/1798624341317.jpg/_jcr_content/renditions/cq5dam.thumbnail.cropped.750.422.jpeg"
 },
 {
 "fonte": "CNBB",
@@ -494,5 +494,5 @@
 "img": ""
 }
 ],
-"atualizado": "2027-01-01T03:51+00:00"
+"atualizado": "2027-01-01T12:58+00:00"
 }
