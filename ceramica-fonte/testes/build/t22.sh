@@ -1,1 +1,0 @@
-cd /home/claude/fbtest; pkill -f "server.js"; sleep .3; (nohup node server.js ${2:-/home/claude/ratto} 8790 /home/claude/ciframem/ceramica-fonte/firestore.rules > srv.log 2>&1 &); sleep 1; timeout 150 python3 t22.py $1 2>&1 | grep -v "^\[agent\|^- \|^If a\|^Allowed\|^Use the"; pkill -f "server.js"
