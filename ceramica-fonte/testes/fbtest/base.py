@@ -1,6 +1,7 @@
 import asyncio,json,urllib.request,sys
 from playwright.async_api import async_playwright
 URL='http://localhost:8790/lulux/index.html?atelie=juliana';JU='julianaelael.atelie@gmail.com'
+HOJE=None   # data fixa do navegador, para os testes de conta do mês não dependerem do dia em que rodam (ver t7)
 def api(**b):
     return json.loads(urllib.request.urlopen(urllib.request.Request('http://localhost:8790/__api',data=json.dumps(b).encode())).read())
 class P:
@@ -18,6 +19,7 @@ class P:
 async def abre(b,nome,email,w=375,h=812,espera=1500):
     cx=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=1,service_workers='block',locale='pt-BR',timezone_id='America/Sao_Paulo')
     if email:await cx.add_init_script("if(!localStorage.getItem('__eu'))localStorage.setItem('__eu',"+json.dumps(json.dumps({'email':email,'displayName':nome}))+");")
+    if HOJE:await cx.clock.set_fixed_time(HOJE)
     pg=await cx.new_page();p=P(pg,nome);p.email=email
     pg.on('pageerror',lambda e:p.err.append(str(e)));pg.on('console',lambda m:p.err.append('console: '+m.text) if m.type=='error' and 'ERR_' not in m.text and '404' not in m.text and '403' not in m.text else None)
     await pg.goto(URL);await pg.wait_for_timeout(espera);return p

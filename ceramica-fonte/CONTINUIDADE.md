@@ -1,19 +1,22 @@
 # Lulux — arquivo de continuidade
 
-Atualizado em 30/12/2026. Serve para continuar o projeto em outra conversa sem perder nada.
+Atualizado em 01/01/2027. Serve para continuar o projeto em outra conversa sem perder nada.
 
-## Onde paramos (30/12/2026)
+## Onde paramos (01/01/2027)
 
-No ar: **v53**, em ratto.app.br, nos dois ateliês. Marcelo e Juliana já entraram com o Google no endereço novo.
+No ar: **v54**, em ratto.app.br, nos dois ateliês. Marcelo e Juliana já entraram com o Google no endereço novo.
 
 A v53 trouxe **Molde, verniz e fogo** (peça em 3D, em Testes e na aba Moldes). O Marcelo pediu para pôr no app o jogo Morning at the Wheel com os vernizes do estoque ou da receita. O jogo é de outra pessoa (Barbara Cohen, itch.io): nada dele foi copiado, a tela foi feita do zero. Os nomes dos passos (Argila, Molde, Verniz, Fogo) são do Marcelo, que preferiu o molde no lugar do torno.
+
+A v54 trouxe **Como ficou**: depois de queimar, a pessoa mostra a foto da peça pronta e o programa compara com a previsão e acerta os detalhes (pedido do Marcelo). Ver a seção própria abaixo.
 
 **Esperando resposta do Marcelo:**
 
 1. **Foto da Luciana** (peça Porta novelo): ela deu falta de uma foto. A v52 tem o botão Procurar foto que sumiu (Editar peça, abaixo das fotos). Falta ela contar se achou. Se não apareceu nem em Procurar mais antigas, a foto não chegou ao banco: ver se ainda está presa no ícone antigo (abrir o ícone antigo com internet; não apagar antes) ou pôr de novo pela galeria.
 2. **Ícone novo no iPhone**: ninguém confirmou ainda se o login funciona abrindo pelo ícone instalado (pelo Safari funciona). Depois, todos trocam o ícone (Luciana, Felipe, Juliana e alunos).
 3. **Outras abas bagunçadas?** Ele achou a tela Peças bagunçada e aprovou a arrumação (v51). Foi oferecida uma prévia das outras (Materiais, Testes, Fornadas, Moldes, Inspiração) e ele ainda não respondeu. Mandar imagem antes e depois e esperar o sim antes de publicar.
-4. **Enforce HTTPS** em github.com/marceloratto/ratto/settings/pages: foi pedido, não há confirmação de que ele marcou.
+4. **Molde, verniz e fogo e Como ficou no iPhone**: falta ele dizer se a peça gira sem travar, se o dedo modela bem no torno e se ler a cor na foto é fácil.
+5. **Enforce HTTPS** em github.com/marceloratto/ratto/settings/pages: foi pedido, não há confirmação de que ele marcou.
 
 **Com a Juliana (nada disso trava o app):** colar no console as regras da v40 (`ateliers/juliana/firestore.rules`), se ainda não colou; preço de duas aulas por semana; "Começa em" dos alunos antigos; como ela calcula o valor de uma aula; pesar os esmaltes e usar Acertar estoque; experimentar o leitor de QR no celular dela.
 
@@ -101,7 +104,7 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 | `firestore.rules` | Regras do Firestore do Lulux (coladas à mão no console) |
 | `seed.json` | 6 sites e 14 inspirações iniciais |
 | `estoque-inicial.json` | 4 argilas, 8 matérias-primas, 2 esmaltes e a receita de verniz, lidos das etiquetas |
-| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v53` |
+| `sw.js` | Cache para abrir sem internet. Hoje em `lulux-v54` |
 | `manifest.webmanifest` | Nome e ícones do atalho no celular |
 | `lulux.webp` | Imagem da tela de entrada |
 | `lulux-escrita.png` | Escrita "Lulux" do topo (usada como máscara, acompanha o tema) |
@@ -123,13 +126,13 @@ O problema que resolve: lembrar qual argila e quais esmaltes foram usados em cad
 | --- | --- |
 | `pessoas` | Usuários. Id = e-mail Google. Só o dono grava |
 | `avatares` | Foto de cada usuário (200 px). Id = e-mail |
-| `pecas` | Fichas das peças |
+| `pecas` | Fichas das peças. `torno`: o plano em 3D de onde ela veio; `real`: previsto e real, de Como ficou |
 | `argilas` | Argilas, com pacotes, temperatura, cone, ficha técnica, `fora`. O simulador guarda aqui `simCor` (`alta`, `baixa`, `cru`) |
 | `materiais` | Matérias-primas e pigmentos. O simulador guarda aqui `sim` (`on`, `cor`, `cru`, `ref`, `op`) |
 | `esmaltes` | Prontos e de receita própria (`versoes`, `lotes`), `fora` |
-| `testes` | Mostruário: argila + esmalte + foto |
-| `torno` | Só no Lulux. Estante de Molde, verniz e fogo: a receita da peça (molde e medidas ou silhueta do torno, argila, esmaltes, queima), sem foto. No ateliê da Juliana a estante fica no aparelho (`cc-juliana-torno-est`), porque a regra genérica deixaria um aluno ver a do outro |
-| `simtestes` | Só no Lulux. Resultados reais do simulador: `argilaId`, `queima` (`alta` ou `baixa`), `camadas`, `itens` (`m`, `p` em %), `cor`, `fundo`, `ref`, `foto`, `data`, `notas`, `por` |
+| `testes` | Mostruário: argila + esmalte + foto. Cor lida na foto: `cor`, `fundo`, `ref`. Os que vêm de Como ficou trazem também `fino`, `grosso`, `man` (0 a 2), `br`, `esc` (0 a 2), `semRef`, `sobre`, `de` (`t:` estante ou `p:` peça) e `parte` |
+| `torno` | Só no Lulux. Estante de Molde, verniz e fogo: a receita da peça (molde e medidas ou silhueta do torno, argila, esmaltes, queima) e, depois de queimada, `real` (previsto, real e o id da foto). No ateliê da Juliana a estante fica no aparelho (`cc-juliana-torno-est`), porque a regra genérica deixaria um aluno ver a do outro |
+| `simtestes` | Só no Lulux. Resultados reais do simulador: `argilaId`, `queima` (`alta` ou `baixa`), `camadas`, `itens` (`m`, `p` em %), `cor`, `fundo`, `ref`, `foto`, `data`, `notas`, `por`; os de Como ficou trazem também `man`, `br`, `esc`, `semRef`, `sobre`, `de`, `parte` |
 | `fornadas` | Queimas: peças, data, temperatura, local |
 | `inspiracoes` | Álbum: foto própria (`foto`) ou imagem externa (`img`), link e classificação |
 | `links` | Sites de cerâmica |
@@ -170,7 +173,7 @@ Regras: o dono entra sempre; os outros entram quando o e-mail está em `pessoas`
 - **Escolher da lista** (Materiais › Argilas): marca várias argilas de uma vez (Terra Nova, Pascoal, Nova Farias), com número de pacotes e peso; a que já existe soma pacotes. Código em `AL`, `alDraw`, `A.variasArgilas`, `A.alSalva`. A retração do fabricante fica em `retFab` e vale até alguém conferir em Moldes.
 - **Estoque das etiquetas** (`estoque-inicial.json` de cada ateliê, com `id` próprio; desligado no ratto.app.br com `estoqueInicial: false`, porque os dois lotes já entraram): aviso no alto de Materiais, só para quem administra, com "Ver a lista" e "Cadastrar todos". Pula o que já foi cadastrado à mão (mesmo código, link ou nome: `packTem`). O banco só aceita gravação com a conta de quem administra, então o Claude não grava direto. Para um lote novo, troque o arquivo e o `id`. Com `"auto": true` no arquivo, o lote entra sozinho quando quem administra abre o app, uma vez só (marca em `config/estoque`). O lote de 28/12/2026 da Juliana já entrou.
 - **Férias** (escola, Aulas › Férias): períodos em `config/ferias.lista`; `ocorrencias` marca `ferias` e `cancelada`, a agenda esconde essas aulas e mostra o aviso; aula marcada à mão continua. Mensalidade: normal ou descontando as aulas (`feriasMes`: aulas que houver × valor de uma aula, até o valor da mensalidade).
-- **Esmaltes prontos** (Testes › Esmaltes prontos, nos dois ateliês): cor prevista de cada esmalte comprado em cada argila cadastrada, sem receita. Dados em `catalogo/queima.json`: K e S (Kubelka-Munk) ajustados às cores medidas nas fotos de peças queimadas da Arte Brasil e da Casa do Ceramista, com a argila de cada foto (`pts`). A previsão (`epPred`) soma uma correção pelas fotos feitas em argila parecida. Para incluir outro esmalte: medir as cores nas fotos do produto, acrescentar a linha em `ceramica-fonte/catalogo/gerar-queima.py` e rodar dentro de `ratto/lulux/catalogo/` (ele lê o `artebrasil.json` e grava o `queima.json` da pasta em que é rodado). Escondendo a foto que ele tenta prever, a diferença média é de ΔE 15 (as fotos do próprio fabricante variam quase isso entre si). Esmalte sem foto usa a cor do nome (`EP_COR`) e avisa que é palpite. Teste do Mostruário com a cor marcada na foto (`cor`, `fundo`, `ref`) entra com peso 3. Aditivos ficam de fora.
+- **Esmaltes prontos** (Testes › Esmaltes prontos, nos dois ateliês): cor prevista de cada esmalte comprado em cada argila cadastrada, sem receita. Dados em `catalogo/queima.json`: K e S (Kubelka-Munk) ajustados às cores medidas nas fotos de peças queimadas da Arte Brasil e da Casa do Ceramista, com a argila de cada foto (`pts`). A previsão (`epPred`) soma uma correção pelas fotos feitas em argila parecida. Para incluir outro esmalte: medir as cores nas fotos do produto, acrescentar a linha em `ceramica-fonte/catalogo/gerar-queima.py` e rodar dentro de `ratto/lulux/catalogo/` (ele lê o `artebrasil.json` e grava o `queima.json` da pasta em que é rodado). Escondendo a foto que ele tenta prever, a diferença média é de ΔE 15 (as fotos do próprio fabricante variam quase isso entre si). Esmalte sem foto usa a cor do nome (`EP_COR`) e avisa que é palpite. Teste do Mostruário com a cor marcada na foto (`cor`, `fundo`, `ref`) entra por último e manda mais do que o fabricante (ver Como ficou). Aditivos ficam de fora.
 - **Argilas queimadas**: `ARG_TN` (amostras do site da Terra Nova) e `ARG_PA` (Pascoal) substituem os palpites antigos; Damasco e Sépia estavam bem errados.
 - **Estoque**: na Juliana, liga e desliga no alto de Materiais (`config/estoque.controla`; `temEstoque()`). Desligado, somem Compras, pacotes, quantidades e o peso cru da peça (a não ser que a cobrança seja separada); nada é apagado. **Acertar estoque** (nos dois ateliês): digita-se o que foi pesado; na argila a diferença vai para `ajusteG`, no esmalte troca `quant`, na matéria-prima ajusta `compradoG`; `acertoEm` guarda o dia.
 - Inspiração: o Instagram da Juliana aparece sempre em primeiro, nos dois ateliês (`inspira` em `ateliers.js`; aceita mais de um).
@@ -230,6 +233,21 @@ Em **Testes › Molde, verniz e fogo**, e na aba **Moldes**, no botão **Ver com
 - Rascunho no aparelho (`cc-torno`); olhar uma peça da estante não apaga o rascunho.
 - Aberto também no motor do Safari (WebKit, `t_wk.py`): desenha igual, sem erro. Não testado em celular de verdade: velocidade e toque no iPhone.
 
+## Como ficou (Lulux e ateliê da Juliana)
+
+Botão **Mostrar como ficou**: na peça da estante (Testes › Molde, verniz e fogo, no Fogo), na ficha da peça pronta (Peças) e na lista **Peças prontas para ensinar** (peças do caderno com foto final, argila e esmalte). Código em `index.html`, entre os comentários `COMO FICOU` e `FORNADAS`; tudo começa com `fic`. Sem IA, só conta.
+
+- Três passos: **Foto** (nova ou a que já está na ficha), **Cores** e **Detalhes**.
+- **Cores**: toca no papel branco (a luz), passa o dedo em cada verniz e toca na argila sem verniz. Um dedo lê, com lupa; dois dedos, ou + e −, aumentam a foto. Dá para pular o que não aparece. O papel é aceito só se for claro e sem cor.
+- **Leitura** (`ficAmostra`, `ficLe`): quadradinhos ao longo do traço, em luz linear, divididos pela cor do papel (× 0,9); tira o reflexo (muito mais claro e sem cor) e fica com o miolo da claridade. Nas fotos de teste, com três luzes diferentes, erra de ΔE 2 a 6 com o papel e até 22 sem ele.
+- **Manchas** (`ficMancha`, `ficPontas`): desconta o claro-escuro lento da luz e mede quanto a cor muda de um ponto para o vizinho. Acima de 8 vira "poucas" e acima de 16, "muitas"; aí guarda também a cor da parte fina (a que aparece mais em cima) e da grossa.
+- **Detalhes**: previsto e real em palavras (`ficDif`); manchas, brilho e escorrido, que a pessoa pode corrigir; tamanho da peça pronta, se ela veio de um molde; queima.
+- **O que aprende**: esmalte pronto vira teste do Mostruário e receita ou mistura vira teste do simulador. Um teste por parte da peça; outra foto da mesma peça troca o teste, não soma. A argila lida acerta `simCor` (o pé fica na sombra, então só metade do escuro a mais conta) e as medidas entram em `retConf`, com `de`. Foto sem papel branco entra com menos peso (`semRef`) e não mexe na cor da argila.
+- **Previsão dos esmaltes prontos** (`epFab`, `epResto`, `epPred`): primeiro a conta com as fotos do fabricante; depois os testes do ateliê, que mandam mais. Um teste só já leva a previsão a uns 94% da cor vista na mesma argila; quanto mais diferente a argila, menos. Com fina e grossa, o acerto muda com a espessura, e a peça em 3D ganha as manchas de verdade.
+- **Esquecer esta foto** apaga os testes dela. A cor da argila e a retração ficam (mudam em Cores e em Moldes › Conferir).
+- **Surpresa e privacidade**: peça surpresa (Lulux) ou fechada (Juliana) ensina sem levar a foto nem o nome para o Mostruário, e não aparece na estante que os outros veem. No ateliê da Juliana, aluno não mexe na argila (regra do banco). As regras do Firestore não mudaram.
+- Não testado com foto de celular de verdade: os testes usam fotos desenhadas pelo próprio app, com cor e luz conhecidas.
+
 ## Pendências e limites conhecidos
 
 - **Imagens do Ceramic Arts Network não aparecem** no álbum (o site não deixa mostrar as imagens fora dele). São 10 fichas sem foto. Solução atual: abrir o link, tirar print e adicionar em Editar.
@@ -247,7 +265,7 @@ Escola (ateliê da Juliana): já existem identidade por ateliê, aulas e turmas,
 ## Como publicar uma mudança
 
 1. Editar os arquivos em `lulux/`, no repositório `ratto`.
-2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v54`, e assim por diante). **Trocar também o número em `ateliers.js?v=NN`, que aparece no alto do `index.html` e na lista do `sw.js`**: sem isso o celular reaproveita o arquivo antigo por até 10 minutos (aconteceu na v41: o app novo abriu sem o aviso do estoque da Juliana).
+2. Se mudar `index.html`, `ateliers.js`, ícones ou imagens, subir o número do cache em `sw.js` **e o `var VERSAO` no fim do `index.html` para o mesmo número** (é a bolinha de versão no topo; ela compara com o `sw.js` publicado e fica colorida quando há versão nova; tocar nela limpa o cache e recarrega) (`lulux-v55`, e assim por diante). **Trocar também o número em `ateliers.js?v=NN`, que aparece no alto do `index.html` e na lista do `sw.js`**: sem isso o celular reaproveita o arquivo antigo por até 10 minutos (aconteceu na v41: o app novo abriu sem o aviso do estoque da Juliana).
 3. Rodar os testes de `ceramica-fonte/testes/` (`testa_ratto.sh`) e publicar com `publica_ratto.sh`, que só publica se eles passaram. Não publicar por fora: a v42 saiu sem teste e o app ficou preso na tela de entrada nos dois ateliês.
 4. Esperar uns 5 minutos e recarregar o site.
 5. Se mudar `firestore.rules` (ou as regras de um ateliê), o Marcelo precisa colar e publicar as regras no console do Firebase daquele ateliê.

@@ -1,4 +1,4 @@
-# Molde, verniz e fogo no motor do Safari (WebKitGTK), que é o mais perto do iPhone que dá para testar aqui.
+# Molde, verniz e fogo e Como ficou no motor do Safari (WebKitGTK), que é o mais perto do iPhone que dá para testar aqui.
 # Antes: apt-get install -y webkit2gtk-driver xvfb ; na pasta teste: python3 harness.py e python3 -m http.server 8765
 import base64,io,json,os,subprocess,time,urllib.error,urllib.request
 from PIL import Image
@@ -36,6 +36,19 @@ try:
         time.sleep(.5)
     ok('sai do fogo',tons()>200 and 'azul' in js("return document.querySelector('#tor-painel').innerText"));toca('[data-act=torGuarda]',0,1);toca('[data-act=fechar]',0,2)
     ok('estante com a foto',js("var i=document.querySelector('.tile img');return !!i&&i.src.indexOf('data:image/jpeg')===0&&i.naturalWidth>100"))
+    # como ficou: foto de mentira (peça, pé sem verniz e papel branco), toques de verdade e a previsão muda
+    toca('[data-act=torVer]',0,1);toca('[data-act=torFicou]',0,.8)
+    js("""var c=document.createElement('canvas'),g=c.getContext('2d'),b,a,i,d=new DataTransfer(),t=document.querySelector('#fic-gal');c.width=900;c.height=1200;g.fillStyle='#7d6a55';g.fillRect(0,0,900,1200);g.fillStyle='#9a5a35';g.fillRect(200,500,280,380);g.fillStyle='#e3d3b4';g.fillRect(200,880,280,60);g.fillStyle='#f3e4c6';g.fillRect(760,380,130,380);
+      b=atob(c.toDataURL('image/jpeg',.88).split(',')[1]);a=new Uint8Array(b.length);for(i=0;i<b.length;i++)a[i]=b.charCodeAt(i);d.items.add(new File([a],'foto.jpg',{type:'image/jpeg'}));t.files=d.files;t.dispatchEvent(new Event('change',{bubbles:true}));return 0""");time.sleep(1.2)
+    def na(x,y):return js("var c=document.querySelector('#fic-cv').getBoundingClientRect(),k=Math.min(c.width/900,c.height/1200);return [Math.round(c.left+c.width/2+(arguments[0]-450)*k),Math.round(c.top+c.height/2+(arguments[1]-600)*k)]",x,y)
+    def risca(*l):
+        l=[na(*v) for v in l];q('POST',s+'/actions',{'actions':[{'type':'pointer','id':'dedo','parameters':{'pointerType':'mouse'},'actions':[{'type':'pointerMove','duration':0,'x':l[0][0],'y':l[0][1]},{'type':'pointerDown','button':0}]+[{'type':'pointerMove','duration':60,'x':v[0],'y':v[1]} for v in l[1:]]+[{'type':'pointerUp','button':0}]}]});time.sleep(.4)
+    risca((830,560));risca((240,540),(440,620),(240,700),(440,780),(240,850));risca((340,910));t=js("return document.querySelector('#fic-fita').innerText");ok('lê as cores da foto','luz acertada' in t and t.count('?')==0,t.replace('\n',' | '))
+    toca('.acts [data-act=ficPasso][data-id="3"]');toca('[data-act=ficEnsina]',0,1)
+    for i in range(20):
+        if js("return !!document.querySelector('.fic-tri')"):break
+        time.sleep(.5)
+    t=js("return document.querySelector('#fic-corpo').innerText");ok('ensina e mostra antes e agora','aprendeu' in t and 'quase igual' in t,t[:200].replace('\n',' | '));toca('[data-act=fechar]',0,1)
     for i in range(20):toca('[data-act=torNova]',0,.3);toca('[data-act=fechar]',0,.2)
     toca('[data-act=torNova]',0,1.5);ok('abre e fecha 20 vezes e continua desenhando',tons()>200);e=js("return __e");ok('sem erro',not e,str(e))
 finally:

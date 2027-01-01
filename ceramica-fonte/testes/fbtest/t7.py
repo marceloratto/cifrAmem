@@ -1,4 +1,6 @@
+import base
 from base import *
+base.HOJE='2026-12-28T10:00:00-03:00'   # quem entra no fim do mês paga só as aulas que teve; no dia 1º isso não aparece
 def D():return api(op='dump')['D']
 async def campos(p,sel):return await p.pg.evaluate("s=>[...document.querySelectorAll(s)].map(e=>e.id+'='+(e.tagName=='SELECT'?e.selectedOptions[0].text:e.value))",sel)
 async def m(b):
